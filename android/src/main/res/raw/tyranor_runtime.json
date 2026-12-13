@@ -2,8 +2,8 @@
   "protocol": 1,
   "label": "WOLF RPG",
   "scan": {
-    "match": "all",
-    "markers": ["Data/BasicData", "Data/MapData"]
+    "match": "any",
+    "markers": ["Data/BasicData", "Data/MapData", "Data.wolf"]
   },
   "settings": {
     "version": 1,

@@ -4,14 +4,130 @@
 #include <android/imagedecoder.h>
 #include <nlohmann/json.hpp>
 #include <algorithm>
+#include <array>
 #include <fstream>
 #include <memory>
+#include <sstream>
+#include <string_view>
 #include <unordered_map>
 
 namespace {
 using namespace wolf;
 using json = nlohmann::json;
 constexpr int width = 320, height = 240;
+
+JavaVM* java_vm = nullptr;
+jclass text_codec = nullptr;
+jmethodID decode_method = nullptr;
+
+std::string decode_with_java(std::span<const uint8_t> bytes, const char* charset) {
+    if (!java_vm || !text_codec || !decode_method)
+        throw std::runtime_error("Android text codec is not initialized");
+    JNIEnv* env = nullptr;
+    bool attached = false;
+    const auto state = java_vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6);
+    if (state == JNI_EDETACHED) {
+        if (java_vm->AttachCurrentThread(&env, nullptr) != JNI_OK)
+            throw std::runtime_error("Cannot attach text codec thread");
+        attached = true;
+    } else if (state != JNI_OK) {
+        throw std::runtime_error("Unsupported JNI version for text codec");
+    }
+    const auto finish = [&]() {
+        if (attached) java_vm->DetachCurrentThread();
+    };
+    jbyteArray input = env->NewByteArray(jsize(bytes.size()));
+    jstring name = env->NewStringUTF(charset);
+    if (!input || !name) {
+        if (input) env->DeleteLocalRef(input);
+        if (name) env->DeleteLocalRef(name);
+        finish();
+        throw std::runtime_error("Cannot allocate Android text codec input");
+    }
+    env->SetByteArrayRegion(input, 0, jsize(bytes.size()),
+                            reinterpret_cast<const jbyte*>(bytes.data()));
+    auto value = static_cast<jstring>(env->CallStaticObjectMethod(text_codec, decode_method,
+                                                                   input, name));
+    env->DeleteLocalRef(input);
+    env->DeleteLocalRef(name);
+    if (env->ExceptionCheck() || !value) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        if (value) env->DeleteLocalRef(value);
+        finish();
+        throw std::runtime_error("Android text codec failed");
+    }
+    const auto* chars = env->GetStringUTFChars(value, nullptr);
+    if (!chars) {
+        env->DeleteLocalRef(value);
+        finish();
+        throw std::runtime_error("Cannot read Android text codec result");
+    }
+    std::string result(chars);
+    env->ReleaseStringUTFChars(value, chars);
+    env->DeleteLocalRef(value);
+    finish();
+    return result;
+}
+
+bool looks_like_resource_name(std::span<const uint8_t> bytes) {
+    static constexpr std::array<std::string_view, 8> suffixes = {
+        ".png", ".jpg", ".jpeg", ".bmp", ".mps", ".ogg", ".wav", ".mp3"};
+    return std::any_of(suffixes.begin(), suffixes.end(), [&](std::string_view suffix) {
+        return bytes.size() >= suffix.size() &&
+               std::equal(suffix.begin(), suffix.end(), bytes.end() - suffix.size(),
+                          [](char left, uint8_t right) { return static_cast<uint8_t>(left) == right; });
+    });
+}
+
+void install_codecs(JNIEnv* env) {
+    if (!java_vm && env->GetJavaVM(&java_vm) != JNI_OK)
+        throw std::runtime_error("Cannot initialize Java VM");
+    if (!text_codec) {
+        auto local = env->FindClass("com/tyranor/runtime/wolf/TextCodec");
+        if (!local) throw std::runtime_error("TextCodec class is unavailable");
+        text_codec = static_cast<jclass>(env->NewGlobalRef(local));
+        env->DeleteLocalRef(local);
+        decode_method = env->GetStaticMethodID(text_codec, "decode",
+                                               "([BLjava/lang/String;)Ljava/lang/String;");
+        if (!decode_method) throw std::runtime_error("TextCodec.decode is unavailable");
+    }
+    set_text_decoder([](std::span<const uint8_t> bytes) {
+        return decode_with_java(bytes, looks_like_resource_name(bytes) ? "Shift_JIS" : "GBK");
+    });
+    set_archive_name_decoder([](std::span<const uint8_t> bytes) {
+        return decode_with_java(bytes, "Shift_JIS");
+    });
+}
+
+fs::path prepare_data(const fs::path& root, const fs::path& cache) {
+    const auto loose = root / "Data";
+    if (fs::is_regular_file(loose / "BasicData/Game.dat") && fs::is_directory(loose / "MapData"))
+        return loose;
+    const auto archive_path = root / "Data.wolf";
+    if (!fs::is_regular_file(archive_path))
+        throw std::runtime_error("未找到 Data 或 Data.wolf");
+    std::string key = utf8(root);
+    std::uint64_t hash = 1469598103934665603ull;
+    for (const auto byte : key) {
+        hash ^= static_cast<unsigned char>(byte);
+        hash *= 1099511628211ull;
+    }
+    std::ostringstream name;
+    name << "wolf-data-" << std::hex << hash;
+    const auto cache_root = cache / "wolf-runtime" / name.str();
+    const auto data = cache_root / "Data";
+    const auto marker = cache_root / ".complete";
+    if (fs::is_regular_file(marker) && fs::is_regular_file(data / "BasicData/Game.dat") &&
+        fs::is_directory(data / "MapData"))
+        return data;
+    if (fs::exists(cache_root)) fs::remove_all(cache_root);
+    fs::create_directories(cache_root);
+    WolfArchive::open(archive_path).extract_to(data);
+    std::ofstream complete(marker, std::ios::binary);
+    complete << "wolf-runtime-cache-v1\n";
+    if (!complete) throw std::runtime_error("无法写入 WOLF 缓存标记");
+    return data;
+}
 
 struct Image {
     int w, h;
@@ -117,7 +233,7 @@ struct Session {
     std::unique_ptr<AndroidScene> scene;
     bool quest_preview;
 
-    Session(fs::path path, bool quest) : data(std::move(path)), title(read_title(data)),
+    Session(fs::path path, fs::path cache, bool quest) : data(prepare_data(path, cache)), title(read_title(data)),
         cover(title.image), quest_preview(quest) {}
 
     json frame(Buffer& screen, uint64_t now, int key) {
@@ -206,11 +322,16 @@ void fail(JNIEnv* env, const std::exception& e) {
 } // namespace
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_tyranor_runtime_wolf_GameView_open(JNIEnv* env, jobject, jbyteArray folder, jboolean quest) {
+Java_com_tyranor_runtime_wolf_GameView_open(JNIEnv* env, jobject, jbyteArray folder,
+                                            jbyteArray cache_folder, jboolean quest) {
     try {
+        install_codecs(env);
         std::string path(env->GetArrayLength(folder), '\0');
         env->GetByteArrayRegion(folder, 0, jsize(path.size()), reinterpret_cast<jbyte*>(path.data()));
-        return reinterpret_cast<jlong>(new Session(fs::path(path) / "Data", quest));
+        std::string cache(env->GetArrayLength(cache_folder), '\0');
+        env->GetByteArrayRegion(cache_folder, 0, jsize(cache.size()),
+                                reinterpret_cast<jbyte*>(cache.data()));
+        return reinterpret_cast<jlong>(new Session(fs::path(path), fs::path(cache), quest));
     } catch (const std::exception& e) { fail(env, e); return 0; }
 }
 

@@ -46,9 +46,11 @@ class LaunchActivity : Activity() {
             }
             val root = File(folder).canonicalFile
             val data = File(root, "Data")
-            require(data.isDirectory && data.canonicalFile == data &&
-                File(data, "BasicData/Game.dat").isFile && File(data, "MapData").isDirectory) {
-                "未找到可读的散装 WOLF 游戏数据"
+            val archive = File(root, "Data.wolf")
+            val looseData = data.isDirectory && data.canonicalFile == data &&
+                File(data, "BasicData/Game.dat").isFile && File(data, "MapData").isDirectory
+            require(looseData || archive.isFile) {
+                "未找到可读的 WOLF 游戏数据或 Data.wolf 封包"
             }
             val settings = intent.getStringExtra(extra + "SETTINGS")?.takeIf { it.length <= 49152 }
                 ?.let { runCatching { JSONObject(it) }.getOrNull() }

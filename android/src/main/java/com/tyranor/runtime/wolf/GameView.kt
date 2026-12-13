@@ -30,11 +30,12 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         private const val MUTED = 0xff9db4c7.toInt()
     }
 
-    private external fun open(folder: ByteArray, quest: Boolean): Long
+    private external fun open(folder: ByteArray, cacheFolder: ByteArray, quest: Boolean): Long
     private external fun render(handle: Long, image: Bitmap, time: Long, key: Int): ByteArray
     private external fun close(handle: Long)
 
-    private var handle = open(root.path.toByteArray(), quest)
+    private var handle = open(root.path.toByteArray(Charsets.UTF_8),
+        host.cacheDir.path.toByteArray(Charsets.UTF_8), quest)
     private val frame = Bitmap.createBitmap(320, 240, Bitmap.Config.ARGB_8888)
     private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
     private val pixels = Paint().apply { isFilterBitmap = false }
