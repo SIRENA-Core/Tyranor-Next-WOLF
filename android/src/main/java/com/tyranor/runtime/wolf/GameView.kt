@@ -147,17 +147,22 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         val count = list.length()
         val first = selected / 7 * 7
         val end = min(count, first + 7)
-        val top = 480f - (end-first) * 49
+        val step = 30f
+        val last = screen.bottom - 26f
+        val firstCenter = last - (end - first - 1) * step
         for (i in first until end) {
-            val y = top + (i-first)*49
-            val rect = RectF(265f, y, 695f, y+43)
-            targets.add(rect to 100+i)
+            val center = firstCenter + (i - first) * step
+            val rect = RectF(402f, center - 14f, 558f, center + 14f)
+            targets.add(RectF(350f, center - 18f, 610f, center + 18f) to 100+i)
             val text = list.getString(i)
             val on = selected == i
-            box(rect, if (on) MINT else PANEL)
-            paint.textSize = 18f
-            val fontSize = min(18f, 18f*396 / paint.measureText(text).coerceAtLeast(1f))
-            label(text, 480f, y+21.5f, fontSize, if (on) DARK else INK, true)
+            if (on) {
+                paint.color = 0xff26375d.toInt()
+                drawRect(rect, paint)
+            }
+            paint.textSize = 20f
+            val fontSize = min(20f, 20f * 150f / paint.measureText(text).coerceAtLeast(1f))
+            label(text, 480f, center, fontSize, INK, true)
         }
     }
 
