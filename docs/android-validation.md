@@ -7,10 +7,10 @@
 | 设备 | MuMu，Android 15，API 35，x86_64，横屏 1920 × 1080 |
 | 宿主 | `com.tyranor.next` 1.78 (1078000) |
 | 模块 | `com.tyranor.runtime.wolf` 0.1.0 (1)，debug，协议 1 |
-| APK SHA-256 | `d060f0d43037565dd4369f74e3c5cc550ac3552acc3293c5336b313d0c61838a` |
+| 本轮构建 APK SHA-256 | `7cd0281e30c8549888c2de48b1e87dc9bad5ffcb68cb460d26051b469f1c4508` |
 | 样例目录 | `/sdcard/TynCheck178/WolfSample` |
 
-本地 APK 和设备已安装的 base.apk 哈希一致。包内有 x86_64 和 arm64-v8a 的 `libwolf_android.so`，仅验证了 x86_64。哈希用于标识本次测试包，其他机器的调试签名可能不同。
+拆分前的 APK 曾在同一 MuMu 实例中完成下方 TYN 流程，拆分后的本轮构建包已确认包含 x86_64 和 arm64-v8a 的 `libwolf_android.so`，并通过 Android assembleDebug 与 lintDebug。由于本轮复测时 MuMu ADB 端口已离线，拆分后的包尚未重新安装并从 TYN 启动。哈希用于标识本轮构建包，其他机器的调试签名可能不同。
 
 ## 入口和退出
 
