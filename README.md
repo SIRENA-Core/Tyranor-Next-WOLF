@@ -28,7 +28,7 @@ $env:WOLF_SAMPLE = 'D:\Games\WOLF_RPG_Editor3'
 
 **动态选项** 从出生点向上走五格，再一直向右到海盗面前，按 Z 交谈。第一项文本来自事件中的条件分支和字符串变量。选第二项可以结束对话。第一项调用的点击移动系统尚未支持。
 
-**立体声音效** 从出生点向右走八格，再向上走到 (23, 19)，面朝鹦鹉按 Z，确认选项并推进对白。文字标记随声音左右往返，约 6.4 秒后自动进入下一句。播放中按 Z 不会跳帧，Esc 可中止。没有音频设备时静音运行。
+**立体声音效** 从出生点向右五格、向上两格、再向右三格到 (23, 19)，按上面朝鹦鹉，按 Z 交谈，确认选项并推进对白。文字标记随声音左右往返，约 6.4 秒后自动进入下一句。播放中按 Z 不会跳帧，Esc 可中止。没有音频设备时静音运行。
 
 **特效演示** 从出生点向右走四格，再向下走到 (19, 22)，面向下按 Z。五项依次为角色闪光、角色抖动、地图放大、恢复原倍率、画面震动。地图放大后可再次交谈选择第四项。缩放与震动只作用于地图视口，切图恢复默认。参照[官方效果说明](https://silversecond.com/WolfRPGEditor/Help/04ev_effect.html)实现样例用到的参数组合，亮度、节奏和位移为近似。
 
@@ -80,7 +80,7 @@ $env:WOLF_SAMPLE = 'D:\Games\WOLF_RPG_Editor3'
 
 ## 验证与开发
 
-第一行在隐藏窗口中验证样例的地面渲染、视图切换、行走、碰撞、对白、选项和 A → B → A 切图。默认用软件渲染，设置 `$env:SDL_RENDER_DRIVER = 'direct3d11'` 可在 Windows 另测 Direct3D 11。其余命令需要 Python 3.11+ 和 uv。Python 工具保留为格式对照，仍用色块显示地图。未设置 `WOLF_SAMPLE` 或 `WOLF_PROBE` 时会跳过对应的集成测试。
+第一行在隐藏窗口中验证样例的渲染、行走、碰撞、对白、翻页、五种演示效果、音效、A → B → A 切图和调试定位后的地牢往返。默认用软件渲染，设置 `$env:SDL_RENDER_DRIVER = 'direct3d11'` 可在 Windows 另测 Direct3D 11。其余命令需要 Python 3.11+ 和 uv。Python 工具保留为格式对照，仍用色块显示地图。未设置 `WOLF_SAMPLE` 或 `WOLF_PROBE` 时会跳过对应的集成测试。
 
 ```powershell
 .\build\Release\wolf-preview.exe "$env:WOLF_SAMPLE" --smoke-test
@@ -88,6 +88,7 @@ $env:WOLF_PROBE = (Resolve-Path '.\build\Release\wolf-probe.exe').Path
 uv run --locked python -m unittest discover -s tests -v
 ```
 
+- `build.ps1` 启用 `WOLF_TESTS`，生成 `wolf-vm-test`。上面的 unittest 会自动调用它。该程序借助样例初始化地图和数据库，再用内存中的合成指令验证循环、提前返回、执行预算和取消等待。不写回样例。
 - `native/map.cpp`、`native/title.cpp`、`native/world.cpp`、`native/script.cpp` 和 `native/effects.cpp` 组成 `wolf_core`。可用 `cmake -S . -B build/core -DWOLF_PREVIEW=OFF -DWOLF_PROBE=OFF` 单独配置核心，依赖只有 LZ4。
 - `native/preview.cpp` 为桌面宿主，`native/scene.cpp` 用 SDL_Renderer 绘制地图和角色，`native/audio.cpp` 负责音效解码和播放。`--smoke-test` 强制使用 SDL 虚拟音频设备，检查 72 步声像的左右声道峰值、文字坐标、等待中断和开箱音效，不验证实体扬声器。`native/probe.cpp` 提供 JSON 检查工具。
 - 旧版 `Data.wolf` 的读取需单独验证。Android 宿主计划用 Kotlin 按 [TYN 第三方 APK 运行时模块协议](https://github.com/SIRENA-Core/Tyranor-Next/blob/beta-1.78/docs/第三方APK运行时模块接入指南.md) 接入。

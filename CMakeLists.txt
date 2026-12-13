@@ -3,6 +3,7 @@ project(tyranor_wolf LANGUAGES C CXX)
 
 option(WOLF_PREVIEW "Build the SDL3 desktop preview" ON)
 option(WOLF_PROBE "Build the JSON inspector" ON)
+option(WOLF_TESTS "Build the native VM test harness" OFF)
 include(FetchContent)
 
 # Consume only the selected sources / prebuilt SDKs, without third-party build targets.
@@ -32,6 +33,11 @@ add_library(wolf_core STATIC native/map.cpp native/title.cpp native/world.cpp na
 target_compile_features(wolf_core PUBLIC cxx_std_20)
 target_include_directories(wolf_core PUBLIC native)
 target_link_libraries(wolf_core PRIVATE wolf_lz4)
+
+if(WOLF_TESTS)
+    add_executable(wolf-vm-test tests/script_test.cpp)
+    target_link_libraries(wolf-vm-test PRIVATE wolf_core)
+endif()
 
 if(WOLF_PROBE)
     wolf_source(json "https://codeload.github.com/nlohmann/json/zip/refs/tags/v3.12.0"

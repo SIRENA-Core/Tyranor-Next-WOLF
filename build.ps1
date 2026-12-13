@@ -10,7 +10,7 @@ if (-not $cmake) {
 }
 if (-not $cmake) { throw 'Install Visual Studio C++ build tools and CMake.' }
 $build = Join-Path $PSScriptRoot 'build'
-& $cmake -S $PSScriptRoot -B $build -A x64 -DWOLF_PROBE=ON -DWOLF_PREVIEW=ON
+& $cmake -S $PSScriptRoot -B $build -A x64 -DWOLF_PROBE=ON -DWOLF_PREVIEW=ON -DWOLF_TESTS=ON
 if ($LASTEXITCODE -ne 0) { throw 'CMake configuration failed.' }
 & $cmake --build $build --config Release --parallel
 if ($LASTEXITCODE -ne 0) { throw 'Native build failed.' }

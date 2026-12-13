@@ -114,6 +114,14 @@ class NativeTest(unittest.TestCase):
         self.assertEqual(report["common_commands"], 26865)
         self.assertEqual(sum(report["opcodes"].values()), report["common_commands"])
 
+    @unittest.skipUnless(SAMPLE, "设置 WOLF_SAMPLE 后验证运行时控制流")
+    def test_script_execution(self):
+        harness = Path(PROBE).with_stem("wolf-vm-test")
+        if not harness.is_file():
+            self.skipTest("需启用 WOLF_TESTS")
+        result = subprocess.run([harness, SAMPLE], capture_output=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_runtime_rejects_corrupt_trailer(self):
         with tempfile.TemporaryDirectory() as tmp:
             basic = Path(tmp) / "Data/BasicData"

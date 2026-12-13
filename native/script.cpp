@@ -318,6 +318,8 @@ std::string World::expand(std::string text) {
         auto digits = text.substr(pos + 3, end - pos - 3);
         if (digits.empty() || digits.find_first_not_of("0123456789") != std::string::npos) break;
         auto& replacement = strings[std::stoi(digits)];
+        if (text.size() - (end - pos + 1) + replacement.size() > 65536)
+            throw std::invalid_argument("String expansion limit exceeded");
         text.replace(pos, end - pos + 1, replacement);
         pos += replacement.size();
     }

@@ -150,7 +150,12 @@ void World::resume() {
         }
         if (cmd.opcode == 102) {
             options = read_choices(frame.program, frame.pc);
-            for (auto& option : options) option.label = expand(option.label);
+            try {
+                for (auto& option : options) option.label = expand(option.label);
+            } catch (const std::invalid_argument&) {
+                options.clear();
+                unsupported = cmd.opcode;
+            }
             return;
         }
         ++frame.pc;
