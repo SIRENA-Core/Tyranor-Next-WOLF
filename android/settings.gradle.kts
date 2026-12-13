@@ -11,4 +11,4 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Tyranor-Next-WOLF"
+rootProject.name = "wolf-runtime-android"

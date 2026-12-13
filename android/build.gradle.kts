@@ -2,6 +2,9 @@ plugins {
     id("com.android.application") version "9.3.3"
 }
 
+val wolfCoreSourceDir = (project.findProperty("wolfCoreSourceDir") as String?)
+    ?: rootProject.projectDir.parentFile.parentFile.resolve("wolf-core").absolutePath
+
 android {
     namespace = "com.tyranor.runtime.wolf"
     compileSdk = 36
@@ -15,7 +18,7 @@ android {
         ndk { abiFilters += listOf("x86_64", "arm64-v8a") }
         externalNativeBuild {
             cmake {
-                arguments += listOf("-DWOLF_PREVIEW=OFF", "-DWOLF_PROBE=OFF",
+                arguments += listOf("-DWOLF_CORE_SOURCE_DIR=$wolfCoreSourceDir",
                     "-DANDROID_STL=c++_static")
             }
         }

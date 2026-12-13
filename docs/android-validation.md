@@ -1,6 +1,6 @@
 # WOLF 模块在 Tyranor Next 的设备验证
 
-2026-12-13 使用 [README 中的构建与安装步骤](../README.md#在-tyn-启动)完成验证。下列结果限于 WOLF RPG Editor 3.739 的散装官方样例。设备测试仅在 MuMu 中进行。
+2026-12-13 使用 [README 中的构建与安装步骤](../README.md#构建)完成验证。核心来自同级的 wolf-core 仓库。下列结果限于 WOLF RPG Editor 3.739 的散装官方样例。设备测试仅在 MuMu 中进行。
 
 | 项目 | 本次环境 |
 | --- | --- |
