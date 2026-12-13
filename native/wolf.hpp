@@ -66,7 +66,8 @@ fs::path asset(const fs::path& data, std::string name, const char* suffix);
 TileSet read_tileset(const fs::path& data, uint32_t index);
 struct Table {
     std::string name;
-    Args fields;
+    std::vector<std::string> field_names, row_names;
+    Args fields, defaults;
     std::vector<Args> numbers;
     std::vector<std::vector<std::string>> strings;
     int linked_table = -1;

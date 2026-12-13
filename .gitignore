@@ -6,6 +6,8 @@ __pycache__/
 .idea/
 .vscode/
 .gradle/
+.kotlin/
+.cxx/
 build/
 target/
 local.properties

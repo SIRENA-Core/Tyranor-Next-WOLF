@@ -1,4 +1,7 @@
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.22)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)
+endif()
 project(tyranor_wolf LANGUAGES C CXX)
 
 option(WOLF_PREVIEW "Build the SDL3 desktop preview" ON)
@@ -9,7 +12,9 @@ include(FetchContent)
 # Consume only the selected sources / prebuilt SDKs, without third-party build targets.
 macro(wolf_source name url sha)
     set(location "${url}")
-    if(EXISTS "${CMAKE_BINARY_DIR}/downloads/${name}.zip")
+    if(EXISTS "${CMAKE_SOURCE_DIR}/build/downloads/${name}.zip")
+        set(location "${CMAKE_SOURCE_DIR}/build/downloads/${name}.zip")
+    elseif(EXISTS "${CMAKE_BINARY_DIR}/downloads/${name}.zip")
         set(location "${CMAKE_BINARY_DIR}/downloads/${name}.zip")
     endif()
     FetchContent_Declare(${name} URL "${location}" URL_HASH "SHA256=${sha}"
@@ -29,7 +34,7 @@ else()
 endif()
 
 add_library(wolf_core STATIC native/map.cpp native/title.cpp native/world.cpp native/script.cpp
-                             native/effects.cpp)
+                             native/effects.cpp native/map_scene.cpp)
 target_compile_features(wolf_core PUBLIC cxx_std_20)
 target_include_directories(wolf_core PUBLIC native)
 target_link_libraries(wolf_core PRIVATE wolf_lz4)
@@ -39,9 +44,18 @@ if(WOLF_TESTS)
     target_link_libraries(wolf-vm-test PRIVATE wolf_core)
 endif()
 
-if(WOLF_PROBE)
+if(WOLF_PROBE OR ANDROID)
     wolf_source(json "https://codeload.github.com/nlohmann/json/zip/refs/tags/v3.12.0"
         34660B5E9A407195D55E8DA705ED26CC6D175CE5A6B1FB957E701FB4D5B04022)
+endif()
+
+if(ANDROID)
+    add_library(wolf_android SHARED native/android.cpp)
+    target_include_directories(wolf_android SYSTEM PRIVATE "${json_SOURCE_DIR}/single_include")
+    target_link_libraries(wolf_android PRIVATE wolf_core android jnigraphics log)
+endif()
+
+if(WOLF_PROBE)
     add_executable(wolf-probe native/probe.cpp)
     target_include_directories(wolf-probe SYSTEM PRIVATE "${json_SOURCE_DIR}/single_include")
     target_link_libraries(wolf-probe PRIVATE wolf_core)

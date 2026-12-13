@@ -54,6 +54,15 @@ World::World(fs::path root, Destination destination)
       hero(db.state.at(0).strings.at(db.state.at(6).numbers.at(0).at(1)).at(2)),
       player{int(place.x), int(place.y)} {}
 
+void World::enable_sample_quest() {
+    auto& state = db.state;
+    if (place.name != "SampleMapA.mps" || state.at(0).name != "主人公ステータス" ||
+        state.at(6).name != "パーティー情報" || state.at(6).numbers.at(0).at(1) != 12)
+        throw std::runtime_error("Quest preview requires the official sample");
+    state.at(0).numbers.at(12).at(0) = 10;
+    state.at(6).numbers.at(0).at(0) = 1;
+}
+
 const Event* World::event_at(Point p) const {
     for (const auto& e : place.map.events) {
         if (e.x == uint32_t(p.x) && e.y == uint32_t(p.y) && active_page(e)) return &e;
@@ -86,6 +95,7 @@ bool World::step(Facing dir) {
 }
 
 void World::dismiss() {
+    shop_result = -1;
     wake = 0;
     pictures.clear();
     frames.clear();
@@ -161,7 +171,12 @@ void World::resume() {
         ++frame.pc;
         const auto opcode = cmd.opcode;
         if (opcode == 101) {
-            if (!cmd.texts.empty()) message = expand(cmd.texts.front());
+            try {
+                if (!cmd.texts.empty()) message = expand(cmd.texts.front());
+            } catch (const std::invalid_argument&) {
+                unsupported = opcode;
+                return;
+            }
             if (!message.empty()) return;
             continue;
         }
@@ -178,7 +193,7 @@ void World::resume() {
             unsupported = opcode;
             return;
         }
-        if (waiting()) return;
+        if (waiting() || shopping()) return;
     }
     dismiss();
 }
@@ -200,6 +215,20 @@ void World::arrive(Point from) {
 
 void World::interact() {
     if (waiting()) return;
+    if (shopping()) {
+        auto* dest = variable(shop_result);
+        if (!dest) return dismiss();
+        if (selection + 1 == options.size()) *dest = -100;
+        else {
+            const auto& entry = db.state.at(19).numbers.at(selection);
+            if (!entry.at(1) || entry.at(2) > money()) return;
+            db.state.at(18).numbers.at(61).at(0) = int(selection);
+            *dest = int(selection);
+        }
+        shop_result = -1;
+        options.clear();
+        selection = 0;
+    }
     if (talking()) return resume();
     auto target = adjacent(player, facing);
     auto e = event_at(target);

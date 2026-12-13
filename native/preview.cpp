@@ -55,6 +55,7 @@ class Preview {
     std::optional<Branch> branch;
     std::optional<Scene> scene;
     Audio audio;
+    bool quest_preview = false;
     decltype(font(16)) caption = font(24);
     uint64_t now = 0;
     size_t selected = 0, position = 0;
@@ -177,7 +178,8 @@ public:
         text(28, 21, "WOLF", mint, heading.get());
         text(126, 27, scene ? "地图预览    /    " + scene->world.place.name :
              "标题事件预览    /    TitleMap.mps", ink, normal.get());
-        text(820, 29, "C++   /   SDL3    ·    只读", muted, small.get());
+        text(775, 29, quest_preview ? "任务调试    /    10 级开局 · 只读" :
+             "C++   /   SDL3    ·    只读", quest_preview ? gold : muted, small.get());
         fill(viewport, {8, 14, 20, 255});
         fill({692, 78, 330, 480}, panel);
         if (scene) {
@@ -236,6 +238,7 @@ public:
             branch = preview_branch(data, title.choices.at(selected));
             if (branch->target) {
                 scene.emplace(renderer, data, std::move(*branch->target));
+                if (quest_preview) scene->world.enable_sample_quest();
                 branch->target.reset();
             }
             return !branch->quit;
@@ -331,7 +334,7 @@ public:
                 auto cell = scene->screen_cell(p.x - viewport.x, p.y - viewport.y);
                 if (click && control && exploring() && !scene->walking() &&
                     !scene->world.talking() && scene->world.can_stand(cell)) {
-                    scene->world.player = cell;
+                    scene->reposition(cell);
                     return true;
                 }
                 const auto& map = scene->world.place.map;
@@ -352,6 +355,106 @@ public:
         mouse(p, false);
         return old_selection != selected || old_hover != hover ||
                (exploring() && old_choice != scene->world.selection);
+    }
+
+    void enable_quest_preview() { quest_preview = true; }
+
+    void quest_test() {
+        back();
+        selected = 0;
+        auto require = [&](bool ok, std::source_location where = std::source_location::current()) {
+            if (ok) return;
+            const auto& w = scene->world;
+            throw std::runtime_error("Quest test failed at line " + std::to_string(where.line()) +
+                " position " + std::to_string(w.player.x) + "," + std::to_string(w.player.y) +
+                " opcode " + std::to_string(w.unsupported) + " " + w.message);
+        };
+        auto confirm = [&](int count) {
+            for (int i = 0; i < count; ++i) {
+                key(SDLK_Z);
+                require(!scene->world.unsupported);
+            }
+        };
+        auto walk = [&](SDL_Keycode direction, int steps) {
+            for (int i = 0; i < steps; ++i) {
+                key(direction);
+                tick(now + Scene::duration);
+                require(!scene->world.talking());
+            }
+        };
+        auto approach = [&] {
+            confirm(6);
+            walk(SDLK_RIGHT, 12);
+            walk(SDLK_UP, 8);
+            walk(SDLK_RIGHT, 5);
+            walk(SDLK_UP, 7);
+            require(scene->world.player == Point{32,7});
+        };
+        approach();
+        require(scene->world.db.state[0].numbers[12][0] == 5 &&
+                scene->world.db.state[6].numbers[0][0] == 0);
+        confirm(4);
+        require(!scene->world.talking() && !scene->world.event_at({18,10}));
+        key(SDLK_ESCAPE);
+        enable_quest_preview();
+        approach();
+        auto& w = scene->world;
+        confirm(4);
+        require(w.message.find("10") != std::string::npos);
+        confirm(3);
+        require(!w.talking() && !w.event_at({32,6}) && w.event_at({18,10}));
+        require(w.db.state[6].numbers[0][2] == 13);
+        draw();
+        walk(SDLK_DOWN, 5);
+        walk(SDLK_LEFT, 9);
+        walk(SDLK_UP, 1);
+        walk(SDLK_LEFT, 5);
+        walk(SDLK_UP, 1);
+        require(w.player == Point{18,11});
+        confirm(2);
+        require(w.options.size() == 2);
+        key(SDLK_DOWN);
+        confirm(1);
+        require(w.waiting());
+        tick(now + 151);
+        require(w.shopping() && w.options.size() == 2 && w.money() == 1);
+        draw();
+        confirm(1);
+        require(w.shopping() && w.money() == 0 && w.db.state[7].numbers[17][0] == 1);
+        confirm(1);
+        require(w.money() == 0 && w.db.state[7].numbers[17][0] == 1);
+        key(SDLK_DOWN);
+        confirm(1);
+        tick(now + 167);
+        require(!w.talking());
+        walk(SDLK_LEFT, 6);
+        walk(SDLK_DOWN, 2);
+        walk(SDLK_LEFT, 1);
+        walk(SDLK_DOWN, 2);
+        walk(SDLK_LEFT, 2);
+        require(w.player == Point{10,15});
+        confirm(3);
+        require(w.options.size() == 2);
+        confirm(2);
+        require(w.message.find(w.db.user[2].strings[17][0]) != std::string::npos);
+        confirm(1);
+        require(!w.event_at({9,15}) && w.followers.size() == 2 && w.db.state[6].numbers[0][3] == 14);
+        require(w.db.state[7].numbers[17][0] == 0);
+        confirm(1);
+        tick(now + 167);
+        confirm(2);
+        walk(SDLK_LEFT, 3);
+        require(w.player == Point{8,15});
+        confirm(2);
+        require(w.db.state[7].numbers[19][0] == 1);
+        walk(SDLK_RIGHT, 19);
+        walk(SDLK_UP, 2);
+        walk(SDLK_RIGHT, 7);
+        walk(SDLK_UP, 2);
+        require(w.player == Point{34,12});
+        confirm(1);
+        require(w.place.name == "Dungeon.mps" && w.player == Point{7,27});
+        draw();
     }
 
     void smoke_test() {
@@ -615,18 +718,20 @@ public:
     }
 };
 
-void run(const fs::path& game, bool test) {
+void run(const fs::path& game, bool test, bool quest) {
     auto window = own<SDL_DestroyWindow>(SDL_CreateWindow("WOLF  /  地图预览", 1050, 628,
                                                         test ? SDL_WINDOW_HIDDEN : 0));
     const char* driver = SDL_getenv("SDL_RENDER_DRIVER");
     auto renderer = own<SDL_DestroyRenderer>(SDL_CreateRenderer(window.get(),
                                                test && !driver ? "software" : nullptr));
     Preview preview(renderer.get(), game / "Data");
+    if (quest) preview.enable_quest_preview();
     if (test) {
         preview.smoke_test();
+        preview.quest_test();
         std::cout << SDL_GetRendererName(renderer.get())
                   << " title / movement / 72 pan steps / 5 effects / paged choices / A-B-A / locked door"
-                     " / chest / dungeon roundtrip OK\n";
+                     " / chest / dungeon roundtrip / recruitment / purchase / bread quest OK\n";
         return;
     }
     bool running = true;
@@ -672,12 +777,13 @@ int main(int argc, char** argv)
     int status = 0;
     SDL_SetMainReady();
     try {
-        if (argc < 2 || argc > 3 || (argc == 3 && wolf::utf8(argv[2]) != "--smoke-test"))
-            throw std::runtime_error("Usage: wolf-preview GAME [--smoke-test]");
-        if (argc == 3) check(SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "dummy", SDL_HINT_OVERRIDE));
+        const auto mode = argc == 3 ? wolf::utf8(argv[2]) : "";
+        if (argc < 2 || argc > 3 || (argc == 3 && mode != "--smoke-test" && mode != "--quest-preview"))
+            throw std::runtime_error("Usage: wolf-preview GAME [--smoke-test | --quest-preview]");
+        if (mode == "--smoke-test") check(SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "dummy", SDL_HINT_OVERRIDE));
         check(SDL_Init(SDL_INIT_VIDEO));
         check(TTF_Init());
-        run(argv[1], argc == 3);
+        run(argv[1], mode == "--smoke-test", mode == "--quest-preview");
     } catch (const std::exception& ex) {
         std::cerr << ex.what() << '\n';
         status = 1;

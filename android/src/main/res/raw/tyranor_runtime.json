@@ -1,0 +1,16 @@
+{
+  "protocol": 1,
+  "label": "WOLF RPG",
+  "scan": {
+    "match": "all",
+    "markers": ["Data/BasicData", "Data/MapData"]
+  },
+  "settings": {
+    "version": 1,
+    "items": [
+      { "key": "sound", "type": "boolean", "title": "事件音效", "default": true },
+      { "key": "quest", "type": "boolean", "title": "官方样例任务调试", "default": false,
+        "description": "仅适用于 3.739 样例。新游戏以 10 级、1 枚金币开始，便于测试招募和购买。不会写入游戏目录。" }
+    ]
+  }
+}

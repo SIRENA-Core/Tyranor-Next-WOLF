@@ -241,36 +241,34 @@ void skip_numbers(Reader& r) {
     r.take(4 * r.records(r.word()));
 }
 
-std::vector<std::string> table_names(const fs::path& path) {
+std::vector<Table> project_tables(const fs::path& path) {
     auto bytes = raw_database(path);
     Reader r(bytes);
-    std::vector<std::string> result;
+    std::vector<Table> result;
     for (auto n = r.records(r.word()); n; --n) {
-        result.push_back(r.text());
-        skip_strings(r); // fields
-        skip_strings(r); // rows
+        auto& t = result.emplace_back();
+        t.name = r.text();
+        for (auto i = r.records(r.word()); i; --i) t.field_names.push_back(r.text());
+        for (auto i = r.records(r.word()); i; --i) t.row_names.push_back(r.text());
         r.text(); // memo
         r.take(r.word());
         skip_strings(r);
         for (auto i = r.records(r.word()); i; --i) skip_strings(r);
         for (auto i = r.records(r.word()); i; --i) skip_numbers(r);
-        skip_numbers(r);
+        t.defaults = r.args(r.records(r.word()));
     }
     if (r.left()) r.fail("Unexpected project trailer");
     return result;
 }
 
 std::vector<Table> tables(const fs::path& data, const std::string& base, bool compressed) {
-    auto names = table_names(asset(data, base + ".project", ".project"));
+    auto result = project_tables(asset(data, base + ".project", ".project"));
     auto path = asset(data, base + ".dat", ".dat");
     const auto bytes = compressed ? unpack(path, db_prefix) : raw_database(path);
     Reader r(bytes);
     if (!compressed) database_header(r, 194);
-    if (r.word() != names.size()) r.fail("Database/project mismatch");
-    std::vector<Table> result;
-    for (auto& name : names) {
-        Table t;
-        t.name = std::move(name);
+    if (r.word() != result.size()) r.fail("Database/project mismatch");
+    for (auto& t : result) {
         if (r.word() != 0xfffffffeu) r.fail("Invalid table header");
         const auto kind = r.word();
         if (kind >= 20000 && kind < 30000) t.linked_table = int(kind - 20000);
@@ -286,7 +284,6 @@ std::vector<Table> tables(const fs::path& data, const std::string& base, bool co
             auto& row = t.strings.emplace_back();
             for (uint32_t i = 0; i < strings; ++i) row.push_back(r.text());
         }
-        result.push_back(std::move(t));
     }
     r.expect(compressed ? 196 : 194);
     if (r.left()) r.fail("Unexpected table trailer");
