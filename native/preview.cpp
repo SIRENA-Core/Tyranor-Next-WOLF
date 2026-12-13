@@ -3,6 +3,7 @@
 #include <SDL3/SDL_main.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include "scene.hpp"
+#include "audio.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -53,6 +54,8 @@ class Preview {
     std::unique_ptr<SDL_Texture, decltype(&SDL_DestroyTexture)> image;
     std::optional<Branch> branch;
     std::optional<Scene> scene;
+    Audio audio;
+    decltype(font(16)) caption = font(24);
     uint64_t now = 0;
     size_t selected = 0, position = 0;
     std::string hover;
@@ -85,6 +88,34 @@ class Preview {
         text(r.x + 12, r.y + (label.size() > 45 ? 2 : 11), label, active ? bg : ink, face, 230);
         if (active) text(r.x + r.w - 36, r.y + 10, "→", bg, normal.get());
     }
+    void play_sounds() {
+        auto& sounds = scene->world.sounds;
+        for (const auto& effect : sounds) {
+            try {
+                audio.play(data, effect);
+            } catch (const std::exception& ex) {
+                SDL_Log("Sound playback failed: %s", ex.what());
+            }
+        }
+        sounds.clear();
+    }
+    void draw_pictures() {
+        if (scene->world.pictures.empty()) return;
+        SDL_Rect area{int(viewport.x), int(viewport.y), int(viewport.w), int(viewport.h)};
+        check(SDL_SetRenderClipRect(renderer, &area));
+        for (const auto& [id, picture] : scene->world.pictures) {
+            if (picture.text.empty()) continue;
+            auto surface = own<SDL_DestroySurface>(TTF_RenderText_Blended_Wrapped(
+                caption.get(), picture.text.data(), picture.text.size(), ink, 0));
+            auto label = own<SDL_DestroyTexture>(SDL_CreateTextureFromSurface(renderer, surface.get()));
+            SDL_FRect rect{viewport.x + 2.f * picture.position.x - surface->w / 2.f,
+                           viewport.y + 2.f * picture.position.y - surface->h / 2.f,
+                           float(surface->w), float(surface->h)};
+            fill({rect.x - 8, rect.y - 3, rect.w + 16, rect.h + 6}, bg);
+            check(SDL_RenderTexture(renderer, label.get(), nullptr, &rect));
+        }
+        check(SDL_SetRenderClipRect(renderer, nullptr));
+    }
     void draw_explorer() {
         auto& world = scene->world;
         const auto& m = world.place.map;
@@ -96,6 +127,11 @@ class Preview {
                  std::to_string(world.options.size()), muted, small.get());
             for (size_t i = start; i < std::min(start + 6, world.options.size()); ++i)
                 button(menu_button(i - start), world.options[i].label, i == world.selection);
+            return;
+        }
+        if (world.waiting()) {
+            text(718, 166, "事件播放中", ink, normal.get());
+            text(718, 206, "Esc / X    结束事件", muted, small.get());
             return;
         }
         if (!world.message.empty()) {
@@ -123,6 +159,7 @@ public:
         : renderer(r), data(std::move(root)), title(read_title(data)),
           image(load_title(renderer, title.image)) {
         if (title.choices.size() > 6) throw std::runtime_error("Too many choices for preview");
+        TTF_SetFontWrapAlignment(caption.get(), TTF_HORIZONTAL_ALIGN_CENTER);
     }
 
     void draw() {
@@ -136,6 +173,7 @@ public:
         fill({692, 78, 330, 480}, panel);
         if (scene) {
             scene->draw(viewport, now);
+            draw_pictures();
         } else {
             const float scale = std::floor(std::min(viewport.w / float(image->w),
                                                      viewport.h / float(image->h)));
@@ -167,7 +205,8 @@ public:
             button(next_button, position + 1 < branch->messages.size() ? "下一句" :
                    (scene ? "进入地图" : "返回标题"), true);
         }
-        text(28, 582, exploring() && scene->world.talking() ?
+        text(28, 582, exploring() && scene->world.waiting() ? "Esc   结束事件" :
+             exploring() && scene->world.talking() ?
              "↑ ↓   选择       Z   确认       Esc   结束交谈" :
              exploring() ? "方向键   行走       Z   交互       Tab   视图" :
              branch ? "Enter / Z   继续       Esc / X   返回标题"
@@ -177,6 +216,7 @@ public:
     }
 
     void back() {
+        audio.stop();
         scene.reset();
         branch.reset();
         position = 0;
@@ -193,6 +233,7 @@ public:
         }
         if (exploring()) {
             if (!scene->walking()) scene->world.interact();
+            play_sounds();
         } else if (++position >= branch->messages.size() && !scene) back();
         return true;
     }
@@ -200,6 +241,7 @@ public:
         now = time;
         if (!exploring()) return;
         scene->update(now);
+        play_sounds();
         if (!held || scene->walking() || scene->world.talking()) return;
         auto keys = SDL_GetKeyboardState(nullptr);
         if (keys[SDL_SCANCODE_UP] || keys[SDL_SCANCODE_W]) key(SDLK_UP);
@@ -209,11 +251,14 @@ public:
     }
     bool animated() const { return scene.has_value(); }
     int next_frame_ms() const {
-        return scene && scene->walking() ? 16 : int(240 - now % 240);
+        return scene && (scene->walking() || scene->world.waiting()) ? 16 : int(240 - now % 240);
     }
     bool key(SDL_Keycode k) {
         if (k == SDLK_ESCAPE || k == SDLK_X) {
-            if (exploring() && scene->world.talking()) scene->world.dismiss();
+            if (exploring() && scene->world.talking()) {
+                scene->world.dismiss();
+                audio.stop();
+            }
             else back();
             return true;
         }
@@ -342,7 +387,47 @@ public:
         require(!world.step(Facing::left));
         for (int i = 0; i < 3; ++i) key(SDLK_Z);
         require(!world.talking());
-        walk(SDLK_LEFT);
+        // Reach the sound demonstration on foot, then let its own four loops run.
+        for (int i = 0; i < 3; ++i) walk(SDLK_RIGHT);
+        walk(SDLK_UP);
+        require(world.player == Point{23,19});
+        auto start_pan = [&] {
+            key(SDLK_Z);
+            key(SDLK_Z);
+            require(world.options.size() == 1);
+            key(SDLK_Z);
+            key(SDLK_Z);
+            require(world.waiting() && world.pictures.size() == 1);
+        };
+        start_pan();
+        require(world.pictures.at(12).position == Point{18,110});
+        key(SDLK_Z);
+        tick(now + 83);
+        require(world.waiting() && audio.played == 1 && !world.step(Facing::down));
+        key(SDLK_ESCAPE);
+        tick(now + 1000);
+        require(!world.talking() && !world.waiting() && world.pictures.empty() && audio.played == 1);
+        start_pan();
+        const auto begin = now;
+        for (int i = 0; i < 72; ++i) {
+            tick(begin + (i * 5000 + 59) / 60);
+            int n = i % 36;
+            int step = n < 18 ? n + 1 : 35 - n;
+            require(world.waiting() && !world.unsupported && audio.played == size_t(i+2));
+            auto [left, right] = audio.last_peak;
+            require(std::max(left, right) > 0);
+            float balance = (right - left) / std::max(left, right);
+            require(std::abs(balance * 255 - std::clamp(step * 30 - 255, -255, 255)) < 0.01f);
+            require(world.pictures.at(12).position == Point{step * 18,110});
+            if (i == 8) draw();
+        }
+        tick(begin + 6000);
+        require(world.waiting() && !world.pictures.empty());
+        tick(begin + 6417);
+        require(world.pictures.empty() && !world.message.empty() && !world.unsupported);
+        key(SDLK_Z);
+        require(!world.talking());
+        for (int i = 0; i < 4; ++i) walk(SDLK_LEFT);
         for (int i = 0; i < 4; ++i) walk(SDLK_DOWN);
         require(world.player == Point{19,22});
         key(SDLK_Z);
@@ -409,6 +494,7 @@ public:
         key(SDLK_Z);
         require(!world.unsupported && !world.message.empty());
         require(world.db.state.at(7).numbers.at(19).at(0) == 1);
+        require(audio.played == 74 && audio.last_peak[0] > 0 && audio.last_peak[0] == audio.last_peak[1]);
         require(!world.inventory().empty());
         key(SDLK_Z);
         key(SDLK_Z);
@@ -443,7 +529,7 @@ void run(const fs::path& game, bool test) {
     if (test) {
         preview.smoke_test();
         std::cout << SDL_GetRendererName(renderer.get())
-                  << " title / movement / choices / A-B-A / locked door / chest / dungeon roundtrip OK\n";
+                  << " title / movement / 72 pan steps / choices / A-B-A / locked door / chest / dungeon roundtrip OK\n";
         return;
     }
     bool running = true;
@@ -491,6 +577,7 @@ int main(int argc, char** argv)
     try {
         if (argc < 2 || argc > 3 || (argc == 3 && wolf::utf8(argv[2]) != "--smoke-test"))
             throw std::runtime_error("Usage: wolf-preview GAME [--smoke-test]");
+        if (argc == 3) check(SDL_SetHintWithPriority(SDL_HINT_AUDIO_DRIVER, "dummy", SDL_HINT_OVERRIDE));
         check(SDL_Init(SDL_INIT_VIDEO));
         check(TTF_Init());
         run(argv[1], argc == 3);

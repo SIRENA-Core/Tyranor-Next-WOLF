@@ -260,13 +260,12 @@ std::vector<std::string> table_names(const fs::path& path) {
     return result;
 }
 
-std::vector<Table> tables(const fs::path& data, bool fixed) {
-    const std::string base = fixed ? "BasicData/DataBase" : "BasicData/CDataBase";
+std::vector<Table> tables(const fs::path& data, const std::string& base, bool compressed) {
     auto names = table_names(asset(data, base + ".project", ".project"));
     auto path = asset(data, base + ".dat", ".dat");
-    const auto bytes = fixed ? unpack(path, db_prefix) : raw_database(path);
+    const auto bytes = compressed ? unpack(path, db_prefix) : raw_database(path);
     Reader r(bytes);
-    if (!fixed) database_header(r, 194);
+    if (!compressed) database_header(r, 194);
     if (r.word() != names.size()) r.fail("Database/project mismatch");
     std::vector<Table> result;
     for (auto& name : names) {
@@ -289,7 +288,7 @@ std::vector<Table> tables(const fs::path& data, bool fixed) {
         }
         result.push_back(std::move(t));
     }
-    r.expect(fixed ? 196 : 194);
+    r.expect(compressed ? 196 : 194);
     if (r.left()) r.fail("Unexpected table trailer");
     return result;
 }
@@ -334,7 +333,9 @@ std::vector<Common> common_events(const fs::path& data) {
 } // namespace
 
 GameData::GameData(const fs::path& data)
-    : user(tables(data, true)), state(tables(data, false)), common(common_events(data)) {
+    : user(tables(data, "BasicData/DataBase", true)),
+      state(tables(data, "BasicData/CDataBase", false)),
+      system(tables(data, "BasicData/SysDatabase", true)), common(common_events(data)) {
     // Variable tables linked to a user table can have fewer physical rows.
     for (auto& t : state) {
         if (t.linked_table < 0 || t.numbers.empty()) continue;

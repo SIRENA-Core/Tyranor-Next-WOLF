@@ -86,6 +86,8 @@ bool World::step(Facing dir) {
 }
 
 void World::dismiss() {
+    wake = 0;
+    pictures.clear();
     frames.clear();
     speaker.clear();
     message.clear();
@@ -102,6 +104,19 @@ void World::trigger(const Event& event) {
     resume();
 }
 
+void World::update(uint64_t milliseconds) {
+    clock = milliseconds * 60;
+    if (waiting() && clock >= wake) {
+        // Keep fractional frame time across waits, but never replay a backlog
+        // of sounds after the window has been suspended.
+        const auto current = clock;
+        if (clock - wake < 1000) clock = wake;
+        wake = 0;
+        resume();
+        clock = current;
+    }
+}
+
 void World::resume() {
     message.clear();
     if (unsupported) return dismiss();
@@ -115,6 +130,15 @@ void World::resume() {
     while (!frames.empty()) {
         auto& frame = frames.back();
         if (frame.pc == frame.program.size() || !frame.program[frame.pc].opcode) {
+            if (frame.repeats == -1 || frame.repeats > 1) {
+                if (!budget--) {
+                    unsupported = frame.repeats == -1 ? 170 : 179;
+                    return;
+                }
+                if (frame.repeats > 1) --frame.repeats;
+                frame.pc = 0;
+                continue;
+            }
             finish_frame();
             continue;
         }
@@ -146,6 +170,7 @@ void World::resume() {
             unsupported = opcode;
             return;
         }
+        if (waiting()) return;
     }
     dismiss();
 }
@@ -166,6 +191,7 @@ void World::arrive(Point from) {
 }
 
 void World::interact() {
+    if (waiting()) return;
     if (talking()) return resume();
     auto target = adjacent(player, facing);
     auto e = event_at(target);

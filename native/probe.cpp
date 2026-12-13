@@ -42,6 +42,7 @@ json inspect_runtime(const fs::path& data) {
         }
     }
     return {{"user_tables", db.user.size()}, {"state_tables", db.state.size()},
+            {"system_tables", db.system.size()},
             {"common_events", db.common.size()}, {"common_commands", count},
             {"opcodes", opcodes}};
 }

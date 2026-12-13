@@ -50,8 +50,16 @@ if(WOLF_PREVIEW)
     endif()
     find_package(SDL3 3.4 CONFIG REQUIRED)
     find_package(SDL3_ttf 3.2 CONFIG REQUIRED)
-    add_executable(wolf-preview native/preview.cpp native/scene.cpp)
-    target_link_libraries(wolf-preview PRIVATE wolf_core SDL3::SDL3 SDL3_ttf::SDL3_ttf)
+    wolf_source(stb "https://codeload.github.com/nothings/stb/zip/21866938dc8288aec83f31bb02e655a0d3847cd7"
+        29989D2654989C2212BBECFE689C36F54A77B383D02FDF647C90EA6C1EBCA396)
+    add_library(wolf_vorbis STATIC "${stb_SOURCE_DIR}/stb_vorbis.c")
+    target_include_directories(wolf_vorbis SYSTEM PUBLIC "${stb_SOURCE_DIR}")
+    target_compile_definitions(wolf_vorbis PUBLIC STB_VORBIS_NO_STDIO STB_VORBIS_NO_PUSHDATA_API)
+    if(MSVC)
+        target_compile_options(wolf_vorbis PRIVATE /W0)
+    endif()
+    add_executable(wolf-preview native/preview.cpp native/scene.cpp native/audio.cpp)
+    target_link_libraries(wolf-preview PRIVATE wolf_core wolf_vorbis SDL3::SDL3 SDL3_ttf::SDL3_ttf)
     if(WIN32)
         add_custom_command(TARGET wolf-preview POST_BUILD COMMAND ${CMAKE_COMMAND} -E
             copy_if_different $<TARGET_RUNTIME_DLLS:wolf-preview>

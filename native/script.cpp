@@ -103,7 +103,30 @@ bool World::execute(const Command& cmd) {
                 cmd.args[0] >= 3100000 || cmd.texts.empty()) return false;
             strings[cmd.args[0] - 3000000] = expand(cmd.texts.front());
             return true;
-        case 140: return true; // audio stays muted in this preview
+        case 140: return sound(cmd);
+        case 150: return picture(cmd);
+        case 170: case 179: return loop(cmd);
+        case 171:
+            if (!cmd.args.empty()) return false;
+            for (size_t i = frames.size(); i > 0; --i) {
+                if (frames[i-1].call) break;
+                if (frames[i-1].repeats) {
+                    frames.resize(i-1);
+                    return true;
+                }
+            }
+            return false;
+        case 172:
+            if (!cmd.args.empty()) return false;
+            while (!frames.empty() && !frames.back().call) frames.pop_back();
+            if (!frames.empty()) finish_frame();
+            return true;
+        case 180: {
+            if (cmd.args.size() != 1) return false;
+            int duration = value(cmd.args[0]);
+            if (duration > 0) wake = clock + uint64_t(duration) * 1000;
+            return true;
+        }
         case 210: case 300: return call_common(cmd);
         case 250: return database(cmd);
         default: return false;
@@ -128,11 +151,76 @@ std::string World::inventory() const {
 
 bool World::calculate(const Command& cmd) {
     const auto& a = cmd.args;
-    if (a.size() != 4 || (a[3] & ~0x700)) return false;
+    if (a.size() != 4) return false;
     int* dest = variable(a[0]);
     if (!dest) return false;
     int operand = value(a[1]);
-    return assign(operand, value(a[2]), 1) && assign(*dest, operand, a[3] >> 8);
+    int rhs = value(a[2]);
+    if (a[3] == 0x3302) { // scale the destination by a fraction before rounding
+        if (!rhs) return false;
+        auto result = std::int64_t(*dest) * operand / rhs;
+        if (result < std::numeric_limits<int>::min() || result > std::numeric_limits<int>::max())
+            return false;
+        *dest = int(result);
+        return true;
+    }
+    if (a[3] & ~0x3700) return false;
+    return assign(operand, rhs, 1 + (a[3] >> 12)) && assign(*dest, operand, (a[3] >> 8) & 7);
+}
+
+bool World::loop(const Command& cmd) {
+    const bool counted = cmd.opcode == 179;
+    if (cmd.args.size() != size_t(counted)) return false;
+    auto& parent = frames.back();
+    Frame body{{}, 0, parent.indent + 1};
+    body.repeats = counted ? value(cmd.args[0]) : -1;
+    while (parent.pc < parent.program.size()) {
+        const auto& c = parent.program[parent.pc++];
+        if (c.indent > parent.indent) body.program.push_back(c);
+        else if (c.indent == parent.indent && c.opcode == 498 && c.args.empty()) {
+            if (!counted || body.repeats > 0) frames.push_back(std::move(body));
+            return true;
+        } else return false;
+    }
+    return false;
+}
+
+bool World::sound(const Command& cmd) {
+    const auto& a = cmd.args;
+    if (a.size() < 6 || a.size() > 8 || a[1] || a[2] || a[3] || sounds.size() >= 32)
+        return false;
+    Sound effect{};
+    if (a[0] == 0x2000020 && cmd.texts.size() == 1) {
+        effect = {cmd.texts.front(), value(a[4]), value(a[5]), a.size() >= 7 ? value(a[6]) : 0};
+    } else if (a[0] == 32 && a.size() == 8 && !a[4] && !a[5] && !a[6] && db.system.size() > 3) {
+        const auto& table = db.system[3];
+        if (table.fields != Args{2000,1000,1001,1002} || table.numbers.empty()) return false;
+        const auto& row = table.numbers.front();
+        effect = {table.strings.front().front(), row[0], row[1], value(a[7])};
+    } else return false;
+    if (!effect.file.ends_with(".ogg") || effect.pitch < 10 || effect.pitch > 400) return false;
+    effect.volume = std::clamp(effect.volume, 0, 100);
+    effect.pan = std::clamp(effect.pan, -255, 255);
+    sounds.push_back(std::move(effect));
+    return true;
+}
+
+bool World::picture(const Command& cmd) {
+    const auto& a = cmd.args;
+    if (a.size() < 3 || a[2] != 0) return false;
+    const int id = value(a[1]);
+    if (a[0] == 0x1022 && a.size() == 3) {
+        pictures.erase(id);
+        return true;
+    }
+    if (a[0] != 0x1020 || a.size() != 11 || a[3] != 1 || a[4] != 1 || a[5] != 1 ||
+        a[6] != 255 || a[9] != 100 || a[10] || cmd.texts.size() != 1 ||
+        (!pictures.contains(id) && pictures.size() >= 32)) return false;
+    auto text = expand(cmd.texts.front());
+    if (text.size() > 1024) return false;
+    if (text.starts_with("<C>")) text.erase(0, 3);
+    pictures[id] = {std::move(text), {value(a[7]), value(a[8])}};
+    return true;
 }
 
 bool World::condition(const Command& cmd) {

@@ -109,6 +109,7 @@ class NativeTest(unittest.TestCase):
     def test_runtime_tables(self):
         report = self.probe(Path(SAMPLE), "--runtime")
         self.assertEqual((report["user_tables"], report["state_tables"]), (18, 20))
+        self.assertEqual(report["system_tables"], 28)
         self.assertEqual(report["common_events"], 225)
         self.assertEqual(report["common_commands"], 26865)
         self.assertEqual(sum(report["opcodes"].values()), report["common_commands"])
@@ -117,9 +118,10 @@ class NativeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             basic = Path(tmp) / "Data/BasicData"
             basic.mkdir(parents=True)
-            for table in ("DataBase", "CDataBase"):
+            for table in ("DataBase", "CDataBase", "SysDatabase"):
                 (basic / f"{table}.project").write_bytes(bytes(4))
             (basic / "DataBase.dat").write_bytes(pack(bytes(4) + b"\xc4", DB_PREFIX))
+            (basic / "SysDatabase.dat").write_bytes(pack(bytes(4) + b"\xc4", DB_PREFIX))
             (basic / "CDataBase.dat").write_bytes(DB_PREFIX[:-1] + b"\xc2" + bytes(4) + b"\xc2")
             prefix = bytes.fromhex("00 57 00 00 4f 4c 55 46 43 00 93")
             path = basic / "CommonEvent.dat"

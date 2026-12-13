@@ -79,7 +79,7 @@ struct Common {
     std::vector<Command> program;
 };
 struct GameData {
-    std::vector<Table> user, state;
+    std::vector<Table> user, state, system;
     std::vector<Common> common;
     explicit GameData(const fs::path& data);
 };

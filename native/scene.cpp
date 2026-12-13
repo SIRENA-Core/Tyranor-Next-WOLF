@@ -76,6 +76,7 @@ void Scene::step(Facing dir, uint64_t now) {
 }
 
 void Scene::update(uint64_t now) {
+    world.update(now);
     if (moving && now - started >= duration) {
         moving = false;
         world.arrive(previous);
