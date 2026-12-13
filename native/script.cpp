@@ -129,6 +129,7 @@ bool World::execute(const Command& cmd) {
         }
         case 210: case 300: return call_common(cmd);
         case 250: return database(cmd);
+        case 280: case 290: return effect(cmd);
         default: return false;
         }
     } catch (const std::invalid_argument&) {

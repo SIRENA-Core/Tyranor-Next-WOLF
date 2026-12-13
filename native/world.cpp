@@ -106,6 +106,7 @@ void World::trigger(const Event& event) {
 
 void World::update(uint64_t milliseconds) {
     clock = milliseconds * 60;
+    effects.now = clock;
     if (waiting() && clock >= wake) {
         // Keep fractional frame time across waits, but never replay a backlog
         // of sounds after the window has been suspended.
@@ -163,6 +164,8 @@ void World::resume() {
             auto next = transfer(data, cmd.args);
             if (next.map.tileset != place.map.tileset) set = read_tileset(data, next.map.tileset);
             place = std::move(next);
+            effects = {};
+            effects.now = clock;
             player = {int(place.x), int(place.y)};
             return dismiss();
         }

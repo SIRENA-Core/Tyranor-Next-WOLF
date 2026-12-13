@@ -53,7 +53,8 @@ void Scene::chip(uint32_t tile, int x, int y, uint64_t time) {
     }
 }
 
-void Scene::actor(const std::string& file, int direction, int pattern, int x, int y, uint8_t opacity) {
+void Scene::actor(const std::string& file, int direction, int pattern, int x, int y, uint8_t opacity,
+                  const Event* event) {
     auto* sheet = texture(file);
     if (sheet->w % 6 || sheet->h % 4) throw std::runtime_error("Expected a 6 by 4 character sheet");
     int w = sheet->w / 6, h = sheet->h / 4;
@@ -61,8 +62,27 @@ void Scene::actor(const std::string& file, int direction, int pattern, int x, in
     constexpr int rows[] = {0, 0, 0, 1, 1, 0, 2, 2, 3, 3};
     if (direction < 1 || direction > 9) direction = 2;
     int col = (direction % 2) * 3 + std::clamp(pattern, 0, 2);
+    const auto& fx = world.effects;
+    auto shift = event ? fx.offset(event->id) : Point{};
+    const auto paint = [&] {
+        blit(renderer, sheet, col * w, rows[direction] * h, x + (size - w) / 2 + shift.x,
+             y + size - h + shift.y, w, h);
+    };
     check(SDL_SetTextureAlphaMod(sheet, opacity));
-    blit(renderer, sheet, col * w, rows[direction] * h, x + (size - w) / 2, y + size - h, w, h);
+    paint();
+    const float strength = 1 - fx.flash.progress(fx.now);
+    if (event && event->id == fx.flashing && strength > 0) {
+        SDL_BlendMode mode;
+        check(SDL_GetTextureBlendMode(sheet, &mode));
+        check(SDL_SetTextureBlendMode(sheet, SDL_BLENDMODE_ADD));
+        auto tint = [&](int channel) { return uint8_t(fx.tint[channel] * 255 / 100); };
+        check(SDL_SetTextureColorMod(sheet, tint(0), tint(1), tint(2)));
+        check(SDL_SetTextureAlphaMod(sheet, uint8_t(opacity * strength)));
+        paint();
+        check(SDL_SetTextureColorMod(sheet, 255, 255, 255));
+        check(SDL_SetTextureAlphaMod(sheet, opacity));
+        check(SDL_SetTextureBlendMode(sheet, mode));
+    }
 }
 
 void Scene::step(Facing dir, uint64_t now) {
@@ -83,10 +103,21 @@ void Scene::update(uint64_t now) {
     }
 }
 
+SDL_FRect Scene::projection() const {
+    const auto& fx = world.effects;
+    const float zoom = fx.scale();
+    const auto shift = fx.offset();
+    return {2.f * (shift.x + fx.center.x * (1 - zoom)),
+            2.f * (shift.y + fx.center.y * (1 - zoom)), 640 * zoom, 480 * zoom};
+}
+
 Point Scene::screen_cell(float x, float y) const {
-    int scale = overview ? 1 : 2;
-    return {int(std::floor((x / scale + camera.x) / size)),
-            int(std::floor((y / scale + camera.y) / size))};
+    const auto rect = projection();
+    const SDL_FPoint point{x, y};
+    if (!SDL_PointInRectFloat(&point, &rect)) return {-1, -1};
+    float scale = rect.w / (overview ? 640.f : 320.f);
+    return {int(std::floor(((x - rect.x) / scale + camera.x) / size)),
+            int(std::floor(((y - rect.y) / scale + camera.y) / size))};
 }
 
 void Scene::draw(SDL_FRect viewport, uint64_t now) {
@@ -145,13 +176,19 @@ void Scene::draw(SDL_FRect viewport, uint64_t now) {
             const auto& page = *active;
             int sx = int(event.x) * size - camera.x, sy = int(y) * size - camera.y;
             if (!page.graphic.empty())
-                actor(page.graphic, page.direction, page.pattern, sx, sy, page.opacity);
+                actor(page.graphic, page.direction, page.pattern, sx, sy, page.opacity, &event);
             else if (page.chip >= 0) chip(page.chip, sx, sy, now);
         }
     }
     if (!player_drawn) draw_player();
     layers(true);
     check(SDL_SetRenderTarget(renderer, nullptr));
-    check(SDL_RenderTexture(renderer, canvas.get(), nullptr, &viewport));
+    auto target = projection();
+    target.x += viewport.x;
+    target.y += viewport.y;
+    SDL_Rect clip{int(viewport.x), int(viewport.y), int(viewport.w), int(viewport.h)};
+    check(SDL_SetRenderClipRect(renderer, &clip));
+    check(SDL_RenderTexture(renderer, canvas.get(), nullptr, &target));
+    check(SDL_SetRenderClipRect(renderer, nullptr));
 }
 } // namespace wolf

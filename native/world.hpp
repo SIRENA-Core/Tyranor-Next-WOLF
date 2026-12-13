@@ -20,6 +20,24 @@ struct TextPicture {
     Point position;
 };
 
+struct Effects {
+    struct Animation {
+        uint64_t start = 0, length = 0;
+        float progress(uint64_t now) const;
+    };
+    Animation zoom, shake, flash, vibration;
+    float from = 1, to = 1;
+    Point center{160, 120}, displacement{};
+    uint32_t flashing = 0, vibrating = 0;
+    std::array<int, 3> tint{};
+    int interval = 1;
+    uint64_t now = 0;
+    float scale() const;
+    Point offset() const;
+    Point offset(uint32_t event) const;
+    bool animated() const;
+};
+
 struct World {
     fs::path data;
     Destination place;
@@ -35,6 +53,7 @@ struct World {
     uint32_t unsupported = 0;
     std::vector<Sound> sounds;
     std::map<int, TextPicture> pictures;
+    Effects effects;
 
     World(fs::path root, Destination destination);
     const Event* event_at(Point p) const;
@@ -74,6 +93,7 @@ private:
     bool loop(const Command& cmd);
     bool sound(const Command& cmd);
     bool picture(const Command& cmd);
+    bool effect(const Command& cmd);
     bool calculate(const Command& cmd);
     bool database(const Command& cmd);
     bool call_common(const Command& cmd);

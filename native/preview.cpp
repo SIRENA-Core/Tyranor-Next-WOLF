@@ -81,6 +81,8 @@ class Preview {
         return {718, 190 + float(i) * 57, 278, 47};
     }
     static constexpr SDL_FRect next_button{718, 486, 278, 48};
+    static constexpr size_t page_size = 6;
+    static constexpr SDL_FRect prev_page{848, 143, 68, 35}, next_page{928, 143, 68, 35};
 
     void button(SDL_FRect r, const std::string& label, bool active) {
         fill(r, active ? mint : bg);
@@ -122,10 +124,17 @@ class Preview {
         text(718, 104, world.talking() ? world.speaker : world.place.name, mint,
              world.talking() && world.speaker.size() > 33 ? normal.get() : heading.get(), 278);
         if (!world.options.empty()) {
-            size_t start = (world.selection / 6) * 6;
+            size_t start = (world.selection / page_size) * page_size;
             text(718, 154, "选项   " + std::to_string(world.selection + 1) + " / " +
                  std::to_string(world.options.size()), muted, small.get());
-            for (size_t i = start; i < std::min(start + 6, world.options.size()); ++i)
+            if (world.options.size() > page_size) {
+                fill(prev_page, bg);
+                fill(next_page, bg);
+                text(prev_page.x + 11, prev_page.y + 7, "上一页", start ? mint : muted, small.get());
+                text(next_page.x + 11, next_page.y + 7, "下一页",
+                     start + page_size < world.options.size() ? mint : muted, small.get());
+            }
+            for (size_t i = start; i < std::min(start + page_size, world.options.size()); ++i)
                 button(menu_button(i - start), world.options[i].label, i == world.selection);
             return;
         }
@@ -251,7 +260,9 @@ public:
     }
     bool animated() const { return scene.has_value(); }
     int next_frame_ms() const {
-        return scene && (scene->walking() || scene->world.waiting()) ? 16 : int(240 - now % 240);
+        if (scene && (scene->walking() || scene->world.waiting() || scene->world.effects.animated()))
+            return 16;
+        return int(240 - now % 240);
     }
     bool key(SDL_Keycode k) {
         if (k == SDLK_ESCAPE || k == SDLK_X) {
@@ -295,8 +306,16 @@ public:
             }
         } else if (exploring() && !scene->world.options.empty()) {
             auto& world = scene->world;
-            size_t start = world.selection / 6 * 6;
-            for (size_t i = start; i < std::min(start + 6, world.options.size()); ++i) {
+            size_t start = world.selection / page_size * page_size;
+            if (click && start && SDL_PointInRectFloat(&p, &prev_page)) {
+                world.selection = start - page_size;
+                return true;
+            }
+            if (click && start + page_size < world.options.size() && SDL_PointInRectFloat(&p, &next_page)) {
+                world.selection = start + page_size;
+                return true;
+            }
+            for (size_t i = start; i < std::min(start + page_size, world.options.size()); ++i) {
                 auto rect = menu_button(i - start);
                 if (SDL_PointInRectFloat(&p, &rect)) {
                     world.selection = i;
@@ -328,9 +347,11 @@ public:
 
     bool move(SDL_FPoint p) {
         auto old_selection = selected;
+        auto old_choice = exploring() ? scene->world.selection : 0;
         auto old_hover = hover;
         mouse(p, false);
-        return old_selection != selected || old_hover != hover;
+        return old_selection != selected || old_hover != hover ||
+               (exploring() && old_choice != scene->world.selection);
     }
 
     void smoke_test() {
@@ -430,18 +451,93 @@ public:
         for (int i = 0; i < 4; ++i) walk(SDLK_LEFT);
         for (int i = 0; i < 4; ++i) walk(SDLK_DOWN);
         require(world.player == Point{19,22});
-        key(SDLK_Z);
-        key(SDLK_Z);
-        require(world.options.size() == 5);
-        key(SDLK_DOWN);
-        verify_ground();
-        key(SDLK_Z);
-        require(world.unsupported == 290);
-        key(SDLK_ESCAPE);
-        require(!world.talking());
+        auto choose_effect = [&](int index) {
+            key(SDLK_Z);
+            key(SDLK_Z);
+            require(world.options.size() == 5);
+            for (int i = 0; i < index; ++i) key(SDLK_DOWN);
+            draw();
+            key(SDLK_Z);
+            require(!world.unsupported);
+        };
+        // Read the actual NPC pixels so the test also catches unsupported blend modes.
+        auto npc_pixels = [&] {
+            draw();
+            SDL_Rect area{int(viewport.x) + 294, int(viewport.y) + 242, 52, 46};
+            auto surface = own<SDL_DestroySurface>(SDL_RenderReadPixels(renderer, &area));
+            std::vector<int> result;
+            for (int y = 0; y < area.h; ++y) {
+                for (int x = 0; x < area.w; ++x) {
+                    Uint8 r, g, b, a;
+                    check(SDL_ReadSurfacePixel(surface.get(), x, y, &r, &g, &b, &a));
+                    result.push_back(r + g + b);
+                }
+            }
+            return result;
+        };
+        auto baseline = npc_pixels();
+        choose_effect(0);
+        require(world.waiting() && npc_pixels() == baseline);
+        tick(now + 84);
+        auto lit = npc_pixels();
+        require(!world.talking() && world.effects.animated());
+        int brighter = 0;
+        for (size_t i = 0; i < lit.size(); ++i)
+            if (lit[i] > baseline[i]) ++brighter;
+        require(brighter > 20);
+        tick(now + 667);
+        require(!world.effects.animated() && npc_pixels() == baseline);
+        choose_effect(1);
+        require(!world.talking() && npc_pixels() != baseline);
+        tick(now + 1700);
+        require(!world.effects.animated() && npc_pixels() == baseline);
+        const auto anchor = scene->screen_cell(400, 280);
+        choose_effect(2);
+        tick(now + 84);
+        require(world.effects.scale() > 1 && world.effects.scale() < 2);
+        draw();
+        tick(now + 84);
+        require(world.effects.scale() == 2 && !world.effects.animated());
+        require(npc_pixels() != baseline && scene->screen_cell(480, 320) == anchor);
+        choose_effect(3);
+        tick(now + 167);
+        require(world.effects.scale() == 1 && npc_pixels() == baseline);
+        choose_effect(4);
+        require(npc_pixels() != baseline && scene->screen_cell(408, 280) == anchor);
+        tick(now + 500);
+        require(!world.effects.animated() && npc_pixels() == baseline);
         walk(SDLK_UP);
         for (int i = 0; i < 4; ++i) walk(SDLK_LEFT);
         require(world.player == Point{15,21});
+        // Climb the stairs from the south. The raised platform blocks side entry.
+        for (int i = 0; i < 2; ++i) walk(SDLK_DOWN);
+        for (int i = 0; i < 4; ++i) walk(SDLK_LEFT);
+        for (int i = 0; i < 3; ++i) walk(SDLK_UP);
+        require(world.player == Point{11,21});
+        key(SDLK_Z);
+        key(SDLK_Z);
+        require(world.waiting() && world.options.empty());
+        tick(now + 17);
+        require(world.options.size() == 7 && world.selection == 0);
+        require(mouse({950, 158}, true) && world.selection == 6);
+        draw();
+        require(mouse({860, 158}, true) && world.selection == 0);
+        require(move({760, 265}) && world.selection == 1);
+        draw();
+        require(mouse({760, 265}, true) && !world.message.empty());
+        key(SDLK_Z);
+        require(world.waiting());
+        tick(now + 67);
+        require(!world.message.empty());
+        for (int i = 0; i < 4; ++i) key(SDLK_Z);
+        require(world.waiting());
+        tick(now + 67);
+        key(SDLK_Z);
+        key(SDLK_Z);
+        require(!world.talking());
+        for (int i = 0; i < 2; ++i) walk(SDLK_DOWN);
+        for (int i = 0; i < 4; ++i) walk(SDLK_RIGHT);
+        for (int i = 0; i < 2; ++i) walk(SDLK_UP);
         // A regular walk to the pirate tests self variables and dynamic menu labels.
         for (int i = 0; i < 5; ++i) walk(SDLK_UP);
         walk(SDLK_RIGHT);
@@ -529,7 +625,8 @@ void run(const fs::path& game, bool test) {
     if (test) {
         preview.smoke_test();
         std::cout << SDL_GetRendererName(renderer.get())
-                  << " title / movement / 72 pan steps / choices / A-B-A / locked door / chest / dungeon roundtrip OK\n";
+                  << " title / movement / 72 pan steps / 5 effects / paged choices / A-B-A / locked door"
+                     " / chest / dungeon roundtrip OK\n";
         return;
     }
     bool running = true;

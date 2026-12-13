@@ -13,7 +13,9 @@ class Scene {
     std::unordered_map<std::string, Texture> textures;
     SDL_Texture* texture(const std::string& name);
     void chip(uint32_t tile, int x, int y, uint64_t time);
-    void actor(const std::string& file, int direction, int pattern, int x, int y, uint8_t opacity);
+    void actor(const std::string& file, int direction, int pattern, int x, int y, uint8_t opacity,
+               const Event* event = nullptr);
+    SDL_FRect projection() const;
     Point camera{};
     Point previous{};
     uint64_t started = 0;

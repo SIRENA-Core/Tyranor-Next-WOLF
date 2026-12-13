@@ -30,6 +30,10 @@ $env:WOLF_SAMPLE = 'D:\Games\WOLF_RPG_Editor3'
 
 **立体声音效** 从出生点向右走八格，再向上走到 (23, 19)，面朝鹦鹉按 Z，确认选项并推进对白。文字标记随声音左右往返，约 6.4 秒后自动进入下一句。播放中按 Z 不会跳帧，Esc 可中止。没有音频设备时静音运行。
 
+**特效演示** 从出生点向右走四格，再向下走到 (19, 22)，面向下按 Z。五项依次为角色闪光、角色抖动、地图放大、恢复原倍率、画面震动。地图放大后可再次交谈选择第四项。缩放与震动只作用于地图视口，切图恢复默认。参照[官方效果说明](https://silversecond.com/WolfRPGEditor/Help/04ev_effect.html)实现样例用到的参数组合，亮度、节奏和位移为近似。
+
+**多页选项** 从出生点向下两格、向左四格，再向上走到 (11, 21)，从高台南侧楼梯接近 NPC。交谈后可用鼠标点击右侧的上一页和下一页，或用方向键跨页。第一屏第二项是可走完的讲解分支，部分图片及像素移动演示仍会停在未支持的指令。
+
 **钥匙调试路线** 按 Tab 切换到全图。正常通往宝箱的路被鸡挡住，招募任务还未实现。以下步骤用调试定位隔离测试物品与门锁逻辑，定位不会添加物品。
 
 1. Ctrl + 单击右上方地牢门正下方的 (34, 12)，面向上按 Z 验证门锁。
@@ -84,6 +88,6 @@ $env:WOLF_PROBE = (Resolve-Path '.\build\Release\wolf-probe.exe').Path
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-- `native/map.cpp`、`native/title.cpp`、`native/world.cpp` 和 `native/script.cpp` 组成 `wolf_core`。可用 `cmake -S . -B build/core -DWOLF_PREVIEW=OFF -DWOLF_PROBE=OFF` 单独配置核心，依赖只有 LZ4。
+- `native/map.cpp`、`native/title.cpp`、`native/world.cpp`、`native/script.cpp` 和 `native/effects.cpp` 组成 `wolf_core`。可用 `cmake -S . -B build/core -DWOLF_PREVIEW=OFF -DWOLF_PROBE=OFF` 单独配置核心，依赖只有 LZ4。
 - `native/preview.cpp` 为桌面宿主，`native/scene.cpp` 用 SDL_Renderer 绘制地图和角色，`native/audio.cpp` 负责音效解码和播放。`--smoke-test` 强制使用 SDL 虚拟音频设备，检查 72 步声像的左右声道峰值、文字坐标、等待中断和开箱音效，不验证实体扬声器。`native/probe.cpp` 提供 JSON 检查工具。
 - 旧版 `Data.wolf` 的读取需单独验证。Android 宿主计划用 Kotlin 按 [TYN 第三方 APK 运行时模块协议](https://github.com/SIRENA-Core/Tyranor-Next/blob/beta-1.78/docs/第三方APK运行时模块接入指南.md) 接入。
