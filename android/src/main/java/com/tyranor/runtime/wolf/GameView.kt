@@ -161,6 +161,15 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         }
     }
 
+    private fun Canvas.invisibleControls() {
+        targets.add(RectF(35f, 290f, 125f, 350f) to 8)
+        targets.add(RectF(0f, 340f, 80f, 400f) to 4)
+        targets.add(RectF(80f, 340f, 160f, 400f) to 6)
+        targets.add(RectF(35f, 390f, 125f, 450f) to 2)
+        targets.add(RectF(820f, 275f, 960f, 375f) to 5)
+        targets.add(RectF(810f, 375f, 930f, 485f) to 0)
+    }
+
     override fun onDraw(canvas: Canvas) {
         canvas.drawColor(DARK)
         targets.clear()
@@ -202,24 +211,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             unsupported != 0 -> canvas.message("指令 $unsupported 暂未支持，按 X 结束事件")
         }
         canvas.restore()
-        canvas.label("WOLF", 80f, 54f, 21f, MINT, true)
-        canvas.label("RPG", 80f, 79f, 12f, MUTED, true)
-        if (quest) canvas.label("任务调试", 80f, 111f, 14f, 0xffffc26c.toInt(), true)
-        if (state.has("map")) {
-            canvas.label(state.getString("map").removeSuffix(".mps"), 80f, 149f, 15f, INK, true)
-            canvas.label("%d , %d".format(state.getInt("x"), state.getInt("y")), 80f, 174f, 14f, MUTED, true)
-            canvas.label("%d G".format(state.getInt("gold")), 880f, 55f, 19f, MINT, true)
-            canvas.label("队伍  %d 人".format(state.getInt("party")), 880f, 130f, 14f, MUTED, true)
-            canvas.label(state.optString("item"), 880f, 91f, 11f, INK, true)
-        }
-        canvas.control(80f, 316f, 8, "↑", 26f)
-        canvas.control(31f, 370f, 4, "←", 26f)
-        canvas.control(129f, 370f, 6, "→", 26f)
-        canvas.control(80f, 424f, 2, "↓", 26f)
-        canvas.control(897f, 325f, 5, "Z", 40f)
-        canvas.control(851f, 414f, 0, "X", 32f)
-        canvas.label("确认", 897f, 267f, 13f, MUTED, true)
-        canvas.label("返回", 851f, 465f, 13f, MUTED, true)
+        canvas.invisibleControls()
         canvas.restore()
     }
 
