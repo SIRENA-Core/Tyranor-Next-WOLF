@@ -31,7 +31,7 @@ E:\game\rpgmaker\
 生成的调试 APK 位于：
 
 ```text
-android/build/outputs/apk/debug/Tyranor-Next-WOLF-debug.apk
+android/build/outputs/apk/debug/wolf-runtime-android-debug.apk
 ```
 
 ## TYN 启动方式
