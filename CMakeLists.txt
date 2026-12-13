@@ -1,0 +1,60 @@
+cmake_minimum_required(VERSION 3.24)
+project(tyranor_wolf LANGUAGES C CXX)
+
+option(WOLF_PREVIEW "Build the SDL3 desktop preview" ON)
+option(WOLF_PROBE "Build the JSON inspector" ON)
+include(FetchContent)
+
+# Consume only the selected sources / prebuilt SDKs, without third-party build targets.
+macro(wolf_source name url sha)
+    set(location "${url}")
+    if(EXISTS "${CMAKE_BINARY_DIR}/downloads/${name}.zip")
+        set(location "${CMAKE_BINARY_DIR}/downloads/${name}.zip")
+    endif()
+    FetchContent_Declare(${name} URL "${location}" URL_HASH "SHA256=${sha}"
+                         SOURCE_SUBDIR no-subproject)
+    FetchContent_MakeAvailable(${name})
+endmacro()
+
+wolf_source(lz4 "https://codeload.github.com/lz4/lz4/zip/refs/tags/v1.10.0"
+    3224B4C80F351F194984526EF396F6079BD6332DD9825C72AC0D7A37B3CDC565)
+add_library(wolf_lz4 STATIC "${lz4_SOURCE_DIR}/lib/lz4.c")
+target_include_directories(wolf_lz4 PUBLIC "${lz4_SOURCE_DIR}/lib")
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(MSVC)
+    add_compile_options(/utf-8 /W4 /permissive-)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+add_library(wolf_core STATIC native/map.cpp native/title.cpp)
+target_compile_features(wolf_core PUBLIC cxx_std_20)
+target_include_directories(wolf_core PUBLIC native)
+target_link_libraries(wolf_core PRIVATE wolf_lz4)
+
+if(WOLF_PROBE)
+    wolf_source(json "https://codeload.github.com/nlohmann/json/zip/refs/tags/v3.12.0"
+        34660B5E9A407195D55E8DA705ED26CC6D175CE5A6B1FB957E701FB4D5B04022)
+    add_executable(wolf-probe native/probe.cpp)
+    target_include_directories(wolf-probe SYSTEM PRIVATE "${json_SOURCE_DIR}/single_include")
+    target_link_libraries(wolf-probe PRIVATE wolf_core)
+endif()
+
+if(WOLF_PREVIEW)
+    if(MSVC AND WIN32)
+        wolf_source(sdl "https://github.com/libsdl-org/SDL/releases/download/release-3.4.2/SDL3-devel-3.4.2-VC.zip"
+            FD4C60400634DF13A86B69432B22B32F23BCCD6A2F4C6A34B42B471C65EB4FD2)
+        wolf_source(ttf "https://github.com/libsdl-org/SDL_ttf/releases/download/release-3.2.2/SDL3_ttf-devel-3.2.2-VC.zip"
+            67805C5BABFC49CA0C56882DC9B8CABBCDD1E6F9EDDE10DDAC91DDB38F3AFB8C)
+        list(PREPEND CMAKE_PREFIX_PATH "${sdl_SOURCE_DIR}" "${ttf_SOURCE_DIR}")
+    endif()
+    find_package(SDL3 3.4 CONFIG REQUIRED)
+    find_package(SDL3_ttf 3.2 CONFIG REQUIRED)
+    add_executable(wolf-preview native/preview.cpp)
+    target_link_libraries(wolf-preview PRIVATE wolf_core SDL3::SDL3 SDL3_ttf::SDL3_ttf)
+    if(WIN32)
+        add_custom_command(TARGET wolf-preview POST_BUILD COMMAND ${CMAKE_COMMAND} -E
+            copy_if_different $<TARGET_RUNTIME_DLLS:wolf-preview>
+            $<TARGET_FILE_DIR:wolf-preview> COMMAND_EXPAND_LISTS)
+    endif()
+endif()
