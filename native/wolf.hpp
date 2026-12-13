@@ -29,6 +29,8 @@ struct Command {
     std::optional<Route> route;
 };
 struct Page {
+    std::array<uint8_t, 4> conditions{};
+    std::array<std::int32_t, 4> variables{}, thresholds{};
     std::int32_t chip = -1;
     uint8_t direction = 2, pattern = 1, opacity = 255;
     uint8_t range_x = 0, range_y = 0;
@@ -62,7 +64,25 @@ struct TileSet {
 
 fs::path asset(const fs::path& data, std::string name, const char* suffix);
 TileSet read_tileset(const fs::path& data, uint32_t index);
-std::string first_actor(const fs::path& data);
+struct Table {
+    std::string name;
+    Args fields;
+    std::vector<Args> numbers;
+    std::vector<std::vector<std::string>> strings;
+    int linked_table = -1;
+};
+struct Common {
+    uint32_t id;
+    std::string name;
+    uint8_t numeric, strings;
+    int result;
+    std::vector<Command> program;
+};
+struct GameData {
+    std::vector<Table> user, state;
+    std::vector<Common> common;
+    explicit GameData(const fs::path& data);
+};
 
 std::string utf8(const fs::path& path);
 Map read_map(const fs::path& path, bool full = true);

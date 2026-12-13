@@ -138,8 +138,10 @@ void Scene::draw(SDL_FRect viewport, uint64_t now) {
     for (uint32_t y = 0; y < m.height; ++y) {
         if (!player_drawn && int(y)*size > py) draw_player();
         for (const auto& event : m.events) {
-            if (event.pages.empty() || event.y != y || event.x >= m.width) continue;
-            const auto& page = event.pages.front();
+            if (event.y != y || event.x >= m.width) continue;
+            auto active = world.active_page(event);
+            if (!active) continue;
+            const auto& page = *active;
             int sx = int(event.x) * size - camera.x, sy = int(y) * size - camera.y;
             if (!page.graphic.empty())
                 actor(page.graphic, page.direction, page.pattern, sx, sy, page.opacity);

@@ -1,6 +1,6 @@
 # Tyranor-Next-WOLF
 
-目标是开发可由 Tyranor Next 启动的独立 WOLF RPG 运行时。C++20 核心负责地图读取、移动判定和部分事件执行。Windows 桌面预览使用 SDL3 和 SDL3_ttf，可在官方 3.739 样例的两张地图上走动、交谈和切图，运行时无需 Python。尚无 Android APK，也不能运行完整游戏。
+目标是开发可由 Tyranor Next 启动的独立 WOLF RPG 运行时。C++20 核心负责地图读取、移动判定和部分事件执行。Windows 桌面预览使用 SDL3 和 SDL3_ttf，已验证官方 3.739 样例的 A、B 两图往返，以及调试定位后的宝箱、钥匙与地牢往返。运行时无需 Python。尚无 Android APK，也不能运行完整游戏。
 
 ## 预览官方样例
 
@@ -20,28 +20,40 @@ $env:WOLF_SAMPLE = 'D:\Games\WOLF_RPG_Editor3'
 | 交谈、推进对白、确认选项 | 面向事件按 Enter、空格或 Z |
 | 选择分支 | ↑ ↓ 或鼠标点击 |
 | 切换跟随视图和全图 | Tab 或右侧按钮 |
-| 查看事件名称 | 鼠标悬停在事件所在格 |
+| 查看格子坐标和事件名称 | 鼠标悬停在地图上 |
+| 调试定位到可站立的格子 | Ctrl + 鼠标左键，跳过沿途碰撞和触发事件 |
 | 结束交谈、从地图返回标题 | Esc 或 X |
 
 **试走路线** 从 A 图出生点 (15, 21) 沿路向上，进入 B 图后松开按键。再向下走两格可回到 A 图。想测试交谈，可以从出生点向右走五格、向上走两格，面向 NPC 按 Z 查看三段对白。
+
+**动态选项** 从出生点向上走五格，再一直向右到海盗面前，按 Z 交谈。第一项文本来自事件中的条件分支和字符串变量。选第二项可以结束对话。第一项调用的点击移动系统尚未支持。
+
+**钥匙调试路线** 按 Tab 切换到全图。正常通往宝箱的路被鸡挡住，招募任务还未实现。以下步骤用调试定位隔离测试物品与门锁逻辑，定位不会添加物品。
+
+1. Ctrl + 单击右上方地牢门正下方的 (34, 12)，面向上按 Z 验证门锁。
+2. 结束对话，Ctrl + 单击左侧宝箱和鸡之间的 (8, 15)，面向左按 Z。开箱后右侧显示持有物品，重复交互不会再发钥匙。
+3. 回到 (34, 12) 面向上按 Z 进入地牢。从 (7, 27) 向下走两格即可回村。跨地图保留变量和物品，返回标题重新开始会清空它们。
 
 首次配置会下载并校验 LZ4 1.10.0、nlohmann/json 3.12.0、SDL 3.4.2、SDL_ttf 3.2.2。保留同目录的 `SDL3.dll` 和 `SDL3_ttf.dll`。默认字体为 Windows 微软雅黑，可用环境变量 `WOLF_FONT` 指定支持中日文字形的字体文件。标题图片用 [SDL_LoadPNG](https://wiki.libsdl.org/SDL3/SDL_LoadPNG) 读取，预览仅用于可信样例。
 
 ### 兼容范围
 
-- 从 `TileSetData.dat` 读取基本图块、自动图块和通行标记。样例为 16 像素图块，每层按列存储，坐标索引为 `x * height + y`。角色取 `CDataBase.dat` 第一名角色，按 6 列 4 行图集绘制。NPC 静态显示第一页，不评估完整页条件或自主移动。
+- 从 `TileSetData.dat` 读取基本图块、自动图块和通行标记。样例为 16 像素图块，每层按列存储，坐标索引为 `x * height + y`。主角按样例队伍表首位成员选取，使用 6 列 4 行图集。NPC 使用符合已支持条件的最后一页，不执行自主移动。
 - 角色每次移动一格，检查边界、双向通行标记和有图像的事件。四分之一格只在四个部分都可通过时放行。前景遮挡、扩展触发范围和碰撞是样例近似，未对照原版逐帧验证。
-- 地图事件支持顺序消息、选项分支和固定坐标转移。遇到未实现的指令会停下并显示编号，按 Esc 可结束交谈。取消选项直接结束交谈，不执行取消分支。标题仍为静态分支预览，继续选项停在读档公共事件。尚未支持完整条件、变量、公共事件、战斗、音频和存取档。
+- 地图事件支持顺序消息、选项、固定坐标转移、部分数值比较、变量和字符串赋值。可按编号或名称嵌套调用部分数值公共事件，并处理返回值及部分数据库读写。右侧显示第一件数量大于零的物品。音频指令 140 静默跳过，其他未实现的操作会显示指令编号，按 Esc 可结束交谈。取消选项直接结束交谈，未执行取消分支。标题仍为静态预览，继续选项停在读档公共事件。尚未支持完整商店、招募、战斗和存取档。
+- 样例中，上一页显式写入 `1100000`、后续页检查 `1000000` 时，按该事件的自身变量 0 判断。此规则依据样例宝箱行为做出，未验证其他版本。数据库按样例的表名和关联关系补齐内存行数，不写入磁盘。
+- 事件格式参考 [公共事件结构](https://github.com/djytw/wolf-rpg-formats/blob/master/commonevent_dat.ksy)、[数据库项目结构](https://github.com/djytw/wolf-rpg-formats/blob/master/database_project.ksy) 和 [变量引用说明](https://pipoya.net/rpg/variable-call-value/)。
 - 格式参考 [WOLF 官方素材规格](https://silversecond.com/WolfRPGEditor/Help/06material.html)、[事件窗口说明](https://silversecond.com/WolfRPGEditor/Help/04eventwindowB.html)、[社区图块标记定义](https://github.com/djytw/wolf-rpg-formats/blob/master/tilesetdata_dat.ksy) 和 [地图解码参考](https://github.com/Dithree/WOLF-RPG-Map-Exporter/blob/master/wolfrpg.py)。运行时直接读取本机样例，仓库不包含游戏素材。
 
 ## 检查本地样本
 
-以下命令依次查看地图摘要、解析全部事件、导出标题分支。详细 JSON 含样例原文，请勿将其提交到仓库。
+以下命令依次查看地图摘要、解析地图事件、导出标题分支、统计数据库与公共事件。详细 JSON 含样例原文，请勿将其提交到仓库。
 
 ```powershell
 .\build\Release\wolf-probe.exe "$env:WOLF_SAMPLE"
 .\build\Release\wolf-probe.exe "$env:WOLF_SAMPLE" --events
 .\build\Release\wolf-probe.exe "$env:WOLF_SAMPLE" --title
+.\build\Release\wolf-probe.exe "$env:WOLF_SAMPLE" --runtime
 ```
 
 工具只读游戏目录，输出 UTF-8 JSON。散装目录需同时包含 `Data/BasicData/Game.dat` 和 `Data/MapData/`。当前只解析与官方 3.739 样例相同文件头的 LZ4 压缩地图。单张地图压缩前后各限 64 MiB。默认读取地图头，`--events` 按声明数量顺序解析事件页、指令、移动路线并校验结束标记。统计包含注释和空指令。
@@ -53,7 +65,9 @@ $env:WOLF_SAMPLE = 'D:\Games\WOLF_RPG_Editor3'
 | SampleMapB.mps | 30 × 30 | 3 | 6 | 6 | 36 |
 | Dungeon.mps | 40 × 30 | 3 | 5 | 6 | 79 |
 
-遇到 `Data.wolf` 只报告文件大小及 `unparsed`，无法判断封包版本和游戏兼容性。退出码 0 表示完成检查，1 表示部分地图读取失败，2 表示参数或目录错误。测试使用合成数据，请将游戏素材和存档保留在仓库外。
+`--runtime` 读取 `CommonEvent.dat`、`DataBase` 和 `CDataBase` 的数据和项目文件。样例有 18 张用户表、20 张可变表、225 个公共事件，共 26,865 条公共事件指令，包含注释和空指令。统计只反映成功解析的记录，执行能力需通过实际场景验证。
+
+遇到 `Data.wolf` 只报告文件大小及 `unparsed`，无法判断封包版本和游戏兼容性。退出码 0 表示完成检查，1 表示部分地图读取失败，2 表示参数、目录或数据库错误。请将游戏素材和存档保留在仓库外。
 
 ## 验证与开发
 
@@ -65,6 +79,6 @@ $env:WOLF_PROBE = (Resolve-Path '.\build\Release\wolf-probe.exe').Path
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-- `native/map.cpp`、`native/title.cpp` 和 `native/world.cpp` 组成 `wolf_core`。可用 `cmake -S . -B build/core -DWOLF_PREVIEW=OFF -DWOLF_PROBE=OFF` 单独配置核心，依赖只有 LZ4。
+- `native/map.cpp`、`native/title.cpp`、`native/world.cpp` 和 `native/script.cpp` 组成 `wolf_core`。可用 `cmake -S . -B build/core -DWOLF_PREVIEW=OFF -DWOLF_PROBE=OFF` 单独配置核心，依赖只有 LZ4。
 - `native/preview.cpp` 为桌面宿主，`native/scene.cpp` 用 SDL_Renderer 绘制地图和角色，`native/probe.cpp` 提供 JSON 检查工具。
 - 旧版 `Data.wolf` 的读取需单独验证。Android 宿主计划用 Kotlin 按 [TYN 第三方 APK 运行时模块协议](https://github.com/SIRENA-Core/Tyranor-Next/blob/beta-1.78/docs/第三方APK运行时模块接入指南.md) 接入。

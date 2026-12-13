@@ -50,27 +50,31 @@ uint32_t blocked(const Map& m, const TileSet& set, Point p) {
 
 World::World(fs::path root, Destination destination)
     : data(std::move(root)), place(std::move(destination)),
-      set(read_tileset(data, place.map.tileset)), hero(first_actor(data)),
+      set(read_tileset(data, place.map.tileset)), db(data),
+      hero(db.state.at(0).strings.at(db.state.at(6).numbers.at(0).at(1)).at(2)),
       player{int(place.x), int(place.y)} {}
 
 const Event* World::event_at(Point p) const {
     for (const auto& e : place.map.events) {
-        if (!e.pages.empty() && e.x == uint32_t(p.x) && e.y == uint32_t(p.y)) return &e;
+        if (e.x == uint32_t(p.x) && e.y == uint32_t(p.y) && active_page(e)) return &e;
     }
     return nullptr;
+}
+
+bool World::can_stand(Point p) const {
+    if (!inside(place.map, p) || blocked(place.map, set, p) == 15) return false;
+    const auto* e = event_at(p);
+    if (!e) return true;
+    const auto& page = *active_page(*e);
+    return page.chip < 0 && page.graphic.empty();
 }
 
 bool World::can_move(Point from, Facing dir) const {
     auto to = adjacent(from, dir);
     auto reverse = Facing(10 - int(dir));
     const auto& m = place.map;
-    if (!inside(m, from) || !inside(m, to) ||
-        (blocked(m, set, from) & edge(dir)) || (blocked(m, set, to) & edge(reverse))) return false;
-    if (const auto* e = event_at(to)) {
-        const auto& page = e->pages.front();
-        if (page.chip >= 0 || !page.graphic.empty()) return false;
-    }
-    return true;
+    return inside(m, from) && can_stand(to) &&
+           !(blocked(m, set, from) & edge(dir)) && !(blocked(m, set, to) & edge(reverse));
 }
 
 bool World::step(Facing dir) {
@@ -93,7 +97,8 @@ void World::dismiss() {
 void World::trigger(const Event& event) {
     dismiss();
     speaker = event.name;
-    frames.push_back({event.pages.front().commands, 0, 0});
+    event_id = event.id;
+    frames.push_back({active_page(event)->commands, 0, 0});
     resume();
 }
 
@@ -106,37 +111,39 @@ void World::resume() {
         options.clear();
         selection = 0;
     }
+    unsigned budget = 10000;
     while (!frames.empty()) {
         auto& frame = frames.back();
         if (frame.pc == frame.program.size() || !frame.program[frame.pc].opcode) {
-            frames.pop_back();
+            finish_frame();
             continue;
         }
         const auto& cmd = frame.program[frame.pc];
-        if (cmd.indent != frame.indent) {
+        if (!budget-- || frames.size() > 64 || cmd.indent != frame.indent) {
             unsupported = cmd.opcode;
             return;
         }
         if (cmd.opcode == 102) {
             options = read_choices(frame.program, frame.pc);
+            for (auto& option : options) option.label = expand(option.label);
             return;
         }
         ++frame.pc;
-        switch (cmd.opcode) {
-        case 103: break;
-        case 101:
-            if (!cmd.texts.empty()) message = plain_text(cmd.texts.front());
+        const auto opcode = cmd.opcode;
+        if (opcode == 101) {
+            if (!cmd.texts.empty()) message = expand(cmd.texts.front());
             if (!message.empty()) return;
-            break;
-        case 130: {
+            continue;
+        }
+        if (opcode == 130) {
             auto next = transfer(data, cmd.args);
             if (next.map.tileset != place.map.tileset) set = read_tileset(data, next.map.tileset);
             place = std::move(next);
             player = {int(place.x), int(place.y)};
             return dismiss();
         }
-        default:
-            unsupported = cmd.opcode;
+        if (!execute(cmd)) {
+            unsupported = opcode;
             return;
         }
     }
@@ -145,8 +152,9 @@ void World::resume() {
 
 void World::arrive(Point from) {
     for (const auto& e : place.map.events) {
-        if (e.pages.empty() || e.pages.front().trigger != 3) continue;
-        const auto& page = e.pages.front();
+        const auto* active = active_page(e);
+        if (!active || active->trigger != 3) continue;
+        const auto& page = *active;
         // Sample trigger extents are in half steps. Fire once on entering the area.
         auto covers = [&](Point p) {
             auto x = uint32_t(p.x), y = uint32_t(p.y);
@@ -170,6 +178,6 @@ void World::interact() {
             }
         }
     }
-    if (e && e->pages.front().trigger == 0) trigger(*e);
+    if (e && active_page(*e)->trigger == 0) trigger(*e);
 }
 } // namespace wolf

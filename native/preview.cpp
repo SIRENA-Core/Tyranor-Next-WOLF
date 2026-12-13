@@ -106,11 +106,14 @@ class Preview {
         } else {
             text(718, 161, "方向键 / WASD    行走\nEnter / Z    面向角色交谈\nTab    切换全图\nEsc / X    返回标题",
                  ink, normal.get(), 276);
+            text(718, 273, "Ctrl + 单击    调试定位", muted, small.get());
             text(718, 319, "位置    " + std::to_string(world.player.x) + ", " +
                  std::to_string(world.player.y), gold, normal.get());
             text(718, 360, "地图    " + std::to_string(m.width) + " × " +
                  std::to_string(m.height) + "    /    " + std::to_string(m.events.size()) +
                  " 个事件", muted, small.get());
+            auto item = world.inventory();
+            if (!item.empty()) text(718, 406, "持有    " + item, mint, normal.get(), 270);
         }
         button(next_button, world.talking() ? "继续" : (scene->overview ? "跟随角色" : "查看全图"), true);
     }
@@ -236,7 +239,7 @@ public:
         }
         return true;
     }
-    bool mouse(SDL_FPoint p, bool click) {
+    bool mouse(SDL_FPoint p, bool click, bool control = false) {
         if (!branch) {
             for (size_t i = 0; i < title.choices.size(); ++i) {
                 const auto rect = menu_button(i);
@@ -262,8 +265,17 @@ public:
             hover.clear();
             if (SDL_PointInRectFloat(&p, &viewport)) {
                 auto cell = scene->screen_cell(p.x - viewport.x, p.y - viewport.y);
-                if (auto* e = scene->world.event_at(cell))
-                    hover = "#" + std::to_string(e->id) + "   " + e->name;
+                if (click && control && exploring() && !scene->walking() &&
+                    !scene->world.talking() && scene->world.can_stand(cell)) {
+                    scene->world.player = cell;
+                    return true;
+                }
+                const auto& map = scene->world.place.map;
+                if (cell.x >= 0 && cell.y >= 0 && cell.x < int(map.width) && cell.y < int(map.height)) {
+                    hover = "(" + std::to_string(cell.x) + ", " + std::to_string(cell.y) + ")";
+                    if (auto* e = scene->world.event_at(cell))
+                        hover += "    #" + std::to_string(e->id) + "   " + e->name;
+                }
             }
         }
         return true;
@@ -345,6 +357,22 @@ public:
         walk(SDLK_UP);
         for (int i = 0; i < 4; ++i) walk(SDLK_LEFT);
         require(world.player == Point{15,21});
+        // A regular walk to the pirate tests self variables and dynamic menu labels.
+        for (int i = 0; i < 5; ++i) walk(SDLK_UP);
+        walk(SDLK_RIGHT);
+        walk(SDLK_RIGHT);
+        require(world.player == Point{16,16});
+        key(SDLK_Z);
+        require(!world.message.empty() && !world.unsupported);
+        key(SDLK_Z);
+        require(world.options.size() == 2 && !world.options[0].label.empty() &&
+                world.options[0].label.front() != '\\');
+        key(SDLK_DOWN);
+        key(SDLK_Z);
+        require(!world.talking());
+        walk(SDLK_LEFT);
+        for (int i = 0; i < 5; ++i) walk(SDLK_DOWN);
+        require(world.player == Point{15,21});
         for (int i = 0; i < 21; ++i) walk(SDLK_UP);
         require(scene->world.place.name == "SampleMapB.mps");
         require(world.player == Point{12,24});
@@ -358,6 +386,46 @@ public:
         require(scene->world.place.name == "SampleMapA.mps");
         require(scene->world.player == Point{15, 1});
         verify_ground();
+        require(world.db.common.size() == 225);
+        size_t command_count = 0;
+        for (const auto& common : world.db.common) command_count += common.program.size();
+        require(command_count == 26865);
+        auto locate = [&](int x, int y) {
+            require(scene->overview);
+            draw();
+            require(mouse({viewport.x + float(x*16+8), viewport.y + float(y*16+8)}, true, true));
+            require(world.player == Point{x,y});
+        };
+        key(SDLK_TAB);
+        locate(34,12);
+        walk(SDLK_UP);
+        key(SDLK_Z);
+        require(!world.unsupported && !world.message.empty());
+        key(SDLK_Z);
+        require(!world.talking() && world.place.name == "SampleMapA.mps");
+        // Debug positioning isolates the chest from the separate party recruitment quest.
+        locate(8,15);
+        walk(SDLK_LEFT);
+        key(SDLK_Z);
+        require(!world.unsupported && !world.message.empty());
+        require(world.db.state.at(7).numbers.at(19).at(0) == 1);
+        require(!world.inventory().empty());
+        key(SDLK_Z);
+        key(SDLK_Z);
+        require(!world.talking() && world.db.state.at(7).numbers.at(19).at(0) == 1);
+        locate(34,12);
+        walk(SDLK_UP);
+        key(SDLK_Z);
+        require(world.place.name == "Dungeon.mps" && world.player == Point{7,27});
+        draw();
+        walk(SDLK_DOWN);
+        walk(SDLK_DOWN);
+        require(world.place.name == "SampleMapA.mps" && world.player == Point{34,12});
+        require(world.active_page(world.place.map.events.at(12))->chip == 871);
+        key(SDLK_TAB);
+        key(SDLK_ESCAPE);
+        require(!branch && key(SDLK_Z) && scene && scene->world.inventory().empty());
+        require(scene->world.active_page(scene->world.place.map.events.at(12))->chip == 863);
         key(SDLK_ESCAPE);
         require(!branch && key(SDLK_DOWN) && key(SDLK_Z) && branch && branch->common_call);
         draw();
@@ -375,7 +443,7 @@ void run(const fs::path& game, bool test) {
     if (test) {
         preview.smoke_test();
         std::cout << SDL_GetRendererName(renderer.get())
-                  << " title / terrain / movement / collision / dialogue / choices / A-B-A / exit OK\n";
+                  << " title / movement / choices / A-B-A / locked door / chest / dungeon roundtrip OK\n";
         return;
     }
     bool running = true;
@@ -399,7 +467,8 @@ void run(const fs::path& game, bool test) {
                 running = preview.key(event.key.key);
                 redraw = true;
             } else if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN && event.button.button == SDL_BUTTON_LEFT) {
-                running = preview.mouse({event.button.x, event.button.y}, true);
+                running = preview.mouse({event.button.x, event.button.y}, true,
+                                        (SDL_GetModState() & SDL_KMOD_CTRL) != 0);
                 redraw = true;
             } else if (event.type == SDL_EVENT_MOUSE_MOTION) {
                 redraw |= preview.move({event.motion.x, event.motion.y});

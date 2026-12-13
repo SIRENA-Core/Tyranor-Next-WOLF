@@ -30,6 +30,22 @@ json inspect_map(const fs::path& path, bool full) {
     return result;
 }
 
+json inspect_runtime(const fs::path& data) {
+    GameData db(data);
+    json opcodes = json::object();
+    size_t count = 0;
+    for (const auto& event : db.common) {
+        for (const auto& cmd : event.program) {
+            auto code = std::to_string(cmd.opcode);
+            opcodes[code] = opcodes.value(code, 0) + 1;
+            ++count;
+        }
+    }
+    return {{"user_tables", db.user.size()}, {"state_tables", db.state.size()},
+            {"common_events", db.common.size()}, {"common_commands", count},
+            {"opcodes", opcodes}};
+}
+
 json inspect_title(const fs::path& data) {
     const auto title = read_title(data);
     json result = {{"image", utf8(title.image.filename())}, {"choices", json::array()}};
@@ -55,12 +71,13 @@ int main(int argc, char** argv)
 #endif
 try {
     auto option = argc == 3 ? wolf::utf8(argv[2]) : "";
-    if (argc < 2 || argc > 3 || (argc == 3 && option != "--events" && option != "--title"))
-        throw std::runtime_error("Usage: wolf-probe GAME [--events|--title]");
+    if (argc < 2 || argc > 3 || (argc == 3 && option != "--events" && option != "--title" && option != "--runtime"))
+        throw std::runtime_error("Usage: wolf-probe GAME [--events|--title|--runtime]");
     const fs::path game(argv[1]);
     const auto data = game / "Data";
-    if (option == "--title") {
-        std::cout << wolf::inspect_title(data).dump() << '\n';
+    if (option == "--title" || option == "--runtime") {
+        auto report = option == "--title" ? wolf::inspect_title(data) : wolf::inspect_runtime(data);
+        std::cout << report.dump() << '\n';
         return 0;
     }
     json result = json::object();

@@ -131,7 +131,9 @@ public:
         p.opacity = byte();
         byte(); // blend
         p.trigger = byte();
-        take(36); // page conditions are not evaluated by the inspector
+        for (auto& c : p.conditions) c = byte();
+        for (auto& v : p.variables) v = std::bit_cast<std::int32_t>(word());
+        for (auto& v : p.thresholds) v = std::bit_cast<std::int32_t>(word());
         p.route = route();
         for (auto n = records(word()); n; --n) p.commands.push_back(command());
         take(5); // page metadata and shadow ID
@@ -231,24 +233,119 @@ TileSet read_tileset(const fs::path& data, uint32_t index) {
     return selected;
 }
 
-std::string first_actor(const fs::path& data) {
-    const auto bytes = raw_database(asset(data, "BasicData/CDataBase.dat", ".dat"));
+namespace {
+void skip_strings(Reader& r) {
+    for (auto n = r.records(r.word()); n; --n) r.text();
+}
+void skip_numbers(Reader& r) {
+    r.take(4 * r.records(r.word()));
+}
+
+std::vector<std::string> table_names(const fs::path& path) {
+    auto bytes = raw_database(path);
     Reader r(bytes);
-    database_header(r, 194);
-    if (!r.word() || r.args(2) != Args{-2, 1}) r.fail("Unsupported actor table");
-    const auto columns = r.records(r.word());
-    uint32_t numeric = 0, strings = 0;
-    for (uint32_t i = 0; i < columns; ++i) {
-        auto field = r.word();
-        if (field >= 1000 && field < 2000) ++numeric;
-        else if (field >= 2000 && field < 3000) ++strings;
-        else r.fail("Unknown actor column type");
+    std::vector<std::string> result;
+    for (auto n = r.records(r.word()); n; --n) {
+        result.push_back(r.text());
+        skip_strings(r); // fields
+        skip_strings(r); // rows
+        r.text(); // memo
+        r.take(r.word());
+        skip_strings(r);
+        for (auto i = r.records(r.word()); i; --i) skip_strings(r);
+        for (auto i = r.records(r.word()); i; --i) skip_numbers(r);
+        skip_numbers(r);
     }
-    if (!r.word() || strings < 3) r.fail("Missing actor graphic");
-    r.take(numeric * 4);
-    r.text(); // name
-    r.text(); // title
-    return r.text();
+    if (r.left()) r.fail("Unexpected project trailer");
+    return result;
+}
+
+std::vector<Table> tables(const fs::path& data, bool fixed) {
+    const std::string base = fixed ? "BasicData/DataBase" : "BasicData/CDataBase";
+    auto names = table_names(asset(data, base + ".project", ".project"));
+    auto path = asset(data, base + ".dat", ".dat");
+    const auto bytes = fixed ? unpack(path, db_prefix) : raw_database(path);
+    Reader r(bytes);
+    if (!fixed) database_header(r, 194);
+    if (r.word() != names.size()) r.fail("Database/project mismatch");
+    std::vector<Table> result;
+    for (auto& name : names) {
+        Table t;
+        t.name = std::move(name);
+        if (r.word() != 0xfffffffeu) r.fail("Invalid table header");
+        const auto kind = r.word();
+        if (kind >= 20000 && kind < 30000) t.linked_table = int(kind - 20000);
+        t.fields = r.args(r.records(r.word()));
+        uint32_t numeric = 0, strings = 0;
+        for (auto id : t.fields) {
+            if (id >= 1000 && id < 2000) ++numeric;
+            else if (id >= 2000 && id < 3000) ++strings;
+            else r.fail("Unknown database column");
+        }
+        for (auto rows = r.records(r.word()); rows; --rows) {
+            t.numbers.push_back(r.args(numeric));
+            auto& row = t.strings.emplace_back();
+            for (uint32_t i = 0; i < strings; ++i) row.push_back(r.text());
+        }
+        result.push_back(std::move(t));
+    }
+    r.expect(fixed ? 196 : 194);
+    if (r.left()) r.fail("Unexpected table trailer");
+    return result;
+}
+
+std::vector<Common> common_events(const fs::path& data) {
+    constexpr uint8_t prefix[] = {0,'W',0,0,'O','L','U','F','C',0,0x93};
+    auto bytes = unpack(asset(data, "BasicData/CommonEvent.dat", ".dat"), prefix);
+    Reader r(bytes);
+    std::vector<Common> result;
+    for (auto n = r.records(r.word()); n; --n) {
+        r.expect(0x8e);
+        Common c;
+        c.id = r.word();
+        r.take(9); // trigger and condition
+        c.numeric = r.byte();
+        c.strings = r.byte();
+        c.name = r.text();
+        for (auto k = r.records(r.word()); k; --k) c.program.push_back(r.command());
+        r.text();
+        r.text(); // memo
+        r.expect(0x8f);
+        skip_strings(r);
+        r.take(r.word());
+        for (auto i = r.records(r.word()); i; --i) skip_strings(r);
+        for (auto i = r.records(r.word()); i; --i) skip_numbers(r);
+        skip_numbers(r);
+        r.expect(0x90);
+        r.word(); // color
+        for (int i = 0; i < 100; ++i) r.text();
+        r.expect(0x91);
+        r.text();
+        r.expect(0x92);
+        r.text();
+        c.result = std::bit_cast<std::int32_t>(r.word());
+        r.expect(0x92);
+        result.push_back(std::move(c));
+    }
+    r.expect(0x92);
+    if (r.left()) r.fail("Unexpected common event trailer");
+    return result;
+}
+} // namespace
+
+GameData::GameData(const fs::path& data)
+    : user(tables(data, true)), state(tables(data, false)), common(common_events(data)) {
+    // Variable tables linked to a user table can have fewer physical rows.
+    for (auto& t : state) {
+        if (t.linked_table < 0 || t.numbers.empty()) continue;
+        const auto count = user.at(t.linked_table).numbers.size();
+        if (count > t.numbers.size()) {
+            if (count > 1000000 / std::max<size_t>(1, t.fields.size()))
+                throw std::runtime_error("Linked table too large");
+            t.numbers.resize(count, Args(t.numbers.front().size()));
+            t.strings.resize(count, std::vector<std::string>(t.strings.front().size()));
+        }
+    }
 }
 
 std::vector<std::string> map_paths(const fs::path& path) {
