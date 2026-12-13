@@ -29,6 +29,9 @@ struct Command {
     std::optional<Route> route;
 };
 struct Page {
+    std::int32_t chip = -1;
+    uint8_t direction = 2, pattern = 1, opacity = 255;
+    uint8_t range_x = 0, range_y = 0;
     std::string graphic;
     uint8_t trigger;
     Route route;
@@ -41,10 +44,25 @@ struct Event {
     std::vector<Page> pages;
 };
 struct Map {
+    uint32_t tileset = 0;
     uint32_t width, height, event_count, layers;
-    std::vector<uint32_t> tiles; // layer-major, then row-major
+    std::vector<uint32_t> tiles; // WOLF stores each layer one column at a time.
     std::vector<Event> events;
+    uint32_t tile(uint32_t x, uint32_t y, uint32_t layer) const {
+        return tiles.at((size_t(layer) * width + x) * height + y);
+    }
 };
+
+struct TileSet {
+    std::string base;
+    std::array<std::string, 32> automatic;
+    std::vector<uint32_t> flags;
+    uint32_t properties(uint32_t tile) const;
+};
+
+fs::path asset(const fs::path& data, std::string name, const char* suffix);
+TileSet read_tileset(const fs::path& data, uint32_t index);
+std::string first_actor(const fs::path& data);
 
 std::string utf8(const fs::path& path);
 Map read_map(const fs::path& path, bool full = true);
@@ -54,6 +72,7 @@ struct Choice {
     std::string label;
     std::vector<Command> commands;
 };
+std::vector<Choice> read_choices(const std::vector<Command>& commands, size_t& index);
 struct Title {
     fs::path image;
     std::vector<Choice> choices;
@@ -71,5 +90,7 @@ struct Branch {
 };
 
 Title read_title(const fs::path& data);
+Destination transfer(const fs::path& data, const Args& args);
+std::string plain_text(const std::string& text);
 Branch preview_branch(const fs::path& data, const Choice& choice);
 } // namespace wolf

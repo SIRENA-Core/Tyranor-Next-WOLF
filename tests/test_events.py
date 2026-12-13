@@ -89,6 +89,7 @@ class EventTest(unittest.TestCase):
                 choices(bad, 0)
 
     def test_dialogue(self):
+        self.assertEqual(plain_text(r"\f[10]test"), "test")
         self.assertEqual(plain_text(r"\c[1]\r[文字,读音]\c[0]"), "文字")
 
 

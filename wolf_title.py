@@ -101,7 +101,7 @@ def destination(data: Path, transfer: Command) -> Destination:
     layers = header["layers"]
     if cells > 10_000 or layers > 16:
         raise ValueError("地图超出预览尺寸限制")
-    # Layer-major tile IDs. Keep all layers for the diagnostic color map.
+    # Layer-major tile IDs in column order. Each (x, y) uses x * height + y.
     start = offset - 4 * cells * layers
     planes = struct.iter_unpack(f"<{cells}I", raw[start:offset])
     tiles = list(zip(*planes))
@@ -111,4 +111,4 @@ def destination(data: Path, transfer: Command) -> Destination:
 
 def plain_text(text: str) -> str:
     text = re.sub(r"\\r\[([^,\]]+),[^\]]*\]", r"\1", text)
-    return re.sub(r"\\c\[\d+\]", "", text)
+    return re.sub(r"\\[cf]\[\d+\]", "", text)

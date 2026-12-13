@@ -166,7 +166,7 @@ class Preview:
                   for i, (tile, _) in enumerate(Counter(m.tiles).most_common())}
         c = self.canvas
         for i, tile in enumerate(m.tiles):
-            x, y = 24 + (i % m.width) * size, 72 + (i // m.width) * size
+            x, y = 24 + (i // m.height) * size, 72 + (i % m.height) * size
             c.create_rectangle(x, y, x + size, y + size, fill=colors[tile], outline="")
         for event in m.events:
             x, y = 24 + event.x * size, 72 + event.y * size

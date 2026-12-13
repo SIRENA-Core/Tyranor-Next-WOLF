@@ -4,7 +4,6 @@
 #include <stdexcept>
 
 namespace wolf {
-namespace {
 fs::path asset(const fs::path& data, std::string name, const char* suffix) {
     std::replace(name.begin(), name.end(), '\\', '/');
     if (name.find(':') != std::string::npos || name.find('\0') != std::string::npos)
@@ -21,6 +20,7 @@ fs::path asset(const fs::path& data, std::string name, const char* suffix) {
     return path;
 }
 
+namespace {
 std::string trim(std::string s) {
     std::string_view view(s);
     while (view.starts_with(" ") || view.starts_with("　") || view.starts_with("\t"))
@@ -30,7 +30,9 @@ std::string trim(std::string s) {
     return std::string(view);
 }
 
-std::vector<Choice> choices(const std::vector<Command>& commands, size_t index) {
+} // namespace
+
+std::vector<Choice> read_choices(const std::vector<Command>& commands, size_t& index) {
     const auto& menu = commands[index];
     auto count = menu.texts.size();
     if (!count || menu.args.empty() || size_t(menu.args[0] & 15) != count)
@@ -38,6 +40,7 @@ std::vector<Choice> choices(const std::vector<Command>& commands, size_t index) 
     std::vector<Choice> result(count);
     std::vector<bool> seen(count);
     Choice* branch = nullptr;
+    Choice cancel;
     for (size_t i = index + 1; i < commands.size(); ++i) {
         const auto& c = commands[i];
         if (c.indent > menu.indent && branch) {
@@ -45,8 +48,14 @@ std::vector<Choice> choices(const std::vector<Command>& commands, size_t index) 
             continue;
         }
         if (c.indent != menu.indent) break;
-        if (c.opcode == 499 && std::all_of(seen.begin(), seen.end(), [](bool x){ return x; }))
+        if (c.opcode == 421) {
+            branch = &cancel; // explicit cancel block is not a numbered choice
+            continue;
+        }
+        if (c.opcode == 499 && std::all_of(seen.begin(), seen.end(), [](bool x){ return x; })) {
+            index = i + 1;
             return result;
+        }
         // Sample menu branches are numbered from 2. Nested conditions use their own IDs.
         if (c.opcode != 401 || c.args.size() != 1 || c.args[0] < 2) break;
         auto id = static_cast<size_t>(c.args[0] - 2);
@@ -72,10 +81,9 @@ Destination transfer(const fs::path& data, const Args& args) {
 
 std::string plain_text(const std::string& text) {
     static const std::regex ruby(R"(\\r\[([^,\]]+),[^\]]*\])");
-    static const std::regex color(R"(\\c\[\d+\])");
-    return std::regex_replace(std::regex_replace(text, ruby, "$1"), color, "");
+    static const std::regex style(R"(\\[cf]\[\d+\])");
+    return std::regex_replace(std::regex_replace(text, ruby, "$1"), style, "");
 }
-} // namespace
 
 Title read_title(const fs::path& data) {
     auto map = read_map(asset(data, "MapData/TitleMap.mps", ".mps"));
@@ -88,7 +96,7 @@ Title read_title(const fs::path& data) {
                 if (c.opcode == 150 && !c.args.empty() && c.args.front() == 0 && !c.texts.empty())
                     image = c.texts.front();
                 if (c.opcode == 102 && !image.empty())
-                    return {asset(data, image, ".png"), choices(page.commands, i)};
+                    return {asset(data, image, ".png"), read_choices(page.commands, i)};
             }
         }
     }

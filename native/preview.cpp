@@ -2,12 +2,13 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3_ttf/SDL_ttf.h>
-#include "wolf.hpp"
+#include "scene.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <memory>
+#include <source_location>
 #include <stdexcept>
 #include <utility>
 
@@ -51,8 +52,11 @@ class Preview {
     decltype(font(16)) normal = font(17), small = font(15), heading = font(23);
     std::unique_ptr<SDL_Texture, decltype(&SDL_DestroyTexture)> image;
     std::optional<Branch> branch;
+    std::optional<Scene> scene;
+    uint64_t now = 0;
     size_t selected = 0, position = 0;
     std::string hover;
+    bool exploring() const { return scene && position >= branch->messages.size(); }
 
     void color(SDL_Color c) {
         check(SDL_SetRenderDrawColor(renderer, c.r, c.g, c.b, c.a));
@@ -77,46 +81,38 @@ class Preview {
 
     void button(SDL_FRect r, const std::string& label, bool active) {
         fill(r, active ? mint : bg);
-        text(r.x + 17, r.y + 11, label, active ? bg : ink, normal.get());
+        auto* face = label.size() > 39 ? small.get() : normal.get();
+        text(r.x + 12, r.y + (label.size() > 45 ? 2 : 11), label, active ? bg : ink, face, 230);
         if (active) text(r.x + r.w - 36, r.y + 10, "→", bg, normal.get());
     }
-    void dot(float cx, float cy, float radius, SDL_Color c) {
-        color(c);
-        for (float y = -radius; y <= radius; y += 1) {
-            const auto dx = std::sqrt(std::max(0.f, radius * radius - y * y));
-            check(SDL_RenderLine(renderer, cx - dx, cy + y, cx + dx, cy + y));
+    void draw_explorer() {
+        auto& world = scene->world;
+        const auto& m = world.place.map;
+        text(718, 104, world.talking() ? world.speaker : world.place.name, mint,
+             world.talking() && world.speaker.size() > 33 ? normal.get() : heading.get(), 278);
+        if (!world.options.empty()) {
+            size_t start = (world.selection / 6) * 6;
+            text(718, 154, "选项   " + std::to_string(world.selection + 1) + " / " +
+                 std::to_string(world.options.size()), muted, small.get());
+            for (size_t i = start; i < std::min(start + 6, world.options.size()); ++i)
+                button(menu_button(i - start), world.options[i].label, i == world.selection);
+            return;
         }
-    }
-    static float cell(const Map& m) {
-        return std::min(viewport.w / float(m.width), viewport.h / float(m.height));
-    }
-    void draw_map(const Destination& t) {
-        const auto& m = t.map;
-        const auto step = cell(m);
-        constexpr SDL_Color palette[] = {
-            {37,61,74,255}, {57,88,94,255}, {51,78,82,255}, {61,82,105,255},
-            {44,71,78,255}, {84,95,98,255}, {38,57,70,255}
-        };
-        const uint32_t count = m.width * m.height;
-        for (uint32_t i = 0; i < count; ++i) {
-            uint32_t hash = 0;
-            for (uint32_t l = 0; l < m.layers; ++l)
-                hash = hash * 31 + m.tiles[i + count * l];
-            fill({viewport.x + float(i % m.width) * step, viewport.y + float(i / m.width) * step,
-                  step, step}, palette[hash % std::size(palette)]);
+        if (!world.message.empty()) {
+            text(718, 166, world.message, ink, normal.get(), 276);
+        } else if (world.unsupported) {
+            text(718, 166, "已停在指令 " + std::to_string(world.unsupported) +
+                 "。\n后续事件尚未执行。", muted, normal.get(), 276);
+        } else {
+            text(718, 161, "方向键 / WASD    行走\nEnter / Z    面向角色交谈\nTab    切换全图\nEsc / X    返回标题",
+                 ink, normal.get(), 276);
+            text(718, 319, "位置    " + std::to_string(world.player.x) + ", " +
+                 std::to_string(world.player.y), gold, normal.get());
+            text(718, 360, "地图    " + std::to_string(m.width) + " × " +
+                 std::to_string(m.height) + "    /    " + std::to_string(m.events.size()) +
+                 " 个事件", muted, small.get());
         }
-        for (const auto& e : m.events) {
-            if (e.x >= m.width || e.y >= m.height) continue;
-            const auto x = viewport.x + (float(e.x) + .5f) * step;
-            const auto y = viewport.y + (float(e.y) + .5f) * step;
-            dot(x, y, std::floor(step * .45f), bg);
-            dot(x, y, std::floor(step * .32f), gold);
-        }
-        fill({viewport.x + float(t.x) * step, viewport.y + float(t.y) * step, step, step}, mint);
-        text(718, 398, t.name + "    /    " + std::to_string(m.width) + " × " +
-             std::to_string(m.height), muted, small.get());
-        text(718, 430, "■ 落点  " + std::to_string(t.x) + ", " + std::to_string(t.y), mint, small.get());
-        text(868, 430, "● 事件  " + std::to_string(m.events.size()), gold, small.get());
+        button(next_button, world.talking() ? "继续" : (scene->overview ? "跟随角色" : "查看全图"), true);
     }
 
 public:
@@ -130,12 +126,13 @@ public:
         color(bg);
         check(SDL_RenderClear(renderer));
         text(28, 21, "WOLF", mint, heading.get());
-        text(126, 27, "标题事件预览    /    TitleMap.mps", ink, normal.get());
+        text(126, 27, scene ? "地图预览    /    " + scene->world.place.name :
+             "标题事件预览    /    TitleMap.mps", ink, normal.get());
         text(820, 29, "C++   /   SDL3    ·    只读", muted, small.get());
         fill(viewport, {8, 14, 20, 255});
         fill({692, 78, 330, 480}, panel);
-        if (branch && branch->target) {
-            draw_map(*branch->target);
+        if (scene) {
+            scene->draw(viewport, now);
         } else {
             const float scale = std::floor(std::min(viewport.w / float(image->w),
                                                      viewport.h / float(image->h)));
@@ -143,7 +140,9 @@ public:
             SDL_FRect dest{viewport.x + (viewport.w-w)/2, viewport.y + (viewport.h-h)/2, w, h};
             check(SDL_RenderTexture(renderer, image.get(), nullptr, &dest));
         }
-        if (!branch) {
+        if (exploring()) {
+            draw_explorer();
+        } else if (!branch) {
             text(718, 104, "选择分支", ink, heading.get());
             text(718, 145, "指令 102    /    显示选项", muted, small.get());
             for (size_t i = 0; i < title.choices.size(); ++i)
@@ -162,15 +161,20 @@ public:
             } else {
                 text(718, 174, "此分支没有可预览的对白。", muted, normal.get());
             }
-            button(next_button, position + 1 < branch->messages.size() ? "下一句" : "返回标题", true);
+            button(next_button, position + 1 < branch->messages.size() ? "下一句" :
+                   (scene ? "进入地图" : "返回标题"), true);
         }
-        text(28, 582, branch ? "Enter / Z   继续       Esc / X   返回标题"
+        text(28, 582, exploring() && scene->world.talking() ?
+             "↑ ↓   选择       Z   确认       Esc   结束交谈" :
+             exploring() ? "方向键   行走       Z   交互       Tab   视图" :
+             branch ? "Enter / Z   继续       Esc / X   返回标题"
                              : "↑ ↓   选择       Enter / Z   确认       鼠标点击选项", muted, small.get());
-        if (branch && branch->target)
-            text(425, 582, hover.empty() ? "图块编号示意   ·   悬停查看事件" : hover, gold, small.get());
+        if (scene)
+            text(425, 582, hover.empty() ? "悬停查看事件" : hover, gold, small.get());
     }
 
     void back() {
+        scene.reset();
         branch.reset();
         position = 0;
         hover.clear();
@@ -178,14 +182,54 @@ public:
     bool advance() {
         if (!branch) {
             branch = preview_branch(data, title.choices.at(selected));
+            if (branch->target) {
+                scene.emplace(renderer, data, std::move(*branch->target));
+                branch->target.reset();
+            }
             return !branch->quit;
         }
-        if (++position >= branch->messages.size()) back();
+        if (exploring()) {
+            if (!scene->walking()) scene->world.interact();
+        } else if (++position >= branch->messages.size() && !scene) back();
         return true;
     }
+    void tick(uint64_t time, bool held = false) {
+        now = time;
+        if (!exploring()) return;
+        scene->update(now);
+        if (!held || scene->walking() || scene->world.talking()) return;
+        auto keys = SDL_GetKeyboardState(nullptr);
+        if (keys[SDL_SCANCODE_UP] || keys[SDL_SCANCODE_W]) key(SDLK_UP);
+        else if (keys[SDL_SCANCODE_LEFT] || keys[SDL_SCANCODE_A]) key(SDLK_LEFT);
+        else if (keys[SDL_SCANCODE_DOWN] || keys[SDL_SCANCODE_S]) key(SDLK_DOWN);
+        else if (keys[SDL_SCANCODE_RIGHT] || keys[SDL_SCANCODE_D]) key(SDLK_RIGHT);
+    }
+    bool animated() const { return scene.has_value(); }
+    int next_frame_ms() const {
+        return scene && scene->walking() ? 16 : int(240 - now % 240);
+    }
     bool key(SDL_Keycode k) {
-        if (k == SDLK_ESCAPE || k == SDLK_X) back();
+        if (k == SDLK_ESCAPE || k == SDLK_X) {
+            if (exploring() && scene->world.talking()) scene->world.dismiss();
+            else back();
+            return true;
+        }
         if (k == SDLK_RETURN || k == SDLK_Z || k == SDLK_SPACE) return advance();
+        if (exploring()) {
+            auto& world = scene->world;
+            if (!world.options.empty()) {
+                const auto count = world.options.size();
+                if (k == SDLK_DOWN || k == SDLK_S) world.selection = (world.selection + 1) % count;
+                if (k == SDLK_UP || k == SDLK_W) world.selection = (world.selection + count - 1) % count;
+                return true;
+            }
+            if (k == SDLK_TAB) scene->overview = !scene->overview;
+            if (k == SDLK_UP || k == SDLK_W) scene->step(Facing::up, now);
+            if (k == SDLK_DOWN || k == SDLK_S) scene->step(Facing::down, now);
+            if (k == SDLK_LEFT || k == SDLK_A) scene->step(Facing::left, now);
+            if (k == SDLK_RIGHT || k == SDLK_D) scene->step(Facing::right, now);
+            hover.clear();
+        }
         if (!branch && (k == SDLK_DOWN || k == SDLK_UP)) {
             const auto n = title.choices.size();
             selected = (selected + (k == SDLK_DOWN ? 1 : n - 1)) % n;
@@ -201,15 +245,25 @@ public:
                     return !click || advance();
                 }
             }
+        } else if (exploring() && !scene->world.options.empty()) {
+            auto& world = scene->world;
+            size_t start = world.selection / 6 * 6;
+            for (size_t i = start; i < std::min(start + 6, world.options.size()); ++i) {
+                auto rect = menu_button(i - start);
+                if (SDL_PointInRectFloat(&p, &rect)) {
+                    world.selection = i;
+                    return !click || advance();
+                }
+            }
         } else if (click && SDL_PointInRectFloat(&p, &next_button)) {
+            if (exploring() && !scene->world.talking()) return key(SDLK_TAB);
             return advance();
-        } else if (branch->target) {
+        } else if (scene) {
             hover.clear();
-            const auto& m = branch->target->map;
-            const auto step = cell(m);
-            for (const auto& e : m.events) {
-                SDL_FRect r{viewport.x + float(e.x)*step, viewport.y + float(e.y)*step, step, step};
-                if (SDL_PointInRectFloat(&p, &r)) hover = "#" + std::to_string(e.id) + "   " + e.name;
+            if (SDL_PointInRectFloat(&p, &viewport)) {
+                auto cell = scene->screen_cell(p.x - viewport.x, p.y - viewport.y);
+                if (auto* e = scene->world.event_at(cell))
+                    hover = "#" + std::to_string(e->id) + "   " + e->name;
             }
         }
         return true;
@@ -223,18 +277,88 @@ public:
     }
 
     void smoke_test() {
-        auto require = [](bool ok) {
-            if (!ok) throw std::runtime_error("Official title preview test failed");
+        auto require = [](bool ok, std::source_location where = std::source_location::current()) {
+            if (!ok) throw std::runtime_error("Sample test failed at line " + std::to_string(where.line()));
         };
         draw();
-        require(mouse({760, 205}, true) && branch && branch->target && branch->messages.size() == 5);
-        require(branch->target->x == 15 && branch->target->y == 21);
-        require(move({180, 326}) && !hover.empty());
-        require(move({0, 0}) && hover.empty());
+        require(mouse({760, 205}, true) && branch && branch->messages.size() == 5);
+        require(scene && scene->world.player == Point{15, 21});
         for (int i = 0; i < 5; ++i) {
             draw();
             require(key(SDLK_RETURN));
         }
+        // Check actual pixels after a zoom change and after transfers. Map data alone
+        // cannot detect a lost base layer in the software renderer.
+        auto verify_ground = [&] {
+            draw();
+            SDL_Rect area{int(viewport.x), int(viewport.y), int(viewport.w), int(viewport.h)};
+            auto pixels = own<SDL_DestroySurface>(SDL_RenderReadPixels(renderer, &area));
+            int grass = 0;
+            for (int y = 8; y < pixels->h; y += 16) {
+                for (int x = 8; x < pixels->w; x += 16) {
+                    Uint8 r, g, b, a;
+                    check(SDL_ReadSurfacePixel(pixels.get(), x, y, &r, &g, &b, &a));
+                    if (g > 100 && g > r && g > b) ++grass;
+                }
+            }
+            require(grass > 200);
+        };
+        require(exploring());
+        verify_ground();
+        key(SDLK_TAB);
+        verify_ground();
+        require(move({180, 326}) && !hover.empty());
+        require(move({0, 0}) && hover.empty());
+        key(SDLK_TAB);
+        auto walk = [&](SDL_Keycode k) {
+            key(k);
+            tick(now + Scene::duration / 2);
+            draw();
+            check(SDL_RenderPresent(renderer));
+            tick(now + Scene::duration / 2);
+        };
+        auto& world = scene->world;
+        require(!world.can_move({0,0}, Facing::up));
+        require(!world.can_move({1,1}, Facing::left));
+        require(world.place.map.tile(34,11,1) == 463);
+        for (int i = 0; i < 5; ++i) walk(SDLK_RIGHT);
+        for (int i = 0; i < 3; ++i) walk(SDLK_UP);
+        require(world.player == Point{20,19}); // NPC blocks the last step
+        key(SDLK_Z);
+        require(world.talking() && !world.message.empty());
+        verify_ground();
+        require(!world.step(Facing::left));
+        for (int i = 0; i < 3; ++i) key(SDLK_Z);
+        require(!world.talking());
+        walk(SDLK_LEFT);
+        for (int i = 0; i < 4; ++i) walk(SDLK_DOWN);
+        require(world.player == Point{19,22});
+        key(SDLK_Z);
+        key(SDLK_Z);
+        require(world.options.size() == 5);
+        key(SDLK_DOWN);
+        verify_ground();
+        key(SDLK_Z);
+        require(world.unsupported == 290);
+        key(SDLK_ESCAPE);
+        require(!world.talking());
+        walk(SDLK_UP);
+        for (int i = 0; i < 4; ++i) walk(SDLK_LEFT);
+        require(world.player == Point{15,21});
+        for (int i = 0; i < 21; ++i) walk(SDLK_UP);
+        require(scene->world.place.name == "SampleMapB.mps");
+        require(world.player == Point{12,24});
+        verify_ground();
+        key(SDLK_TAB);
+        verify_ground();
+        key(SDLK_TAB);
+        // Return one square to the right of the event origin, within its extended range.
+        walk(SDLK_DOWN);
+        walk(SDLK_DOWN);
+        require(scene->world.place.name == "SampleMapA.mps");
+        require(scene->world.player == Point{15, 1});
+        verify_ground();
+        key(SDLK_ESCAPE);
         require(!branch && key(SDLK_DOWN) && key(SDLK_Z) && branch && branch->common_call);
         draw();
         require(key(SDLK_ESCAPE) && key(SDLK_DOWN) && !key(SDLK_SPACE));
@@ -242,25 +366,33 @@ public:
 };
 
 void run(const fs::path& game, bool test) {
-    auto window = own<SDL_DestroyWindow>(SDL_CreateWindow("WOLF  /  标题事件预览", 1050, 628,
+    auto window = own<SDL_DestroyWindow>(SDL_CreateWindow("WOLF  /  地图预览", 1050, 628,
                                                         test ? SDL_WINDOW_HIDDEN : 0));
-    auto renderer = own<SDL_DestroyRenderer>(SDL_CreateRenderer(window.get(), test ? "software" : nullptr));
+    const char* driver = SDL_getenv("SDL_RENDER_DRIVER");
+    auto renderer = own<SDL_DestroyRenderer>(SDL_CreateRenderer(window.get(),
+                                               test && !driver ? "software" : nullptr));
     Preview preview(renderer.get(), game / "Data");
     if (test) {
         preview.smoke_test();
-        std::cout << "SDL title / transfer / dialogue / common call / exit OK\n";
+        std::cout << SDL_GetRendererName(renderer.get())
+                  << " title / terrain / movement / collision / dialogue / choices / A-B-A / exit OK\n";
         return;
     }
     bool running = true;
     bool redraw = true;
     while (running) {
+        preview.tick(SDL_GetTicks(), true);
+        redraw |= preview.animated();
         if (redraw) {
             preview.draw();
             check(SDL_RenderPresent(renderer.get()));
             redraw = false;
         }
         SDL_Event event;
-        check(SDL_WaitEvent(&event));
+        if (preview.animated()) {
+            if (!SDL_WaitEventTimeout(&event, preview.next_frame_ms())) continue;
+        } else check(SDL_WaitEvent(&event));
+        preview.tick(SDL_GetTicks()); // a key can arrive after a long idle wait
         do {
             if (event.type == SDL_EVENT_QUIT) running = false;
             else if (event.type == SDL_EVENT_KEY_DOWN && !event.key.repeat) {

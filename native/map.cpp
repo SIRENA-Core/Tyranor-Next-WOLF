@@ -124,14 +124,19 @@ public:
     Page page() {
         Page p;
         expect(0x79);
-        take(4); // graphic ID
+        p.chip = std::bit_cast<std::int32_t>(word());
         p.graphic = text();
-        take(4); // direction, pattern, opacity, blend
+        p.direction = byte();
+        p.pattern = byte();
+        p.opacity = byte();
+        byte(); // blend
         p.trigger = byte();
         take(36); // page conditions are not evaluated by the inspector
         p.route = route();
         for (auto n = records(word()); n; --n) p.commands.push_back(command());
-        take(7); // page options
+        take(5); // page metadata and shadow ID
+        p.range_x = byte();
+        p.range_y = byte();
         expect(0x7a);
         return p;
     }
@@ -161,8 +166,8 @@ Map read_map(const fs::path& path, bool full) {
     const auto data = unpack(path, map_prefix);
     Reader r(data);
     r.text();
-    r.word(); // tileset ID
     Map map;
+    map.tileset = r.word();
     map.width = r.word();
     map.height = r.word();
     map.event_count = r.word();
@@ -178,6 +183,72 @@ Map read_map(const fs::path& path, bool full) {
     r.expect(0x66);
     if (r.left()) r.fail("Trailing map data");
     return map;
+}
+
+static std::vector<uint8_t> raw_database(const fs::path& path) {
+    const auto bytes = fs::file_size(path);
+    if (!bytes || bytes > max_bytes) throw std::runtime_error("Invalid database size");
+    std::vector<uint8_t> buffer(static_cast<size_t>(bytes));
+    std::ifstream stream(path, std::ios::binary);
+    if (!stream.read(reinterpret_cast<char*>(buffer.data()), buffer.size()))
+        throw std::runtime_error("Incomplete database");
+    return buffer;
+}
+
+static void database_header(Reader& r, uint8_t version) {
+    for (size_t i = 0; i < std::size(db_prefix) - 1; ++i) r.expect(db_prefix[i]);
+    r.expect(version);
+}
+
+TileSet read_tileset(const fs::path& data, uint32_t index) {
+    const auto bytes = raw_database(asset(data, "BasicData/TileSetData.dat", ".dat"));
+    Reader r(bytes);
+    database_header(r, 210);
+    auto count = r.records(r.word());
+    if (index >= count) r.fail("Unknown tileset");
+    TileSet selected;
+    for (uint32_t i = 0; i < count; ++i) {
+        TileSet set;
+        r.text(); // name
+        set.base = r.text();
+        // Automatic slot zero is the transparent chip. The other 31 have filenames.
+        for (size_t slot = 1; slot < set.automatic.size(); ++slot)
+            set.automatic[slot] = r.text();
+        r.expect(0xff);
+        r.take(r.word()); // numeric tags
+        r.expect(0xff);
+        auto n = r.records(r.word());
+        if (i == index) {
+            set.flags.resize(n);
+            for (auto& value : set.flags) value = r.word();
+            selected = std::move(set);
+        } else {
+            r.take(n * 4);
+        }
+    }
+    r.expect(0xcf);
+    if (r.left()) r.fail("Unexpected tileset trailer");
+    return selected;
+}
+
+std::string first_actor(const fs::path& data) {
+    const auto bytes = raw_database(asset(data, "BasicData/CDataBase.dat", ".dat"));
+    Reader r(bytes);
+    database_header(r, 194);
+    if (!r.word() || r.args(2) != Args{-2, 1}) r.fail("Unsupported actor table");
+    const auto columns = r.records(r.word());
+    uint32_t numeric = 0, strings = 0;
+    for (uint32_t i = 0; i < columns; ++i) {
+        auto field = r.word();
+        if (field >= 1000 && field < 2000) ++numeric;
+        else if (field >= 2000 && field < 3000) ++strings;
+        else r.fail("Unknown actor column type");
+    }
+    if (!r.word() || strings < 3) r.fail("Missing actor graphic");
+    r.take(numeric * 4);
+    r.text(); // name
+    r.text(); // title
+    return r.text();
 }
 
 std::vector<std::string> map_paths(const fs::path& path) {
