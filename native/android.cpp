@@ -225,16 +225,75 @@ public:
 };
 
 struct Session {
+    struct TitleLayer {
+        TitlePicture spec;
+        Image image;
+    };
+
     fs::path data;
     Title title;
     Image cover;
+    std::vector<TitleLayer> title_layers;
     size_t selected = 0, intro = 0;
     std::optional<Branch> branch;
     std::unique_ptr<AndroidScene> scene;
     bool quest_preview;
 
     Session(fs::path path, fs::path cache, bool quest) : data(prepare_data(path, cache)), title(read_title(data)),
-        cover(title.image), quest_preview(quest) {}
+        cover(title.image), quest_preview(quest) {
+        for (const auto& picture : title.initial_pictures)
+            title_layers.push_back({picture, Image(asset(data, picture.file, ".png"))});
+    }
+
+    void draw_title(Buffer& screen) {
+        for (int y = 0; y < height; ++y)
+            std::fill_n(screen.pixels + y * screen.stride, width, 0xff000000u);
+        if (title_layers.empty()) {
+            for (int y = 0; y < height; ++y)
+                for (int x = 0; x < width; ++x)
+                    screen.pixels[y*screen.stride+x] =
+                        cover.pixels[(y*cover.h/height)*cover.w+x*cover.w/width];
+            return;
+        }
+        for (const auto& layer : title_layers) {
+            const auto& spec = layer.spec;
+            const auto columns = std::max(1, spec.columns);
+            const auto rows = std::max(1, spec.rows);
+            const auto source_w = layer.image.w / columns;
+            const auto source_h = layer.image.h / rows;
+            const auto pattern = std::max(0, spec.pattern - 1);
+            const auto source_x = (pattern % columns) * source_w;
+            const auto source_y = (pattern / columns % rows) * source_h;
+            const auto dst_w = std::max(1, source_w * std::max(1, spec.scale) / 100 / 2);
+            const auto dst_h = std::max(1, source_h * std::max(1, spec.scale) / 100 / 2);
+            const auto center_x = width / 2 + spec.x / 2;
+            const auto center_y = height / 2 + spec.y / 2;
+            const auto left = spec.position == 20 ? center_x - dst_w / 2 : spec.x / 2;
+            const auto top = spec.position == 20 ? center_y - dst_h / 2 : spec.y / 2;
+            for (int y = 0; y < dst_h; ++y) {
+                const auto dy = top + y;
+                if (dy < 0 || dy >= height) continue;
+                auto* dst = screen.pixels + dy * screen.stride;
+                const auto sy = source_y + y * source_h / dst_h;
+                for (int x = 0; x < dst_w; ++x) {
+                    const auto dx = left + x;
+                    if (dx < 0 || dx >= width) continue;
+                    const auto sx = source_x + x * source_w / dst_w;
+                    const auto pixel = layer.image.pixels[sy * layer.image.w + sx];
+                    const auto alpha = int(pixel >> 24) * std::clamp(spec.opacity, 0, 255) / 255;
+                    if (!alpha) continue;
+                    const auto remain = 255 - alpha;
+                    uint32_t output = 0xff000000u;
+                    for (int channel = 0; channel < 3; ++channel) {
+                        const auto source = int((pixel >> (channel * 8)) & 255) * alpha;
+                        const auto background = int((dst[dx] >> (channel * 8)) & 255) * remain;
+                        output |= uint32_t(std::min(255, (source + background) / 255)) << (channel * 8);
+                    }
+                    dst[dx] = output;
+                }
+            }
+        }
+    }
 
     json frame(Buffer& screen, uint64_t now, int key) {
         json out;
@@ -305,9 +364,7 @@ struct Session {
             }
             w.sounds.clear();
         } else {
-            for (int y = 0; y < height; ++y)
-                for (int x = 0; x < width; ++x)
-                    screen.pixels[y*screen.stride+x] = cover.pixels[(y*cover.h/height)*cover.w+x*cover.w/width];
+            draw_title(screen);
             if (!branch) options(title.choices, selected);
             else out["message"] = "暂不支持读档";
         }
