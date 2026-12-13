@@ -51,4 +51,4 @@ android/build/outputs/apk/debug/wolf-runtime-android-debug.apk
 
 已经在 MuMu 的 TYN 1.78 中验证 WOLF RPG Editor 3.739 官方样例的启动、地图移动、对白、选项、队友招募、购买、道具、开箱和地牢往返。
 
-Data.wolf 封包、战斗、存档和 ARM64 真机仍待验证。设备验证记录见 docs/android-validation.md。
+wolf-core 已经能在桌面侧只读识别并读取 WOLF RPG 2.00-2.10 的 DX 封包；Android 宿主目前仍只接入散装 `Data/` 目录，尚未把 `WolfArchive` 接到 Android 资源访问层。战斗、存档、封包 Android 实机验证和 ARM64 真机验收仍待完成。设备验证记录见 docs/android-validation.md。
