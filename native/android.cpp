@@ -732,7 +732,7 @@ struct Session {
             out["active"] = draw_layers(screen, tick, out, current) || menu ||
                             (opening && !opening->unsupported) || (!branch && title_sound < title.sounds.size());
             if (current) {
-                AndroidScene::apply_tone(screen,current->title_tone());
+                if (current->is_holding_black()) AndroidScene::apply_tone(screen, {0, 0, 0});
                 const auto flash = current->effects.screen_flash();
                 if (flash[3]) out["screenFlash"] = flash;
             }

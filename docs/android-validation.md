@@ -186,5 +186,6 @@ MuMu Android 15 x86_64，TYN 1.78 环境，WOLF 模块 0.1.0。调试 APK SHA-25
   - 官方 3.739 样例 `sample-fixed + sample-battle + sample-skill`：第 1242 帧通过技能释放、SP 扣除与逃跑分支（82 次输入）。
   - `LiEat` 英文 1.06 `lieat-fixed + lieat-town`：第 6840 帧通过序章影片、地图 5 → 6 → 10 切图、卡罗尔对话、`['Lie','Truth']` 分支、回合制战斗胜利（`GOLD=22`）及菜单存读档（`SAVES saved=1 loaded=1`，214 次输入）。
   - 《狂父》v2.01 `room-fixed + hall-fixed + west`（第 20120 帧，273 次输入）与 `room-fixed + hall-fixed + return-title`（第 22556 帧，275 次输入）均通过。
-- **DXA v8（WOLF 3.50+）封包与自定义按键标题**：支持 `DX\x08\0`（AES + 外部/内部 XOR + Huffman + DX LZ）、加密封包 62 字节声明头剥离、`CommonEvent.dat` `0xcc`、`tag==120000`、`0xffffffff` 省图块及非 `102` 交互标题。`The Crooked Man v4`（37.8 MB，752 文件，315 公共事件，30504 指令）在桌面探针通过（`parallel_issues=[]`），MuMu 冷启直达语言选择界面（「プレイ言語をお選びください。 / 日本語」），无崩溃。
-- **未验证部分**：《狂父》单路线通关结局与解锁后标题检查、官方 `Game.exe` 逐帧像素与音频波形对照、原版 `.sav` 双向互读、LiEat 30 分钟与 v3 两小时长稳测试、ARM64 真机验证仍待继续推进。
+- **DXA v8（WOLF 3.50+）封包与第四款游戏《The Crooked Man v4》**：支持 `DX\x08\0`（AES + 外部/内部 XOR + Huffman + DX LZ）、加密封包 62 字节声明头剥离、`CommonEvent.dat` `0xcc`、`tag==120000`、`0xffffffff` 省图块、非 `102` 交互标题、指令 `251` CSV 导入与标题层不叠加地图色调整合。`The Crooked Man v4`（37.8 MB，752 文件，315 公共事件，30504 指令，APK SHA-256 `A84147E046102D29E28236B6494F66931079EAA1AC07C136FAD8355953D583DC`）在 MuMu 上已完整跑通语言选择 → 持久化重进标题页（`Load / Start / Exit`）→ 开场四段诗 → 实机地图大卫公寓与 CSV 日文对白（「ふう、ようやく片付いたな！」）。
+- **双平台存档往返（Windows → Android → Windows）**：`WolfSample`（散装 3.739，`map=1 (14,21) → (13,21)`）与 `LiEat106`（DX 封包，`map=5 (8,14) → (7,14)`）均完成 Windows 存盘 → MuMu Android 读档推进并存盘 → Windows 读回验证（`exit=0`）。
+- **未验证部分**：《狂父》单路线通关结局与解锁后标题检查、官方 `Game.exe` 逐帧像素与音频波形对照、原版 `.sav` 完整快照双向互读、v2 补齐至 ≥10 款独立游戏、LiEat 30 分钟与 v3 两小时长稳测试、授权 ARM64 真机验证仍待继续推进。
