@@ -1,0 +1,56 @@
+# Continue from the room.tas bed dialogue. All waits are relative.
+wait 0 confirm
+wait 1200
+check 81 8 7 message
+auto 9000
+check 3 10 6 walk
+wait 0 D
+wait 12 L
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 60
+check 3 9 12 message
+wait 0 confirm
+wait 260
+check 4 7 8 message
+auto 5000
+check 5 1 12 walk
+camera 0 128
+wait 0 R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 300
+check 5 8 12 message 99000
+camera 0 0
+auto 6000
+check 4 9 8 walk 500 600 601
+# Open the game's own save menu and select the second row. Replay storage
+# is session-local, including both the game's slot and its automatic save.
+wait 0 L
+wait 12 U
+wait 12 U
+wait 12 Z
+wait 30
+check 4 8 7 key 70000 70001 70002 70010 70011 70012 70013 70014
+# A scripted automatic save already ran on entering the bedroom.
+saves 1 0
+wait 0 D
+wait 12 Z
+wait 60
+saves 3 0
+check 4 8 7 key 70000 70001 70002 70010 70011
+wait 0 X
+wait 30
+check 4 8 7 walk
+wait 0 Z
+wait 30
+check 4 8 7 key 70000 70001 70002 70010 70011 70012 70013 70014
+saves 3 0

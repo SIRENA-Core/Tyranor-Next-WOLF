@@ -1,0 +1,43 @@
+# LiEat English 1.06. Cold start through prologue, then first left step.
+title 0
+at 180
+check 4 9 6 message 10 15 50 51
+at 180 confirm
+at 210 confirm
+at 450 confirm
+at 480 confirm
+at 720 confirm
+at 750 confirm
+at 780 confirm
+at 1020 confirm
+at 1050 confirm
+at 1080 confirm
+at 1110 confirm
+at 1140 confirm
+at 1170 confirm
+at 1200 confirm
+at 1230 confirm
+at 1260 confirm
+at 1560 confirm
+at 1590 confirm
+at 1620 confirm
+at 1740
+check 4 9 6 message 15
+at 1740 confirm
+at 1770 confirm
+at 1800 confirm
+at 1830 confirm
+at 1860 confirm
+at 1890 confirm
+at 1920 confirm
+at 1950 confirm
+at 1980 confirm
+at 2430 confirm
+at 2460 confirm
+at 2490 confirm
+at 2520 confirm
+at 2520
+check 5 9 14 walk
+at 2532 L
+at 2544
+check 5 8 14 walk

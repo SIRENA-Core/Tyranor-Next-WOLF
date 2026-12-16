@@ -6,6 +6,7 @@ val wolfCoreSourceDir = (project.findProperty("wolfCoreSourceDir") as String?)
     ?: rootProject.projectDir.parentFile.parentFile.resolve("wolf-core").absolutePath
 
 android {
+    buildFeatures { buildConfig = true }
     namespace = "com.tyranor.runtime.wolf"
     compileSdk = 36
     ndkVersion = "28.0.13004108"

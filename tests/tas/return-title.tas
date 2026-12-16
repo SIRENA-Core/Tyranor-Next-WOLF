@@ -1,0 +1,84 @@
+# After the second crow menu, enter the hall and approach an enemy.
+wait 0 X
+wait 30
+check 4 8 7 walk
+wait 0 D
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 60
+check 7 19 6 walk 700 701
+erased 8 18
+wait 0 D
+wait 12 D
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 D
+wait 12 L
+wait 12 L
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12
+check 7 9 18 walk 700 701
+# Repeated contact depletes the gauge.
+wait 0 D
+wait 132 D
+wait 132 D
+wait 132 D
+wait 132 D
+wait 132 D
+wait 132 D
+wait 132 D
+wait 132 D
+wait 132 D
+wait 132
+check 102 9 6 busy
+wait 780
+check 102 9 6 menu 70
+saves 3 0
+# Test Continue using the game's autosave, then restore the Game Over prompt.
+save
+wait 0 Z
+wait 150
+check 4 8 7 walk 500 600 601
+saves 4 1
+load
+check 102 9 6 menu 70
+saves 3 0
+# Pick the second option. The game runs its own return-to-title command.
+wait 0 D
+wait 12 Z
+wait 360
+returned 3 1
+# Title Continue opens the slot menu. Select the second slot.
+wait 0 Z
+wait 90
+check 0 -1 -1 key 70000 70001 70002 70010 70011
+wait 0 D
+wait 12 Z
+wait 150
+check 4 8 7 walk 500 600 601
+saves 4 1
+wait 0 D
+wait 12
+check 4 8 8 walk
+wait 180
+saves 4 1

@@ -1,0 +1,29 @@
+# Restore the first encounter after the ordinary victory.
+load
+gold 0
+cdb 10 0 5 60
+cdb 10 0 7 20
+wait 0 Z
+wait 72 Z
+wait 72 Z
+wait 240
+check 2 10 9 key 10114 10119 15009 15010
+cdb 10 0 5 51
+keys 72 DZ
+check 2 10 9 key 12010 12014 12018 15009
+keys 72 ZZ
+cdb 10 0 5 60
+cdb 10 0 7 15
+wait 120
+check 2 10 9 key 15009 15010
+cdb 10 0 5 52
+cdb 10 0 7 15
+# Escape instead, restoring the same RNG and original stats.
+load
+cdb 10 0 5 60
+cdb 10 0 7 20
+wait 0 D
+wait 72 Z
+wait 150
+check 2 10 9 walk
+gold 0

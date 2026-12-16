@@ -1,0 +1,32 @@
+# 2.10. No task preview, no persistent saves.
+title 0
+auto 12000
+check 3 10 6 walk 500 600 601
+wait 0 D
+wait 12 L
+wait 12 U
+wait 12 Z
+wait 12
+check 3 9 7 key 99100 99101
+save
+wait 0 confirm
+wait 90 confirm
+wait 720
+check 86 10 9 message 99000
+# Return across the transfer, then verify that the same key wait can run again.
+load
+check 3 9 7 key 99100 99101
+wait 0 confirm
+wait 90 confirm
+wait 720
+check 86 10 9 message 99000
+save
+wait 0 confirm
+wait 30
+load
+check 86 10 9 message 99000
+auto 4000
+check 3 9 7 walk 500 600 601
+wait 0 R
+wait 12
+check 3 10 7 walk 500 600 601

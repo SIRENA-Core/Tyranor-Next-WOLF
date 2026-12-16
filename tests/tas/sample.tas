@@ -1,0 +1,13 @@
+# 3.739 official sample opening and free movement.
+title 0
+auto 3000
+check 1 15 21 walk
+save
+wait 0 L
+wait 12
+check 1 14 21 walk
+load
+check 1 15 21 walk
+wait 0 L
+wait 12
+check 1 14 21 walk

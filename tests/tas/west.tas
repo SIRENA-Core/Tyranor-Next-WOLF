@@ -1,0 +1,70 @@
+# Start at the second crow menu in the east hallway.
+wait 0 X
+wait 30
+check 4 8 7 walk
+wait 0 D
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 60
+check 7 19 6 walk 700 701 39617
+erased 8 18
+wait 0 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 60
+check 47 21 16 walk
+# The new map's chandelier placement page moves event 10, then erases itself.
+erased 11
+# Cross the encounter trigger and enter the dressing room.
+wait 0 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12 L
+wait 12
+check 47 12 16 walk
+erased 6 11
+wait 0 U
+wait 12 U
+wait 60
+check 115 10 9 walk 15
+erased
+wait 0 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 Z
+wait 60
+check 115 10 5 walk 15
+wait 0 Z
+wait 60
+wait 0 D
+wait 120
+check 115 10 6 walk 15
+erased 4

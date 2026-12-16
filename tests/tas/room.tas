@@ -1,0 +1,67 @@
+# WOLF 2.10, room investigations and the subsequent automatic event.
+title 0
+auto 12000
+check 3 10 6 walk 500 600 601
+wait 0 D
+wait 12 L
+wait 12 U
+wait 12 Z
+auto 4000
+check 3 9 7 walk
+# Portrait
+wait 0 L
+wait 12 U
+wait 12 Z
+wait 12 confirm
+wait 120
+check 3 8 7 message 99000
+auto 3000
+check 3 8 7 walk
+# Rabbit
+wait 0 L
+wait 12 D
+wait 12 D
+wait 12 L
+wait 12 Z
+wait 12
+check 3 7 9 key 99100 99101
+auto 1000
+check 3 7 9 walk
+# Bookshelf, icon, and pickup
+wait 0 U
+wait 12 U
+wait 12 L
+wait 12 U
+wait 12 Z
+wait 12 confirm
+wait 60
+check 3 6 7 busy 1
+auto 1000
+check 3 6 7 walk
+wait 0 R
+wait 12 Z
+wait 120
+check 3 6 7 message 99000
+wait 0 confirm
+wait 60
+check 3 6 7 key 99100 99101
+wait 0 confirm
+wait 120
+check 3 6 7 key 900
+wait 0 confirm
+wait 180
+check 3 6 7 busy 1
+wait 240
+check 3 6 7 message 99000
+auto 3000
+check 3 6 7 walk 500 600 601
+# Reach the bed after control returns. Leave its dialogue on screen.
+wait 30 R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 12 U
+wait 12 Z
+wait 120
+check 3 11 7 message 99000 99001

@@ -1,0 +1,38 @@
+# Continue from the first victory to the shop across the counter.
+keys 12 DDDDDRRRRRRRRRU
+check 2 19 15 walk
+wait 0 Z
+wait 60 Z
+wait 90 Z
+wait 60
+cdb 7 14 0 0
+wait 0 Z
+wait 60
+check 2 19 15 key
+gold 50
+cdb 7 14 0 1
+cdb 7 15 0 0
+cdb 0 12 4 10
+cdb 0 12 6 43
+cdb 0 12 8 20
+# Close both shop levels and open the item list.
+wait 0 X
+wait 72 X
+wait 90
+check 2 19 15 walk
+keys 72 XDZRZ
+check 2 19 15 key 11001
+wait 0 Z
+wait 72
+cdb 0 12 6 70
+cdb 0 12 8 35
+wait 0 Z
+wait 72
+cdb 7 14 0 0
+cdb 7 15 0 1
+gold 50
+wait 0 X
+wait 72 X
+wait 72 X
+wait 90
+check 2 19 15 walk

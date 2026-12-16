@@ -1,0 +1,56 @@
+# Continue from lieat-fixed.tas (Map 5 at 8,14) into Vermilion Town (Map 6),
+# Carol's House (Map 10), first Lie-Monster battle (EV 40), and real Save Menu.
+keys 12 RUUUUUUUUUUUUUU
+auto 3000
+check 6 14 28 walk
+# Enter Carol's House (Map 10) via EV 12 at (4,11).
+keys 12 UUUUUUUUUUUUUUUULLLLLLLLLLU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+# Walk around the center table to Carol (10,8) and talk to advance story flag.
+keys 12 UULLUUURDR
+wait 12 Z
+auto 4000
+check 10 9 8 walk
+# Exit Carol's House back to Vermilion Town (Map 6).
+keys 12 LDDDDRRDDDD
+wait 36
+check 6 4 13 walk
+# Walk to EV 40 (0,3), choose "Lie", and enter the first turn-based battle.
+keys 12 LLLLUUUUUUUUU
+wait 12 Z
+auto 600
+check 6 0 4 menu
+wait 12 Z
+auto 1200
+check 6 0 4 key 10000
+# Attack until victory (22G earned and map BGM restored).
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 1200
+check 6 0 4 walk
+gold 22
+# Open real in-game Menu (X), select Save (index 2), save Slot 1, and exit.
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+keys 24 DDZZZ
+wait 60
+saves 1 0
+keys 24 XX
+wait 60
+check 6 0 4 walk
+# Walk 2 tiles south, then open Menu -> Load (index 3) and restore Slot 1 at (0,4) with 22G.
+keys 12 DD
+check 6 0 6 walk
+wait 12 X
+wait 60
+check 6 0 6 key 10000
+keys 24 DDDZ
+wait 60
+check 6 0 6 key 12000
+keys 24 ZZZ
+wait 120
+check 6 0 4 walk
+gold 22
+saves 1 1

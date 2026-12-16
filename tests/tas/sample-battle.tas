@@ -1,0 +1,83 @@
+# After sample-fixed, rejoin the central road and enter the second map.
+wait 0 R
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12
+check 2 12 24 walk
+gold 0
+wait 0 L
+wait 12 L
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12
+check 2 10 11 walk
+# Walk inside the encounter area.
+wait 0 U
+wait 12 U
+wait 12 U
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 D
+wait 204
+check 2 10 9 key 10000 10104 10114 10700 10805 15000 15009
+save
+# Confirm the default action and target until the reward message closes.
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 120 Z
+wait 150
+check 2 10 9 walk
+gold 100
+wait 0 D
+wait 12
+check 2 10 10 walk
+gold 100

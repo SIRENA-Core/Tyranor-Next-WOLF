@@ -1,0 +1,137 @@
+title 0
+at 900 confirm
+at 1380 confirm
+at 1680 confirm
+at 1710 confirm
+at 1740 confirm
+at 1770 confirm
+at 1800 confirm
+at 1830 confirm
+at 1890 confirm
+at 1920 confirm
+at 1950 confirm
+at 1980 confirm
+at 2010 confirm
+at 2040 confirm
+at 2190 confirm
+at 2220 confirm
+at 2250 confirm
+at 2280 confirm
+at 2310 confirm
+at 2340 confirm
+at 2670 confirm
+at 2730 confirm
+at 2760 confirm
+at 3390 confirm
+at 3420 confirm
+at 3450 confirm
+at 3480 confirm
+at 3510 confirm
+at 3540 confirm
+at 3570 confirm
+at 3600 confirm
+at 3630 confirm
+at 3660 confirm
+at 3780 confirm
+at 3810 confirm
+at 4110 confirm
+at 4140 confirm
+at 4170 confirm
+at 4200 confirm
+at 4230 confirm
+at 4440 confirm
+at 4500 confirm
+at 4530 confirm
+at 4560 confirm
+at 4590 confirm
+at 4620 confirm
+at 4650 confirm
+at 4680 confirm
+at 5970 confirm
+at 6000 confirm
+at 6030 confirm
+at 6210 confirm
+at 6240
+check 3 10 6 walk 500 600 601
+at 6240 D
+at 6252 L
+at 6264 U
+at 6276 Z
+at 6276 confirm
+at 6366 confirm
+at 7056 confirm
+at 7086 confirm
+at 7176 confirm
+at 7266 confirm
+at 7296 confirm
+at 7806
+check 3 9 7 walk
+at 7806 L
+at 7818 U
+at 7830 Z
+at 7842 confirm
+at 7962
+check 3 8 7 message 99000
+at 7962 confirm
+at 8172 confirm
+at 8202 confirm
+at 8262 confirm
+at 8292 confirm
+at 8322 confirm
+at 8352 confirm
+at 8382 confirm
+at 8412 confirm
+at 8442 confirm
+at 8472 confirm
+at 8502 confirm
+at 8652
+check 3 8 7 walk
+at 8652 L
+at 8664 D
+at 8676 D
+at 8688 L
+at 8700 Z
+at 8712
+check 3 7 9 key 99100 99101
+at 8712 confirm
+at 8742
+check 3 7 9 walk
+at 8742 U
+at 8754 U
+at 8766 L
+at 8778 U
+at 8790 Z
+at 8802 confirm
+at 8862
+check 3 6 7 busy 1
+at 8922 confirm
+at 8922
+check 3 6 7 walk
+at 8922 R
+at 8934 Z
+at 9054
+check 3 6 7 message 99000
+at 9054 confirm
+at 9114
+check 3 6 7 key 99100 99101
+at 9114 confirm
+at 9234
+check 3 6 7 key 900
+at 9234 confirm
+at 9414
+check 3 6 7 busy 1
+at 9654
+check 3 6 7 message 99000
+at 9654 confirm
+at 9684 confirm
+at 9684
+check 3 6 7 walk 500 600 601
+at 9714 R
+at 9726 R
+at 9738 R
+at 9750 R
+at 9762 R
+at 9774 U
+at 9786 Z
+at 9906
+check 3 11 7 message 99000 99001

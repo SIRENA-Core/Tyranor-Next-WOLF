@@ -1,0 +1,147 @@
+at 9906 confirm
+at 11106
+check 81 8 7 message
+at 11106 confirm
+at 11406 confirm
+at 11436 confirm
+at 11466 confirm
+at 11706 confirm
+at 11886 confirm
+at 11946 confirm
+at 11976 confirm
+at 12006 confirm
+at 12066 confirm
+at 12126 confirm
+at 12156 confirm
+at 12276 confirm
+at 12306 confirm
+at 12546 confirm
+at 12576 confirm
+at 12636 confirm
+at 12666 confirm
+at 12726 confirm
+at 12756 confirm
+at 12786 confirm
+at 12816 confirm
+at 12846 confirm
+at 12876 confirm
+at 12906 confirm
+at 12936 confirm
+at 12966 confirm
+at 12996 confirm
+at 13026 confirm
+at 13056 confirm
+at 13086 confirm
+at 13116 confirm
+at 13146 confirm
+at 13176 confirm
+at 13206 confirm
+at 13236 confirm
+at 13266 confirm
+at 13386 confirm
+at 13416 confirm
+at 13446 confirm
+at 13476 confirm
+at 13506 confirm
+at 13536 confirm
+at 13836 confirm
+at 13866 confirm
+at 13896 confirm
+at 13926 confirm
+at 13956 confirm
+at 14856 confirm
+at 14886 confirm
+at 14976 confirm
+at 15006
+check 3 10 6 walk
+at 15006 D
+at 15018 L
+at 15030 D
+at 15042 D
+at 15054 D
+at 15066 D
+at 15078 D
+at 15090 D
+at 15150
+check 3 9 12 message
+at 15150 confirm
+at 15410
+check 4 7 8 message
+at 15410 confirm
+at 15590 confirm
+at 15950 confirm
+at 16010 confirm
+at 16070 confirm
+at 16130 confirm
+at 16160 confirm
+at 16190 confirm
+at 16310
+check 5 1 12 walk
+camera 0 128
+at 16310 R
+at 16322 R
+at 16334 R
+at 16346 R
+at 16358 R
+at 16370 R
+at 16382 R
+at 16682
+check 5 8 12 message 99000
+camera 0 0
+at 16682 confirm
+at 16712 confirm
+at 16742 confirm
+at 16772 confirm
+at 16802 confirm
+at 16832 confirm
+at 17012 confirm
+at 17132 confirm
+at 17222 confirm
+at 17252 confirm
+at 17282 confirm
+at 17312 confirm
+at 17402 confirm
+at 17522 confirm
+at 17552 confirm
+at 17612 confirm
+at 17642 confirm
+at 17672 confirm
+at 17702 confirm
+at 17732 confirm
+at 17792 confirm
+at 17822 confirm
+at 17852 confirm
+at 17882 confirm
+at 17912 confirm
+at 17942 confirm
+at 17972 confirm
+at 18032 confirm
+at 18062 confirm
+at 18092 confirm
+at 18122 confirm
+at 18152 confirm
+at 18482 confirm
+at 18512 confirm
+at 18812 confirm
+at 18962 confirm
+at 18992
+check 4 9 8 walk 500 600 601
+at 18992 L
+at 19004 U
+at 19016 U
+at 19028 Z
+at 19058
+check 4 8 7 key 70000 70001 70002 70010 70011 70012 70013 70014
+saves 1 0
+at 19058 D
+at 19070 Z
+at 19130
+saves 3 0
+check 4 8 7 key 70000 70001 70002 70010 70011
+at 19130 X
+at 19160
+check 4 8 7 walk
+at 19160 Z
+at 19190
+check 4 8 7 key 70000 70001 70002 70010 70011 70012 70013 70014
+saves 3 0

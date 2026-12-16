@@ -5,6 +5,8 @@
 #include <nlohmann/json.hpp>
 #include <algorithm>
 #include <array>
+#include <cmath>
+#include <numbers>
 #include <fstream>
 #include <memory>
 #include <sstream>
@@ -14,7 +16,7 @@
 namespace {
 using namespace wolf;
 using json = nlohmann::json;
-constexpr int width = 320, height = 240;
+
 
 JavaVM* java_vm = nullptr;
 jclass text_codec = nullptr;
@@ -70,8 +72,8 @@ std::string decode_with_java(std::span<const uint8_t> bytes, const char* charset
 }
 
 bool looks_like_resource_name(std::span<const uint8_t> bytes) {
-    static constexpr std::array<std::string_view, 8> suffixes = {
-        ".png", ".jpg", ".jpeg", ".bmp", ".mps", ".ogg", ".wav", ".mp3"};
+    static constexpr std::array<std::string_view, 9> suffixes = {
+        ".png", ".jpg", ".jpeg", ".bmp", ".mps", ".ogg", ".wav", ".mp3", ".mid"};
     return std::any_of(suffixes.begin(), suffixes.end(), [&](std::string_view suffix) {
         return bytes.size() >= suffix.size() &&
                std::equal(suffix.begin(), suffix.end(), bytes.end() - suffix.size(),
@@ -132,6 +134,34 @@ fs::path prepare_data(const fs::path& root, const fs::path& cache) {
 struct Image {
     int w, h;
     std::vector<uint32_t> pixels;
+    Image(JNIEnv* env, const std::string& layout) {
+        if (env->PushLocalFrame(4) != JNI_OK) throw std::runtime_error("Caption allocation failed");
+        struct LocalFrame {
+            JNIEnv* env;
+            ~LocalFrame() { env->PopLocalFrame(nullptr); }
+        } frame{env};
+        auto cls = env->FindClass("com/tyranor/runtime/wolf/CaptionRaster");
+        if (!cls) throw std::runtime_error("CaptionRaster unavailable");
+        auto method = env->GetStaticMethodID(cls,"render","([B)Landroid/graphics/Bitmap;");
+        if (!method) throw std::runtime_error("CaptionRaster.render unavailable");
+        auto bytes = env->NewByteArray(jsize(layout.size()));
+        if (!bytes) throw std::runtime_error("Caption allocation failed");
+        env->SetByteArrayRegion(bytes,0,jsize(layout.size()),reinterpret_cast<const jbyte*>(layout.data()));
+        auto bitmap = env->CallStaticObjectMethod(cls,method,bytes);
+        AndroidBitmapInfo info{};
+        if (env->ExceptionCheck() || !bitmap || AndroidBitmap_getInfo(env,bitmap,&info) ||
+            info.format != ANDROID_BITMAP_FORMAT_RGBA_8888 || !info.width || !info.height ||
+            uint64_t(info.width)*info.height > 2*1024*1024)
+            throw std::runtime_error("Invalid caption bitmap");
+        w = int(info.width);
+        h = int(info.height);
+        pixels.resize(w*h);
+        void* src = nullptr;
+        if (AndroidBitmap_lockPixels(env,bitmap,&src)) throw std::runtime_error("Caption pixels unavailable");
+        for (int y = 0; y < h; ++y)
+            std::copy_n(static_cast<const uint32_t*>(src)+y*(info.stride/4),w,pixels.data()+y*w);
+        AndroidBitmap_unlockPixels(env,bitmap);
+    }
     explicit Image(const fs::path& path) {
         const auto n = fs::file_size(path);
         if (!n || n > 16 * 1024 * 1024) throw std::runtime_error("Invalid PNG size");
@@ -158,11 +188,12 @@ struct Buffer {
     JNIEnv* env;
     jobject bitmap;
     uint32_t* pixels;
-    int stride;
-    Buffer(JNIEnv* e, jobject b) : env(e), bitmap(b) {
+    int stride, width, height;
+    Buffer(JNIEnv* e, jobject b, const Startup& startup)
+        : env(e), bitmap(b), width(startup.width), height(startup.height) {
         AndroidBitmapInfo info{};
         void* dst = nullptr;
-        if (AndroidBitmap_getInfo(e, b, &info) || info.width != width || info.height != height ||
+        if (AndroidBitmap_getInfo(e, b, &info) || info.width != uint32_t(width) || info.height != uint32_t(height) ||
             info.format != ANDROID_BITMAP_FORMAT_RGBA_8888 || AndroidBitmap_lockPixels(e, b, &dst))
             throw std::runtime_error("Cannot draw into bitmap");
         pixels = static_cast<uint32_t*>(dst);
@@ -174,8 +205,36 @@ struct Buffer {
 
 class AndroidScene final : public MapScene {
     std::unordered_map<std::string, Image> textures;
+    std::vector<uint32_t> map_pixels;
+    std::vector<int> source_x;
     size_t bytes = 0;
     Buffer* frame = nullptr;
+
+    // Project the map before compositing screen-space pictures and text.
+    void project_map(Buffer& target) {
+        const auto& fx = world.effects;
+        const auto shift = fx.offset();
+        const float zoom = fx.scale();
+        if (zoom == 1 && !shift.x && !shift.y) return;
+        const int w = target.width, h = target.height;
+        map_pixels.resize(size_t(w)*h);
+        for (int y = 0; y < h; ++y)
+            std::copy_n(target.pixels+y*target.stride,w,map_pixels.data()+y*w);
+        auto source = [zoom](int pixel, int center, int offset) {
+            return int(std::floor(center+(pixel+0.5f-offset-center)/zoom));
+        };
+        source_x.resize(w);
+        for (int x = 0; x < w; ++x) source_x[x] = source(x,fx.center.x,shift.x);
+        for (int y = 0; y < h; ++y) {
+            auto* row = target.pixels + y*target.stride;
+            const int sy = source(y,fx.center.y,shift.y);
+            for (int x = 0; x < w; ++x) {
+                const int sx = source_x[x];
+                row[x] = sx >= 0 && sx < w && sy >= 0 && sy < h
+                    ? map_pixels[sy*w+sx] : 0xff140e08u;
+            }
+        }
+    }
 
     const Image& texture(const std::string& file) {
         auto it = textures.find(file);
@@ -195,10 +254,10 @@ class AndroidScene final : public MapScene {
         if (u < 0 || v < 0 || u+w > sheet.w || v+h > sheet.h)
             throw std::runtime_error("Sprite outside image");
         // AImageDecoder gives premultiplied RGBA. The map target is always opaque.
-        for (int j = std::max(0,-y); j < std::min(h,height-y); ++j) {
+        for (int j = std::max(0,-y); j < std::min(h,frame->height-y); ++j) {
             auto* row = frame->pixels + (y+j)*frame->stride;
             const auto* src = sheet.pixels.data() + (v+j)*sheet.w + u;
-            for (int i = std::max(0,-x); i < std::min(w,width-x); ++i) {
+            for (int i = std::max(0,-x); i < std::min(w,frame->width-x); ++i) {
                 uint32_t p = src[i];
                 if (!(p >> 24)) continue;
                 auto& dest = row[x+i];
@@ -217,86 +276,285 @@ class AndroidScene final : public MapScene {
     }
 public:
     using MapScene::MapScene;
+    // MapScene owns the VM, follower trail and in-flight movement. Never
+    // copy the locked Android bitmap or decoded texture cache into a slot.
+    explicit AndroidScene(const AndroidScene& source) : MapScene(source) {}
+    Point rendered_camera() const { return camera; }
     void draw(Buffer& target, uint64_t now) {
         frame = &target;
-        draw_map(width, height, now);
+        draw_map(target.width, target.height, now);
+        project_map(target);
+        apply_tone(target,world.effects.screen_tone());
         frame = nullptr;
     }
-};
-
-struct Session {
-    struct TitleLayer {
-        TitlePicture spec;
-        Image image;
-    };
-
-    fs::path data;
-    Title title;
-    Image cover;
-    std::vector<TitleLayer> title_layers;
-    size_t selected = 0, intro = 0;
-    std::optional<Branch> branch;
-    std::unique_ptr<AndroidScene> scene;
-    bool quest_preview;
-
-    Session(fs::path path, fs::path cache, bool quest) : data(prepare_data(path, cache)), title(read_title(data)),
-        cover(title.image), quest_preview(quest) {
-        for (const auto& picture : title.initial_pictures)
-            title_layers.push_back({picture, Image(asset(data, picture.file, ".png"))});
-    }
-
-    void draw_title(Buffer& screen) {
-        for (int y = 0; y < height; ++y)
-            std::fill_n(screen.pixels + y * screen.stride, width, 0xff000000u);
-        if (title_layers.empty()) {
-            for (int y = 0; y < height; ++y)
-                for (int x = 0; x < width; ++x)
-                    screen.pixels[y*screen.stride+x] =
-                        cover.pixels[(y*cover.h/height)*cover.w+x*cover.w/width];
-            return;
-        }
-        for (const auto& layer : title_layers) {
-            const auto& spec = layer.spec;
-            const auto columns = std::max(1, spec.columns);
-            const auto rows = std::max(1, spec.rows);
-            const auto source_w = layer.image.w / columns;
-            const auto source_h = layer.image.h / rows;
-            const auto pattern = std::max(0, spec.pattern - 1);
-            const auto source_x = (pattern % columns) * source_w;
-            const auto source_y = (pattern / columns % rows) * source_h;
-            const auto dst_w = std::max(1, source_w * std::max(1, spec.scale) / 100 / 2);
-            const auto dst_h = std::max(1, source_h * std::max(1, spec.scale) / 100 / 2);
-            const auto center_x = width / 2 + spec.x / 2;
-            const auto center_y = height / 2 + spec.y / 2;
-            const auto left = spec.position == 20 ? center_x - dst_w / 2 : spec.x / 2;
-            const auto top = spec.position == 20 ? center_y - dst_h / 2 : spec.y / 2;
-            for (int y = 0; y < dst_h; ++y) {
-                const auto dy = top + y;
-                if (dy < 0 || dy >= height) continue;
-                auto* dst = screen.pixels + dy * screen.stride;
-                const auto sy = source_y + y * source_h / dst_h;
-                for (int x = 0; x < dst_w; ++x) {
-                    const auto dx = left + x;
-                    if (dx < 0 || dx >= width) continue;
-                    const auto sx = source_x + x * source_w / dst_w;
-                    const auto pixel = layer.image.pixels[sy * layer.image.w + sx];
-                    const auto alpha = int(pixel >> 24) * std::clamp(spec.opacity, 0, 255) / 255;
-                    if (!alpha) continue;
-                    const auto remain = 255 - alpha;
-                    uint32_t output = 0xff000000u;
-                    for (int channel = 0; channel < 3; ++channel) {
-                        const auto source = int((pixel >> (channel * 8)) & 255) * alpha;
-                        const auto background = int((dst[dx] >> (channel * 8)) & 255) * remain;
-                        output |= uint32_t(std::min(255, (source + background) / 255)) << (channel * 8);
-                    }
-                    dst[dx] = output;
+    static void apply_tone(Buffer& target, const std::array<int,3>& tone) {
+        if (tone != std::array<int,3>{100,100,100}) {
+            for (int y = 0; y < target.height; ++y) {
+                auto* row = target.pixels + y * target.stride;
+                for (int x = 0; x < target.width; ++x) {
+                    const auto p = row[x];
+                    auto channel = [&](int i) {
+                        const int source = (p >> (i*8)) & 255;
+                        return std::min(255,source*tone[i]/100) << (i*8);
+                    };
+                    row[x] = 0xff000000u | channel(0) | channel(1) | channel(2);
                 }
             }
         }
     }
+};
+
+struct Session {
+    std::optional<World> opening;
+    int chosen_at = 0;
+    std::map<std::string, Image> textures;
+    std::map<std::string, Image> captions;
+    size_t caption_pixels = 0;
+    const Image& caption(JNIEnv* env, const TitlePicture& spec) {
+        json rows = json::array();
+        for (const auto& row : spec.rows_text)
+            rows.push_back({row.text,row.size,row.x,row.y,row.align,row.spacing,row.outline,row.smooth,row.color});
+        const auto key = json{spec.caption_width,spec.caption_height,rows}.dump();
+        if (auto it = captions.find(key); it != captions.end()) return it->second;
+        if (captions.size() >= 128 || caption_pixels >= 2*1024*1024) {
+            captions.clear();
+            caption_pixels = 0;
+        }
+        const auto& image = captions.try_emplace(key,env,key).first->second;
+        caption_pixels += image.pixels.size();
+        return image;
+    }
+    size_t pixels = 0;
+    const Image& texture(const std::string& name) {
+        auto found = textures.find(name);
+        if (found != textures.end()) return found->second;
+        if (pixels > 24 * 1024 * 1024) {
+            textures.clear();
+            pixels = 0;
+        }
+        auto& image = textures.try_emplace(name, picture_asset(data, name)).first->second;
+        pixels += image.pixels.size();
+        return image;
+    }
+
+    fs::path data;
+    Title title;
+    std::unique_ptr<World> menu;
+    std::optional<Image> fog;
+    std::optional<uint64_t> started;
+    size_t selected = 0, intro = 0, title_sound = 0;
+    std::optional<Branch> branch;
+    std::unique_ptr<AndroidScene> scene;
+    std::unique_ptr<AndroidScene> checkpoint;
+    bool replay_mode;
+    bool quest_preview;
+
+    Session(fs::path path, fs::path cache, bool quest, bool replay) : data(prepare_data(path, cache)),
+        title(read_title(data, quest || replay ? fs::path{} : game_save_dir(cache.parent_path() / "files" / "wolf-saves", path))),
+        selected(title.selection), replay_mode(replay), quest_preview(quest) {
+        prepare_title();
+    }
+
+    void prepare_title() {
+        if (int64_t(title.startup.width)*title.startup.height > 4096*2160)
+            throw std::runtime_error("WOLF frame exceeds Android texture budget");
+        for (const auto& picture : title.initial_pictures)
+            if (!picture.file.empty() && !picture.file.starts_with('<')) texture(picture.file);
+        fog.reset();
+        if (!title.fog.file.empty()) {
+            const auto suffix = title.fog.file.ends_with(".jpg") ? ".jpg" : ".png";
+            fog.emplace(asset(data, title.fog.file, suffix));
+        }
+    }
+
+    // AImageDecoder already premultiplies the source channels by pixel alpha.
+    static void blend(uint32_t& dst, uint32_t src, int opacity, int mode,
+                      const std::array<int,3>& tone = {100,100,100}) {
+        if (!(src >> 24) || !opacity) return;
+        const int alpha = int(src >> 24) * opacity / 255;
+        uint32_t result = 0xff000000u;
+        for (int shift : {0, 8, 16}) {
+            int d = (dst >> shift) & 255;
+            int s = std::min(255, int((src >> shift) & 255) * opacity * tone[shift/8] / 25500);
+            int value = mode == 1 ? d+s : mode == 2 ? d-s :
+                        mode == 3 ? (d*(255-alpha+s)+127)/255 : s+d*(255-alpha)/255;
+            result |= uint32_t(std::clamp(value, 0, 255)) << shift;
+        }
+        dst = result;
+    }
+
+    bool draw_layers(Buffer& screen, int tick, json& out, const World* vm) {
+        const auto& config = title.startup;
+        const int width = screen.width, height = screen.height;
+        bool active = tick < title.menu_frame;
+        if (!vm || !vm->on_map()) {
+            for (int y = 0; y < height; ++y)
+                std::fill_n(screen.pixels + y * screen.stride, width, 0xff000000u);
+        }
+        auto draw_fog = [&] {
+            if (!fog || (vm && !vm->fog_enabled())) return;
+            const auto& f = title.fog;
+            active |= f.speed_x != 0 || f.speed_y != 0;
+            auto offset = [tick](int speed, int period) {
+                return int(int64_t(tick) * speed / 100 % period);
+            };
+            const auto dx = offset(f.speed_x, fog->w), dy = offset(f.speed_y, fog->h);
+            for (int y = 0; y < height; ++y) {
+                const int sy = (y * config.height / height - dy + fog->h) % fog->h;
+                for (int x = 0; x < width; ++x) {
+                    const int sx = (x * config.width / width - dx + fog->w) % fog->w;
+                    blend(screen.pixels[y*screen.stride+x], fog->pixels[sy*fog->w+sx],
+                          std::clamp(f.opacity, 0, 255), f.blend);
+                }
+            }
+        };
+        bool fog_drawn = false;
+        const int frame = vm ? vm->title_frame() : tick;
+        for (const auto& spec : vm ? vm->layers() : title.initial_pictures) {
+            if (!fog_drawn && spec.id >= 0) { draw_fog(); fog_drawn = true; }
+            if (frame < spec.start || spec.scale <= 0 || spec.scale_y <= 0) continue;
+            const int opacity = spec.alpha(frame);
+            active |= frame - spec.start < spec.duration;
+            if (vm) out["layers"].push_back(spec.id);
+            if (spec.empty_shape()) continue;
+            if (spec.file.empty() && spec.text.empty()) continue;
+            if (spec.window_width > 0 && spec.file.front() == '<') {
+                const auto proc = parse_procedural_window(spec.file);
+                if (proc.kind == ProceduralWindow::Kind::none) continue;
+                const int sw = spec.window_width, sh = spec.window_height;
+                const int64_t dw = std::max<int64_t>(1, int64_t(sw)*spec.scale/100);
+                const int64_t dh = std::max<int64_t>(1, int64_t(sh)*spec.scale_y/100);
+                const auto offset = vm && spec.linked ? vm->camera_origin() : Point{};
+                const int64_t left = int64_t(spec.x) + spec.offset_x - offset.x - (spec.anchor == 1 ? dw/2 : spec.anchor == 3 || spec.anchor == 4 ? dw : 0);
+                const int64_t top = int64_t(spec.y) + spec.offset_y - offset.y - (spec.anchor == 1 ? dh/2 : spec.anchor == 2 || spec.anchor == 4 ? dh : 0);
+                for (int y = 0; y < height; ++y) {
+                    const auto py = y * config.height / height - top;
+                    if (py < 0 || py >= dh) continue;
+                    const int row = int(py * sh / dh);
+                    for (int x = 0; x < width; ++x) {
+                        const auto px = x * config.width / width - left;
+                        if (px < 0 || px >= dw) continue;
+                        const int col = int(px * sw / dw);
+                        uint32_t src = 0;
+                        if (proc.kind == ProceduralWindow::Kind::frame) {
+                            if (col != 0 && row != 0 && col != sw - 1 && row != sh - 1) continue;
+                            src = 0xffffffffu;
+                        } else if (proc.kind == ProceduralWindow::Kind::line) {
+                            if (sw > 1 && sh > 1) {
+                                const int expect = int(int64_t(col) * (sh - 1) / (sw - 1));
+                                if (std::abs(row - expect) > 1) continue;
+                            }
+                            src = 0xffffffffu;
+                        } else if (proc.kind == ProceduralWindow::Kind::circle ||
+                                   proc.kind == ProceduralWindow::Kind::circle_frame) {
+                            const float rx = std::max(0.5f, float(sw) * 0.5f);
+                            const float ry = std::max(0.5f, float(sh) * 0.5f);
+                            const float dx = (float(col) + 0.5f - rx) / rx;
+                            const float dy = (float(row) + 0.5f - ry) / ry;
+                            const float r2 = dx * dx + dy * dy;
+                            if (r2 > 1.0f) continue;
+                            if (proc.kind == ProceduralWindow::Kind::circle_frame &&
+                                r2 < std::pow(1.0f - 1.5f / std::min(rx, ry), 2.0f)) continue;
+                            src = 0xffffffffu;
+                        } else if (proc.kind == ProceduralWindow::Kind::tri_up ||
+                                   proc.kind == ProceduralWindow::Kind::tri_down ||
+                                   proc.kind == ProceduralWindow::Kind::tri_left ||
+                                   proc.kind == ProceduralWindow::Kind::tri_right) {
+                            const float nx = (float(col) + 0.5f) / float(sw);
+                            const float ny = (float(row) + 0.5f) / float(sh);
+                            const bool inside =
+                                proc.kind == ProceduralWindow::Kind::tri_right ? std::abs(ny - 0.5f) <= 0.5f * (1.0f - nx)
+                              : proc.kind == ProceduralWindow::Kind::tri_left  ? std::abs(ny - 0.5f) <= 0.5f * nx
+                              : proc.kind == ProceduralWindow::Kind::tri_up    ? std::abs(nx - 0.5f) <= 0.5f * ny
+                                                                               : std::abs(nx - 0.5f) <= 0.5f * (1.0f - ny);
+                            if (!inside) continue;
+                            src = 0xffffffffu;
+                        } else if (proc.kind == ProceduralWindow::Kind::grad_x ||
+                                   proc.kind == ProceduralWindow::Kind::grad_y) {
+                            const bool horiz = proc.kind == ProceduralWindow::Kind::grad_x;
+                            const int pos = horiz ? col : row;
+                            const int len = horiz ? sw : sh;
+                            const uint8_t r = uint8_t(int(proc.start_rgb[0]) - (int(proc.start_rgb[0]) - int(proc.end_rgb[0])) * pos / len);
+                            const uint8_t g = uint8_t(int(proc.start_rgb[1]) - (int(proc.start_rgb[1]) - int(proc.end_rgb[1])) * pos / len);
+                            const uint8_t b = uint8_t(int(proc.start_rgb[2]) - (int(proc.start_rgb[2]) - int(proc.end_rgb[2])) * pos / len);
+                            src = 0xff000000u | uint32_t(r) | (uint32_t(g) << 8) | (uint32_t(b) << 16);
+                        } else {
+                            src = 0xff000000u | uint32_t(proc.start_rgb[0]) |
+                                  (uint32_t(proc.start_rgb[1]) << 8) | (uint32_t(proc.start_rgb[2]) << 16);
+                        }
+                        blend(screen.pixels[y*screen.stride+x], src, opacity, spec.blend, spec.tone);
+                    }
+                }
+                continue;
+            }
+            const auto& image = spec.file.empty() ? caption(screen.env,spec) : texture(spec.file);
+            const bool window = spec.window_width > 0;
+            const int sw = window ? spec.window_width : image.w / spec.columns;
+            const int sh = window ? spec.window_height : image.h / spec.rows;
+            std::optional<WindowAxis> horizontal, vertical;
+            if (window) {
+                horizontal.emplace(image.w,sw);
+                vertical.emplace(image.h,sh);
+            }
+            if (!sw || !sh) continue;
+            const int u = ((spec.pattern-1) % spec.columns) * sw;
+            const int v = ((spec.pattern-1) / spec.columns % spec.rows) * sh;
+            const int64_t dw = std::max<int64_t>(1, int64_t(sw)*spec.scale/100);
+            const int64_t dh = std::max<int64_t>(1, int64_t(sh)*spec.scale_y/100);
+            const auto offset = vm && spec.linked ? vm->camera_origin() : Point{};
+            const int64_t left = int64_t(spec.x) + spec.offset_x - offset.x - (spec.anchor == 1 ? dw/2 : spec.anchor == 3 || spec.anchor == 4 ? dw : 0);
+            const int64_t top = int64_t(spec.y) + spec.offset_y - offset.y - (spec.anchor == 1 ? dh/2 : spec.anchor == 2 || spec.anchor == 4 ? dh : 0);
+            if (spec.angle) {
+                // Inverse map pixel centres. Rotation is clockwise in tenths of a degree.
+                const double radians = (spec.angle % 3600) * std::numbers::pi / 1800;
+                const double c = std::cos(radians), s = std::sin(radians);
+                const double cx = left + dw*0.5, cy = top + dh*0.5;
+                for (int y = 0; y < height; ++y) {
+                    const double dy = (y+0.5)*config.height/height - cy;
+                    for (int x = 0; x < width; ++x) {
+                        const double dx = (x+0.5)*config.width/width - cx;
+                        const double px = (dx*c+dy*s)/dw + 0.5;
+                        const double py = (dy*c-dx*s)/dh + 0.5;
+                        if (px < 0 || px >= 1 || py < 0 || py >= 1) continue;
+                        const int sx = u + int(px*sw), sy = v + int(py*sh);
+                        blend(screen.pixels[y*screen.stride+x],image.pixels[sy*image.w+sx],
+                              opacity,spec.blend,spec.tone);
+                    }
+                }
+                continue;
+            }
+            for (int y = 0; y < height; ++y) {
+                const auto py = y * config.height / height - top;
+                if (py < 0 || py >= dh) continue;
+                const int row = int(py * sh / dh);
+                const int sy = window ? vertical->sample(row) : v + row;
+                for (int x = 0; x < width; ++x) {
+                    const auto px = x * config.width / width - left;
+                    if (px < 0 || px >= dw) continue;
+                    const int col = int(px * sw / dw);
+                    const int sx = window ? horizontal->sample(col) : u + col;
+                    blend(screen.pixels[y*screen.stride+x], image.pixels[sy*image.w+sx], opacity, spec.blend, spec.tone);
+                }
+            }
+        }
+        if (!fog_drawn) draw_fog();
+        return active;
+    }
 
     json frame(Buffer& screen, uint64_t now, int key) {
-        json out;
+        json out = json::object();
+        if (!started) started = now;
+        if (key == -3 || key == -4) {
+            if (!replay_mode || !scene || opening || !scene->world.continuous())
+                throw std::runtime_error("TAS checkpoint requires an active map");
+            if (key == -3) checkpoint = std::make_unique<AndroidScene>(*scene);
+            else {
+                if (!checkpoint) throw std::runtime_error("Missing TAS checkpoint");
+                scene = std::make_unique<AndroidScene>(*checkpoint);
+            }
+            key = -1;
+        }
+        int tick = int(std::min<uint64_t>((now - *started) * 60 / 1000, 0x7fffffff));
         // Direction codes are WOLF's cardinal values. 5 confirms, 0 cancels,
         // -1 just advances time, and 100+i selects a visible menu entry.
         auto choose = [&](size_t& cursor, size_t count) {
@@ -304,17 +562,70 @@ struct Session {
             if (key == 8 || key == 2) cursor = (cursor + (key == 8 ? count-1 : 1)) % count;
             if (key >= 100 && size_t(key-100) < count) { cursor = size_t(key-100); key = 5; }
         };
+        auto emit = [&](const Sound& cue) {
+            std::string path;
+            if (!cue.file.empty()) {
+                const auto file = audio_asset(data, cue.file);
+                if (fs::file_size(file) > 64 * 1024 * 1024)
+                    throw std::runtime_error("Audio file exceeds playback limit");
+                path = utf8(file);
+            }
+            out["sounds"].push_back({path,cue.volume,cue.pitch,cue.pan,int(cue.channel),cue.fade,bool(opening) || (scene && scene->world.continuous())});
+        };
+        auto play_title_sounds = [&] {
+            while (title_sound < title.sounds.size() && tick >= title.sounds[title_sound].frame)
+                emit(title.sounds[title_sound++]);
+        };
+        if (!branch) play_title_sounds();
         if (scene) scene->update(now);
-        if (key == 0) {
-            if (scene && scene->world.talking()) scene->world.dismiss();
-            else if (branch) { scene.reset(); branch.reset(); intro = 0; }
+        if (scene && scene->world.stopped()) key = -1;
+        if (opening && (!opening->unsupported || key != 0)) {
+            if (!opening->unsupported) {
+                const int input = key == 5 ? 10 : key == 0 ? 11 : key > 0 ? key : 0;
+                opening->advance_title(tick - chosen_at, input);
+            }
+        } else if (scene && intro >= branch->messages.size() && scene->world.awaiting_key()) {
+            scene->world.press(key == 5 ? 10 : key == 0 ? 11 : key);
+        } else if (key == 0) {
+            if (scene && scene->world.talking() && !scene->world.continuous()) scene->world.dismiss();
+            else if (scene && scene->world.continuous() && !scene->world.unsupported) {
+                if (!scene->world.options.empty()) {
+                    scene->world.cancel_choice();
+                } else if (!scene->world.talking()) {
+                    scene->world.feed_key(11);
+                    scene->update(now);
+                }
+            } else if (branch) {
+                scene.reset(); opening.reset(); branch.reset(); intro = 0;
+                started = now;
+                title_sound = 0;
+            }
             else return {{"quit",true}};
+        } else if (!branch && tick < title.menu_frame) {
+            // The startup wait has not reached the choice yet.
+        } else if (!branch && title.choices.empty() && title.continuation) {
+            branch.emplace();
+            chosen_at = tick;
+            opening.emplace(*title.continuation);
+            opening->advance_title(0, -1);
         } else if (!branch) {
             choose(selected, title.choices.size());
+            World::update_menu(title,menu,selected,tick-title.menu_frame);
+            if (menu) {
+                for (const auto& cue : menu->sounds) emit(cue);
+                menu->sounds.clear();
+            }
             if (key == 5) {
-                branch = preview_branch(data, title.choices.at(selected));
+                // Static map previews are reserved for the opt-in quest sandbox.
+                if (quest_preview) branch = preview_branch(data, title.choices.at(selected));
+                else branch.emplace();
                 if (branch->quit) return {{"quit",true}};
-                if (branch->target) {
+                if (!branch->target) {
+                    chosen_at = tick;
+                    opening.emplace(World::choose_title(title, selected, tick - title.menu_frame,
+                                                        std::move(menu)));
+                    branch->messages.clear();
+                } else {
                     scene = std::make_unique<AndroidScene>(data, std::move(*branch->target));
                     if (quest_preview) scene->world.enable_sample_quest();
                     branch->target.reset();
@@ -334,41 +645,123 @@ struct Session {
             for (const auto& c : items) out["options"].push_back(c.label);
             out["selection"] = cursor;
         };
+        if ((opening && opening->quit_requested) || (scene && scene->world.quit_requested))
+            return {{"quit",true}};
+        World* pending = opening ? &*opening : scene ? &scene->world : nullptr;
+        if (pending && pending->title_requested) {
+            if (replay_mode)
+                for (const auto& issue : pending->parallel_issues)
+                    out["parallelIssues"].push_back({issue.common_id, issue.pc, issue.opcode, issue.args});
+            title = std::move(*pending).restart_title();
+            scene.reset();
+            opening.reset();
+            menu.reset();
+            branch.reset();
+            checkpoint.reset();
+            prepare_title();
+            started = now;
+            tick = chosen_at = 0;
+            intro = title_sound = 0;
+            selected = title.selection;
+            out.erase("sounds");
+            out["returnedToTitle"] = true;
+            play_title_sounds();
+        }
+        if (opening) {
+            for (const auto& cue : opening->sounds) emit(cue);
+            opening->sounds.clear();
+            if (opening->on_map()) {
+                opening->attach_clock(now);
+                scene = std::make_unique<AndroidScene>(std::move(*opening));
+                opening.reset();
+            } else if (!opening->talking() && !opening->unsupported) {
+                opening.reset();
+                branch.reset();
+            }
+        }
         if (scene) {
             auto& w = scene->world;
             scene->draw(screen, now);
+            if (replay_mode) {
+                const auto view = scene->rendered_camera();
+                out["camera"] = {view.x,view.y};
+            }
             out["map"] = w.place.name;
             out["x"] = w.player.x;
             out["y"] = w.player.y;
             out["item"] = w.inventory();
             out["gold"] = w.money();
             out["party"] = 1 + w.followers.size();
-            out["active"] = scene->walking() || w.waiting() || w.effects.animated();
+            const bool layers = w.continuous() && draw_layers(screen, tick, out, &w);
+            const auto flash = w.effects.screen_flash();
+            if (flash[3]) out["screenFlash"] = flash;
+            out["active"] = scene->walking() || w.waiting() || w.effects.animated() ||
+                            (!w.unsupported && (layers || w.continuous()));
+            if (w.continuous()) {
+                out["event"] = w.current_event();
+                out["saved"] = w.games_saved;
+                out["loaded"] = w.games_loaded;
+                if (replay_mode) {
+                    auto& erased = out["erasedEvents"] = json::array();
+                    for (const auto& event : w.place.map.events)
+                        if (w.erased(event.id)) erased.push_back(event.id);
+                }
+                out["openingFrame"] = w.title_frame() - title.menu_frame;
+                for (const auto& issue : w.parallel_issues)
+                    out["parallelIssues"].push_back({issue.common_id, issue.pc, issue.opcode, issue.args});
+                if (auto issue = w.issue())
+                    out["issue"] = {issue->common_id, issue->pc, issue->opcode, issue->args};
+            }
             out["walking"] = scene->walking();
             out["talking"] = w.talking();
+            out["canWalk"] = w.can_walk();
             out["speaker"] = w.speaker;
             out["message"] = w.message;
+            out["centered"] = w.message_centered;
+            out["face"] = w.face_id();
+            if (w.continuous() && !w.message.empty() && w.message_origin.x >= 0 && w.message_origin.y >= 0)
+                out["messageLayout"] = {w.message_origin.x,w.message_origin.y,w.message_size};
             out["unsupported"] = w.unsupported;
             options(w.options, w.selection);
-            auto& fx = w.effects;
-            auto shift = fx.offset();
-            out["transform"] = {fx.scale(), fx.center.x, fx.center.y, shift.x, shift.y};
             for (const auto& [id, p] : w.pictures)
                 out["pictures"].push_back({p.text, p.position.x, p.position.y});
-            for (const auto& se : w.sounds) {
-                try {
-                    auto file = asset(data, se.file, ".ogg");
-                    if (fs::file_size(file) <= 4 * 1024 * 1024)
-                        out["sounds"].push_back({utf8(file),se.volume,se.pitch,se.pan});
-                } catch (const std::runtime_error&) { /* absent optional sound */ }
-            }
+            for (const auto& se : w.sounds) emit(se);
             w.sounds.clear();
         } else {
-            draw_title(screen);
-            if (!branch) options(title.choices, selected);
-            else out["message"] = "暂不支持读档";
+            const World* current = opening ? &*opening : menu.get();
+            out["active"] = draw_layers(screen, tick, out, current) || menu ||
+                            (opening && !opening->unsupported) || (!branch && title_sound < title.sounds.size());
+            if (current) {
+                AndroidScene::apply_tone(screen,current->title_tone());
+                const auto flash = current->effects.screen_flash();
+                if (flash[3]) out["screenFlash"] = flash;
+            }
+            out["startupMap"] = title.startup.map;
+            out["deferred"] = title.deferred;
+            for (const auto& issue : current ? current->parallel_issues : title.parallel_issues)
+                out["parallelIssues"].push_back({issue.common_id, issue.pc, issue.opcode, issue.args});
+            if (!branch && tick >= title.menu_frame) {
+                options(title.choices, selected);
+                out["window"] = title.window;
+                if (title.menu_x != -1) out["menuX"] = title.menu_x * 640.0 / title.startup.width;
+                if (title.menu_y != -1) out["menuY"] = title.menu_y * 480.0 / title.startup.height;
+                for (const auto& item : title.choices) out["colors"].push_back(item.color);
+            } else if (opening) {
+                out["openingFrame"] = opening->title_frame() - title.menu_frame;
+                out["unsupported"] = opening->unsupported;
+                if (auto issue = opening->issue())
+                    out["issue"] = {issue->common_id, issue->pc, issue->opcode, issue->args};
+                if (!opening->message.empty()) out["message"] = opening->message;
+                options(opening->options, opening->selection);
+            }
         }
         if (branch && intro < branch->messages.size()) out["message"] = branch->messages[intro];
+        const World* vm = scene ? &scene->world : opening ? &*opening : nullptr;
+        if (vm) {
+            out["mapId"] = vm->place.map_id;
+            out["keyWait"] = vm->awaiting_key();
+            out["confirmReady"] = vm->accepts_auto_confirm();
+        }
         return out;
     }
 };
@@ -380,7 +773,7 @@ void fail(JNIEnv* env, const std::exception& e) {
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_com_tyranor_runtime_wolf_GameView_open(JNIEnv* env, jobject, jbyteArray folder,
-                                            jbyteArray cache_folder, jboolean quest) {
+                                            jbyteArray cache_folder, jboolean quest, jboolean replay) {
     try {
         install_codecs(env);
         std::string path(env->GetArrayLength(folder), '\0');
@@ -388,8 +781,31 @@ Java_com_tyranor_runtime_wolf_GameView_open(JNIEnv* env, jobject, jbyteArray fol
         std::string cache(env->GetArrayLength(cache_folder), '\0');
         env->GetByteArrayRegion(cache_folder, 0, jsize(cache.size()),
                                 reinterpret_cast<jbyte*>(cache.data()));
-        return reinterpret_cast<jlong>(new Session(fs::path(path), fs::path(cache), quest));
+        return reinterpret_cast<jlong>(new Session(fs::path(path), fs::path(cache), quest, replay));
     } catch (const std::exception& e) { fail(env, e); return 0; }
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_tyranor_runtime_wolf_GameView_replayCell(JNIEnv* env, jobject, jlong handle,
+                                                jint table, jint row, jint field) {
+    // Only read a requested cell at an assertion boundary. No database dump
+    // in the per-frame JSON and no fallback to a missing row's default.
+    try {
+        const auto& session = *reinterpret_cast<Session*>(handle);
+        if (!session.replay_mode || !session.scene)
+            throw std::runtime_error("Database check requires a replay map");
+        auto& tables = session.scene->world.db.state;
+        if (size_t(table) < tables.size()) {
+            if (const auto* cell = tables[table].numeric_cell(row,field)) return *cell;
+        }
+        throw std::runtime_error("Missing or non-numeric database cell");
+    } catch (const std::exception& e) { fail(env, e); return 0; }
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_tyranor_runtime_wolf_GameView_frameSize(JNIEnv*, jobject, jlong handle) {
+    const auto& config = reinterpret_cast<Session*>(handle)->title.startup;
+    return (config.width << 16) | config.height;
 }
 
 extern "C" JNIEXPORT jbyteArray JNICALL
@@ -397,7 +813,7 @@ Java_com_tyranor_runtime_wolf_GameView_render(JNIEnv* env, jobject, jlong handle
                                              jlong now, jint key) {
     try {
         auto& session = *reinterpret_cast<Session*>(handle);
-        Buffer screen(env, bitmap);
+        Buffer screen(env, bitmap, session.title.startup);
         auto encoded = session.frame(screen, now, key).dump();
         auto bytes = env->NewByteArray(jsize(encoded.size()));
         if (bytes) env->SetByteArrayRegion(bytes, 0, jsize(encoded.size()),

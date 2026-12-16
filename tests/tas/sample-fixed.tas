@@ -1,0 +1,17 @@
+title 0
+at 60 confirm
+at 90 confirm
+at 120 confirm
+at 150 confirm
+at 180 confirm
+at 180
+check 1 15 21 walk
+save
+at 180 L
+at 192
+check 1 14 21 walk
+load
+check 1 15 21 walk
+at 180 L
+at 192
+check 1 14 21 walk

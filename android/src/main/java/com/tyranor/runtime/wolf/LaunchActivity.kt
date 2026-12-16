@@ -58,7 +58,14 @@ class LaunchActivity : Activity() {
             val quest = settings?.opt("quest") as? Boolean ?: false
             val audio = settings?.opt("sound") as? Boolean ?: true
             Log.i("WolfRuntime", "Launch protocol=$protocol folder=${root.name} quest=$quest sound=$audio")
-            val view = GameView(this, root, quest, audio)
+            val replay = if (BuildConfig.DEBUG && !quest) {
+                intent.getStringExtra("wolf.debug.TAS")?.let { encoded ->
+                    require(encoded.length <= 48000)
+                    DebugReplay(String(android.util.Base64.decode(encoded, android.util.Base64.URL_SAFE),
+                        Charsets.UTF_8))
+                }
+            } else null
+            val view = GameView(this, root, quest, audio, replay)
             game = view
             setContentView(view)
             view.resumeGame()
