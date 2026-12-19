@@ -1,0 +1,16 @@
+# Cold restart after true-ending.tas (2000028 written to System.sav):
+# GALLERY (title choice 2) unlocks, enters Map 101 (CE 80: CHARACTER/BGM/EVENT CG/if),
+# opens CHARACTER viewer, returns to gallery menu, then exits back to title.
+persist
+title 2
+auto 1200
+check 101 0 0 key 998 999 1000 1001 1002 1003
+keys 30 Z
+wait 60
+check 101 0 0 key
+keys 30 X
+wait 60
+check 101 0 0 key 998 999 1000 1001 1002 1003
+keys 30 X
+wait 300
+returned 3 1

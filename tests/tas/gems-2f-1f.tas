@@ -1,0 +1,151 @@
+# Replaces safe + kitchen on the 21-gem route: collects Pendant (12.8.3),
+# 2F hidden passage gem (26.17.0), doll room gem (48.1.0), bedroom daughter
+# gem (6.9.1), dining room curtain gem (8.7.0), and kitchen sink gem (9.9.0).
+keys 12 DLLLLLLLUUUULUUZ
+check 12 6 7 key 99100 99101
+auto 6000
+check 12 6 7 walk !1000
+cdb 1 6 1 1
+# Read the fairy tale before leaving.
+keys 12 DRDDDDRRRUUZ
+check 12 10 11 key 99100 99101
+auto 1800
+check 12 10 11 walk
+# Leave library so 12.0.0 advances 12.8 to page 3, then re-enter for Pendant.
+keys 12 DRRRRD
+wait 60
+check 47 19 15 walk
+keys 12 U
+wait 60
+check 12 14 11 walk
+keys 12 DLLLLLLLUUUUUZ
+auto 1800
+check 12 7 7 walk
+keys 12 DDDDDDRRRRRRRD
+wait 60
+check 47 19 15 walk
+# Gem 2: 2F West Hallway hidden passage (Map 26, 33,8).
+keys 12 DDDLLLLLLLLLLLLLDD
+wait 60
+check 26 33 1 walk
+keys 12 DDDDDDDZ
+auto 1200
+check 26 33 8 walk
+cdb 5 0 1 2
+keys 12 UUUUUUUU
+wait 60
+check 47 6 18 walk
+# Gem 3: Doll Room (Map 48, 9,4).
+keys 12 UUUUUUUUUUULLLU
+wait 60
+check 48 11 14 walk
+keys 12 LLUUUUUUUUUUZ
+auto 1200
+check 48 9 5 walk
+cdb 5 0 1 3
+keys 12 DDDDDDDDDRRD
+wait 60
+check 47 3 7 walk
+keys 12 RRDDDDDDDDRRRRRRRRRRRRRR
+check 47 19 15 walk
+# Return across the hall to the bedroom and open the safe.
+keys 12 DRRR
+wait 60
+check 7 1 6 walk
+keys 12 RRRRRRRRRRRRRRRRRRR
+wait 60
+check 4 1 8 walk
+keys 12 RRRRRUU
+wait 60
+check 6 9 10 walk
+keys 12 RURUUUUZ
+auto 1200
+check 6 11 6 key 5000 5001 5002 5003 5004 5005 5006
+keys 12 ZZZZULZ
+check 6 11 6 key 99100 99101 !5002
+auto 600
+check 6 11 6 walk
+cdb 1 6 1 1
+cdb 5 1 1 0
+keys 12 Z
+auto 600
+check 6 11 6 key 5002 5006
+keys 12 ZDZURZDDZDRZ
+auto 8000
+check 6 11 6 walk !5002 !5006
+cdb 1 6 1 0
+cdb 5 1 1 1
+# Gem 4: Use Pendant next to Mother's corpse, then collect Daughter's gem.
+keys 12 LUX
+wait 60
+keys 30 UZ
+auto 3000
+check 6 10 6 walk
+keys 12 DDLUZ
+auto 1200
+check 6 9 7 walk
+cdb 5 0 1 4
+keys 12 RRU
+check 6 11 6 walk
+# Descend to bathroom and unlock dining room (same as kitchen.tas).
+keys 12 DDLLDDDD
+wait 60
+check 4 6 7 walk
+keys 12 DLLLLLL
+wait 60
+check 7 19 6 walk
+keys 12 DDLLLDLLDDDDDDDDLLLLLLLLLLLLU
+auto 1200
+check 10 16 9 walk
+keys 12 LLLLLLLLLLUUUU
+auto 1200
+check 17 14 10 walk
+keys 12 LLLULLLLLLU
+wait 120
+check 17 8 9 walk
+cdb 1 2 1 0
+keys 12 LLLUUZ
+auto 1200
+check 17 5 7 walk
+cdb 1 2 1 1
+keys 12 RRRRDDRRDRRRDRDD
+auto 3000
+check 10 6 6 walk
+keys 12 DDDRRRRRRRRRRDD
+auto 1200
+check 7 2 17 walk
+keys 12 RRUUUURRRRRRU
+auto 1200
+check 8 9 14 walk
+cdb 1 2 1 0
+# Gem 5: Dining room curtain (8.2 -> 8.4 -> 8.7).
+keys 12 LLLUUUUUUURURRUUUZ
+auto 1200
+check 8 9 4 walk
+keys 12 DDD
+auto 1200
+check 8 9 7 walk
+keys 12 ULUUUZ
+auto 1200
+check 8 8 4 walk
+cdb 5 0 1 5
+keys 12 DDLDLDDDDDDDRRR
+check 8 9 14 walk
+# Kitchen: oil + Gem 6 (sink 9.3 -> 9.9).
+keys 12 RRRRRURUUUURRRR
+wait 60
+check 9 1 11 walk
+cdb 1 9 1 0
+keys 12 RRRRRRRRRRRUUUUZ
+auto 1200
+check 9 12 7 walk
+cdb 1 9 1 1
+keys 12 LLUZ
+auto 1200
+check 9 10 6 walk
+keys 12 DDRUZ
+auto 1200
+check 9 11 7 walk
+cdb 5 0 1 6
+keys 12 R
+check 9 12 7 walk

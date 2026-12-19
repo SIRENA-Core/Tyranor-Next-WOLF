@@ -1,0 +1,49 @@
+# Replaces portal.tas on the 21-gem route: backtracks from Map 43 -> 42 -> 40 -> 41
+# to give Bone to dog (41.3.0) and collect Gem 21 (41.17.0), then returns to portal.
+keys 12 URURURRRRRRRRRDRDDRD
+auto 600
+check 43 3 15 walk
+# Detour to Map 41 for Gem 21.
+keys 12 RRRRRRRRRRRUUUUUUUULLLLLLUUUUUUU
+wait 60
+check 42 9 47 walk
+keys 12 RUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+wait 60
+check 40 20 13 walk
+keys 12 LUUULLLLULLLLDLLUU
+wait 60
+check 41 9 10 walk
+keys 12 LUUULUX
+wait 60
+keys 30 UUZ
+auto 1800
+check 41 7 6 walk
+keys 12 RZ
+auto 1200
+check 41 8 6 walk
+cdb 5 0 1 21
+keys 12 DDDDRDD
+wait 60
+check 40 9 9 walk
+keys 12 RRRRRRDRRRRDDDRDD
+wait 60
+check 42 9 1 walk
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+wait 60
+check 43 8 1 walk
+keys 12 DDDDDDRRRRRRDDDDDDDDLLLLLLLLLLL
+check 43 3 15 walk
+# Continue portal.tas lines 5-17.
+keys 12 RRRRRRRRRRRUUUUUUUUUU
+auto 600
+check 44 4 14 walk
+keys 12 RURRRRRRRRRRRRRRRRRRRRUUUUUUUUU
+auto 600
+check 50 9 13 walk
+keys 12 LUUUUURUUUU
+auto 4800
+check 45 10 8 walk
+keys 12 UUUZ
+auto 600
+check 45 10 6 menu
+var 0 14

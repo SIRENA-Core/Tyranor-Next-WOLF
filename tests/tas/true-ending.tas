@@ -1,0 +1,48 @@
+# True ending with Maria rescue (var 23 == 6) and all 21 gems (cdb 5 0 1 == 21):
+# enters Map 95 extra scene after credits, writes 2000028 to System.sav, and returns to title.
+var 23 6
+cdb 5 0 1 21
+keys 12 RRRRUUZ
+auto 1200
+check 72 11 9 walk
+var 23 7
+keys 12 RRRUUZ
+auto 1200
+check 72 14 8 walk
+cdb 1 26 1 1
+keys 12 LLLDLL
+check 72 11 9 walk
+keys 12 X
+wait 60
+keys 12 Z
+auto 4200
+check 72 10 9 walk
+cdb 1 26 1 0
+var 0 18
+keys 16 UUUUUU
+auto 600
+check 71 3 12 walk
+keys 16 RUUUUURURRDRRRRRRRRRRR
+auto 600
+check 73 3 5 walk
+keys 16 RRRRRRRDDDDDDDDDDDDDDDDDDDDDRRDD
+auto 2400
+check 74 9 4 walk
+var 0 19
+keys 16 DRRDDRDDDDDDD
+auto 600 75
+auto 1800 35
+wait 60
+event 4
+var 0 19
+auto 9000 76
+auto 9000 35
+var 0 20
+auto 18000 80
+auto 18000 95
+# Extra scene on Map 95 (95.1.0) ends with picture 49 key wait, writes 2000028, returns to title.
+auto 18000
+check 95 11 3 key 49 50
+keys 12 Z
+wait 600
+returned 3 1

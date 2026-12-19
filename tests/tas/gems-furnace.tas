@@ -1,0 +1,60 @@
+# Replaces furnace.tas on the 21-gem route: picks up Bone (54.6.0) and
+# collects Gem 20 (53.11.0 at 9,10) after patrols have stopped.
+keys 12 DDLLLLLLLLLLLL
+auto 600
+check 56 28 9 walk
+keys 12 DLLLL
+auto 600
+var 37 2
+keys 12 LLLLLLLLLLLLDLLLLLLLLLLLL
+auto 600
+check 108 11 8 walk
+keys 12 LLL
+auto 600
+check 55 28 12 walk
+keys 12 LLLLLLUUULULLLLLLLLLLLLLLLDLLLDDDDDD
+auto 600
+check 54 22 7 walk
+keys 12 LLLLLLLLLULLLLU
+auto 600
+check 60 9 11 walk
+keys 12 UUUUUUU
+auto 900
+check 61 9 18 walk
+cdb 1 25 1 0
+keys 12 UUUUUUUU
+auto 1800
+check 61 9 11 walk
+keys 12 UX
+wait 60
+check 61 9 10 key
+keys 12 Z
+auto 2400
+var 0 14
+var 39 2
+cdb 1 20 1 0
+keys 12 DDDDDDDDD
+auto 600
+keys 12 DDDDDDDD
+auto 600
+check 54 9 6 walk
+# Pick up Bone (54.6.0 at 9,9).
+keys 12 DDDZ
+auto 1200
+check 54 9 9 walk
+keys 12 UUU
+check 54 9 6 walk
+keys 12 DDDDDDDDDDDDRRR
+auto 600
+check 53 3 4 walk
+# Gem 20: Cave 3 (53.11.0 at 9,10) with patrols stopped.
+keys 12 DDDDDDDDDDDDDRRDDDDDDRRRRRRRUUUUUUUUURURURRRRUUUUUULLLLLLLLLDDDDZ
+auto 1200
+check 53 9 10 walk
+cdb 5 0 1 20
+keys 12 UUUURRRRRRRRRRRRRRRRRRRDRRRRRDRDDDDDDLLLLLDLLDDLDLDLLLLLLDLDDDDDDRRRRRRRRRRRRRRRRDRRRDRDRD
+auto 900
+check 52 6 4 walk
+keys 12 RRRRRRRU
+auto 600
+check 51 4 10 walk

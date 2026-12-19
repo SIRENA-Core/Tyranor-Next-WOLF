@@ -1,0 +1,129 @@
+# Replaces tongs + chapel on the 21-gem route: collects B2F barrel gem
+# (31.10.0), destroyed lab gem (91.1.0 via Map 90 chandelier), B2F prison
+# gem (34.15.0), and B2F hidden passage gem (93.2.0).
+# Gem 15: Break B2F barrel 31.14 and collect 31.10.0.
+keys 12 DRRRUUUUU
+wait 30
+keys 12 S
+wait 30
+keys 12 LZ
+auto 600
+wait 60
+keys 12 S
+wait 30
+keys 12 LLZ
+auto 1200
+check 31 14 15 walk
+cdb 5 0 1 15
+keys 12 RDDDDDLLLU
+check 31 12 19 walk
+# Pick up tongs in Map 33 (same as tongs.tas).
+keys 12 DRRRRRRUUUUUUUUURURRRRRRRRRRRRUUUU
+auto 600
+check 33 6 11 walk
+keys 12 RRRRUUUURRRUU
+auto 600
+check 33 13 6 walk
+cdb 1 14 1 0
+keys 12 S
+wait 30
+keys 12 Z
+auto 600
+wait 120
+keys 12 S
+wait 30
+keys 12 UZ
+auto 900
+check 33 13 5 walk
+cdb 1 14 1 1
+# Gem 16: Enter Map 90, cut chandelier (90.5.0 -> 2100003=1), collect 91.1.0.
+keys 12 DLLLLLLLUU
+wait 60
+auto 1200
+check 90 8 11 walk
+keys 12 RUURRRUUUUUULLLLD
+wait 30
+keys 12 S
+wait 30
+keys 12 Z
+auto 1800
+wait 60
+keys 12 S
+wait 30
+keys 12 RRRRDDDDDDLLLDDDLDD
+wait 60
+check 91 6 5 walk
+keys 12 DDDRUZ
+auto 1200
+check 91 7 8 walk
+cdb 5 0 1 16
+keys 12 DLDDD
+wait 60
+check 31 31 7 walk
+# Rinse key in toilet (same as chapel.tas lines 5-29).
+keys 12 DDDLLLLLLLLLLLLDLDDDDDDDRR
+auto 600
+check 32 4 6 walk
+keys 12 DDDRRRRRRRRRRRUUUUUX
+wait 60
+check 32 15 5 key 91000
+keys 12 Z
+auto 900
+check 32 15 5 walk
+keys 12 DDDDLLLLLLLLLLLDZ
+auto 600
+check 32 4 9 menu
+cdb 1 14 1 1
+cdb 1 15 1 0
+keys 12 Z
+auto 1200
+check 32 4 9 walk
+cdb 1 14 1 0
+cdb 1 15 1 1
+keys 12 UUULL
+auto 900
+check 31 19 18 walk
+keys 12 LLLLUUUUUUULULL
+auto 900
+check 34 15 12 walk
+cdb 1 15 1 0
+# Gem 17: Pick up prison key (34.12.0), unlock cell at (13,9), collect 34.15.0.
+keys 12 DDDDDDDZ
+auto 600
+check 34 15 18 walk
+keys 12 UULULUUUUUUX
+wait 60
+keys 30 UUZ
+auto 1800
+check 34 13 10 walk
+keys 12 UZ
+auto 1200
+check 34 13 9 walk
+cdb 5 0 1 17
+# Gem 18: B2F hidden passage (34.13.0 -> Map 92 -> Map 93 -> 93.2.0).
+keys 12 LLLLLLLUUUUUULU
+wait 60
+check 92 3 7 walk
+keys 12 RRUURRRRRRRRRRRRDRDDDR
+wait 60
+check 93 5 4 walk
+keys 12 DDDDDDDDRRRRRURRURUUDZ
+auto 1200
+check 93 13 9 walk
+cdb 5 0 1 18
+keys 12 DLDLLDLLLLLUUUUUUUUU
+wait 60
+check 92 19 9 walk
+keys 12 LUUULULLLLLLLLLLLLDDLLDD
+wait 60
+check 34 5 4 walk
+keys 12 RDDDDDDDDRRRRRRRRR
+check 34 15 12 walk
+# Continue to chapel (same as chapel.tas lines 31-37).
+keys 12 LLLLLLLLLLLL
+auto 600
+check 31 5 10 walk
+keys 12 LLUUUUUL
+auto 900
+check 35 13 23 walk
+var 0 6

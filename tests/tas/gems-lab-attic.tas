@@ -1,0 +1,116 @@
+# Replaces ladder + attic on the 21-gem route: collects cultivation room gem
+# (22.5.0), headless corpse gem (23.5.2), empty room pot gem (25.10.0), and
+# attic ledge gem (15.9.0).
+check 20 14 6 walk
+keys 12 LLLLLULLLLUU
+auto 4800
+check 23 12 22 walk
+# Gem 7: Step back into Map 22 (cultivation room) for 22.5.0.
+keys 12 DD
+wait 60
+check 22 9 4 walk
+keys 12 DDDDDDDDDDLDZ
+auto 1200
+check 22 8 15 walk
+cdb 5 0 1 7
+keys 12 RUUUUUUUUUUUU
+wait 60
+check 23 12 22 walk
+# Gem 8: Trigger headless corpse (23.3 -> 23.4) and lead it to head (23.5).
+keys 12 UUUUUUUUUUUUUDDDRRRRLDDDDR
+wait 60
+keys 12 LLLLLLLLLUUUUUURR
+wait 690
+auto 3000
+check 23 9 12 walk
+keys 12 UUZ
+auto 1200
+check 23 9 10 walk
+cdb 5 0 1 8
+keys 12 DDRRRUUUUUUUUU
+wait 60
+check 24 3 19 walk
+# Pick up folding ladder and collect Gem 9 (Map 25 movable pot 25.9 -> 25.10).
+keys 12 RRRRRDD
+auto 600
+check 25 5 6 walk
+cdb 1 12 1 0
+keys 12 DRRRRDRRRDZ
+auto 600
+check 25 12 8 walk
+cdb 1 12 1 1
+keys 12 LLLULDZ
+auto 600
+keys 12 DZ
+auto 1200
+check 25 8 7 walk
+cdb 5 0 1 9
+keys 12 RDRRRLLLULLLLUU
+auto 600
+check 24 8 19 walk
+keys 12 LLLLLLLUL
+auto 600
+check 26 14 13 walk
+# Climb out to the attic (same as attic.tas) and collect Gem 10 (15.9.0).
+keys 16 LUUUUUUUUU
+check 26 13 5 walk
+keys 16 U
+auto 600
+check 26 13 4 walk
+keys 12 LLLLLLLDDDLLLDD
+auto 1200
+check 13 7 7 walk
+keys 12 DDDLLDD
+auto 600
+check 7 18 17 walk
+keys 12 LLLLUUUUUUUURRURRRUUR
+auto 600
+check 4 1 8 walk
+keys 12 RRRRRRRRRRRRRRRRRR
+auto 600
+check 5 1 12 walk
+keys 12 RRRRRRRRRRUUUUUUURRRRU
+auto 600
+check 15 6 16 walk
+keys 12 RRRRUUX
+wait 60
+check 15 10 15 key 91000
+cdb 1 12 1 1
+cdb 1 11 1 1
+keys 12 DZ
+auto 900
+check 15 10 15 walk
+cdb 1 12 1 0
+keys 12 U
+auto 600
+keys 16 UUU
+auto 600
+check 15 10 11 walk
+# Gem 10: Attic upper ledge (15.9.0 at 6,6).
+keys 12 LLUUULULUZ
+auto 1200
+check 15 6 7 walk
+cdb 5 0 1 10
+keys 12 RDRDDDRR
+check 15 10 11 walk
+# Push jar off ledge and get chainsaw key item.
+keys 12 UUUUL
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+check 15 9 10 walk
+keys 12 RDD
+auto 600
+keys 16 DDD
+auto 600
+check 15 10 15 walk
+cdb 5 10 1 0
+keys 12 LZ
+auto 4800
+check 15 10 15 walk
+cdb 5 10 1 1

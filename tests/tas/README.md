@@ -135,4 +135,21 @@ Invoke-WolfProfileReplay 'b3-cold perfume prison cave incinerator chandelier pan
 
 救援分支用药后变量 0 为 18，到地图 35 事件 4 时为 19。经地图 76 回到地图 35 后为 20，最后检测地图 80 的片尾图层和返回标题。两条已验证的结局均未进入地图 95。在尚未解锁的分组中运行 `Invoke-WolfProfileReplay 'gallery-locked'`，验证选择第三项仍在标题，上一项可打开读档菜单。
 
+## 全 21 宝石真结局与 GALLERY 解锁（分组 3）
+
+在空白分组（例如 `--profile 3`）中按顺序执行以下 6 条命令，全程不改游戏变量或原始数据，收齐全部 21 颗宝石（`cdb 5 0 1 == 21`）并完成玛丽亚救援分支，进入地图 95 额外场景、写入系统存档 `2000028` 返回标题，最后冷重启验证 `GALLERY` 解锁并进入地图 101（`CE 80` 菜单与 `CHARACTER` 视图）：
+
+~~~powershell
+$game = '/sdcard/TynCheck178/MadFather201'
+$profileNumber = 3
+Invoke-WolfProfileReplay 'persist room-fixed hall-fixed'
+Invoke-WolfProfileReplay 'crow-cold library gems-2f-1f chair snowball lighter stairs lab-save'
+Invoke-WolfProfileReplay 'lab-cold specimen lab-entry maria gems-lab-attic escape barrels gems-b1f-barrel basement basement-save'
+Invoke-WolfProfileReplay 'basement-cold painting gems-water-rescue dining lower gems-b2f memory mirror diary b3-save'
+Invoke-WolfProfileReplay 'b3-cold perfume prison cave incinerator chandelier panel puzzle gems-hammer gems-furnace gems-dog mother pursuit true-ending'
+Invoke-WolfProfileReplay 'gallery-unlocked'
+~~~
+
+如果该分组已解过拼图，第五条命令在 `panel` 和 `puzzle` 之间加上 `puzzle-again`。
+
 普通调试启动的 F6 依次切换 2、4、8、1 倍。正常速度下进入剧情按 F7 自动推进，再按 F7 或手动输入中断。倍速下按 F7 恢复正常速度。临时加速不改变存档位置，快速推进时丢弃音效，不作为音频验收。正式构建和任务调试模式禁用这些入口。

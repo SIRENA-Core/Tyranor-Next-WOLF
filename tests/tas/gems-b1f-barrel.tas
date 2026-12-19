@@ -1,0 +1,15 @@
+# Inserted between barrels and basement: break barrel 24.7 and collect Gem 11 (24.10.0).
+keys 12 LUUUUUUUUUUUULLLLLLLUUUZ
+auto 600
+wait 60
+keys 12 S
+wait 30
+keys 12 Z
+auto 1200
+check 24 8 5 walk
+cdb 5 0 1 11
+wait 30
+keys 12 S
+wait 30
+keys 12 DDRRRRRRRDDDDDDDDDDDDR
+check 24 16 19 walk
