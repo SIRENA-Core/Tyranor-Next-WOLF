@@ -1,0 +1,49 @@
+# Pull back the rug in the kitchen and descend through the hatch.
+keys 12 DDRRDD
+auto 600
+check 4 14 7 walk
+keys 12 DLLLLLLLLLLLLLL
+auto 600
+check 7 19 6 walk
+keys 12 DDLLLDLLDDDDLLLLU
+auto 1200
+check 8 9 14 walk
+keys 12 RRRRRURUUUURRRR
+auto 600
+check 9 1 11 walk
+keys 12 RRRRRRRRRUZ
+auto 600
+check 9 10 11 walk
+keys 12 Z
+auto 1200
+check 18 4 6 walk
+# Send Snowball through the hole.
+keys 12 DDDDRRRRRRRRUX
+wait 60
+check 18 12 9 key 91002
+keys 12 Z
+auto 1200
+check 19 12 10 walk
+cdb 1 5 1 0
+keys 12 LLLLLLUUURRRRRRRUZ
+auto 600
+check 19 13 6 walk
+cdb 1 5 1 1
+keys 12 DLLLLLLLDDDRRRRRRD
+auto 1200
+check 18 12 9 walk
+cdb 1 1 1 0
+# Use the fuel and accept the prompt.
+keys 12 X
+wait 60
+keys 12 DZ
+auto 600
+check 18 12 9 menu
+cdb 1 10 1 0
+keys 12 Z
+auto 1200
+check 18 12 9 walk
+cdb 1 4 1 0
+cdb 1 5 1 0
+cdb 1 9 1 1
+cdb 1 10 1 1

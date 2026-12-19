@@ -1,0 +1,37 @@
+# Cut down the hanging meat and use the pan.
+keys 12 RRUURRUUUUU
+auto 900
+check 36 4 22 walk
+keys 12 UUUUUUUUUUUUUUUUUU
+auto 600
+check 36 4 5 walk
+keys 12 S
+wait 30
+keys 12 Z
+auto 600
+wait 90
+keys 12 S
+wait 30
+keys 12 Z
+auto 600
+cdb 1 16 1 1
+keys 12 RRRRRRRUZ
+auto 600
+check 36 11 4 menu
+keys 12 Z
+auto 1500
+check 36 10 4 walk
+cdb 1 16 1 0
+var 16 1
+# Take the plate to the hungry guest.
+keys 12 UZ
+auto 600
+var 16 2
+keys 12 DDLLLLLDDDDDDDDRRRRRRRRRRDZ
+auto 3600
+check 36 14 15 walk
+var 16 5
+cdb 1 17 1 1
+keys 12 ULLLLLLLLLUUUUUUUURRRRRRRRRURUU
+auto 900
+check 37 10 18 walk

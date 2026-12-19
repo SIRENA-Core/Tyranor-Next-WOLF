@@ -1,0 +1,12 @@
+# With the memory complete, the right exit now leads downstairs.
+keys 12 DDLLLLLLLLLLDLLDDD
+auto 600
+check 29 16 7 walk
+keys 12 DDDDLLLLLLUUUUUUUU
+auto 600
+check 30 7 10 walk
+keys 12 RUURRRRRRRRRRRRRR
+auto 600
+check 31 12 20 walk
+keys 12 U
+check 31 12 19 walk

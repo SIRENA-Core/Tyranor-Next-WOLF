@@ -1,0 +1,7 @@
+# Enter the laboratory and inspect Maria once.
+keys 12 LU
+auto 3600
+check 20 14 6 walk
+keys 12 RZ
+check 20 14 6 key 99100 99101
+auto 600

@@ -1,0 +1,42 @@
+# Read the research notes and play through the memory.
+keys 12 DLLLLLLLUUUULUUZ
+check 12 6 7 key 99100 99101
+auto 6000
+check 12 6 7 walk !1000
+cdb 1 6 1 1
+# Read the fairy tale before leaving. It unlocks the choice at the stairs.
+keys 12 DRDDDDRRRUUZ
+check 12 10 11 key 99100 99101
+auto 1800
+check 12 10 11 walk
+# Return across the hall to the bedroom.
+keys 12 DRRRRD
+wait 60
+check 47 19 15 walk
+keys 12 DRRR
+wait 60
+check 7 1 6 walk
+keys 12 RRRRRRRRRRRRRRRRRRR
+wait 60
+check 4 1 8 walk
+keys 12 RRRRRUU
+wait 60
+check 6 9 10 walk
+keys 12 RURUUUUZ
+auto 1200
+check 6 11 6 key 5000 5001 5002 5003 5004 5005 5006
+# Wrong entry, then interact again and solve using the game's own keypad.
+keys 12 ZZZZULZ
+check 6 11 6 key 99100 99101 !5002
+auto 600
+check 6 11 6 walk
+cdb 1 6 1 1
+cdb 5 1 1 0
+keys 12 Z
+auto 600
+check 6 11 6 key 5002 5006
+keys 12 ZDZURZDDZDRZ
+auto 8000
+check 6 11 6 walk !5002 !5006
+cdb 1 6 1 0
+cdb 5 1 1 1

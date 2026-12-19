@@ -1,0 +1,49 @@
+# Return to the cracked pot with the hammer.
+keys 12 DDLLDDDLLLLL
+auto 600
+check 56 28 10 walk
+keys 12 LLLLUU
+auto 600
+check 57 9 18 walk
+keys 12 UUUUURRRUURX
+wait 60
+check 57 12 11 key
+keys 12 D
+wait 30
+keys 12 D
+wait 30
+keys 12 Z
+auto 1200
+cdb 1 22 1 0
+keys 12 Z
+auto 900
+cdb 1 23 1 1
+# Use the mandrake with earplugs, then cross the newly opened passage.
+keys 12 DDLLLDDDDDDD
+auto 600
+check 56 24 9 walk
+keys 12 DRRRRR
+auto 600
+check 59 1 11 walk
+keys 12 RRRRUUURRURX
+wait 60
+check 59 8 7 key
+keys 12 D
+wait 30
+keys 12 Z
+auto 2400
+check 59 6 7 walk
+var 37 1
+cdb 1 21 1 0
+cdb 1 23 1 0
+# Use the scalpel to recover the incinerator key.
+keys 12 DLDDRRRRRRRUUUX
+wait 60
+check 59 12 8 key
+keys 12 D
+wait 30
+keys 12 Z
+auto 1800
+check 59 12 8 walk
+cdb 1 24 1 0
+cdb 1 25 1 1

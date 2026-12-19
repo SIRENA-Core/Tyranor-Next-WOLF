@@ -1,0 +1,43 @@
+# Take the lower lane, climb the ladder and inspect the gap.
+keys 12 RRR
+auto 600
+check 56 1 11 walk
+wait 260
+keys 12 DRRRRRRRRUUUU
+auto 600
+# The ladder changes movement speed to 2 in both directions.
+keys 16 UUUU
+auto 600
+check 56 9 5 walk
+keys 12 RRRRR
+auto 600
+# Move the board, then secure it with the sandbag.
+keys 12 RRRUZ
+auto 600
+check 56 17 5 menu
+keys 12 Z
+auto 900
+check 56 15 5 walk
+keys 12 LLLLLUZ
+auto 600
+check 56 10 5 menu
+keys 12 Z
+auto 1200
+check 56 10 5 walk
+# Cut the chain as the patrol crosses underneath.
+keys 12 RRRRDS
+wait 290
+keys 12 Z
+wait 150
+auto 600
+var 44 1
+actor 3 28 22 8
+keys 12 S
+wait 30
+keys 12 ULLLLL
+keys 16 DDDDDD
+auto 600
+check 56 9 10 walk
+keys 12 RRRRRRRRRRRRRRRUU
+auto 600
+check 57 9 18 walk

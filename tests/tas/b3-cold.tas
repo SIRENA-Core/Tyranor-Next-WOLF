@@ -1,0 +1,12 @@
+# Restore DATA1 (Map 39 north crow) after a process restart.
+persist
+title 1
+wait 90
+check 0 -1 -1 key 70000 70014
+saves 0 0
+keys 12 Z
+wait 150
+check 39 8 5 walk !70000
+saves 1 1
+var 0 8
+var 17 11

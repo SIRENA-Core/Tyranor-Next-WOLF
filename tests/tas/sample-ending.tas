@@ -127,8 +127,10 @@ check 3 18 6 walk
 keys 12 RRRRRRRRRRRRRRDDDDDDDDDDDDDDDDDLLLLLLLLLLLLLLLLLLLLLLLLDDDDDLD
 check 1 34 12 walk
 keys 12 DLLLLLLLDDDDDDDDDDDLLLLLDDDLDLLLLLLD
-at 25356 confirm
-at 25386 confirm
+check 1 15 28 walk
+keys 12 D
+at 25368 confirm
+at 25398 confirm
 check 1 15 29 menu
 wait 0 Z
 wait 60 confirm

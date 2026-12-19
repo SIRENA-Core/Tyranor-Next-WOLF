@@ -1,0 +1,28 @@
+# From the cave entrance, follow the north edge of the pit.
+keys 12 ULULLLLLLLLLDLDLDLD
+auto 600
+check 52 13 4 walk
+keys 12 LLLLLLLU
+auto 900
+check 104 39 29 walk
+# Take the east loop. Wait in the alcove for the second patrol to pass.
+keys 12 LUUURUUUUUUU
+keys 12 LLLLLLLDDDDDDLLLLLLLLLLLLLL
+keys 12 UUUUURURRUURUU
+check 104 22 15 walk
+wait 670
+keys 12 DDRRRRRUURRU
+keys 12 RRRRRUUUUUUUU
+keys 12 LLLLLLLLLLLLLL
+check 104 20 6 walk
+# Let the green doll return north and turn west before heading south.
+wait 390
+keys 12 LDDDDDDL
+keys 12 LLLLDLDLDDDDDDDDDLLLLLLL
+check 104 5 23 walk
+# Wait for the guard to turn, then move continuously past its field of view.
+wait 80
+keys 8 UUUUUULLUUUUUUUUUUUUUUU
+auto 600
+check 54 11 18 walk
+var 0 12

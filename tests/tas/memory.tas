@@ -1,0 +1,28 @@
+# Enter the dining hall from the chapel.
+keys 12 LUUUUUUUUUUUUUUURRU
+auto 600
+check 35 14 7 walk
+keys 12 UUUU
+auto 600
+check 36 4 22 walk
+keys 12 RUUUUUUUUUUUUUUUURRRRRRR
+auto 1500
+check 36 12 4 walk 90750 90751
+wait 30
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+wait 60
+auto 9000
+check 35 9 8 walk !90750 !90751
+var 0 8
+# The fallen boy's ordinary page, before the ending branch.
+keys 12 DDRUZ
+check 35 10 10 key 99100 99101
+auto 600
+check 35 10 10 walk
+var 0 8

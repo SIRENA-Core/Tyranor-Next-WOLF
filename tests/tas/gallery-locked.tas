@@ -1,0 +1,10 @@
+# Cold boot with a profile that has not met the gallery requirement.
+# The third choice is visible but stays on the title, not map 101.
+persist
+title 2
+wait 90
+check -1 -1 -1 menu
+# Confirm the previous menu entry still opens the load UI.
+keys 12 UZ
+wait 90
+check 0 -1 -1 key 70000 70014

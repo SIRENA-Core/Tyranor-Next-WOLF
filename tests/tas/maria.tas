@@ -1,0 +1,70 @@
+# Inspect Maria again, then follow the apparition back to the library.
+var 23 0
+keys 12 Z
+auto 900
+var 23 1
+keys 12 DDDDDDD
+auto 900
+check 1 13 7 walk
+var 23 2
+keys 12 LLLLLLLLLLLLL
+auto 600
+check 14 18 15 walk
+keys 12 LLLLLLLLLLLUUUUUUUUUUU
+auto 600
+check 13 14 10 walk
+keys 12 LLLLLLLLLDD
+auto 600
+check 7 18 17 walk
+keys 12 LLLLUUUUUUUU
+auto 900
+check 7 14 10 walk
+var 23 3
+keys 12 UUUULLLLLLLLLLLLLL
+auto 600
+check 47 21 16 walk
+var 23 4
+keys 12 LLUU
+auto 600
+check 12 14 11 walk
+var 23 5
+keys 12 DLLLLLLLUUUULLULU
+auto 900
+check 12 4 7 walk
+keys 12 UU
+auto 900
+check 49 12 9 walk
+# Read the diary and wait for the memory to finish.
+keys 12 LLLLLUUUZ
+auto 900
+check 49 7 7 menu
+keys 12 Z
+auto 12000
+check 49 7 7 walk
+var 23 6
+keys 12 RRRRRDDD
+auto 600
+check 12 4 6 walk
+keys 12 DRDRRDDDDRRRRRRRD
+auto 600
+check 47 19 15 walk
+keys 12 RRDR
+auto 600
+check 7 1 6 walk
+keys 12 DDRRRDRRDDDDRRRRRRRRDDDDRRRRU
+auto 600
+check 13 5 10 walk
+keys 12 RRRRRRRRRDD
+auto 600
+check 14 7 5 walk
+keys 12 DDDDDDDDDDRRRRRRRRRRRR
+auto 600
+check 1 1 7 walk
+keys 12 RRRRRRRRRRRRR
+auto 600
+keys 12 LU
+auto 600
+check 20 14 11 walk
+keys 12 UUUUU
+check 20 14 6 walk
+var 23 6

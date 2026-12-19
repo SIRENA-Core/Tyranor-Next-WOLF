@@ -1,0 +1,33 @@
+# Follow the scream, pick up the scalpel, and try the locked door.
+keys 12 LLU
+auto 900
+keys 12 UUUUUUU
+auto 1200
+check 54 9 10 walk
+keys 12 UUUUU
+auto 600
+check 60 9 11 walk
+keys 12 UUZ
+auto 600
+check 60 9 9 menu
+keys 12 Z
+auto 1200
+cdb 1 24 1 1
+keys 12 LUUUURUU
+auto 900
+check 60 9 5 walk
+var 0 13
+# Investigate the glint and follow the dog east to the crow.
+keys 12 DDDDDDDD
+auto 600
+check 54 9 6 walk
+keys 12 RRRRDRRRRRRRRRUU
+auto 600
+check 55 3 14 walk
+keys 12 UUUUURRRURRDDRDRRRUZ
+auto 3000
+check 55 12 9 walk
+cdb 1 25 1 0
+keys 12 RRRRRRURRRDRDDDRRRRRRR
+auto 600
+check 108 9 8 walk

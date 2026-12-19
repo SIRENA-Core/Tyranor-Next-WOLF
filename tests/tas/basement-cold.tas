@@ -1,0 +1,12 @@
+# Load DATA4 in a new process.
+persist
+title 1
+wait 90
+check 0 -1 -1 key 70000 70014
+saves 0 0
+keys 12 DDDZ
+wait 150
+check 29 16 7 walk !70000
+saves 1 1
+cdb 1 11 1 1
+cdb 1 13 1 1

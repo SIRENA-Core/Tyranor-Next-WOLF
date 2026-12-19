@@ -1,0 +1,19 @@
+# Enter the room at the east end of B2.
+keys 12 DRRRRRRUUUUUUUUURURRRRRRRRRRRRUUUU
+auto 600
+check 33 6 11 walk
+keys 12 RRRRUUUURRRUU
+auto 600
+check 33 13 6 walk
+cdb 1 14 1 0
+keys 12 S
+wait 30
+keys 12 Z
+auto 600
+wait 120
+keys 12 S
+wait 30
+keys 12 UZ
+auto 900
+check 33 13 5 walk
+cdb 1 14 1 1

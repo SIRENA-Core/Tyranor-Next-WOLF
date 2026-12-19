@@ -85,63 +85,66 @@ at 16346 R
 at 16358 R
 at 16370 R
 at 16382 R
-at 16682
-check 5 8 12 message 99000
+at 16394 U
+at 16406 U
+at 16706
+check 5 8 10 message 99000
+event 0
 camera 0 0
-at 16682 confirm
-at 16712 confirm
-at 16742 confirm
-at 16772 confirm
-at 16802 confirm
-at 16832 confirm
-at 17012 confirm
-at 17132 confirm
-at 17222 confirm
-at 17252 confirm
-at 17282 confirm
-at 17312 confirm
-at 17402 confirm
-at 17522 confirm
-at 17552 confirm
-at 17612 confirm
-at 17642 confirm
-at 17672 confirm
-at 17702 confirm
-at 17732 confirm
-at 17792 confirm
-at 17822 confirm
-at 17852 confirm
-at 17882 confirm
-at 17912 confirm
-at 17942 confirm
-at 17972 confirm
-at 18032 confirm
-at 18062 confirm
-at 18092 confirm
-at 18122 confirm
-at 18152 confirm
-at 18482 confirm
-at 18512 confirm
-at 18812 confirm
-at 18962 confirm
-at 18992
+at 16706 confirm
+at 16736 confirm
+at 16766 confirm
+at 16796 confirm
+at 16826 confirm
+at 16856 confirm
+at 17036 confirm
+at 17156 confirm
+at 17246 confirm
+at 17276 confirm
+at 17306 confirm
+at 17336 confirm
+at 17426 confirm
+at 17546 confirm
+at 17576 confirm
+at 17636 confirm
+at 17666 confirm
+at 17696 confirm
+at 17726 confirm
+at 17756 confirm
+at 17816 confirm
+at 17846 confirm
+at 17876 confirm
+at 17906 confirm
+at 17936 confirm
+at 17966 confirm
+at 17996 confirm
+at 18056 confirm
+at 18086 confirm
+at 18116 confirm
+at 18146 confirm
+at 18176 confirm
+at 18506 confirm
+at 18536 confirm
+at 18836 confirm
+at 18986 confirm
+at 19016
 check 4 9 8 walk 500 600 601
-at 18992 L
-at 19004 U
-at 19016 U
-at 19028 Z
-at 19058
+at 19016 L
+at 19028 U
+at 19040 U
+at 19052 Z
+at 19082
 check 4 8 7 key 70000 70001 70002 70010 70011 70012 70013 70014
 saves 1 0
-at 19058 D
-at 19070 Z
-at 19130
+at 19082 D
+at 19094 Z
+at 19154
 saves 3 0
 check 4 8 7 key 70000 70001 70002 70010 70011
-at 19130 X
-at 19160
+at 19154 X
+at 19184
 check 4 8 7 walk
-at 19160 Z
-at 19190
+at 19184 Z
+at 19214
 check 4 8 7 key 70000 70001 70002 70010 70011 70012 70013 70014
 saves 3 0

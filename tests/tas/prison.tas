@@ -1,0 +1,75 @@
+# Trap the B3 prison zombie across cells 3 and 4 via the hidden tunnel (Map 26),
+# enter Map 50, inspect the barrier door and doll (var[0]=12, item 20).
+keys 12 RURRRRRRRRRRRRRRRRU
+auto 600
+keys 12 LLLLLLUUU
+auto 600
+keys 12 RRRRRRRRRUUU
+auto 600
+# Run as soon as control returns, one step every eight frames.
+keys 8 DDLLLLLLLLLUU
+wait 900
+auto 600
+var 19 1
+keys 12 URZ
+auto 600
+keys 12 Z
+wait 900
+auto 600
+keys 12 UU
+wait 150
+auto 600
+check 26 22 27 walk
+# Push pot right, drop into cell 4, open cell 4 door (var[19]=2),
+# retreat into tunnel and pull pot back over the hole (var[19]=3).
+keys 12 UURRRRRRRRRRRZ
+wait 120
+auto 600
+keys 12 DDD
+wait 120
+auto 600
+check 44 20 5 walk
+keys 12 DDDDD
+wait 154
+check 44 20 7 walk
+var 19 2
+keys 8 UUU
+check 26 33 27 walk
+keys 12 UURZ
+wait 360
+auto 600
+var 19 3
+keys 12 LLLLLLLLLLLDDD
+wait 120
+auto 600
+check 44 17 5 walk
+# Reset the bed, exit cell 3, lock cell 4 (var[19]=4), and enter Map 50 (var[19]=5).
+keys 12 DD
+wait 120
+auto 600
+keys 12 DLDD
+check 44 16 9 walk
+keys 8 DDDRRRRUU
+auto 600
+var 19 4
+keys 12 RRRRRUUUUUUU
+auto 600
+check 50 9 13 walk
+var 19 5
+# Inspect the barrier door, then talk to the doll (var[0]=12, item 20), and enter the cave (Map 51).
+keys 12 LUUUUURUUUU
+auto 900
+keys 12 DLDDRUZ
+auto 3000
+var 0 12
+cdb 1 20 1 1
+keys 12 DDDDD
+auto 600
+check 44 25 5 walk
+keys 12 DDDDDDDDLLLLLLLLLLLLLLLLLLLLDLDD
+auto 600
+check 43 14 6 walk
+keys 12 DDDDDDDDDLLLLLLLLLLLU
+auto 600
+check 51 16 9 walk
+

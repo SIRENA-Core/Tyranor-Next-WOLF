@@ -1,0 +1,66 @@
+# Move the firewood, look down the shaft, then drop the jar.
+keys 12 UU
+auto 600
+check 11 11 5 menu
+keys 12 Z
+auto 900
+check 27 9 9 walk
+keys 12 UZ
+auto 600
+check 27 9 8 walk
+keys 12 Z
+auto 1200
+wait 30
+keys 12 X
+wait 60
+check 27 9 8 key 91000
+cdb 1 13 1 1
+keys 12 Z
+auto 1500
+check 27 9 8 walk
+cdb 1 13 1 0
+keys 12 DD
+auto 600
+check 11 11 5 walk
+keys 12 DDDDDDDDRRDD
+auto 600
+check 10 13 6 walk
+keys 12 DDDRRRDD
+auto 600
+check 7 2 17 walk
+keys 12 RRUUUURRRRRRRRRRRRDDDDRRU
+auto 600
+check 13 5 10 walk
+keys 12 RRUUUU
+auto 600
+check 26 3 7 walk
+keys 12 RRRUUURRRRRRRD
+auto 600
+keys 16 DDDDDDD
+auto 600
+check 26 13 11 walk
+keys 12 DDRRR
+auto 600
+check 24 1 18 walk
+keys 12 DRRRRRRRDD
+auto 600
+check 25 5 6 walk
+keys 12 DRRRRRRRRUU
+auto 600
+check 24 16 19 walk
+keys 12 UUUUUUUUUUUUUUUU
+auto 600
+check 28 21 9 walk
+keys 12 LLLULLLLLLLLLLLLDLLDDD
+auto 600
+check 29 16 7 walk
+# Return to the door. Enter the vacated room and pull the switch.
+keys 12 DDDDDLLLLLLLLLLLLU
+auto 3000
+check 29 5 12 walk
+keys 12 LUUUULUUZ
+auto 900
+check 29 3 7 walk
+keys 12 DRDDDDRRRRRRUUUUUUUUU
+auto 900
+check 30 7 10 walk

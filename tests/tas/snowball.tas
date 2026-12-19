@@ -1,0 +1,47 @@
+# Return upstairs via the main hall and open the box in the dressing room.
+keys 12 RDDDDDDRRRRRRRDD
+auto 600
+check 10 13 6 walk
+keys 12 DDDRRRDD
+auto 600
+check 7 2 17 walk
+keys 12 RRRRUUUUUUUULLULLUULL
+auto 600
+check 47 21 16 walk
+keys 12 LLLLLLLLLUU
+auto 600
+check 115 10 9 walk
+keys 12 URRX
+wait 60
+check 115 11 8 key 90997 90998 90999
+cdb 1 3 1 1
+cdb 1 4 1 0
+keys 12 Z
+auto 1200
+check 115 11 8 walk
+cdb 1 3 1 0
+cdb 1 4 1 1
+wait 60
+keys 12 L
+auto 600
+keys 12 DDD
+auto 600
+check 47 12 15 walk
+# Cross back to the children's room. Choose to take Snowball.
+keys 12 DRRRRRRRRRR
+auto 600
+check 7 1 6 walk
+keys 12 RRRRRRRRRRRRRRRRRRR
+auto 600
+check 4 1 8 walk
+keys 12 RRRRRRRRRRRRRUU
+auto 1200
+check 3 9 10 walk
+keys 12 LLULZ
+auto 600
+check 3 7 9 menu
+cdb 1 1 1 0
+keys 12 Z
+auto 4800
+check 3 7 9 walk
+cdb 1 1 1 1

@@ -1,0 +1,73 @@
+# From Map 39 north crow, descend to B3, grab the room key in Map 42,
+# unlock Map 41 east (var[0]=9), break through to Map 26 for item 19 (var[0]=10->11),
+# and reach the B3 prison hall (Map 44).
+keys 12 RRRRRRRRU
+auto 6000
+check 41 9 5 walk
+keys 12 DDDDDDD
+auto 600
+check 40 9 9 walk
+keys 12 RRRRRRDRRRRDDDRD
+auto 600
+check 42 9 1 walk
+keys 12 DDDDDDDDDDDRLZ
+auto 600
+cdb 1 18 1 1
+# The pickup slows the hero to speed 1 until the exit.
+keys 32 UUUUUUUUUUUU
+auto 600
+check 40 20 13 walk
+keys 12 LUUULLLUU
+auto 1800
+check 41 16 6 walk
+var 0 9
+# Break barrels, push shelf, cut wall, and enter Map 26.
+keys 12 RRRRS
+wait 30
+keys 12 Z
+auto 600
+wait 60
+keys 12 RUZ
+auto 600
+wait 60
+keys 12 S
+wait 30
+keys 12 ULZ
+auto 600
+keys 12 US
+wait 30
+keys 12 Z
+auto 600
+wait 60
+keys 12 S
+wait 30
+keys 12 U
+auto 600
+check 26 7 25 walk
+# Pick up Mother's Perfume (item 19 -> var[0]=10) and return through Map 41 east to Map 40 (var[0]=11).
+keys 12 LLLLLZ
+auto 900
+var 0 10
+cdb 1 19 1 1
+keys 12 RRD
+auto 600
+keys 12 DDDLLLDD
+auto 1800
+check 40 16 9 walk
+var 0 11
+# Apply Mother's Perfume (item 19 -> var[18]=1) to repel the rats in Map 42.
+keys 12 X
+wait 60
+keys 12 Z
+auto 900
+var 18 1
+# Cross Map 42 and Map 43 into Map 44.
+keys 12 DRRRDDDRD
+auto 600
+check 42 9 1 walk
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+auto 600
+check 43 8 1 walk
+keys 12 DDDDDDRRRRRRUU
+auto 600
+check 44 4 14 walk

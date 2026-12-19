@@ -1,0 +1,41 @@
+# From the bedroom, descend the stairs and enter the bathroom.
+keys 12 DDLLDDDD
+wait 60
+check 4 6 7 walk
+keys 12 DLLLLLL
+wait 60
+check 7 19 6 walk
+keys 12 DDLLLDLLDDDDDDDDLLLLLLLLLLLLU
+auto 1200
+check 10 16 9 walk
+keys 12 LLLLLLLLLLUUUU
+auto 1200
+check 17 14 10 walk
+keys 12 LLLULLLLLLU
+wait 120
+check 17 8 9 walk
+cdb 1 2 1 0
+keys 12 LLLUUZ
+auto 1200
+check 17 5 7 walk
+cdb 1 2 1 1
+# Escape through the west hallway, then unlock the dining room.
+keys 12 RRRRDDRRDRRRDRDD
+auto 3000
+check 10 6 6 walk
+keys 12 DDDRRRRRRRRRRDD
+auto 1200
+check 7 2 17 walk
+# Approach the dining room along the north edge, clear of the patrol.
+keys 12 RRUUUURRRRRRU
+auto 1200
+check 8 9 14 walk
+cdb 1 2 1 0
+keys 12 RRRRRURUUUURRRR
+wait 60
+check 9 1 11 walk
+cdb 1 9 1 0
+keys 12 RRRRRRRRRRRUUUUZ
+auto 1200
+check 9 12 7 walk
+cdb 1 9 1 1

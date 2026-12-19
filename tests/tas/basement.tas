@@ -1,0 +1,14 @@
+# Follow the passage to the underground hall. Stow the saw.
+keys 12 UUUUUUUUUUUUUUU
+check 24 16 4 walk
+keys 12 U
+auto 600
+check 28 21 9 walk
+keys 12 LLLULLLLLLLLLLLLDLLDD
+check 28 4 11 walk
+keys 12 D
+auto 600
+check 29 16 7 walk
+cdb 1 13 1 1
+keys 12 S
+wait 30

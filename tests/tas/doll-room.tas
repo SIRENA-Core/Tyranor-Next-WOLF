@@ -1,0 +1,9 @@
+# Follow west out of the dressing room. Its floating label must expire.
+keys 12 DDDDDD
+wait 48
+check 47 12 16 walk !550
+keys 12 LLLLLLUUUUUU
+wait 120
+keys 12 UUULLLU
+wait 48
+check 48 11 14 walk 500 600 601 !550

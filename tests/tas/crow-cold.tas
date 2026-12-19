@@ -1,0 +1,20 @@
+# Separate launch after persist + room-fixed + hall-fixed.
+persist
+title 1
+wait 90
+check 0 -1 -1 key 70000 70001 70002 70010 70011
+saves 0 0
+wait 0 D
+wait 12 Z
+wait 150
+check 4 8 7 walk 500 600 601
+saves 1 1
+keys 12 D
+check 4 8 8 walk
+wait 180
+saves 1 1
+# Rejoin the same menu used by west and return-title.
+wait 0 U
+wait 12 Z
+wait 30
+check 4 8 7 key 70000 70001 70002 70010 70011

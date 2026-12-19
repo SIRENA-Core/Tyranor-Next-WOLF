@@ -1,0 +1,10 @@
+# Break the barrel in the middle lane and inspect the greenhouse panel.
+keys 12 RRRRRRRRRRRRUUUS
+wait 30
+keys 12 Z
+auto 600
+wait 60
+keys 12 S
+wait 30
+keys 12 UUUUUUZ
+auto 900

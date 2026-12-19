@@ -12,12 +12,31 @@ import time
 PACKAGE = "com.tyranor.runtime.wolf"
 
 
+def select_profile(script, profile):
+    """Only redirect a replay that already opted into disk saves."""
+    if profile is None:
+        return script
+    if not 1 <= profile <= 9999:
+        raise ValueError("Profile must be between 1 and 9999")
+    lines = script.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        command = line.partition("#")[0].strip()
+        if not command:
+            continue
+        if command != "persist":
+            break
+        lines[i] = line.replace("persist", f"persist {profile}", 1)
+        return "".join(lines)
+    raise ValueError("--profile requires a leading unnumbered persist command")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("scripts", type=Path, nargs="+", help="script followed by optional continuation files")
     p.add_argument("--folder", required=True, help="absolute game folder on the emulator")
     p.add_argument("--serial", required=True)
     p.add_argument("--record", type=Path, help="write a fixed input script on success")
+    p.add_argument("--profile", type=int, help="isolate persistent replay saves in a numbered profile (1-9999)")
     p.add_argument("--timeout", type=int, default=90)
     args = p.parse_args()
     if args.record and any(args.record.resolve() == script.resolve() for script in args.scripts):
@@ -32,6 +51,10 @@ def main():
     if not args.folder.startswith("/") or "\n" in args.folder or "\r" in args.folder:
         p.error("Invalid device folder")
     script = "\n".join(path.read_text(encoding="utf-8-sig").rstrip("\n") for path in args.scripts)
+    try:
+        script = select_profile(script, args.profile)
+    except ValueError as exc:
+        p.error(str(exc))
     payload = base64.urlsafe_b64encode(script.encode()).decode()
     if not payload or len(payload) > 48000:
         p.error("Script must contain 1 to 36000 bytes")

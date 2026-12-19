@@ -1,0 +1,77 @@
+# Clear the four diary rooms (Maps 96-99) and emerge in Map 39 north.
+keys 12 LLUURRUU
+auto 600
+check 96 9 18 walk
+keys 12 UUZ
+auto 600
+keys 12 UUUUUUUZ
+auto 600
+keys 12 UURRULZ
+auto 600
+keys 12 LULUUUUU
+auto 600
+check 97 10 11 walk
+var 17 8
+keys 12 UUZ
+auto 600
+keys 12 UURUZ
+auto 600
+keys 12 LLULUZ
+auto 600
+keys 12 Z
+auto 600
+keys 12 RRRRRUZ
+auto 600
+keys 12 DLLLLLUZ
+auto 600
+keys 12 Z
+auto 600
+keys 12 LDRZ
+auto 600
+keys 12 RZ
+auto 600
+keys 12 RURDZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 UUUUUUUUUU
+auto 600
+check 98 10 11 walk
+var 17 9
+keys 12 UUZ
+auto 600
+keys 12 UULLULZ
+auto 600
+keys 12 DRRRRUX
+wait 60
+keys 12 Z
+auto 600
+keys 12 LLUULDX
+wait 60
+keys 12 Z
+auto 1200
+keys 12 RUUUUU
+auto 600
+check 99 10 13 walk
+var 17 10
+keys 12 UUZ
+auto 600
+keys 12 UURUUULUS
+wait 30
+keys 12 Z
+auto 600
+wait 120
+keys 12 S
+wait 30
+keys 12 LUURUUU
+auto 600
+check 39 9 7 walk
+var 17 11

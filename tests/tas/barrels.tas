@@ -1,0 +1,16 @@
+# Equip the saw with Shift. The action event polls on alternate frames.
+keys 12 S
+wait 30
+keys 12 Z
+check 25 13 8 busy
+auto 600
+wait 60
+keys 12 U
+check 25 13 7 walk
+keys 12 Z
+check 25 13 7 busy
+auto 600
+wait 60
+keys 12 UU
+auto 600
+check 24 16 19 walk

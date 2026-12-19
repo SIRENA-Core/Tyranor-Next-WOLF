@@ -1,0 +1,26 @@
+# Take water using the bucket, then extinguish the fireplace.
+keys 12 UUUU
+auto 600
+check 46 10 10 walk
+keys 12 UUULLLLLLLUUUUX
+wait 60
+check 46 3 4 key 91000
+cdb 1 11 1 1
+keys 12 Z
+auto 1800
+check 46 3 4 walk
+cdb 1 11 1 2
+# Walk at speed 1 while carrying the filled bucket.
+keys 32 DDDRRRRRRRDDDDDDDDDD
+auto 900
+check 11 8 5 walk
+keys 32 DRRRU
+auto 900
+check 11 11 5 walk
+keys 12 Z
+auto 600
+check 11 11 5 menu
+keys 12 Z
+auto 900
+check 11 11 6 walk
+cdb 1 11 1 0

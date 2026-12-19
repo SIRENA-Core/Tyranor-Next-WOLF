@@ -1,0 +1,4 @@
+# The system save offers a shortcut after solving the panel once.
+check 57 21 9 menu
+keys 12 DZ
+auto 900

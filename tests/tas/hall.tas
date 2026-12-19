@@ -27,8 +27,11 @@ wait 12 R
 wait 12 R
 wait 12 R
 wait 12 R
+wait 12 U
+wait 12 U
 wait 300
-check 5 8 12 message 99000
+check 5 8 10 message 99000
+event 0
 camera 0 0
 auto 6000
 check 4 9 8 walk 500 600 601

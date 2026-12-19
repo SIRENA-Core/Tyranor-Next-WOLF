@@ -1,0 +1,138 @@
+# Leave the chapel, cook the steak in the dining hall for the napkin, survive the T-corridor chase, solve the mirror room, and open the corridor.
+keys 12 RRUUURRUUUU
+auto 600
+check 36 4 22 walk
+# Cut down the hanging meat, cook it, carry the plate to the hungry boy for item 17 (napkin).
+keys 12 UUUUUUUUUUUUUUUUUUS
+wait 30
+keys 12 Z
+auto 600
+wait 60
+keys 12 S
+wait 30
+keys 12 Z
+auto 600
+keys 12 RRRRRRRUZ
+auto 600
+keys 12 Z
+auto 900
+check 36 10 4 walk
+keys 12 UZ
+auto 600
+keys 12 DDLLLLLDDDDDDDDRRRRRRRRRDRZ
+auto 3000
+check 36 14 15 walk
+cdb 1 17 1 1
+keys 12 ULLLLLLLLLUUUUUUUURRRRRRRRRRURUU
+auto 600
+check 37 10 18 walk
+# Door slams shut; trigger the approaching corpse then force the door open.
+keys 12 UU
+auto 600
+check 37 10 16 walk
+keys 12 RUUU
+auto 1800
+check 37 11 13 walk
+keys 12 LDDDDDD
+keys 12 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 1800
+check 36 15 4 walk
+# Re-enter the T-corridor and head to the east mirror room.
+keys 12 U
+auto 600
+check 37 10 18 walk
+keys 12 RUUUUUUUUUUUUURRRUU
+auto 600
+check 38 16 19 walk
+# Straighten the painting, push the armor, move the spear, and enter the hall.
+keys 12 UUUUUUUUUZ
+auto 600
+check 38 16 11 walk
+var 17 1
+keys 12 LLUUUURRUUULZ
+auto 900
+check 38 15 4 walk
+var 17 2
+keys 12 DDDLDDDDDDDDRRRUZ
+auto 600
+keys 12 Z
+auto 600
+# The spear changes the walking speed until it is placed on the armor.
+keys 16 LLLUUUUUUUUUUUZ
+auto 600
+check 38 14 5 walk
+var 17 3
+keys 12 RRUU
+auto 600
+check 39 13 17 walk
+# Push the king statue through the east doorway, grab the flower from the west side.
+keys 12 LLULLDRZ
+auto 600
+keys 12 RZ
+auto 600
+keys 12 RZ
+auto 600
+keys 12 RURDZ
+auto 600
+keys 12 DZ
+auto 600
+check 39 13 17 walk
+var 26 4
+keys 12 LLLLLLLLD
+keys 12 D
+auto 600
+check 38 8 4 walk
+keys 12 RUZ
+auto 600
+keys 12 Z
+auto 600
+keys 12 LU
+auto 600
+check 39 5 17 walk
+keys 12 RRRRRRRRDD
+auto 600
+check 38 16 4 walk
+# Place the flower in the east vase, push the king into place, and cut off its head.
+keys 12 RUX
+wait 60
+keys 12 Z
+auto 600
+var 17 4
+keys 12 LDZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DLDRZ
+auto 600
+keys 12 RZ
+auto 600
+keys 12 RURDZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DZ
+auto 600
+keys 12 DRDLZ
+auto 600
+keys 12 LZ
+auto 600
+var 17 5
+var 26 10
+keys 12 LLS
+wait 30
+keys 12 Z
+auto 900
+var 17 7
+wait 60
+keys 12 S
+wait 30
+keys 12 RUUUUULLUUUU
+auto 600
+check 39 13 17 walk
+keys 12 LLLLUU
+auto 600
+check 100 9 10 walk

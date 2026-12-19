@@ -1,0 +1,10 @@
+# Save in DATA4 via the crow.
+keys 12 LZ
+wait 90
+check 29 16 7 key 70000 70014
+keys 12 DDDZ
+wait 90
+check 29 16 7 key 70000 70014
+keys 12 X
+wait 30
+check 29 16 7 walk !70000

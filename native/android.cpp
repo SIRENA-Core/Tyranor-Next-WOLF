@@ -349,8 +349,19 @@ struct Session {
     bool replay_mode;
     bool quest_preview;
 
-    Session(fs::path path, fs::path cache, bool quest, bool replay) : data(prepare_data(path, cache)),
-        title(read_title(data, quest || replay ? fs::path{} : game_save_dir(cache.parent_path() / "files" / "wolf-saves", path))),
+    // Persisted replays must never overwrite a player's ordinary slots.
+    static fs::path save_directory(const fs::path& cache, const fs::path& path,
+                                   bool quest, bool replay, int profile) {
+        if (quest || (replay && profile < 0)) return {};
+        const auto root = cache.parent_path() / "files";
+        if (!replay) return game_save_dir(root / "wolf-saves", path);
+        auto base = root / "wolf-replay-saves";
+        if (profile > 0) base /= "profile-" + std::to_string(profile);
+        return game_save_dir(base, path);
+    }
+
+    Session(fs::path path, fs::path cache, bool quest, bool replay, int profile) : data(prepare_data(path, cache)),
+        title(read_title(data, save_directory(cache,path,quest,replay,profile))),
         selected(title.selection), replay_mode(replay), quest_preview(quest) {
         prepare_title();
     }
@@ -418,6 +429,8 @@ struct Session {
             if (vm) out["layers"].push_back(spec.id);
             if (spec.empty_shape()) continue;
             if (spec.file.empty() && spec.text.empty()) continue;
+            if (replay_mode && spec.file.empty() && opacity > 0)
+                out["captions"][std::to_string(spec.id)] = spec.text;
             if (spec.window_width > 0 && spec.file.front() == '<') {
                 const auto proc = parse_procedural_window(spec.file);
                 if (proc.kind == ProceduralWindow::Kind::none) continue;
@@ -545,8 +558,9 @@ struct Session {
         json out = json::object();
         if (!started) started = now;
         if (key == -3 || key == -4) {
-            if (!replay_mode || !scene || opening || !scene->world.continuous())
-                throw std::runtime_error("TAS checkpoint requires an active map");
+            if (!replay_mode || !scene || opening || !scene->world.continuous() ||
+                !scene->world.save_dir.empty())
+                throw std::runtime_error("TAS checkpoint requires an active memory-only replay map");
             if (key == -3) checkpoint = std::make_unique<AndroidScene>(*scene);
             else {
                 if (!checkpoint) throw std::runtime_error("Missing TAS checkpoint");
@@ -570,7 +584,8 @@ struct Session {
                     throw std::runtime_error("Audio file exceeds playback limit");
                 path = utf8(file);
             }
-            out["sounds"].push_back({path,cue.volume,cue.pitch,cue.pan,int(cue.channel),cue.fade,bool(opening) || (scene && scene->world.continuous())});
+            out["sounds"].push_back({path,cue.volume,cue.pitch,cue.pan,int(cue.channel),cue.fade,
+                                     bool(opening) || (scene && scene->world.continuous()),cue.seek_ms});
         };
         auto play_title_sounds = [&] {
             while (title_sound < title.sounds.size() && tick >= title.sounds[title_sound].frame)
@@ -639,6 +654,10 @@ struct Session {
             auto& w = scene->world;
             choose(w.selection, w.options.size());
             if (key == 5) w.interact();
+            else if (key == 12 && w.continuous() && !w.talking()) {
+                w.feed_key(12);
+                scene->update(now);
+            }
             else if (key == 2 || key == 4 || key == 6 || key == 8) scene->step(Facing(key), now);
         }
         auto options = [&](const std::vector<Choice>& items, size_t cursor) {
@@ -685,6 +704,8 @@ struct Session {
             if (replay_mode) {
                 const auto view = scene->rendered_camera();
                 out["camera"] = {view.x,view.y};
+                if (!scene->missing_base_tiles().empty())
+                    out["missingTiles"] = scene->missing_base_tiles();
             }
             out["map"] = w.place.name;
             out["x"] = w.player.x;
@@ -699,8 +720,6 @@ struct Session {
                             (!w.unsupported && (layers || w.continuous()));
             if (w.continuous()) {
                 out["event"] = w.current_event();
-                out["saved"] = w.games_saved;
-                out["loaded"] = w.games_loaded;
                 if (replay_mode) {
                     auto& erased = out["erasedEvents"] = json::array();
                     for (const auto& event : w.place.map.events)
@@ -759,6 +778,8 @@ struct Session {
         const World* vm = scene ? &scene->world : opening ? &*opening : nullptr;
         if (vm) {
             out["mapId"] = vm->place.map_id;
+            out["saved"] = vm->games_saved;
+            out["loaded"] = vm->games_loaded;
             out["keyWait"] = vm->awaiting_key();
             out["confirmReady"] = vm->accepts_auto_confirm();
         }
@@ -773,7 +794,8 @@ void fail(JNIEnv* env, const std::exception& e) {
 
 extern "C" JNIEXPORT jlong JNICALL
 Java_com_tyranor_runtime_wolf_GameView_open(JNIEnv* env, jobject, jbyteArray folder,
-                                            jbyteArray cache_folder, jboolean quest, jboolean replay) {
+                                            jbyteArray cache_folder, jboolean quest, jboolean replay,
+                                            jint profile) {
     try {
         install_codecs(env);
         std::string path(env->GetArrayLength(folder), '\0');
@@ -781,7 +803,38 @@ Java_com_tyranor_runtime_wolf_GameView_open(JNIEnv* env, jobject, jbyteArray fol
         std::string cache(env->GetArrayLength(cache_folder), '\0');
         env->GetByteArrayRegion(cache_folder, 0, jsize(cache.size()),
                                 reinterpret_cast<jbyte*>(cache.data()));
-        return reinterpret_cast<jlong>(new Session(fs::path(path), fs::path(cache), quest, replay));
+        return reinterpret_cast<jlong>(new Session(fs::path(path), fs::path(cache), quest, replay, profile));
+    } catch (const std::exception& e) { fail(env, e); return 0; }
+}
+
+extern "C" JNIEXPORT jintArray JNICALL
+Java_com_tyranor_runtime_wolf_GameView_replayActor(JNIEnv* env, jobject, jlong handle, jint event) {
+    try {
+        const auto& session = *reinterpret_cast<Session*>(handle);
+        if (!session.replay_mode || !session.scene || event < 0)
+            throw std::runtime_error("Actor check requires a replay map and a valid event ID");
+        const auto& world = session.scene->world;
+        for (const auto& actor : world.place.map.events) {
+            if (actor.id != uint32_t(event)) continue;
+            const auto* page = world.active_page(actor);
+            if (!page) break;
+            const auto pose = world.event_pose(actor, page);
+            const jint values[] = {pose.half.x, pose.half.y, int(pose.direction)};
+            auto result = env->NewIntArray(3);
+            if (result) env->SetIntArrayRegion(result, 0, 3, values);
+            return result;
+        }
+        throw std::runtime_error("No active page for requested event");
+    } catch (const std::exception& e) { fail(env, e); return nullptr; }
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_tyranor_runtime_wolf_GameView_replayGlobal(JNIEnv* env, jobject, jlong handle, jint index) {
+    try {
+        const auto& session = *reinterpret_cast<Session*>(handle);
+        if (!session.replay_mode || !session.scene)
+            throw std::runtime_error("Variable check requires a replay map");
+        return session.scene->world.global_number(index);
     } catch (const std::exception& e) { fail(env, e); return 0; }
 }
 

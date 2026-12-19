@@ -1,0 +1,46 @@
+# The first visit goes straight to the panel. On a repeat visit, use
+# puzzle-again before this file to select the full puzzle in the game menu.
+wait 120
+check 58 7 4 walk 80
+# Place all fourteen movable pieces, using the cursor and confirm.
+keys 12 DDDDDLLZUUUURRRRZ
+keys 12 RRRRRZLLLZ
+keys 12 ULLLLLLZDDRRRZ
+keys 12 UUUUZDDDDRRZ
+keys 12 DDDDDDRRRZUUUUULLLLZ
+keys 12 UUUURRRRZDDDDLLLZ
+keys 12 RRRRRZLLLLZ
+keys 12 UUUUURZDDDDDDLLLLZ
+keys 12 ULLLLZDRRRRRRZ
+keys 12 DDDDDLZUUUULZ
+keys 12 DRRRRRRZULLLLLZ
+keys 12 URRRRRZDLLLLZ
+keys 12 UUULLLLLZDDDRRRRRRZ
+keys 12 DDLLLLLLZURRRRZ
+auto 1200
+check 57 21 9 walk
+var 21 2
+# Leave the roots intact and take the entire pot.
+keys 12 DDDDDDDDDLLLLLLLLLLLLUU
+auto 600
+check 57 9 16 walk
+keys 12 UUUUUUULUUUUZ
+auto 600
+check 57 8 6 menu
+keys 12 DZ
+auto 600
+check 57 8 6 menu
+keys 12 Z
+auto 600
+cdb 1 21 1 1
+# Pick up the hammer before crossing the dog's line.
+keys 12 DDDRDDDDDDDDDDD
+auto 600
+check 56 24 9 walk
+keys 12 DRRRRR
+auto 600
+check 59 1 11 walk
+keys 12 RRRRUUURRUUZ
+auto 600
+check 59 7 6 walk
+cdb 1 22 1 1

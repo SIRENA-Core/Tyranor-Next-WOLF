@@ -1,0 +1,10 @@
+# Save at the Map 39 north crow in DATA1.
+keys 12 UULUZ
+wait 90
+check 39 8 5 key 70000 70014
+keys 12 Z
+wait 90
+check 39 8 5 key 70000 70014
+keys 12 X
+wait 30
+check 39 8 5 walk !70000

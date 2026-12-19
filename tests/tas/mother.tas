@@ -1,0 +1,18 @@
+# Enter the portal and choose the first answer (save Father).
+keys 12 Z
+auto 3000
+check 62 10 18 walk
+keys 12 UUUUU
+auto 900
+check 62 10 14 walk
+keys 12 UUUUUUUUUU
+auto 7200
+check 63 10 9 menu
+var 0 14
+keys 12 Z
+auto 3000 64
+auto 3000 63
+var 0 15
+auto 18000
+var 0 16
+check 67 10 5 walk

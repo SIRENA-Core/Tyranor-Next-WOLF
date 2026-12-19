@@ -6,18 +6,25 @@ import org.json.JSONObject
 /** Each step drives the ordinary host input path. Only the clock is virtual. */
 class DebugReplay(script: String, private val live: Boolean = false) {
     data class Step(val milliseconds: Long, val key: Int = -1)
+    /** -1 keeps saves in memory. Plain persist uses the original profile 0. */
+    var saveProfile = -1
+        private set
     private val commands = buildList<Pair<Int, List<String>>> {
         val whitespace = Regex("\\s+")
         script.lineSequence().forEachIndexed { index, raw ->
             val line = raw.substringBefore('#').trim()
             if (line.isEmpty()) return@forEachIndexed
             val args = line.split(whitespace)
-            if (args.first() == "keys") {
+            if (args.first() == "persist") {
+                // Only a replay can opt into its own per-game disk directory.
+                require(!live && saveProfile < 0 && args.size in 1..2 && isEmpty())
+                saveProfile = args.getOrNull(1)?.toInt()?.also { require(it in 1..9999) } ?: 0
+            } else if (args.first() == "keys") {
                 // Press immediately, then let the normal wait path advance
                 // the clock after every key, including the last one.
                 require(args.size == 3 && args[1].toInt() in 1..216000)
                 val keys = args[2]
-                require(size + keys.length + 1 <= 4096 && keys.all { it in "UDLRZX" })
+                require(size + keys.length + 1 <= 4096 && keys.all { it in "UDLRZXS" })
                 keys.forEachIndexed { i, key ->
                     add(index + 1 to listOf("wait", if (i == 0) "0" else args[1], key.toString()))
                 }
@@ -43,6 +50,8 @@ class DebugReplay(script: String, private val live: Boolean = false) {
 
     init {
         require(commands.isNotEmpty() && commands.size <= 4096)
+        // Memory snapshots cannot roll back files already written to disk.
+        require(saveProfile < 0 || commands.none { it.second.first() == "save" || it.second.first() == "load" })
     }
 
     private fun tick(frames: Int): Step {
@@ -63,7 +72,18 @@ class DebugReplay(script: String, private val live: Boolean = false) {
         return Step(0, key)
     }
 
-    fun next(state: JSONObject, readCell: (Int, Int, Int) -> Int): Step? {
+    private var lastMissingTiles: String? = null
+
+    fun next(
+        state: JSONObject,
+        readCell: (Int, Int, Int) -> Int,
+        readGlobal: (Int) -> Int,
+        readActor: (Int) -> IntArray
+    ): Step? {
+        val missing = state.optJSONArray("missingTiles")?.let { "map=${state.optInt("mapId")} ids=$it" }
+        if (missing != null && missing != lastMissingTiles)
+            Log.w("WolfTAS","MISSING_TILES frame=$frame $missing")
+        lastMissingTiles = missing
         if (state.optBoolean("returnedToTitle")) {
             returnedToTitle = true
             savedFrame = -1
@@ -102,6 +122,7 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                 require(index in 0 until options)
                 started = true
                 pc++
+                if (saveProfile >= 0) record(if (saveProfile == 0) "persist" else "persist $saveProfile")
                 record("title $index")
                 return Step(0,100+index)
             }
@@ -132,19 +153,47 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                     val delta = (frame*1000L+59)/60 - (previous*1000L+59)/60
                     return Step(delta, if (op == "save") -3 else -4)
                 }
-                "auto" -> {
-                    require(args.size == 2)
-                    if (walk || options > 0 || state.optBoolean("keyWait") && !state.optBoolean("confirmReady")) {
+                "event" -> {
+                    require(!live && args.size == 2)
+                    val id = state.optInt("event", -1)
+                    check(state.optBoolean("talking") && id == args[1].toInt()) {
+                        "Expected active event=${args[1]}, event=$id talking=${state.optBoolean("talking")}"
+                    }
+                    Log.i("WolfTAS", "EVENT frame=$frame map=${state.optInt("mapId")} event=$id")
+                    record(args.joinToString(" "))
+                    pc++
+                }
+                "auto", "auto-text" -> {
+                    val textTarget = op == "auto-text"
+                    if (textTarget) require(!live && args.size >= 4)
+                    else require(args.size == 2 || !live && args.size == 3)
+                    val limit = args[1].toInt()
+                    require(limit in 1..216000)
+                    val targetMap = if (textTarget) null else args.getOrNull(2)?.toInt()
+                    require(targetMap == null || targetMap >= 0)
+                    val map = state.optInt("mapId", -1)
+                    val layer = if (textTarget) args[2].toInt().toString() else null
+                    val matched = layer != null &&
+                        state.optJSONObject("captions")?.optString(layer) == args.drop(3).joinToString(" ")
+                    if (map == targetMap || matched || walk || options > 0 ||
+                        state.optBoolean("keyWait") && !state.optBoolean("confirmReady")) {
+                        check(targetMap == null || map == targetMap) {
+                            "Expected map=$targetMap before input, actual=$map"
+                        }
+                        check(!textTarget || matched) { "Expected text on layer=$layer before input" }
                         record("at $frame")
+                        if (targetMap != null) {
+                            Log.i("WolfTAS", "MAP frame=$frame map=$map event=${state.optInt("event")}")
+                            record("auto 1 $map")
+                        } else if (matched) {
+                            Log.i("WolfTAS", "TEXT frame=$frame map=$map layer=$layer ${args.drop(3).joinToString(" ")}")
+                            record("auto-text 1 " + args.drop(2).joinToString(" "))
+                        }
                         deadline = -1
                         pc++
                         continue
                     }
-                    if (deadline < 0) {
-                        val limit = args[1].toInt()
-                        require(limit in 1..216000)
-                        deadline = frame + limit
-                    }
+                    if (deadline < 0) deadline = frame + limit
                     check(frame < deadline) { "Auto timeout" }
                     if (state.optBoolean("confirmReady") && frame-lastConfirm >= 30) {
                         lastConfirm = frame
@@ -174,6 +223,7 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                         }
                         "Z" -> 5
                         "X" -> 0
+                        "S" -> 12
                         "U" -> 8
                         "D" -> 2
                         "L" -> 4
@@ -188,6 +238,26 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                     val expected = args.drop(1).map { it.toInt() }.sorted()
                     check(actual == expected) { "expected=$expected erased=$actual" }
                     Log.i("WolfTAS","ERASED frame=$frame events=$actual")
+                    record(args.joinToString(" "))
+                    pc++
+                }
+                "actor" -> {
+                    require(!live && (args.size == 2 || args.size == 5))
+                    val event = args[1].toInt()
+                    val pose = readActor(event).toList()
+                    if (args.size == 5) {
+                        check(pose == args.drop(2).map(String::toInt)) { "expected=$args actual=$pose" }
+                    }
+                    Log.i("WolfTAS","ACTOR frame=$frame event=$event halfX,halfY,direction=$pose")
+                    record("actor $event " + pose.joinToString(" "))
+                    pc++
+                }
+                "var" -> {
+                    require(!live && args.size == 3)
+                    val index = args[1].toInt()
+                    val actual = readGlobal(index)
+                    check(actual == args[2].toInt()) { "expected=$args actual=$actual" }
+                    Log.i("WolfTAS","VAR frame=$frame [$index]=$actual")
                     record(args.joinToString(" "))
                     pc++
                 }
@@ -242,7 +312,12 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                         state.optInt("x",-1).toString(),state.optInt("y",-1).toString(),mode)
                     val layers = state.optJSONArray("layers")
                     val ids = (0 until (layers?.length() ?: 0)).map { layers!!.getInt(it) }
-                    check(args.take(5) == actual && args.drop(5).all { it.toInt() in ids }) {
+                    val matches = args.drop(5).all { token ->
+                        val absent = token.startsWith('!')
+                        val id = token.removePrefix("!").toInt()
+                        (id in ids) != absent
+                    }
+                    check(args.take(5) == actual && matches) {
                         "expected=$args actual=$actual layers=$ids"
                     }
                     Log.i("WolfTAS","CHECK frame=$frame ${actual.drop(1)} layers=$ids")

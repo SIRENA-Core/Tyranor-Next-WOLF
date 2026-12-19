@@ -31,20 +31,108 @@ python tools/replay.py --serial 127.0.0.1:16384 --folder /sdcard/TynCheck178/Mad
 | --- | --- |
 | title 0 | 从零开始的菜单选项编号。以确认时刻为回放第 0 帧。 |
 | returned 3 1 | 检查自上次断言以来有过脚本返回标题，且当前在标题菜单，有 3 项，光标位于从零开始的第 1 项。 |
-| at 6240 D | 推进到绝对逻辑帧再按下。U、D、L、R、Z、X 对应方向、确认、取消。省略按键只推进。 |
+| at 6240 D | 推进到绝对逻辑帧再按下。U、D、L、R、Z、X、S 对应方向、确认、取消和 Shift。省略按键只推进。 |
+| keys 12 SZ | 按 Shift，推进 12 帧，再按确认并推进 12 帧。可在 at、wait 和 keys 中使用 S。 |
 | wait 12 L | 先推进相对帧数，再按左。wait 0 表示当前帧。 |
 | at 900 confirm | 仅在对白或支持的按键等待时确认。若时机不符就报错。 |
 | auto 12000 | 最多推进指定帧数，每 30 帧检查一次，遇到确认等待就按确认。到达自由行动、选项或其它按键等待即交给下一条指令。 |
+| auto 3000 63 | 以同样的规则自动确认，在观察到地图 63 时立即交给下一条指令。提前到达其它输入点或超时会失败。适合检查自动剧情中途的变量，短于检查间隔的转场可能无法观测。 |
+| auto-text 4200 1 BAD END | 自动确认，直到第 1 号文字图片的内容与给定文本相同且不透明度大于零。只检查提交到绘制路径的图片，无法证明字体或遮挡正确。 |
+| event 4 | 核对正在执行的地图事件编号。事件已经结束、仅保留之前的编号时也会失败。 |
 | check 3 9 7 key 99100 99101 | 比对地图、格坐标、状态和必需图层。状态有 walk、message、key、menu、busy。图层编号可省略。 |
 | save / load | 在地图场景保存或恢复单个内存快照，下一次 save 覆盖旧快照。load 后绝对帧号回到保存时刻，可以跨地图恢复。 |
 | camera 0 128 | 检查本帧绘制地图时视口左上角的像素位置。 |
 | gold 100 | 比对核心读取的持有金钱。适用于使用标准金钱字段的项目。 |
+| cdb 1 9 1 0 | 比对可变数据库的表、行、字段与期望整数。只读取，不修改。 |
+| var 0 8 | 断言普通变量 0 等于 8。只读取，不修改。 |
+| actor 3 28 22 8 | 比对当前地图事件 3 的半格横坐标、半格纵坐标、朝向。仅写 `actor 3` 可记录当前值，录制脚本会保留完整断言。 |
 | erased 8 18 | 精确比较当前地图被指令 173 暂时消除的事件编号，忽略顺序。单独写 `erased` 断言集合为空。只在调试回放中采集。 |
 | saves 3 0 | 检查游戏指令 220 的累计成功保存、载入次数，包括游戏自己的自动保存。调试快照不计入。 |
 | allow 124 20 250 | 只容许指定公共事件、原始指令下标和操作码的已知并行错误。仅用于带已知缺陷的局部测试。错误仍然存在，脚本没有补写数据。 |
 
 回放从标题进入正常解释器，按 60 Hz 逻辑时钟推进。一次最多推进 30 帧，期间逐帧执行核心逻辑，仅在输入和推进边界绘制。图层检查验证 ID 存在，不证明像素、声音或时序和原版一致。支持 # 注释。脚本最多 36000 字节、4096 条命令和 216000 个推进帧。运行器默认等待 90 秒，可传 --timeout 调整。
 
-脚本直启时强制使用内存游戏存档，音频关闭。快照复制 World 和地图场景的移动、队列及跟随状态，回放时间一起回退。不会复制纹理、锁定的位图或播放器。进程退出后快照清除，固定帧文件可以跨启动复现。PASS、FAIL、CANCEL 在 WolfTAS 日志中，失败和取消返回非零值。脚本结束后保持当前会话，可继续操作，该次会话仍是静音、内存存档模式。
+脚本直启时默认使用内存游戏存档，音频关闭。快照复制 World 和地图场景的移动、队列及跟随状态，回放时间一起回退。不会复制纹理、锁定的位图或播放器。进程退出后快照清除，固定帧文件可以跨启动复现。PASS、FAIL、CANCEL 在 WolfTAS 日志中，失败和取消返回非零值。脚本结束后保持当前会话及其存档模式。
+
+## 跨进程回归
+
+同一游戏的不同路线可在每次启动时指定同一个 `--profile N`，N 为 1 到 9999。运行器只把开头的 `persist` 改为 `persist N`，使用 `files/wolf-replay-saves/profile-N/<游戏标识>`。未指定编号时沿用原目录。已录制的 `persist N` 脚本直接运行即可，再传编号会报错。内存回放不能用该选项切换到磁盘。
+
+首条有效指令可写一次 `persist`，使用应用私有 `files/wolf-replay-saves` 下的独立游戏目录。它与正常游玩的 `files/wolf-saves` 隔离，禁止混用 `save`、`load`，录制时保留此前缀。重复运行会更新同一测试目录中的槽。图层列表支持用 `!550` 断言编号 550 已消失。
+
+依次执行下面两条命令。第一条从新游戏写第二槽，第二条由运行器重新启动进程，选择 CONTINUE 和第二槽。验证读档计数和移动后，重新打开乌鸦菜单接回 west。只验证冷启动时可省略 west 和 doll-room。
+
+~~~powershell
+python tools/replay.py --serial 127.0.0.1:16384 --folder /sdcard/TynCheck178/MadFather201 tests/tas/persist.tas tests/tas/room-fixed.tas tests/tas/hall-fixed.tas
+python tools/replay.py --serial 127.0.0.1:16384 --folder /sdcard/TynCheck178/MadFather201 tests/tas/crow-cold.tas tests/tas/west.tas tests/tas/doll-room.tas
+~~~
+
+## 从 DATA2 到实验室
+
+在已生成 DATA2 的同一测试目录执行。第一条经卧室、书库、保险柜、浴室、厨房、推椅和拆箱取得道具，带雪球进储藏库并给打火机加油。书库调查童话后，地下楼梯出现点火选项。最后在实验室外写入测试槽 DATA3。重复运行会覆盖该测试槽。如需停在保存前，省略 lab-save。第二条重启并读 DATA3，调查玛丽亚，穿过停尸间并取得折叠梯。
+
+~~~powershell
+$game = '/sdcard/TynCheck178/MadFather201'
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 200 --folder $game tests/tas/crow-cold.tas tests/tas/library.tas tests/tas/safe.tas tests/tas/kitchen.tas tests/tas/chair.tas tests/tas/snowball.tas tests/tas/lighter.tas tests/tas/stairs.tas tests/tas/lab-save.tas
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 200 --folder $game tests/tas/lab-cold.tas tests/tas/lab-entry.tas tests/tas/ladder.tas
+~~~
+
+日志中的 `MISSING_TILES` 表示本帧引用的基础图块超出图集。回放仍可验证事件状态，不能据此判定画面一致。
+
+## 从 DATA3 到地下大厅
+
+第一条命令在标本室拿水桶和眼球瓶，再到阁楼使用折叠梯取得电锯。追逐时连续按确认，随后按 Shift 装备电锯，破坏两个木桶。抵达地下大厅后收起电锯，通过乌鸦保存到独立测试槽 DATA4，重跑会覆盖该槽。第二条命令强停后读回 DATA4 并检查两件物品。此路线中的阁楼菜单依赖标本室取得的物品。
+
+~~~powershell
+$game = '/sdcard/TynCheck178/MadFather201'
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 200 --folder $game tests/tas/lab-cold.tas tests/tas/specimen.tas tests/tas/lab-entry.tas tests/tas/ladder.tas tests/tas/attic.tas tests/tas/escape.tas tests/tas/barrels.tas tests/tas/basement.tas tests/tas/basement-save.tas
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 200 --folder $game tests/tas/basement-cold.tas
+~~~
+
+## 从 DATA4 到地下三层
+
+每行重新启动进程，从对应的乌鸦存档继续。第一行经过油画、取水、救援和食堂，第二行经过礼拜堂、镜子和日记。若需重建后续回放的起点，分别在第一行末尾追加 `tests/tas/lower-save.tas`（覆盖测试 DATA5）、第二行末尾追加 `tests/tas/b3-save.tas`（覆盖测试 DATA1）。已有这些存档时无需追加。
+
+~~~powershell
+$game = '/sdcard/TynCheck178/MadFather201'
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 250 --folder $game tests/tas/basement-cold.tas tests/tas/painting.tas tests/tas/water.tas tests/tas/rescue.tas tests/tas/dining.tas tests/tas/lower.tas
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 250 --folder $game tests/tas/lower-cold.tas tests/tas/tongs.tas tests/tas/chapel.tas tests/tas/memory.tas tests/tas/mirror.tas tests/tas/diary.tas
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 250 --folder $game tests/tas/b3-cold.tas tests/tas/perfume.tas tests/tas/prison.tas tests/tas/cave.tas
+~~~
+
+`meal.tas` 可单独接在 `memory.tas` 后回归进食事件。`mirror.tas` 自带该段输入。礼拜堂首次调查事件 4 时变量 0 为 8，结局页要求后续剧情。洞窟被发现后的失败菜单不计入结局。
+
+## 从 DATA1 到追逐后藏身
+
+从地图 39 北侧乌鸦的 DATA1 开始。首次解开拼图后，游戏会在隔离的测试目录内记住进度。以下命令适用于已解过拼图的环境，`puzzle-again` 选择再次手动解谜。若从未解过，删去该项。脚本由香水、监牢、洞窟、焚化炉前段、吊灯、拼图、锤子、焚化炉后段、入口、母亲和追逐组成。追逐前打开乌鸦菜单后取消，五个手动存档槽保持原样。
+
+~~~powershell
+$game = '/sdcard/TynCheck178/MadFather201'
+$route = 'b3-cold perfume prison cave incinerator chandelier panel puzzle-again puzzle hammer furnace portal mother pursuit'.Split(' ') | ForEach-Object { "tests/tas/$_.tas" }
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 420 --folder $game @route
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 420 --folder $game @route tests/tas/bad-end.tas
+~~~
+
+第二行从同一 DATA1 重跑，藏身后直接离开。地图 35 事件 4 执行期间变量 0 为 17，地图 48 中变为 500。验证事件 0 的文字图片 `BAD END`、等待确认和返回标题。早期地图 48 的剧情变量为 4。两个阶段的断言不可互换。
+
+## 玛丽亚日记和救援分支
+
+使用空闲编号，从新游戏开始。每行单独启动，前三行通过游戏存档菜单依次写入该分组的 DATA2、DATA3、DATA1。第三行将 `maria` 放在 `lab-entry` 和 `ladder` 之间，读完日记后变量 23 为 6。已有此前置 DATA1 时只需运行第四行。如果该分组已解过拼图，在 `panel` 和 `puzzle` 之间加上 `puzzle-again`。
+
+~~~powershell
+$game = '/sdcard/TynCheck178/MadFather201'
+$profileNumber = 2
+function Invoke-WolfProfileReplay([string]$parts) {
+    $files = $parts.Split(' ') | ForEach-Object { "tests/tas/$_.tas" }
+    python tools/replay.py --serial 127.0.0.1:16384 --timeout 520 --folder $game --profile $profileNumber @files
+    if ($LASTEXITCODE) { throw 'TAS failed' }
+}
+Invoke-WolfProfileReplay 'persist room-fixed hall-fixed'
+Invoke-WolfProfileReplay 'crow-cold library safe kitchen chair snowball lighter stairs lab-save'
+Invoke-WolfProfileReplay 'lab-cold specimen lab-entry maria ladder attic escape barrels basement painting water rescue dining lower tongs chapel memory mirror diary b3-save'
+Invoke-WolfProfileReplay 'b3-cold perfume prison cave incinerator chandelier panel puzzle hammer furnace portal mother pursuit maria-ending'
+~~~
+
+救援分支用药后变量 0 为 18，到地图 35 事件 4 时为 19。经地图 76 回到地图 35 后为 20，最后检测地图 80 的片尾图层和返回标题。两条已验证的结局均未进入地图 95。在尚未解锁的分组中运行 `Invoke-WolfProfileReplay 'gallery-locked'`，验证选择第三项仍在标题，上一项可打开读档菜单。
 
 普通调试启动的 F6 依次切换 2、4、8、1 倍。正常速度下进入剧情按 F7 自动推进，再按 F7 或手动输入中断。倍速下按 F7 恢复正常速度。临时加速不改变存档位置，快速推进时丢弃音效，不作为音频验收。正式构建和任务调试模式禁用这些入口。

@@ -1,0 +1,7 @@
+# The crow opens on slot 1. Save in DATA3, leaving DATA2 intact.
+keys 12 DDZ
+wait 90
+check 1 14 7 key 70000 70014
+keys 12 X
+wait 30
+check 1 14 7 walk !70000

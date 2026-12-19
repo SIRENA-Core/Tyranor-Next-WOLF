@@ -1,0 +1,35 @@
+# Walk the dining room loop twice. Return to the woman on the left.
+keys 12 RUURRRRRRRRRRRRRR
+auto 900
+check 30 7 8 walk
+keys 12 RRRRRRRRRRRRRRR
+auto 600
+check 30 7 10 walk
+keys 12 RUURRRRRR
+auto 600
+check 30 14 8 walk
+keys 12 LLLLLLLULZ
+auto 2400
+check 30 7 7 walk
+keys 12 DDDD
+auto 600
+check 29 10 4 walk
+keys 12 DDDD
+auto 1500
+check 29 10 9 walk
+keys 12 DDRRRRRRUUUUU
+auto 600
+check 28 4 11 walk
+keys 12 UURRURRRRRRRU
+auto 600
+check 28 13 7 walk
+keys 12 DRRRRRDR
+auto 900
+check 28 19 9 walk
+# Follow the flashback through the morgue.
+keys 12 RRDD
+auto 1800
+check 23 12 13 walk
+keys 12 DDDDDD
+auto 4200
+check 28 16 6 walk

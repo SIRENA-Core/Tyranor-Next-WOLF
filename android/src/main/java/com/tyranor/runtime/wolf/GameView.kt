@@ -32,14 +32,17 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         private const val MUTED = 0xff9db4c7.toInt()
     }
 
-    private external fun open(folder: ByteArray, cacheFolder: ByteArray, quest: Boolean, replay: Boolean): Long
+    private external fun open(folder: ByteArray, cacheFolder: ByteArray, quest: Boolean, replay: Boolean,
+                              saveProfile: Int): Long
     private external fun render(handle: Long, image: Bitmap, time: Long, key: Int): ByteArray
     private external fun frameSize(handle: Long): Int
     private external fun replayCell(handle: Long, table: Int, row: Int, field: Int): Int
+    private external fun replayGlobal(handle: Long, index: Int): Int
+    private external fun replayActor(handle: Long, event: Int): IntArray
     private external fun close(handle: Long)
 
     private var handle = open(root.path.toByteArray(Charsets.UTF_8),
-        host.cacheDir.path.toByteArray(Charsets.UTF_8), quest, replay != null)
+        host.cacheDir.path.toByteArray(Charsets.UTF_8), quest, replay != null, replay?.saveProfile ?: -1)
     private val frame = frameSize(handle).let { size ->
         Bitmap.createBitmap(size ushr 16, size and 0xffff, Bitmap.Config.ARGB_8888)
     }
@@ -113,7 +116,10 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 input = -1
             } else if (script != null && state.length() > 0) {
                 val step = try {
-                    script.next(state) { table, row, field -> replayCell(handle, table, row, field) }
+                    script.next(state,
+                        readCell = { table, row, field -> replayCell(handle, table, row, field) },
+                        readGlobal = { index -> replayGlobal(handle, index) },
+                        readActor = { event -> replayActor(handle, event) })
                 } catch (e: Exception) {
                     Log.e("WolfTAS","FAIL ${script.position} ${e.message}")
                     null
@@ -397,7 +403,7 @@ private class EffectsAudio {
         val file = effect.getString(0)
         if (file.isEmpty()) return stopEffects()
         // Event audio can include a full song on the SE channel.
-        if (effect.optBoolean(6) || effect.optLong(5) > 0) {
+        if (effect.optBoolean(6) || effect.optLong(5) > 0 || effect.optLong(7) > 0) {
             if (streams.size >= 12) streams.removeAt(0).release()
             val stream = BackgroundTrack(loop = false)
             streams.add(stream)
@@ -508,10 +514,20 @@ private class BackgroundTrack(private val loop: Boolean = true) {
             next.setDataSource(file)
             next.isLooping = loop
             if (!loop) next.setOnCompletionListener { if (it === player) release() }
-            next.setOnPreparedListener {
-                if (player === it) {
+            val seekMs = cue.optLong(7)
+            fun startPrepared(source: MediaPlayer) {
+                if (player === source) {
                     ready = true
                     applyPlayback()
+                }
+            }
+            next.setOnPreparedListener { source ->
+                if (player !== source) return@setOnPreparedListener
+                if (seekMs > 0) {
+                    source.setOnSeekCompleteListener { startPrepared(it) }
+                    source.seekTo(seekMs, MediaPlayer.SEEK_CLOSEST)
+                } else {
+                    startPrepared(source)
                 }
             }
             next.setOnErrorListener { source, what, extra ->

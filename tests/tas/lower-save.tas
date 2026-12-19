@@ -1,0 +1,10 @@
+# Save at the second basement crow in DATA5.
+keys 12 RZ
+wait 90
+check 31 12 19 key 70000 70014
+keys 12 DDDDZ
+wait 90
+check 31 12 19 key 70000 70014
+keys 12 X
+wait 30
+check 31 12 19 walk !70000

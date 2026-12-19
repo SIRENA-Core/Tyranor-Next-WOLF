@@ -1,0 +1,23 @@
+# Continue after lab-entry or maria.
+check 20 14 6 walk
+keys 12 LLLLLULLLLUU
+auto 4800
+check 23 12 22 walk
+keys 12 UUUUUUUUUUUUUUUUUUU
+auto 600
+check 24 3 19 walk
+# Pick up the folding ladder and enter the hidden passage.
+keys 12 RRRRRDD
+auto 600
+check 25 5 6 walk
+cdb 1 12 1 0
+keys 12 DRRRRDRRRDZ
+auto 600
+check 25 12 8 walk
+cdb 1 12 1 1
+keys 12 LLLULLLLUU
+auto 600
+check 24 8 19 walk
+keys 12 LLLLLLLUL
+auto 600
+check 26 14 13 walk

@@ -1,0 +1,26 @@
+# Leave the room without rescuing Maria. Cross the corridor to the chapel.
+keys 12 RRRUUURUUUUU
+auto 600
+check 71 3 12 walk
+keys 12 RUUUUURURRDRRRRRRRRRRR
+auto 600
+check 73 3 5 walk
+keys 12 RRRRRRRDDDDDDDDDDDDDDDDDDDDDRRDD
+auto 600
+check 74 9 4 walk
+var 0 17
+keys 12 DRRDDRDDDDDDD
+auto 600 75
+auto 1800 35
+wait 60
+event 4
+var 0 17
+auto 4800 48
+var 0 500
+auto-text 4200 1 BAD END
+event 0
+wait 60
+check 48 9 3 key 1
+wait 0 confirm
+wait 600
+returned 3 1

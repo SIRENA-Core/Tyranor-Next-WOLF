@@ -1,0 +1,36 @@
+# Open the crow's menu and cancel without overwriting a slot.
+keys 12 DDDDZ
+wait 30
+check 67 10 9 key 70000
+keys 12 X
+auto 600
+check 67 10 9 walk !70000
+keys 12 DDD
+auto 900
+check 67 10 11 walk
+wait 1600
+auto 1200
+keys 12 DZZZZZZZZZZ
+# The next 30-frame auto poll would already be too late to escape.
+wait 218
+check 68 10 7 walk
+keys 8 DDDDDDDDDDDDDDDDDDDD
+auto 600
+check 69 10 8 walk
+# Draw the pursuer south. Pass on the left during his pause.
+keys 8 DDDDDDDDDDDLUUUUUUUUUUUUULUUUZ
+auto 600
+check 69 8 4 walk
+wait 110
+keys 8 DDRDDDDDDDDDDDDDDDDDDRDDD
+auto 2400
+check 72 10 4 walk
+var 0 16
+# Try the locked door before hiding under the table.
+keys 12 DDDDDDDDDDDD
+auto 600
+check 72 10 13 walk
+keys 12 LLLUUULZ
+auto 4200
+check 72 6 11 walk
+var 0 17

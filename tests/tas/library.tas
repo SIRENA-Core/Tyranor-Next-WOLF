@@ -1,0 +1,31 @@
+# Re-enter after the forced retreat. The bedroom event must have changed pages.
+wait 0 X
+wait 30
+keys 12 LLU
+wait 60
+check 6 9 10 walk
+keys 12 UUUUU
+check 6 9 8 message 99000 99001
+auto 3000
+check 4 6 7 walk
+keys 12 U
+wait 60
+check 6 9 10 walk
+cdb 1 0 1 0
+keys 12 UUUUZ
+auto 3000
+check 6 9 6 walk
+cdb 1 0 1 1
+keys 12 DDDDDD
+wait 60
+check 4 6 7 walk
+keys 12 DLLLLLL
+wait 60
+check 7 19 6 walk
+keys 12 LLLLLLLLLLLLLLLLLLL
+wait 60
+check 47 21 16 walk
+keys 12 LLUU
+auto 3000
+check 12 14 11 walk
+cdb 1 0 1 0

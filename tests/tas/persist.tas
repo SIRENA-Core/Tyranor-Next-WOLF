@@ -1,0 +1,2 @@
+# Prefix only. Use the dedicated on-disk replay slots across launches.
+persist

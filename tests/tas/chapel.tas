@@ -1,0 +1,37 @@
+# Retrieve the key with the tongs and rinse it in the bucket.
+keys 12 DDLLLDDDDLLLLD
+auto 600
+check 31 31 7 walk
+keys 12 DDDLLLLLLLLLLLLDLDDDDDDDRR
+auto 600
+check 32 4 6 walk
+keys 12 DDDRRRRRRRRRRRUUUUUX
+wait 60
+check 32 15 5 key 91000
+keys 12 Z
+auto 900
+check 32 15 5 walk
+keys 12 DDDDLLLLLLLLLLLDZ
+auto 600
+check 32 4 9 menu
+cdb 1 14 1 1
+cdb 1 15 1 0
+keys 12 Z
+auto 1200
+check 32 4 9 walk
+cdb 1 14 1 0
+cdb 1 15 1 1
+keys 12 UUULL
+auto 900
+check 31 19 18 walk
+keys 12 LLLLUUUUUUULULL
+auto 900
+check 34 15 12 walk
+cdb 1 15 1 0
+keys 12 LLLLLLLLLLLL
+auto 600
+check 31 5 10 walk
+keys 12 LLUUUUUL
+auto 900
+check 35 13 23 walk
+var 0 6

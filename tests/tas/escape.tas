@@ -1,0 +1,42 @@
+# Cross the upstairs corridor after collecting the saw.
+keys 12 DLLLLDD
+auto 600
+check 5 15 5 walk
+keys 12 LLLLDDDDDDDLLLLLLLLLLL
+auto 600
+check 4 18 8 walk
+keys 12 LLLLLLLLLLLLLL
+auto 1200
+check 4 6 8 walk 750 751
+wait 30
+# The parallel event waits for separate button presses.
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+keys 12 ZZZZZZZZZZ
+wait 60
+auto 1200
+check 7 19 6 walk !750 !751
+# Use the passage unlocked from the inside.
+keys 12 DDLLLDLLDDDDDDDDRRRRU
+auto 600
+check 13 5 10 walk
+keys 12 RRUUUU
+auto 600
+check 26 3 7 walk
+keys 12 RRRUUURRRRRRRD
+auto 600
+keys 16 DDDDDDD
+auto 600
+check 26 13 11 walk
+keys 12 DDRRR
+auto 600
+check 24 1 18 walk
+keys 12 DRRRRRRRDD
+auto 600
+check 25 5 6 walk
+keys 12 DRRRRDRRRRU
+check 25 13 8 walk
