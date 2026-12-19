@@ -152,4 +152,12 @@ Invoke-WolfProfileReplay 'gallery-unlocked'
 
 如果该分组已解过拼图，第五条命令在 `panel` 和 `puzzle` 之间加上 `puzzle-again`。
 
+## LiEat 30 分钟长稳回放
+
+在 MuMu 上接续 `lieat-fixed.tas` 与 `lieat-town.tas` 执行 28 轮城镇（地图 6）↔ 卡罗尔家（地图 10）往返、菜单开合与 3400 帧驻留，并在末尾执行第二轮菜单存档与读档完整性校验（累计 124,012 逻辑帧 = 60Hz 下 34.45 分钟游戏时长，含 1548 次输入）：
+
+~~~powershell
+python tools/replay.py --serial 127.0.0.1:16384 --timeout 600 --folder /sdcard/TynCheck178/LiEat106 tests/tas/lieat-fixed.tas tests/tas/lieat-town.tas tests/tas/lieat-soak.tas
+~~~
+
 普通调试启动的 F6 依次切换 2、4、8、1 倍。正常速度下进入剧情按 F7 自动推进，再按 F7 或手动输入中断。倍速下按 F7 恢复正常速度。临时加速不改变存档位置，快速推进时丢弃音效，不作为音频验收。正式构建和任务调试模式禁用这些入口。

@@ -1,0 +1,498 @@
+# 30-minute logical-clock soak (>108,000 frames @ 60Hz) continuing from lieat-fixed + lieat-town.
+# Repeatedly transitions Map 6 <-> Map 10 (Carol's House), opens/closes the in-game menu,
+# runs 60Hz idle/animation frames, and verifies Save + Load + gold integrity at the end.
+# Cycle 1/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 2/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 3/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 4/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 5/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 6/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 7/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 8/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 9/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 10/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 11/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 12/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 13/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 14/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 15/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 16/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 17/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 18/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 19/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 20/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 21/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 22/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 23/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 24/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 25/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 26/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 27/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+# Cycle 28/28
+keys 12 DDDDDDDDDRRRRUU
+wait 12 Z
+wait 36
+check 10 10 13 walk
+keys 12 UULLUUUDDDRRDDDD
+wait 36
+check 6 4 13 walk
+keys 12 LLLLUUUUUUUUU
+check 6 0 4 walk
+wait 3400
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+wait 12 X
+wait 60
+check 6 0 4 walk
+wait 12 X
+wait 60
+check 6 0 4 key 10000
+keys 24 DDZZZ
+wait 60
+saves 2 1
+keys 24 XX
+wait 60
+keys 12 DD
+check 6 0 6 walk
+wait 12 X
+wait 60
+keys 24 DDDZ
+wait 60
+keys 24 ZZZ
+wait 120
+check 6 0 4 walk
+gold 22
+saves 2 2

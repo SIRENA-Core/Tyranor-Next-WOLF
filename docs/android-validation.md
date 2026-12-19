@@ -309,3 +309,18 @@ MuMu Android 15 x86_64，TYN 1.78，模块 0.1.0，APK SHA-256 `F4C4B3FF0EDA3DBF
 - Stage 4（DATA4 → DATA1，`gems-water-rescue.tas` + `gems-b2f.tas`）：累计 18 颗宝石（后院水井、门厅入口、地下大厅眼球少女、地下二阶木桶、地图 90 吊灯→破坏研究室、地下二阶牢房、地下二阶隐藏通道），第 50302 帧、1906 次输入通过。
 - Stage 5（DATA1 → Map 95 → 标题，`gems-hammer.tas` + `gems-furnace.tas` + `gems-dog.tas` + `true-ending.tas`）：收齐最后 3 颗宝石（栽培室、洞窟 3、骨头→地下三阶犬，第 45390 帧 `cdb [5,0,1]=21`），经地图 80 片尾后第 107172 帧进入地图 95 额外场景，第 110292 帧在 (11,3) 等待按键（图层 49、50、80000），写入 `2000028` 后第 110514 帧返回标题，第 110904 帧、2626 次输入通过。
 - 冷重启验证（`gallery-unlocked.tas`）：标题选第 3 项 `GALLERY` 后第 30 帧进入地图 101 `(0,0)`（图层 998–1003），第 120 帧进入 `CHARACTER` 查看器（图层 995–1009），第 210 帧退回菜单，第 240 帧返回标题，第 540 帧通过。
+
+## 2026-12-20 新版 APK TYN 游戏库端到端启动与 LiEat 长稳回归
+
+同一新版双 ABI APK（SHA-256 `F4C4B3FF0EDA3DBF7BDDCB57B1C861287C04A63D9869988D8E7702D805269A3C`）在 MuMu Android 15 x86_64（`com.tyranor.next` 1.78）完成以下验证：
+
+- **TYN 游戏库端到端启动（真实玩家入口，非 Activity 直启）**：
+  - `WolfSample`：从 TYN 游戏卡片启动，`dumpsys activity` 确认 `topResumedActivity=...com.tyranor.runtime.wolf/.LaunchActivity`、`launchedFromPackage=com.tyranor.next`；`WolfRuntime` 日志确认 `Launch protocol=1 folder=WolfSample quest=false sound=true`，进入 `SampleMapA.mps`，手柄/方向键操作从 `(15,21)` 移动至 `(13,21)`，按取消键正常退出并返回 `com.tyranor.next/.LauncherDefault`。
+  - `MadFather201`：从 TYN 游戏卡片启动，确认 `launchedFromPackage=com.tyranor.next`、`Launch protocol=1 folder=MadFather201 quest=false sound=true`、载入 `MapData/タイトル.mps`（640×480）且标题 BGM 起播（`rate=0.8 volume=1.0 duration=256993`），正常退出返回 TYN。
+- **跨样本 TAS 回归**：
+  - `WolfSample` 完整通关链路（`sample-fixed.tas sample-battle.tas sample-items.tas sample-ending.tas`）：`PASS frame=32366 inputs=800`（墙钟 40.75s）。
+  - `LiEat106` 基础链路（`lieat-fixed.tas lieat-town.tas`）：`PASS frame=6840 inputs=214`（墙钟 10.26s；结束后 `dumpsys meminfo`：Native Heap 55.8 MB、Dalvik Heap 28.6 MB、TOTAL PSS 140.6 MB）。
+- **LiEat 30 分钟逻辑时钟长稳（`lieat-soak.tas`，静音调试直启快进）**：
+  - 接续 `lieat-fixed.tas lieat-town.tas` 执行 28 轮地图 6 ↔ 地图 10 切图（共 56 次切图）、29 次菜单开合、每轮 3400 帧驻留及末尾二次菜单存档/读档校验。
+  - 结果：`PASS frame=124012 inputs=1548`（124,012 逻辑帧 = 60Hz 下 **34.45 分钟**游戏时长，快进墙钟 112.29s），无崩溃、无卡死、`GOLD=22` 与坐标 `(6,0,4)` 读档一致。
+  - 内存统计：结束后 Native Heap 41.3 MB、Dalvik Heap 1.4 MB、TOTAL PSS 93.6 MB（低于 6840 帧基线 55.8 MB / 140.6 MB，无持续增长）。注：本次为 60Hz 逻辑时钟快进回放且静音，不替代实时墙钟 30 分钟有声游玩或 ARM64 真机长稳。
