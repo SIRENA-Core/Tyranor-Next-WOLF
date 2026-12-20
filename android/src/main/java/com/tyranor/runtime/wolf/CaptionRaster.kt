@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.RectF
+import android.graphics.Typeface
 import android.util.LruCache
 import android.graphics.Color
 import android.graphics.Paint
@@ -19,6 +20,13 @@ object CaptionRaster {
             try { BitmapFactory.decodeFile(key) } catch (_: Exception) { null }
     }
     private val failedIcons = LruCache<String, Boolean>(128)
+    @Volatile private var fonts: Array<Typeface?> = arrayOfNulls(4)
+
+    fun setFonts(faces: Array<Typeface?>) {
+        fonts = Array(4) { faces.getOrNull(it) }
+    }
+
+    fun typeface(font: Int): Typeface = fonts.getOrNull(font) ?: Typeface.DEFAULT
 
     fun clearIcons() {
         icons.evictAll()
@@ -33,26 +41,38 @@ object CaptionRaster {
     }
 
     fun measure(runs: JSONArray, paint: Paint): Float {
+        val previous = paint.typeface
         var width = 0f
         for (i in 0 until runs.length()) {
             val run = runs.get(i)
             width += when (run) {
-                is String -> paint.measureText(run)
-                is JSONObject -> paint.textSize
+                is String -> {
+                    paint.typeface = typeface(0)
+                    paint.measureText(run)
+                }
+                is JSONObject -> if (run.has("text")) {
+                    paint.typeface = typeface(run.optInt("font", 0))
+                    paint.measureText(run.optString("text", ""))
+                } else if (run.has("icon")) paint.textSize
+                else 0f
                 else -> 0f
             }
         }
+        paint.typeface = previous
         return width
     }
 
     fun wrap(runs: JSONArray, paint: Paint, maxWidth: Float): List<JSONArray> {
         val lines = mutableListOf<JSONArray>()
+        val previous = paint.typeface
         var current = JSONArray()
         var width = 0f
+        var textFont = 0
         val text = StringBuilder()
         fun flushText() {
             if (text.isNotEmpty()) {
-                current.put(text.toString())
+                current.put(if (textFont == 0) text.toString()
+                    else JSONObject().put("text", text.toString()).put("font", textFont))
                 text.setLength(0)
             }
         }
@@ -66,25 +86,35 @@ object CaptionRaster {
             if (width + w > maxWidth && (current.length() > 0 || text.isNotEmpty())) nextLine()
             width += w
         }
+        fun addText(value: String, font: Int) {
+            if (value.isEmpty()) return
+            if (text.isNotEmpty() && textFont != font) flushText()
+            textFont = font
+            paint.typeface = typeface(font)
+            var at = 0
+            while (at < value.length) {
+                val cp = value.codePointAt(at)
+                val count = Character.charCount(cp)
+                val glyph = value.substring(at, at + count)
+                addWidth(paint.measureText(glyph))
+                text.append(glyph)
+                at += count
+            }
+            flushText()
+        }
         for (i in 0 until runs.length()) {
             val run = runs.get(i)
-            if (run is String) {
-                var at = 0
-                while (at < run.length) {
-                    val cp = run.codePointAt(at)
-                    val count = Character.charCount(cp)
-                    val glyph = run.substring(at, at + count)
-                    addWidth(paint.measureText(glyph))
-                    text.append(glyph)
-                    at += count
+            if (run is String) addText(run, 0)
+            else if (run is JSONObject) {
+                if (run.has("text")) addText(run.optString("text", ""), run.optInt("font", 0))
+                else if (run.has("icon")) {
+                    addWidth(paint.textSize)
+                    current.put(run)
                 }
-                flushText()
-            } else if (run is JSONObject) {
-                addWidth(paint.textSize)
-                current.put(run)
             }
         }
         nextLine()
+        paint.typeface = previous
         if (lines.isEmpty()) lines.add(JSONArray())
         return lines
     }
@@ -96,30 +126,44 @@ object CaptionRaster {
         var x = left
         val y = top + (paint.textSize - paint.ascent() - paint.descent()) / 2f
         val color = paint.color
+        val previous = paint.typeface
         for (i in 0 until runs.length()) {
             val run = runs.get(i)
             if (run is JSONObject) {
-                val path = run.optString("icon", "")
-                if (path.isNotEmpty()) icon(path)?.let {
-                    canvas.drawBitmap(it, null, RectF(x, top, x + paint.textSize, top + paint.textSize), null)
+                if (run.has("icon")) {
+                    val path = run.optString("icon", "")
+                    if (path.isNotEmpty()) icon(path)?.let {
+                        canvas.drawBitmap(it, null, RectF(x, top, x + paint.textSize, top + paint.textSize), null)
+                    }
+                    x += paint.textSize
+                } else if (run.has("text")) {
+                    val value = run.optString("text", "")
+                    paint.typeface = typeface(run.optInt("font", 0))
+                    x = drawTextRun(canvas, value, x, y, paint, color, outline, stroke)
                 }
-                x += paint.textSize
                 continue
             }
             if (run !is String) continue
-            paint.color = Color.BLACK
-            if (outline) {
-                paint.style = Paint.Style.STROKE
-                paint.strokeWidth = stroke
-                canvas.drawText(run, x, y, paint)
-                paint.style = Paint.Style.FILL
-            } else {
-                canvas.drawText(run, x + 1, y + 1, paint)
-            }
-            paint.color = color
-            canvas.drawText(run, x, y, paint)
-            x += paint.measureText(run)
+            paint.typeface = typeface(0)
+            x = drawTextRun(canvas, run, x, y, paint, color, outline, stroke)
         }
+        paint.typeface = previous
+    }
+
+    private fun drawTextRun(canvas: Canvas, text: String, x: Float, y: Float, paint: Paint,
+                            color: Int, outline: Boolean, stroke: Float): Float {
+        paint.color = Color.BLACK
+        if (outline) {
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = stroke
+            canvas.drawText(text, x, y, paint)
+            paint.style = Paint.Style.FILL
+        } else {
+            canvas.drawText(text, x + 1, y + 1, paint)
+        }
+        paint.color = color
+        canvas.drawText(text, x, y, paint)
+        return x + paint.measureText(text)
     }
 
     @JvmStatic

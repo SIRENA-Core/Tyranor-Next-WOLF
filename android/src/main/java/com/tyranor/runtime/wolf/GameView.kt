@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.PointF
 import android.graphics.RectF
+import android.graphics.Typeface
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.media.MediaPlayer
@@ -42,6 +43,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private external fun replayCell(handle: Long, table: Int, row: Int, field: Int): Int
     private external fun replayGlobal(handle: Long, index: Int): Int
     private external fun replayActor(handle: Long, event: Int): IntArray
+    private external fun fontInfo(handle: Long): ByteArray
     private external fun close(handle: Long)
 
     private var handle = open(root.path.toByteArray(Charsets.UTF_8),
@@ -82,6 +84,25 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         isFocusableInTouchMode = true
         requestFocus()
         keepScreenOn = true
+        loadFonts()
+    }
+
+    private fun loadFonts() {
+        val faces = arrayOfNulls<Typeface>(4)
+        val specs = runCatching { JSONArray(fontInfo(handle).decodeToString()) }.getOrNull()
+        for (i in 0 until 4) {
+            val spec = specs?.optJSONObject(i) ?: continue
+            val path = spec.optString("path", "")
+            val name = spec.optString("name", "")
+            faces[i] = if (path.isNotEmpty()) {
+                runCatching { Typeface.createFromFile(File(path)) }.getOrNull()
+            } else if (name.isNotEmpty()) {
+                runCatching { Typeface.create(name, Typeface.NORMAL) }.getOrNull()
+            } else null
+            if (BuildConfig.DEBUG) Log.i("WolfRuntime",
+                "Font $i name=$name path=$path loaded=${faces[i] != null}")
+        }
+        CaptionRaster.setFonts(faces)
     }
 
     fun resumeGame() {
@@ -266,7 +287,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         val origin = layoutSpec?.takeUnless { it.getInt(0) == -1 && it.getInt(1) == -1 }
         val fontSize = layoutSpec?.optInt(2)?.takeIf { it > 0 }?.let { it * unitY }
         val lines = state.optJSONArray("messageRuns")
-        if (!debugWindows && lines != null && (origin != null || state.optBoolean("messageIcons"))) {
+        if (!debugWindows && lines != null &&
+            (origin != null || state.optBoolean("messageIcons") || state.optBoolean("messageStyled"))) {
             val size = fontSize ?: 20f
             val originX = origin?.getInt(0)?.takeUnless { it == -1 }
             val originY = origin?.getInt(1)?.takeUnless { it == -1 }
@@ -295,6 +317,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             return
         }
         val bare = !debugWindows && state.optInt("face", -1) == 0 && state.has("openingFrame")
+        val previousTypeface = paint.typeface
+        paint.typeface = CaptionRaster.typeface(0)
         paint.textSize = if (debugWindows) 17f else fontSize ?: 17f
         paint.textAlign = Paint.Align.LEFT
         paint.color = INK
@@ -313,6 +337,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         layout.draw(this)
         restore()
         paint.clearShadowLayer()
+        paint.typeface = previousTypeface
         if (debugWindows) label("▾", 764f, 480f, 18f, MINT, true)
         else if (!bare) drawSkin("pause", origin = PointF(196f, top))
     }

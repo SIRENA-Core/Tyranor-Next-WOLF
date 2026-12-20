@@ -314,11 +314,12 @@ struct Session {
         json result = json::array();
         for (const auto& run : runs) {
             if (run.icon < 0) {
-                result.push_back(run.text);
+                if (run.font == 0) result.push_back(run.text);
+                else result.push_back(json{{"text",run.text},{"font",run.font}});
                 continue;
             }
             if (!icons.contains(run.icon) && icons.size() >= 1024) {
-                result.push_back(json{{"icon",""}});
+                result.push_back(run.font ? json{{"icon",""},{"font",run.font}} : json{{"icon",""}});
                 continue;
             }
             auto [it, added] = icons.try_emplace(run.icon);
@@ -329,7 +330,8 @@ struct Session {
                     __android_log_print(ANDROID_LOG_WARN,"WolfRuntime","Icon %d: %s",run.icon,error.what());
                 }
             }
-            result.push_back(json{{"icon",it->second}});
+            result.push_back(run.font ? json{{"icon",it->second},{"font",run.font}}
+                                      : json{{"icon",it->second}});
         }
         return result;
     }
@@ -362,6 +364,7 @@ struct Session {
         return image;
     }
 
+    fs::path game_root;
     fs::path data;
     Title title;
     std::unique_ptr<World> menu;
@@ -385,13 +388,15 @@ struct Session {
         return game_save_dir(base, path);
     }
 
-    Session(fs::path path, fs::path cache, bool quest, bool replay, int profile) : data(prepare_data(path, cache)),
-        title(read_title(data, save_directory(cache,path,quest,replay,profile))),
-        selected(title.selection), replay_mode(replay), quest_preview(quest) {
+    Session(fs::path path, fs::path cache, bool quest, bool replay, int profile)
+        : game_root(path), data(prepare_data(path, cache)),
+          title(read_title(data, save_directory(cache,path,quest,replay,profile))),
+          selected(title.selection), replay_mode(replay), quest_preview(quest) {
         prepare_title();
     }
 
     json window_art;
+    json font_specs;
 
     json window_image(const WindowImage& image) const {
         if (image.file.empty()) return nullptr;
@@ -415,6 +420,11 @@ struct Session {
         const auto& art = title.window_art;
         window_art = {{"pause",window_image(art.pause)},{"frame",window_image(art.frame)},
                       {"cursor",window_image(art.cursor)},{"configured",art.configured}};
+        const auto faces = resolve_font_faces({game_root, data}, title.startup.fonts);
+        font_specs = json::array();
+        for (size_t i = 0; i < faces.size(); ++i)
+            font_specs.push_back({{"name",title.startup.fonts[i]},
+                                  {"path",faces[i].empty() ? std::string{} : utf8(faces[i])}});
         if (int64_t(title.startup.width)*title.startup.height > 4096*2160)
             throw std::runtime_error("WOLF frame exceeds Android texture budget");
         for (const auto& picture : title.initial_pictures)
@@ -610,6 +620,7 @@ struct Session {
 
     json frame(Buffer& screen, uint64_t now, int key) {
         json out = json::object();
+        out["fonts"] = font_specs;
         if (!started) started = now;
         if (key == -3 || key == -4) {
             if (!replay_mode || !scene || opening || !scene->world.continuous() ||
@@ -839,12 +850,17 @@ struct Session {
                 if (vm->message_origin.x != -1 || vm->message_origin.y != -1 || vm->message_size > 0)
                     out["messageLayout"] = {vm->message_origin.x,vm->message_origin.y,vm->message_size};
                 std::istringstream lines(vm->message);
-                int line_count = 0;
+                int line_count = 0, current_font = 0;
                 for (std::string line; std::getline(lines,line);) {
                     if (++line_count > 512) break;
-                    const auto runs = inline_text(line);
-                    if (std::any_of(runs.begin(),runs.end(),[](const auto& r){ return r.icon >= 0; }))
-                        out["messageIcons"] = true;
+                    const auto runs = inline_text(line, current_font, &current_font);
+                    bool icons = false, styled = false;
+                    for (const auto& run : runs) {
+                        icons |= run.icon >= 0;
+                        styled |= run.icon >= 0 || run.font != 0;
+                    }
+                    if (icons) out["messageIcons"] = true;
+                    if (styled) out["messageStyled"] = true;
                     out["messageRuns"].push_back(text_runs(runs));
                 }
             }
@@ -959,6 +975,18 @@ extern "C" JNIEXPORT jint JNICALL
 Java_com_tyranor_runtime_wolf_GameView_frameSize(JNIEnv*, jobject, jlong handle) {
     const auto& config = reinterpret_cast<Session*>(handle)->title.startup;
     return (config.width << 16) | config.height;
+}
+
+extern "C" JNIEXPORT jbyteArray JNICALL
+Java_com_tyranor_runtime_wolf_GameView_fontInfo(JNIEnv* env, jobject, jlong handle) {
+    try {
+        const auto& session = *reinterpret_cast<Session*>(handle);
+        const auto encoded = session.font_specs.dump();
+        auto bytes = env->NewByteArray(jsize(encoded.size()));
+        if (bytes) env->SetByteArrayRegion(bytes, 0, jsize(encoded.size()),
+                                           reinterpret_cast<const jbyte*>(encoded.data()));
+        return bytes;
+    } catch (const std::exception& e) { fail(env, e); return nullptr; }
 }
 
 extern "C" JNIEXPORT jbyteArray JNICALL

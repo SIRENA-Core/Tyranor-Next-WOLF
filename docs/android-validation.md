@@ -356,3 +356,17 @@ MuMu Android 15 x86_64，1920 × 1080，TYN 1.78，模块 0.1.0，核心 `ea6649
 ### 审查后补充修复
 
 设备验证完成后按独立审查补修：限制不可信文本的图标/行数并在桌面与 Android 缓存图标（含失败负缓存），校验图标 PNG 魔数与窗口素材尺寸/分帧，选项窗口标志在 102/商店打开时捕获，商店菜单统一走选项初始化，补齐默认或单轴布局对白的自动换行与 `bare` 等待提示抑制，修复颜色 `-1` 回退、SoundPool 暂停恢复、方向键释放/滑动换向优先级和画面外菜单无意义重绘。重新执行 `assembleDebug`、`lintDebug`（新 APK SHA-256 `7685D601D87511D456963E0423D068D2103194793B9935F4FAEB8797940BE9FD`）、4 项回放运行器测试和 Windows 36 项回归均通过。随后在 MuMu Android 15 x86_64（`127.0.0.1:16384`）覆盖安装该双 ABI APK 并保留存档，静音复跑：`room.tas` 10012 帧、108 次输入通过；`lieat-fixed + lieat-town` 6840 帧、214 次输入通过；官方样例 `sample-fixed + sample-battle + sample-items + sample-ending` 32366 帧、800 次输入通过；分组 3 `gallery-unlocked` 540 帧、3 次输入通过；分组持久化 BAD END 路线 77960 帧、2115 次输入通过（墙钟 185.06 秒）。实体手机关联设备未操作。
+
+## 2026-12-21 字体加载与存档游玩时间
+
+MuMu Android 15 x86_64，MuMu 设备 `127.0.0.1:16384`，TYN 1.78，模块 0.1.0，调试 APK SHA-256 `EDB670D6C86DE6B52F72D843951DB0D94FC477974F9433184DCC0DA90986F809`（双 ABI，`assembleDebug`、`lintDebug` 通过）。`wolf-core` 重新构建后 36 项 Python 回归、VM 测试、官方样例 SDL 冒烟与 2.10 `--startup-test` 通过。
+
+### 自定义字体与字体切换
+
+- 核心从 Game.dat 读取四个字体名（`title.startup.fonts`），并从游戏根目录/`Data` 目录的 `ttf`/`ttc` 字库 `name` 表匹配；对白、选项和文字图片的 `TextRun::font` 携带 `\font[n]`，Android、桌面预览按运行段切换 Typeface/TTF。
+- 《狂父》2.10 在 MuMu 日志确认 `Font 0 name=汉堡包手机字体 path=.../字体1.ttf loaded=true`、`Font 2 name=叶根友唐楷飞墨 path=.../字体2.ttf loaded=true`（`Arial Black` 槽位由系统字体回退）；复跑 `room.tas` 10012 帧、108 次输入通过。字形像素级与原版对照尚未完成。
+
+### 存档游玩时间
+
+- 核心维护运行时系统变量 `Sys28`/`Sys29`/`Sys30` 与本地时间 `Sys77`–`Sys82`；存档时写入槽数据，读档恢复后继续累计，脚本赋值 `Sys29` 会重定基准。
+- 分组 9 运行 `persist + room-fixed + hall-fixed` 通过（`PASS frame=19214 inputs=228`，保存 3 次）。读取隔离回放槽 `SaveData02.sav`（`10446881708934175298.wcs`）确认写入 `Sys29=318`、`Sys30=400`，`Sys77`–`Sys82=[2026,12,21,0,13,23]`；存档菜单据此格式化为 `5:18`，不再显示 `0:00`。原生存档目录和实体手机未改动。
