@@ -55,6 +55,13 @@ wait 240
 check 3 6 7 message 99000
 auto 3000
 check 3 6 7 walk 500 600 601
+# Open the game-owned inventory and check the first item's inline icon.
+wait 30 X
+wait 46
+icons 91000 100
+wait 0 X
+wait 30
+check 3 6 7 walk !91000
 # Reach the bed after control returns. Leave its dialogue on screen.
 wait 30 R
 wait 12 R

@@ -1,6 +1,7 @@
 #include "map_scene.hpp"
 #include <jni.h>
 #include <android/bitmap.h>
+#include <android/log.h>
 #include <android/imagedecoder.h>
 #include <nlohmann/json.hpp>
 #include <algorithm>
@@ -308,12 +309,36 @@ struct Session {
     std::optional<World> opening;
     int chosen_at = 0;
     std::map<std::string, Image> textures;
+    std::map<int,std::string> icons;
+    json text_runs(const std::vector<TextRun>& runs) {
+        json result = json::array();
+        for (const auto& run : runs) {
+            if (run.icon < 0) {
+                result.push_back(run.text);
+                continue;
+            }
+            if (!icons.contains(run.icon) && icons.size() >= 1024) {
+                result.push_back(json{{"icon",""}});
+                continue;
+            }
+            auto [it, added] = icons.try_emplace(run.icon);
+            if (added) {
+                try {
+                    it->second = utf8(icon_asset(data,run.icon));
+                } catch (const std::exception& error) {
+                    __android_log_print(ANDROID_LOG_WARN,"WolfRuntime","Icon %d: %s",run.icon,error.what());
+                }
+            }
+            result.push_back(json{{"icon",it->second}});
+        }
+        return result;
+    }
     std::map<std::string, Image> captions;
     size_t caption_pixels = 0;
     const Image& caption(JNIEnv* env, const TitlePicture& spec) {
         json rows = json::array();
         for (const auto& row : spec.rows_text)
-            rows.push_back({row.text,row.size,row.x,row.y,row.align,row.spacing,row.outline,row.smooth,row.color});
+            rows.push_back({text_runs(row.runs),row.size,row.x,row.y,row.align,row.spacing,row.outline,row.smooth,row.color});
         const auto key = json{spec.caption_width,spec.caption_height,rows}.dump();
         if (auto it = captions.find(key); it != captions.end()) return it->second;
         if (captions.size() >= 128 || caption_pixels >= 2*1024*1024) {
@@ -366,7 +391,30 @@ struct Session {
         prepare_title();
     }
 
+    json window_art;
+
+    json window_image(const WindowImage& image) const {
+        if (image.file.empty()) return nullptr;
+        try {
+            const auto path = picture_asset(data,image.file);
+            const auto [width,height] = image_dimensions(path);
+            if (image.frames < 1 || image.frames > 1024 ||
+                width < 1 || width > 4096 || height < 1 || height > 8192 ||
+                height < image.frames || height % image.frames != 0 ||
+                int64_t(width)*height > 1024*1024 || fs::file_size(path) > 4*1024*1024)
+                throw std::runtime_error("Invalid window image dimensions or file size");
+            return json::array({utf8(path),image.frames});
+        } catch (const std::exception& error) {
+            __android_log_print(ANDROID_LOG_WARN,"WolfRuntime","Window image %s: %s",
+                                image.file.c_str(),error.what());
+            return nullptr;
+        }
+    }
+
     void prepare_title() {
+        const auto& art = title.window_art;
+        window_art = {{"pause",window_image(art.pause)},{"frame",window_image(art.frame)},
+                      {"cursor",window_image(art.cursor)},{"configured",art.configured}};
         if (int64_t(title.startup.width)*title.startup.height > 4096*2160)
             throw std::runtime_error("WOLF frame exceeds Android texture budget");
         for (const auto& picture : title.initial_pictures)
@@ -428,7 +476,7 @@ struct Session {
             active |= frame - spec.start < spec.duration;
             if (vm) out["layers"].push_back(spec.id);
             if (spec.empty_shape()) continue;
-            if (spec.file.empty() && spec.text.empty()) continue;
+            if (spec.file.empty() && spec.rows_text.empty()) continue;
             if (replay_mode && spec.file.empty() && opacity > 0)
                 out["captions"][std::to_string(spec.id)] = spec.text;
             if (spec.window_width > 0 && spec.file.front() == '<') {
@@ -501,6 +549,12 @@ struct Session {
                 continue;
             }
             const auto& image = spec.file.empty() ? caption(screen.env,spec) : texture(spec.file);
+            if (replay_mode && spec.file.empty() && opacity > 0) {
+                for (const auto& row : spec.rows_text)
+                    for (const auto& run : row.runs)
+                        if (run.icon >= 0 && !icons.at(run.icon).empty())
+                            out["captionIcons"][std::to_string(spec.id)].push_back(run.icon);
+            }
             const bool window = spec.window_width > 0;
             const int sw = window ? spec.window_width : image.w / spec.columns;
             const int sh = window ? spec.window_height : image.h / spec.rows;
@@ -661,7 +715,11 @@ struct Session {
             else if (key == 2 || key == 4 || key == 6 || key == 8) scene->step(Facing(key), now);
         }
         auto options = [&](const std::vector<Choice>& items, size_t cursor) {
-            for (const auto& c : items) out["options"].push_back(c.label);
+            for (const auto& c : items) {
+                out["options"].push_back(c.label);
+                out["colors"].push_back(c.color);
+                out["optionRuns"].push_back(text_runs(inline_text(c.label)));
+            }
             out["selection"] = cursor;
         };
         if ((opening && opening->quit_requested) || (scene && scene->world.quit_requested))
@@ -736,10 +794,6 @@ struct Session {
             out["canWalk"] = w.can_walk();
             out["speaker"] = w.speaker;
             out["message"] = w.message;
-            out["centered"] = w.message_centered;
-            out["face"] = w.face_id();
-            if (w.continuous() && !w.message.empty() && w.message_origin.x >= 0 && w.message_origin.y >= 0)
-                out["messageLayout"] = {w.message_origin.x,w.message_origin.y,w.message_size};
             out["unsupported"] = w.unsupported;
             options(w.options, w.selection);
             for (const auto& [id, p] : w.pictures)
@@ -762,9 +816,9 @@ struct Session {
             if (!branch && tick >= title.menu_frame) {
                 options(title.choices, selected);
                 out["window"] = title.window;
+                if (title.continuation) out["menuSize"] = title.continuation->choice_size();
                 if (title.menu_x != -1) out["menuX"] = title.menu_x * 640.0 / title.startup.width;
                 if (title.menu_y != -1) out["menuY"] = title.menu_y * 480.0 / title.startup.height;
-                for (const auto& item : title.choices) out["colors"].push_back(item.color);
             } else if (opening) {
                 out["openingFrame"] = opening->title_frame() - title.menu_frame;
                 out["unsupported"] = opening->unsupported;
@@ -777,11 +831,57 @@ struct Session {
         if (branch && intro < branch->messages.size()) out["message"] = branch->messages[intro];
         const World* vm = scene ? &scene->world : opening ? &*opening : nullptr;
         if (vm) {
+            out["centered"] = vm->message_centered;
+            out["face"] = vm->face_id();
+            if (!vm->message.empty()) {
+                const auto offset = vm->pause_offset();
+                out["pauseOffset"] = {offset.x,offset.y};
+                if (vm->message_origin.x != -1 || vm->message_origin.y != -1 || vm->message_size > 0)
+                    out["messageLayout"] = {vm->message_origin.x,vm->message_origin.y,vm->message_size};
+                std::istringstream lines(vm->message);
+                int line_count = 0;
+                for (std::string line; std::getline(lines,line);) {
+                    if (++line_count > 512) break;
+                    const auto runs = inline_text(line);
+                    if (std::any_of(runs.begin(),runs.end(),[](const auto& r){ return r.icon >= 0; }))
+                        out["messageIcons"] = true;
+                    out["messageRuns"].push_back(text_runs(runs));
+                }
+            }
+            if (!vm->options.empty()) {
+                const auto origin = vm->choice_origin();
+                if (origin.x != -1) out["menuX"] = origin.x * 640.0 / title.startup.width;
+                if (origin.y != -1) out["menuY"] = origin.y * 480.0 / title.startup.height;
+                out["window"] = vm->choice_window();
+                out["menuSize"] = vm->choice_size();
+            }
             out["mapId"] = vm->place.map_id;
             out["saved"] = vm->games_saved;
             out["loaded"] = vm->games_loaded;
             out["keyWait"] = vm->awaiting_key();
             out["confirmReady"] = vm->accepts_auto_confirm();
+        }
+        if (out.contains("options") || out.contains("message")) {
+            out["windowArt"] = window_art;
+            out["uiFrame"] = tick;
+            bool menu_onscreen = true;
+            if (out.contains("options")) {
+                int ox = -1, oy = -1;
+                if (vm && !vm->options.empty()) {
+                    const auto origin = vm->choice_origin();
+                    ox = origin.x; oy = origin.y;
+                } else if (!branch && tick >= title.menu_frame) {
+                    ox = title.menu_x; oy = title.menu_y;
+                }
+                const int w = title.startup.width, h = title.startup.height;
+                if ((ox != -1 && (ox < -100 || ox > w+100)) ||
+                    (oy != -1 && (oy < -100 || oy > h+100)))
+                    menu_onscreen = false;
+            }
+            if ((out.contains("options") && menu_onscreen &&
+                 !window_art["cursor"].is_null() && title.window_art.cursor.frames > 1) ||
+                (out.contains("message") && !window_art["pause"].is_null() && title.window_art.pause.frames > 1))
+                out["active"] = true;
         }
         return out;
     }

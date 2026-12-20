@@ -1,8 +1,11 @@
 package com.tyranor.runtime.wolf
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Rect
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.PointF
 import android.graphics.RectF
 import android.media.AudioAttributes
 import android.media.SoundPool
@@ -51,11 +54,15 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private val screen = RectF(160f, 30f, 800f, 510f)
     private val unitX = screen.width() / frame.width
     private val unitY = screen.height() / frame.height
+    private val windowImages = mutableMapOf<String, Bitmap?>()
     private val targets = mutableListOf<Pair<RectF, Int>>()
     // TAS can rewind the VM clock. MediaPlayer state is external to the VM.
     private val sound = if (audio && replay == null) EffectsAudio() else null
     private var state = JSONObject()
-    private var held = -1
+    private val touches = mutableMapOf<Int, Int>()
+    private val directionKeys = setOf(2, 4, 6, 8)
+    private var debugWindows = false
+    private val debugButton = RectF(831f, 42f, 929f, 82f)
     private var running = false
     private var lastTick = 0L
     private var gameTime = 0L
@@ -66,7 +73,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var lastMap = ""
     private var lastOpening = ""
     private val next = Runnable {
-        update(if (held > 0 && held != 5 && held < 10 && state.optBoolean("canWalk")
+        val held = touches.values.lastOrNull { it in directionKeys } ?: -1
+        update(if (state.optBoolean("canWalk")
             && state.optJSONArray("options") == null && state.optString("message").isEmpty()) held else -1)
     }
 
@@ -85,13 +93,15 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     fun pauseGame() {
         running = false
-        held = -1
+        touches.clear()
         removeCallbacks(next)
         sound?.pause()
     }
 
     fun release() {
         pauseGame()
+        windowImages.clear()
+        CaptionRaster.clearIcons()
         sound?.release()
         if (handle != 0L) close(handle)
         handle = 0
@@ -195,61 +205,178 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private fun Canvas.control(x: Float, y: Float, key: Int, text: String, radius: Float) {
         val hit = RectF(x-radius, y-radius, x+radius, y+radius)
         targets.add(hit to key)
-        val active = held == key
+        val active = key in touches.values
         box(hit, if (active) MINT else PANEL, radius)
-        label(text, x, y, if (key == 0 || key == 5) 23f else 26f,
+        label(text, x, y, if (key == 12) 15f else 23f,
             if (active) DARK else if (key == 5) MINT else INK, true)
+    }
+
+    // The session supplies validated filenames and vertical frame counts.
+    // UI animation follows the same logical clock as replay and fast-forward.
+    private fun Canvas.drawSkin(key: String, bounds: RectF? = null, origin: PointF? = null): Boolean {
+        val spec = state.optJSONObject("windowArt")?.optJSONArray(key) ?: return false
+        if (spec.length() < 2) return false
+        val path = spec.optString(0, "")
+        if (path.isEmpty()) return false
+        val count = spec.optInt(1, 0)
+        if (count !in 1..1024) return false
+        if (!windowImages.containsKey(path)) {
+            if (windowImages.size >= 8) windowImages.clear()
+            windowImages[path] = try { BitmapFactory.decodeFile(path) } catch (_: Exception) { null }
+            if (windowImages[path] == null) Log.w("WolfRuntime", "Cannot decode $key window image")
+        }
+        val image = windowImages[path] ?: return false
+        if (image.width <= 0 || image.height <= 0 || image.height % count != 0) return false
+        val w = image.width
+        val h = image.height / count
+        if (h <= 0) return false
+        val start = (state.optInt("uiFrame") / 8 % count) * h
+        if (origin != null) {
+            val offset = state.optJSONArray("pauseOffset")
+            val x = offset?.optInt(0, -1) ?: -1
+            val y = offset?.optInt(1, -1) ?: -1
+            val cx = if (x == -1) screen.centerX() else origin.x + x * unitX
+            val anchor = if (y == -1) screen.bottom - (h + 2) * unitY else origin.y + y * unitY
+            // Keep a visible prompt readable at the bottom edge. Never bring
+            // a deliberately offscreen anchor back into the viewport.
+            val top = if (screen.contains(cx, anchor)) min(anchor, screen.bottom - h * unitY) else anchor
+            val half = w * unitX / 2
+            drawBitmap(image, Rect(0, start, w, start + h), RectF(cx - half, top, cx + half, top + h * unitY), pixels)
+            return true
+        }
+        requireNotNull(bounds)
+        // Keep the corners at game resolution, stretch only the interior.
+        val bx = min(w / 3, (bounds.width() / unitX / 2).toInt())
+        val by = min(h / 3, (bounds.height() / unitY / 2).toInt())
+        val srcX = intArrayOf(0, bx, w - bx, w)
+        val srcY = intArrayOf(start, start + by, start + h - by, start + h)
+        val dstX = floatArrayOf(bounds.left, bounds.left + bx * unitX, bounds.right - bx * unitX, bounds.right)
+        val dstY = floatArrayOf(bounds.top, bounds.top + by * unitY, bounds.bottom - by * unitY, bounds.bottom)
+        for (j in 0..2) for (i in 0..2) {
+            if (srcX[i] == srcX[i + 1] || srcY[j] == srcY[j + 1]) continue
+            drawBitmap(image, Rect(srcX[i], srcY[j], srcX[i + 1], srcY[j + 1]),
+                RectF(dstX[i], dstY[j], dstX[i + 1], dstY[j + 1]), pixels)
+        }
+        return true
     }
 
     private fun Canvas.message(text: String) {
         val centered = state.optBoolean("centered")
-        state.optJSONArray("messageLayout")?.let { layout ->
-            val x = layout.getInt(0) * unitX
-            val y = layout.getInt(1) * unitY
-            val size = layout.getInt(2).takeIf { it > 0 }?.let { it * unitY } ?: 17f
-            val left = if (centered) screen.centerX() else screen.left + x
-            text.lines().forEachIndexed { i, line ->
-                val cy = screen.top + y + size * (0.6f + 1.2f*i)
-                paint.style = Paint.Style.STROKE
-                paint.strokeWidth = 2f * unitY
-                label(line, left, cy, size, 0xff000000.toInt(), centered)
-                paint.style = Paint.Style.FILL
-                label(line, left, cy, size, 0xffffffff.toInt(), centered)
+        val layoutSpec = state.optJSONArray("messageLayout")
+        val origin = layoutSpec?.takeUnless { it.getInt(0) == -1 && it.getInt(1) == -1 }
+        val fontSize = layoutSpec?.optInt(2)?.takeIf { it > 0 }?.let { it * unitY }
+        val lines = state.optJSONArray("messageRuns")
+        if (!debugWindows && lines != null && (origin != null || state.optBoolean("messageIcons"))) {
+            val size = fontSize ?: 20f
+            val originX = origin?.getInt(0)?.takeUnless { it == -1 }
+            val originY = origin?.getInt(1)?.takeUnless { it == -1 }
+            val bare = originX == null && originY == null && state.optInt("face", -1) == 0 && state.has("openingFrame")
+            val x = originX?.let { screen.left + it * unitX } ?: (screen.left + 14f)
+            val wrapWidth = min(564f, (screen.right - x - 16f).coerceAtLeast(64f))
+            paint.textAlign = Paint.Align.LEFT
+            paint.textSize = size
+            paint.color = android.graphics.Color.WHITE
+            val rendered = mutableListOf<JSONArray>()
+            for (i in 0 until lines.length()) {
+                val row = lines.getJSONArray(i)
+                if (originX == null || originY == null) rendered.addAll(CaptionRaster.wrap(row, paint, wrapWidth))
+                else rendered.add(row)
             }
+            val top = originY?.let { screen.top + it * unitY }
+                ?: (screen.bottom - 16f - rendered.size * size * 1.2f)
+            if (originX == null && originY == null && !bare) {
+                window(RectF(screen.left + 4f, top - 10f, screen.right - 4f, screen.bottom - 4f))
+            }
+            for ((i, runs) in rendered.withIndex()) {
+                val left = if (centered) screen.centerX() - CaptionRaster.measure(runs, paint) / 2 else x
+                CaptionRaster.draw(this, runs, left, top + size * (0.1f + 1.2f * i), paint, true, 2f * unitY)
+            }
+            if (!bare) drawSkin("pause", origin = PointF(x, top))
             return
         }
-        val bare = state.optInt("face", -1) == 0 && state.has("openingFrame")
-        paint.textSize = 17f
+        val bare = !debugWindows && state.optInt("face", -1) == 0 && state.has("openingFrame")
+        paint.textSize = if (debugWindows) 17f else fontSize ?: 17f
         paint.textAlign = Paint.Align.LEFT
         paint.color = INK
         val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, 564)
             .setAlignment(if (centered) Layout.Alignment.ALIGN_CENTER else Layout.Alignment.ALIGN_NORMAL)
             .setIncludePad(false).build()
         val top = 472f - layout.height
-        if (!bare) box(RectF(174f, top-18, 786f, 498f), PANEL)
-        paint.color = INK
+        if (!bare) {
+            val bounds = RectF(174f, top-18, 786f, 498f)
+            if (debugWindows) box(bounds, PANEL) else window(bounds)
+        }
+        paint.color = if (debugWindows) INK else android.graphics.Color.WHITE
+        if (!debugWindows) paint.setShadowLayer(1f, 1f, 1f, android.graphics.Color.BLACK)
         save()
         translate(196f, top)
         layout.draw(this)
         restore()
-        if (!bare) label("▾", 764f, 480f, 18f, MINT, true)
+        paint.clearShadowLayer()
+        if (debugWindows) label("▾", 764f, 480f, 18f, MINT, true)
+        else if (!bare) drawSkin("pause", origin = PointF(196f, top))
+    }
+
+    private fun Canvas.window(bounds: RectF) {
+        box(bounds, 0xe0000000.toInt(), 0f)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = 1f
+        paint.color = 0xffdcdcdc.toInt()
+        drawRect(bounds, paint)
+        paint.style = Paint.Style.FILL
     }
 
     private fun Canvas.menu(list: JSONArray) {
+        val rows = state.optJSONArray("optionRuns")
+        if (debugWindows || rows == null) return debugMenu(list)
+        val selected = state.optInt("selection")
+        val first = selected / 7 * 7
+        val end = min(rows.length(), first + 7)
+        val base = state.optInt("menuSize").takeIf { it > 0 }?.let { it * unitY } ?: 20f
+        val step = base + 9f
+        val pad = 9f
+        val configured = state.optJSONObject("windowArt")?.optBoolean("configured") == true
+        paint.textAlign = Paint.Align.LEFT
+        paint.textSize = base
+        var widest = 0f
+        for (i in first until end) widest = maxOf(widest, CaptionRaster.measure(rows.getJSONArray(i), paint))
+        val inset = 5f
+        val width = min(widest + 2 * inset, screen.width() - 28f)
+        val size = base * min(1f, (width - 2 * inset) / widest.coerceAtLeast(1f))
+        val x = screen.left + state.optDouble("menuX", screen.width() / 2.0).toFloat()
+        val height = (end - first) * step + pad * 2
+        // Scripts can position the built-in choices offscreen and draw their own pictures.
+        val top = if (state.has("menuY")) screen.top + state.getDouble("menuY").toFloat() else screen.bottom - height
+        val left = x - width / 2
+        val bounds = RectF(left - 8, top, left + width + 8, top + height)
+        if (!RectF.intersects(bounds, screen)) return
+        if (state.optBoolean("window") && !drawSkin("frame", bounds) && !configured) window(bounds)
+        for (i in first until end) {
+            val cy = top + pad + (i - first + 0.5f) * step
+            val hit = RectF(left - 6, cy - step / 2, left + width + 6, cy + step / 2)
+            if (hit.intersect(screen)) targets.add(hit to 100+i)
+            if (selected == i) {
+                val half = (base + 3f) / 2
+                val cursor = RectF(left, cy - half, left + width, cy + half)
+                if (!drawSkin("cursor", cursor) && !configured) box(cursor, 0xff14254d.toInt(), 2f)
+            }
+            paint.textSize = size
+            val color = state.optJSONArray("colors")?.optInt(i, -1) ?: -1
+            paint.color = if (color < 0) INK else color or 0xff000000.toInt()
+            CaptionRaster.draw(this, rows.getJSONArray(i), left + inset, cy - size / 2, paint, false)
+        }
+    }
+
+    private fun Canvas.debugMenu(list: JSONArray) {
         val selected = state.optInt("selection")
         val count = list.length()
         val first = selected / 7 * 7
         val end = min(count, first + 7)
         val step = 30f
         val last = screen.bottom - 26f
-        val menuX = state.optDouble("menuX", -1.0).toFloat()
-        val menuY = state.optDouble("menuY", -1.0).toFloat()
-        val x = if (state.has("menuX")) screen.left + menuX else screen.centerX()
-        val firstCenter = if (!state.has("menuY")) last - (end - first - 1) * step
-            else screen.top + menuY + step / 2
-        if (state.optBoolean("window")) {
-            box(RectF(x-88, firstCenter-20, x+88, firstCenter+(end-first-1)*step+20), PANEL)
-        }
+        val x = screen.centerX()
+        val firstCenter = last - (end - first - 1) * step
+        box(RectF(x-88, firstCenter-20, x+88, firstCenter+(end-first-1)*step+20), PANEL)
         for (i in first until end) {
             val center = firstCenter + (i - first) * step
             val rect = RectF(x-78, center - 14f, x+78, center + 14f)
@@ -267,13 +394,25 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         }
     }
 
-    private fun Canvas.invisibleControls() {
-        targets.add(RectF(35f, 290f, 125f, 350f) to 8)
-        targets.add(RectF(0f, 340f, 80f, 400f) to 4)
-        targets.add(RectF(80f, 340f, 160f, 400f) to 6)
-        targets.add(RectF(35f, 390f, 125f, 450f) to 2)
-        targets.add(RectF(820f, 275f, 960f, 375f) to 5)
-        targets.add(RectF(810f, 375f, 930f, 485f) to 0)
+    private fun Canvas.controls() {
+        control(80f, 306f, 8, "↑", 28f)
+        control(34f, 362f, 4, "←", 28f)
+        control(126f, 362f, 6, "→", 28f)
+        control(80f, 418f, 2, "↓", 28f)
+        control(875f, 244f, 12, "Shift", 32f)
+        control(905f, 330f, 5, "Z", 40f)
+        control(855f, 418f, 0, "X", 36f)
+        if (BuildConfig.DEBUG) {
+            box(debugButton, if (debugWindows) MINT else PANEL)
+            label("F8 调试框", debugButton.centerX(), debugButton.centerY(), 14f,
+                if (debugWindows) DARK else MUTED, true)
+        }
+    }
+
+    private fun toggleWindows() {
+        debugWindows = !debugWindows
+        Log.i("WolfRuntime", "Debug windows=$debugWindows")
+        invalidate()
     }
 
     override fun onDraw(canvas: Canvas) {
@@ -313,7 +452,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             canvas.drawColor(android.graphics.Color.argb(it.getInt(3), it.getInt(0), it.getInt(1), it.getInt(2)))
         }
         canvas.restore()
-        canvas.invisibleControls()
+        canvas.controls()
         if (replay != null || speed > 1) {
             canvas.label(if (replay != null) "TAS" else "${speed}×", 78f, 58f, 19f, MINT, true)
             canvas.label("F7  STOP", 78f, 82f, 13f, INK, true)
@@ -322,23 +461,62 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        val x = (event.x-dx)/scale
-        val y = (event.y-dy)/scale
+        fun target(index: Int, directionsOnly: Boolean = false): Int {
+            val x = (event.getX(index) - dx) / scale
+            val y = (event.getY(index) - dy) / scale
+            val hit = targets.firstOrNull { it.first.contains(x, y) }?.second
+            if (directionsOnly) return hit?.takeIf { it in directionKeys } ?: -1
+            return hit ?: if (screen.contains(x, y) && !state.has("options")) 5 else -1
+        }
+        val index = event.actionIndex
         when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> {
-                held = targets.firstOrNull { it.first.contains(x,y) }?.second ?: -1
-                if (held < 0 && screen.contains(x,y) && !state.has("options")) held = 5
-                if (held >= 0) update(held)
+            MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
+                if (BuildConfig.DEBUG && debugButton.contains(
+                        (event.getX(index) - dx) / scale, (event.getY(index) - dy) / scale)) {
+                    toggleWindows()
+                    return true
+                }
+                val key = target(index)
+                if (key >= 0) {
+                    touches[event.getPointerId(index)] = key
+                    update(key)
+                }
             }
-            MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_UP -> {
-                held = -1
-                invalidate()
+            MotionEvent.ACTION_MOVE -> {
+                for (i in 0 until event.pointerCount) {
+                    val id = event.getPointerId(i)
+                    val previous = touches[id] ?: continue
+                    if (previous != -1 && previous !in directionKeys) continue
+                    val key = target(i, directionsOnly = true)
+                    if (key == previous) continue
+                    touches.remove(id)
+                    touches[id] = key
+                    if (key >= 0) update(key)
+                    else if (previous in directionKeys)
+                        update(touches.values.lastOrNull { it in directionKeys } ?: -1)
+                    else invalidate()
+                }
+            }
+            MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP -> {
+                val released = touches.remove(event.getPointerId(index))
+                if (released != null && released in directionKeys)
+                    update(touches.values.lastOrNull { it in directionKeys } ?: -1)
+                else invalidate()
+            }
+            MotionEvent.ACTION_CANCEL -> {
+                val hadDirection = touches.values.any { it in directionKeys }
+                touches.clear()
+                if (hadDirection) update(-1) else invalidate()
             }
         }
         return true
     }
 
     override fun onKeyDown(code: Int, event: KeyEvent): Boolean {
+        if (BuildConfig.DEBUG && code == KeyEvent.KEYCODE_F8) {
+            if (event.repeatCount == 0) toggleWindows()
+            return true
+        }
         if (BuildConfig.DEBUG && !quest && (code == KeyEvent.KEYCODE_F6 || code == KeyEvent.KEYCODE_F7)) {
             if (event.repeatCount != 0) return true
             when {
@@ -351,7 +529,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 state.has("openingFrame") && !state.optBoolean("canWalk") && !state.has("options") ->
                     replay = DebugReplay("auto 18000", live = true)
             }
-            held = -1
+            touches.clear()
             if (replay != null || speed > 1) sound?.stopEffects()
             update(-1)
             return true
@@ -367,7 +545,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_SHIFT_RIGHT -> 12
             else -> return super.onKeyDown(code, event)
         }
-        if (event.repeatCount == 0 || key in listOf(2,4,6,8)) update(key)
+        if (event.repeatCount == 0 || key in directionKeys) update(key)
         return true
     }
 }
@@ -379,6 +557,7 @@ private class EffectsAudio {
     private val streams = mutableListOf<BackgroundTrack>()
     private val loaded = mutableMapOf<String, Int>()
     private val pending = mutableMapOf<Int, MutableList<JSONArray>>()
+    private var pausedByHost = false
 
     init {
         pool.setOnLoadCompleteListener { _, id, status ->
@@ -432,16 +611,22 @@ private class EffectsAudio {
         streams.clear()
         pending.values.forEach { it.clear() }
         pool.autoPause()
+        pausedByHost = false
     }
 
     fun pause() {
         pending.values.forEach { it.clear() }
         pool.autoPause()
+        pausedByHost = true
         streams.forEach { it.pause() }
         tracks.forEach { it.pause() }
     }
 
     fun resume() {
+        if (pausedByHost) {
+            pool.autoResume()
+            pausedByHost = false
+        }
         streams.forEach { it.resume() }
         tracks.forEach { it.resume() }
     }

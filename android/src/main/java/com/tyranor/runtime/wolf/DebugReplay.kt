@@ -153,6 +153,15 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                     val delta = (frame*1000L+59)/60 - (previous*1000L+59)/60
                     return Step(delta, if (op == "save") -3 else -4)
                 }
+                "icons" -> {
+                    require(!live && args.size >= 3)
+                    val ids = state.optJSONObject("captionIcons")?.optJSONArray(args[1])
+                    val actual = List(ids?.length() ?: 0) { ids!!.getInt(it) }
+                    check(actual == args.drop(2).map(String::toInt)) { "expected=$args actual=$actual" }
+                    Log.i("WolfTAS", "ICONS frame=$frame layer=${args[1]} icons=$actual")
+                    record(args.joinToString(" "))
+                    pc++
+                }
                 "event" -> {
                     require(!live && args.size == 2)
                     val id = state.optInt("event", -1)
