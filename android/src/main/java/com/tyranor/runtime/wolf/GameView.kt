@@ -1,5 +1,11 @@
 package com.tyranor.runtime.wolf
 
+import android.widget.EditText
+
+import android.text.InputFilter
+
+import android.app.AlertDialog
+
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Rect
@@ -20,6 +26,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowManager
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -44,6 +51,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private external fun replayGlobal(handle: Long, index: Int): Int
     private external fun replayActor(handle: Long, event: Int): IntArray
     private external fun fontInfo(handle: Long): ByteArray
+    private external fun submitText(handle: Long, text: String)
     private external fun close(handle: Long)
 
     private var handle = open(root.path.toByteArray(Charsets.UTF_8),
@@ -74,6 +82,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var dy = 0f
     private var lastMap = ""
     private var lastOpening = ""
+    private var textDialogShowing = false
     private val next = Runnable {
         val held = touches.values.lastOrNull { it in directionKeys } ?: -1
         update(if (state.optBoolean("canWalk")
@@ -132,6 +141,31 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         replay = null
         speed = 1
         lastTick = SystemClock.uptimeMillis()
+    }
+
+    private fun showTextInput(maxLength: Int) {
+        if (textDialogShowing || handle == 0L) return
+        textDialogShowing = true
+        val input = EditText(host)
+        input.filters = arrayOf(InputFilter.LengthFilter(maxLength.coerceIn(1, 256)))
+        input.setSingleLine(true)
+        fun finish(text: String) {
+            if (!textDialogShowing) return
+            textDialogShowing = false
+            submitText(handle, text)
+            update(-1)
+        }
+        val dialog = AlertDialog.Builder(host)
+            .setTitle("????")
+            .setView(input)
+            .setPositiveButton("??") { _, _ -> finish(input.text.toString()) }
+            .setNegativeButton("??") { _, _ -> finish("") }
+            .setOnCancelListener { finish("") }
+            .create()
+        dialog.setOnDismissListener { finish(input.text.toString()) }
+        dialog.show()
+        dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        input.requestFocus()
     }
 
     private fun update(key: Int) {
@@ -202,6 +236,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     if (cue.optInt(4) != 2 || replay == null && speed == 1) sound?.play(cue, time)
                 }
             }
+            if (state.has("textInput")) showTextInput(state.optInt("textInput", 32))
             invalidate()
             if (replay != null || state.optBoolean("active")) postOnAnimation(next)
             else if (state.has("map")) postDelayed(next, 180)

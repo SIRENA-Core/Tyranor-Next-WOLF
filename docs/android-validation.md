@@ -370,3 +370,15 @@ MuMu Android 15 x86_64，MuMu 设备 `127.0.0.1:16384`，TYN 1.78，模块 0.1.0
 
 - 核心维护运行时系统变量 `Sys28`/`Sys29`/`Sys30` 与本地时间 `Sys77`–`Sys82`；存档时写入槽数据，读档恢复后继续累计，脚本赋值 `Sys29` 会重定基准。
 - 分组 9 运行 `persist + room-fixed + hall-fixed` 通过（`PASS frame=19214 inputs=228`，保存 3 次）。读取隔离回放槽 `SaveData02.sav`（`10446881708934175298.wcs`）确认写入 `Sys29=318`、`Sys30=400`，`Sys77`–`Sys82=[2026,12,21,0,13,23]`；存档菜单据此格式化为 `5:18`，不再显示 `0:00`。原生存档目录和实体手机未改动。
+
+## 2026-12-21 本地构建与改动
+
+本轮为配合 wolf-core 的合集兼容批次修改了 Android 宿主：`GameView` 增加 `122` 键盘字符串输入对话框（JNI `submitText`），`TextCodec.decodeAuto` 在 GBK/CP932 间自动解码，`native/android.cpp` 接入自动解码并沿用 `Game.dat` 覆盖层逻辑。
+
+在 Windows（JDK 17，`E:\Android\Android Studio\jbr`，`ANDROID_HOME=E:\Android\Sdk`）执行：
+
+```powershell
+.\android\gradlew.bat -p android assembleDebug lintDebug --no-daemon
+```
+
+结果：BUILD SUCCESSFUL，lint 报告生成。本轮未执行 MuMu 设备重装与真实游戏文本输入回归；因此设备验证状态沿用上方历史记录，不将本地构建作为真机验收。

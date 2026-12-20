@@ -76,3 +76,17 @@ android/build/outputs/apk/debug/wolf-runtime-android-debug.apk
 wolf-core 已经能在桌面侧只读识别并读取 WOLF RPG 2.00-2.10 的 DX 封包；Android 宿主现在会把 `Data.wolf` 只读解包到应用私有缓存，并复用同一套散装目录运行。Android 端的 CP932 文件名和 GBK 文本通过 Java 标准字符集解码。已通过 MuMu 直启验证旧版封包标题、雾层与选择项颜色，以及官方样例进入地图。已接入 Ogg 标题音乐，按事件等待帧触发，独立管理 BGM、BGS 的播放速率和暂停恢复。标题等待期间由核心执行部分并行公共事件，初始选择与位置来自脚本。日志中 deferred 与 parallel 分别报告自动事件和并行事件的缺口。标题公共事件可继续显示警示图和片头，支持延迟图层、淡入淡出、按键等待、背景音乐淡出和长音效流。画面缓冲按 Game.dat 分辨率创建，已测 320×240 和 640×480。普通启动的标题分支、切图与退出由 wolf-core 解释。已在 MuMu 直启 3.739 样例，确认五句对白后移动。2.10 封包已测五槽读档窗口、片头、研究室、儿童房移动、调查人偶及回忆地图往返。支持脚本指定的对白坐标、头像、部分九宫格窗口、文字图片描边、独立角色路线和背景音乐淡入。地图缩放与窗口分开绘制。自定义循环点、完整路线和原版对话框尚未完成。
 
 模块在私有 files/wolf-saves 下按游戏目录隔离实验性 .wcs 存档。任务调试使用内存槽。MuMu 静音直启回放通过游戏内菜单写入并跨进程读取独立测试存档，已沿《狂父》剧情验证地图 35 事件 4 的两条路线。直接离开到地图 48 的 BAD END，读完日记并救援玛丽亚后经地图 76 到达地图 80 片尾。两条路线均返回标题，重启后 GALLERY 仍未解锁。普通游玩的手动存读仍待单独验收，尚不能与原版 .sav 互读。其他结局、解锁内容、原版画面和声音对照及 ARM64 真机验收仍待完成。详见[设备验证记录](docs/android-validation.md)和[回放命令](tests/tas/README.md)。
+
+## 文本输入与编码
+
+标题/地图事件指令 `122` 的键盘字符串输入会由核心暂停并输出 `textInput` 最大长度；`GameView` 在 UI 线程弹出单行输入对话框，确认或取消后通过 JNI `submitText` 提交文本并恢复脚本。游戏文本解码通过 `TextCodec.decodeAuto` 在 GBK 与 CP932/Shift_JIS 之间按字节形态、假名与异常字符特征自动选择；资源名仍使用 CP932 路径解码。
+
+## 2026-12-21 构建检查
+
+已在 Windows 使用 JDK 17（`E:\Android\Android Studio\jbr`）与 Android SDK 执行：
+
+```powershell
+.\android\gradlew.bat -p android assembleDebug lintDebug --no-daemon
+```
+
+`assembleDebug` 与 `lintDebug` 通过；本次未在 MuMu 或真机上重新安装该构建。详细验证边界见 [docs/android-validation.md](docs/android-validation.md)。

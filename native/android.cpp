@@ -22,6 +22,7 @@ using json = nlohmann::json;
 JavaVM* java_vm = nullptr;
 jclass text_codec = nullptr;
 jmethodID decode_method = nullptr;
+jmethodID auto_decode_method = nullptr;
 
 std::string decode_with_java(std::span<const uint8_t> bytes, const char* charset) {
     if (!java_vm || !text_codec || !decode_method)
@@ -72,6 +73,51 @@ std::string decode_with_java(std::span<const uint8_t> bytes, const char* charset
     return result;
 }
 
+std::string decode_auto_with_java(std::span<const uint8_t> bytes) {
+    if (!java_vm || !text_codec || !auto_decode_method)
+        throw std::runtime_error("Android text codec is not initialized");
+    JNIEnv* env = nullptr;
+    bool attached = false;
+    const auto state = java_vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6);
+    if (state == JNI_EDETACHED) {
+        if (java_vm->AttachCurrentThread(&env, nullptr) != JNI_OK)
+            throw std::runtime_error("Cannot attach text codec thread");
+        attached = true;
+    } else if (state != JNI_OK) {
+        throw std::runtime_error("Unsupported JNI version for text codec");
+    }
+    const auto finish = [&]() {
+        if (attached) java_vm->DetachCurrentThread();
+    };
+    jbyteArray input = env->NewByteArray(jsize(bytes.size()));
+    if (!input) {
+        finish();
+        throw std::runtime_error("Cannot allocate Android text codec input");
+    }
+    env->SetByteArrayRegion(input, 0, jsize(bytes.size()),
+                            reinterpret_cast<const jbyte*>(bytes.data()));
+    auto value = static_cast<jstring>(env->CallStaticObjectMethod(text_codec, auto_decode_method,
+                                                                   input));
+    env->DeleteLocalRef(input);
+    if (env->ExceptionCheck() || !value) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        if (value) env->DeleteLocalRef(value);
+        finish();
+        throw std::runtime_error("Android text codec failed");
+    }
+    const auto* chars = env->GetStringUTFChars(value, nullptr);
+    if (!chars) {
+        env->DeleteLocalRef(value);
+        finish();
+        throw std::runtime_error("Cannot read Android text codec result");
+    }
+    std::string result(chars);
+    env->ReleaseStringUTFChars(value, chars);
+    env->DeleteLocalRef(value);
+    finish();
+    return result;
+}
+
 bool looks_like_resource_name(std::span<const uint8_t> bytes) {
     static constexpr std::array<std::string_view, 9> suffixes = {
         ".png", ".jpg", ".jpeg", ".bmp", ".mps", ".ogg", ".wav", ".mp3", ".mid"};
@@ -93,19 +139,32 @@ void install_codecs(JNIEnv* env) {
         decode_method = env->GetStaticMethodID(text_codec, "decode",
                                                "([BLjava/lang/String;)Ljava/lang/String;");
         if (!decode_method) throw std::runtime_error("TextCodec.decode is unavailable");
+        auto_decode_method = env->GetStaticMethodID(text_codec, "decodeAuto",
+                                                    "([B)Ljava/lang/String;");
+        if (!auto_decode_method) throw std::runtime_error("TextCodec.decodeAuto is unavailable");
     }
     set_text_decoder([](std::span<const uint8_t> bytes) {
-        return decode_with_java(bytes, looks_like_resource_name(bytes) ? "Shift_JIS" : "GBK");
+        return decode_auto_with_java(bytes);
     });
     set_archive_name_decoder([](std::span<const uint8_t> bytes) {
         return decode_with_java(bytes, "Shift_JIS");
     });
 }
 
+void overlay_game_dat(const fs::path& root, const fs::path& data) {
+    const auto target = data / "BasicData/Game.dat";
+    const auto source = root / "Game.dat";
+    if (fs::is_regular_file(target) || !fs::is_regular_file(source)) return;
+    fs::create_directories(target.parent_path());
+    fs::copy_file(source, target, fs::copy_options::overwrite_existing);
+}
+
 fs::path prepare_data(const fs::path& root, const fs::path& cache) {
     const auto loose = root / "Data";
-    if (fs::is_regular_file(loose / "BasicData/Game.dat") && fs::is_directory(loose / "MapData"))
+    if (fs::is_regular_file(loose / "BasicData/Game.dat") && fs::is_directory(loose / "MapData")) {
+        overlay_game_dat(root, loose);
         return loose;
+    }
     const auto archive_path = root / "Data.wolf";
     if (!fs::is_regular_file(archive_path))
         throw std::runtime_error("未找到 Data 或 Data.wolf");
@@ -121,11 +180,14 @@ fs::path prepare_data(const fs::path& root, const fs::path& cache) {
     const auto data = cache_root / "Data";
     const auto marker = cache_root / ".complete";
     if (fs::is_regular_file(marker) && fs::is_regular_file(data / "BasicData/Game.dat") &&
-        fs::is_directory(data / "MapData"))
+        fs::is_directory(data / "MapData")) {
+        overlay_game_dat(root, data);
         return data;
+    }
     if (fs::exists(cache_root)) fs::remove_all(cache_root);
     fs::create_directories(cache_root);
     WolfArchive::open(archive_path).extract_to(data);
+    overlay_game_dat(root, data);
     std::ofstream complete(marker, std::ios::binary);
     complete << "wolf-runtime-cache-v1\n";
     if (!complete) throw std::runtime_error("无法写入 WOLF 缓存标记");
@@ -306,6 +368,8 @@ public:
 };
 
 struct Session {
+    bool pending_text_ready = false;
+    std::string pending_text;
     std::optional<World> opening;
     int chosen_at = 0;
     std::map<std::string, Image> textures;
@@ -621,6 +685,13 @@ struct Session {
     json frame(Buffer& screen, uint64_t now, int key) {
         json out = json::object();
         out["fonts"] = font_specs;
+        if (pending_text_ready) {
+            pending_text_ready = false;
+            if (scene && scene->world.awaiting_text()) scene->world.submit_text(pending_text);
+            else if (opening && opening->awaiting_text()) opening->submit_text(pending_text);
+            else if (menu && menu->awaiting_text()) menu->submit_text(pending_text);
+            pending_text.clear();
+        }
         if (!started) started = now;
         if (key == -3 || key == -4) {
             if (!replay_mode || !scene || opening || !scene->world.continuous() ||
@@ -762,7 +833,7 @@ struct Session {
                 opening->attach_clock(now);
                 scene = std::make_unique<AndroidScene>(std::move(*opening));
                 opening.reset();
-            } else if (!opening->talking() && !opening->unsupported) {
+            } else if (!opening->talking() && !opening->live_title() && !opening->unsupported) {
                 opening.reset();
                 branch.reset();
             }
@@ -839,6 +910,12 @@ struct Session {
                 options(opening->options, opening->selection);
             }
         }
+        if (!branch && opening && opening->awaiting_text())
+            out["textInput"] = opening->text_input_max();
+        else if (scene && scene->world.awaiting_text())
+            out["textInput"] = scene->world.text_input_max();
+        else if (!branch && menu && menu->awaiting_text())
+            out["textInput"] = menu->text_input_max();
         if (branch && intro < branch->messages.size()) out["message"] = branch->messages[intro];
         const World* vm = scene ? &scene->world : opening ? &*opening : nullptr;
         if (vm) {
@@ -1001,6 +1078,17 @@ Java_com_tyranor_runtime_wolf_GameView_render(JNIEnv* env, jobject, jlong handle
                                             reinterpret_cast<const jbyte*>(encoded.data()));
         return bytes;
     } catch (const std::exception& e) { fail(env, e); return nullptr; }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_tyranor_runtime_wolf_GameView_submitText(JNIEnv* env, jobject, jlong handle, jstring text) {
+    if (!handle || !text) return;
+    auto& session = *reinterpret_cast<Session*>(handle);
+    const char* chars = env->GetStringUTFChars(text, nullptr);
+    if (!chars) return;
+    session.pending_text = chars;
+    session.pending_text_ready = true;
+    env->ReleaseStringUTFChars(text, chars);
 }
 
 extern "C" JNIEXPORT void JNICALL
