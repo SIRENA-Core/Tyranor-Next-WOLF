@@ -70,6 +70,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private val sound = if (audio && replay == null) EffectsAudio() else null
     private var state = JSONObject()
     private val touches = mutableMapOf<Int, Int>()
+    private val heldKeys = LinkedHashMap<Int, Int>()
     private val directionKeys = setOf(2, 4, 6, 8)
     private var debugWindows = false
     private val debugButton = RectF(831f, 42f, 929f, 82f)
@@ -84,7 +85,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var lastOpening = ""
     private var textDialogShowing = false
     private val next = Runnable {
-        val held = touches.values.lastOrNull { it in directionKeys } ?: -1
+        val held = touches.values.lastOrNull { it in directionKeys }
+            ?: heldKeys.values.lastOrNull() ?: -1
         update(if (state.optBoolean("canWalk")
             && state.optJSONArray("options") == null && state.optString("message").isEmpty()) held else -1)
     }
@@ -124,6 +126,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     fun pauseGame() {
         running = false
         touches.clear()
+        heldKeys.clear()
         removeCallbacks(next)
         sound?.pause()
     }
@@ -592,6 +595,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     replay = DebugReplay("auto 18000", live = true)
             }
             touches.clear()
+            heldKeys.clear()
             if (replay != null || speed > 1) sound?.stopEffects()
             update(-1)
             return true
@@ -607,8 +611,28 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_SHIFT_RIGHT -> 12
             else -> return super.onKeyDown(code, event)
         }
-        if (event.repeatCount == 0 || key in directionKeys) update(key)
+        if (key in directionKeys) {
+            if (event.repeatCount == 0) {
+                heldKeys.remove(code)
+                heldKeys[code] = key
+                update(key)
+            } else if (state.optJSONArray("options") != null) {
+                update(key)
+            }
+        } else if (event.repeatCount == 0) {
+            update(key)
+        }
         return true
+    }
+
+    override fun onKeyUp(code: Int, event: KeyEvent): Boolean {
+        if (heldKeys.remove(code) != null) return true
+        return super.onKeyUp(code, event)
+    }
+
+    override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
+        super.onWindowFocusChanged(hasWindowFocus)
+        if (!hasWindowFocus) heldKeys.clear()
     }
 }
 
