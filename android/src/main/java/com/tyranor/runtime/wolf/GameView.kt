@@ -189,7 +189,9 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     Log.e("WolfTAS","FAIL ${script.position} ${e.message}")
                     null
                 }
-                if (step == null) stopReplay() else {
+                if (step == null) stopReplay() else if (step.text != null) {
+                    submitText(handle, step.text)
+                } else {
                     gameTime += step.milliseconds
                     input = step.key
                 }
@@ -236,7 +238,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     if (cue.optInt(4) != 2 || replay == null && speed == 1) sound?.play(cue, time)
                 }
             }
-            if (state.has("textInput")) showTextInput(state.optInt("textInput", 32))
+            if (replay == null && state.has("textInput")) showTextInput(state.optInt("textInput", 32))
             invalidate()
             if (replay != null || state.optBoolean("active")) postOnAnimation(next)
             else if (state.has("map")) postDelayed(next, 180)

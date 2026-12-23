@@ -23,6 +23,7 @@ JavaVM* java_vm = nullptr;
 jclass text_codec = nullptr;
 jmethodID decode_method = nullptr;
 jmethodID auto_decode_method = nullptr;
+jmethodID alternate_filenames_method = nullptr;
 
 std::string decode_with_java(std::span<const uint8_t> bytes, const char* charset) {
     if (!java_vm || !text_codec || !decode_method)
@@ -118,6 +119,52 @@ std::string decode_auto_with_java(std::span<const uint8_t> bytes) {
     return result;
 }
 
+std::vector<std::string> alternate_filenames_with_java(std::string_view name) {
+    if (!java_vm || !text_codec || !alternate_filenames_method) return {};
+    JNIEnv* env = nullptr;
+    bool attached = false;
+    const auto state = java_vm->GetEnv(reinterpret_cast<void**>(&env), JNI_VERSION_1_6);
+    if (state == JNI_EDETACHED) {
+        if (java_vm->AttachCurrentThread(&env, nullptr) != JNI_OK) return {};
+        attached = true;
+    } else if (state != JNI_OK) {
+        return {};
+    }
+    const auto finish = [&]() {
+        if (attached) java_vm->DetachCurrentThread();
+    };
+    std::string copy(name);
+    jstring input = env->NewStringUTF(copy.c_str());
+    if (!input) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        finish();
+        return {};
+    }
+    auto array = static_cast<jobjectArray>(
+        env->CallStaticObjectMethod(text_codec, alternate_filenames_method, input));
+    env->DeleteLocalRef(input);
+    if (env->ExceptionCheck() || !array) {
+        if (env->ExceptionCheck()) env->ExceptionClear();
+        if (array) env->DeleteLocalRef(array);
+        finish();
+        return {};
+    }
+    std::vector<std::string> out;
+    const jsize count = env->GetArrayLength(array);
+    for (jsize i = 0; i < count; ++i) {
+        auto item = static_cast<jstring>(env->GetObjectArrayElement(array, i));
+        if (!item) continue;
+        if (const auto* chars = env->GetStringUTFChars(item, nullptr)) {
+            out.emplace_back(chars);
+            env->ReleaseStringUTFChars(item, chars);
+        }
+        env->DeleteLocalRef(item);
+    }
+    env->DeleteLocalRef(array);
+    finish();
+    return out;
+}
+
 bool looks_like_resource_name(std::span<const uint8_t> bytes) {
     static constexpr std::array<std::string_view, 9> suffixes = {
         ".png", ".jpg", ".jpeg", ".bmp", ".mps", ".ogg", ".wav", ".mp3", ".mid"};
@@ -142,9 +189,16 @@ void install_codecs(JNIEnv* env) {
         auto_decode_method = env->GetStaticMethodID(text_codec, "decodeAuto",
                                                     "([B)Ljava/lang/String;");
         if (!auto_decode_method) throw std::runtime_error("TextCodec.decodeAuto is unavailable");
+        alternate_filenames_method = env->GetStaticMethodID(
+            text_codec, "alternateFilenames", "(Ljava/lang/String;)[Ljava/lang/String;");
+        if (!alternate_filenames_method)
+            throw std::runtime_error("TextCodec.alternateFilenames is unavailable");
     }
     set_text_decoder([](std::span<const uint8_t> bytes) {
         return decode_auto_with_java(bytes);
+    });
+    set_filename_transcoder([](std::string_view name) {
+        return alternate_filenames_with_java(name);
     });
     set_archive_name_decoder([](std::span<const uint8_t> bytes) {
         return decode_with_java(bytes, "Shift_JIS");
@@ -910,10 +964,10 @@ struct Session {
                 options(opening->options, opening->selection);
             }
         }
-        if (!branch && opening && opening->awaiting_text())
-            out["textInput"] = opening->text_input_max();
-        else if (scene && scene->world.awaiting_text())
+        if (scene && scene->world.awaiting_text())
             out["textInput"] = scene->world.text_input_max();
+        else if (opening && opening->awaiting_text())
+            out["textInput"] = opening->text_input_max();
         else if (!branch && menu && menu->awaiting_text())
             out["textInput"] = menu->text_input_max();
         if (branch && intro < branch->messages.size()) out["message"] = branch->messages[intro];

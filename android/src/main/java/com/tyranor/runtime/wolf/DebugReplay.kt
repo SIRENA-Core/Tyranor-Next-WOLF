@@ -5,7 +5,7 @@ import org.json.JSONObject
 
 /** Each step drives the ordinary host input path. Only the clock is virtual. */
 class DebugReplay(script: String, private val live: Boolean = false) {
-    data class Step(val milliseconds: Long, val key: Int = -1)
+    data class Step(val milliseconds: Long, val key: Int = -1, val text: String? = null)
     /** -1 keeps saves in memory. Plain persist uses the original profile 0. */
     var saveProfile = -1
         private set
@@ -24,7 +24,7 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                 // the clock after every key, including the last one.
                 require(args.size == 3 && args[1].toInt() in 1..216000)
                 val keys = args[2]
-                require(size + keys.length + 1 <= 4096 && keys.all { it in "UDLRZXS" })
+                require(size + keys.length + 1 <= 16384 && keys.all { it in "UDLRZXS" })
                 keys.forEachIndexed { i, key ->
                     add(index + 1 to listOf("wait", if (i == 0) "0" else args[1], key.toString()))
                 }
@@ -49,7 +49,7 @@ class DebugReplay(script: String, private val live: Boolean = false) {
     val position get() = "line=${commands.getOrNull(pc)?.first ?: 0} frame=$frame"
 
     init {
-        require(commands.isNotEmpty() && commands.size <= 4096)
+        require(commands.isNotEmpty() && commands.size <= 16384)
         // Memory snapshots cannot roll back files already written to disk.
         require(saveProfile < 0 || commands.none { it.second.first() == "save" || it.second.first() == "load" })
     }
@@ -184,7 +184,7 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                     val layer = if (textTarget) args[2].toInt().toString() else null
                     val matched = layer != null &&
                         state.optJSONObject("captions")?.optString(layer) == args.drop(3).joinToString(" ")
-                    if (map == targetMap || matched || walk || options > 0 ||
+                    if (map == targetMap || matched || walk || options > 0 || state.has("textInput") ||
                         state.optBoolean("keyWait") && !state.optBoolean("confirmReady")) {
                         check(targetMap == null || map == targetMap) {
                             "Expected map=$targetMap before input, actual=$map"
@@ -209,6 +209,15 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                         return input(5,"confirm")
                     }
                     return tick(minOf(30,deadline-frame))
+                }
+                "text" -> {
+                    require(args.size >= 2)
+                    check(state.has("textInput")) { "Expected text input" }
+                    val value = args.drop(1).joinToString(" ")
+                    Log.i("WolfTAS", "TEXT_INPUT frame=$frame value=$value")
+                    record(args.joinToString(" "))
+                    pc++
+                    return Step(0, text = value)
                 }
                 "at", "wait" -> {
                     require(args.size in 2..3)

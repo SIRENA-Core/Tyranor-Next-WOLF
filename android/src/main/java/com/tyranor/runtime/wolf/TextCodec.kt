@@ -48,4 +48,27 @@ object TextCodec {
         if (sjisBad == 0) return sjis
         return gbk
     }
+
+    @JvmStatic
+    fun alternateFilenames(name: String): Array<String> {
+        val out = ArrayList<String>(2)
+        val pairs = arrayOf("GBK" to "windows-31j", "windows-31j" to "GBK")
+        for ((from, to) in pairs) {
+            try {
+                val enc = Charset.forName(from).newEncoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                val buf = enc.encode(java.nio.CharBuffer.wrap(name))
+                val bytes = ByteArray(buf.remaining())
+                buf.get(bytes)
+                val dec = Charset.forName(to).newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                val alt = dec.decode(ByteBuffer.wrap(bytes)).toString()
+                if (alt.isNotEmpty() && alt != name && !out.contains(alt)) out.add(alt)
+            } catch (_: Exception) {
+            }
+        }
+        return out.toTypedArray()
+    }
 }

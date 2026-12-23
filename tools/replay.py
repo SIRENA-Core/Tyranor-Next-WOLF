@@ -63,9 +63,16 @@ def main():
     if not re.search(r"\bDEBUGGABLE\b", adb("shell", "dumpsys", "package", PACKAGE)):
         p.error("Install the debug APK first")
     start = time.monotonic()
-    result = adb("shell", "am", "start", "-S", "-W", "-n", PACKAGE + "/.LaunchActivity",
-                 "--es", "com.tyranor.runtime.extra.FOLDER_PATH", shlex.quote(args.folder),
-                 "--es", "wolf.debug.TAS", payload)
+    am_args = ["am", "start", "-S", "-W", "-n", PACKAGE + "/.LaunchActivity",
+               "--es", "com.tyranor.runtime.extra.FOLDER_PATH", shlex.quote(args.folder),
+               "--es", "wolf.debug.TAS", payload]
+    if len(payload) > 20000:
+        result = subprocess.run([binary, "-s", args.serial, "shell"],
+                                input=(" ".join(am_args) + "\n").encode("utf-8"),
+                                check=True, timeout=20,
+                                stdout=subprocess.PIPE).stdout.decode("utf-8", errors="replace")
+    else:
+        result = adb("shell", *am_args)
     pid = adb("shell", "pidof", PACKAGE).strip()
     if not pid.isdigit():
         raise SystemExit(result)
