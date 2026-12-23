@@ -1007,6 +1007,9 @@ struct Session {
             out["loaded"] = vm->games_loaded;
             out["keyWait"] = vm->awaiting_key();
             out["confirmReady"] = vm->accepts_auto_confirm();
+            for (const auto& layer : vm->layers()) {
+                if (layer.blink) { out["active"] = true; break; }
+            }
         }
         if (out.contains("options") || out.contains("message")) {
             out["windowArt"] = window_art;
