@@ -172,11 +172,13 @@ auto 3000
 keys 12 Z
 auto 8000
 keys 12 DD
+auto 4000
 keys 12 L
 keys 12 DDD
 keys 12 R
 keys 12 DD
 keys 12 LLLLLLLLLLLLLLL
+keys 12 D
 keys 12 D
 keys 12 D
 auto 4000
