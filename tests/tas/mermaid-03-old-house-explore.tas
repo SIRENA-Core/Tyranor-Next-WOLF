@@ -1,0 +1,107 @@
+# mermaid-03 old-house-explore: real route segment (native wait/keys commands)
+wait 20
+keys 20 LLDDDDDDRR
+wait 0 D
+auto 3000
+check 10 4 13 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRUUUUUUUUUUUU
+wait 0 U
+auto 3000
+check 13 39 13 walk
+wait 20
+keys 20 LLUUUULLLLLLLLLLLLLLLUUUUUU
+wait 0 U
+auto 3000
+check 19 22 5 walk
+wait 20
+keys 20 DLLLLLLLLLLLL
+wait 0 U
+auto 3000
+check 20 10 9 walk
+wait 20
+keys 20 RRUUULLLLL
+wait 0 U
+wait 12 Z
+auto 12000
+var 9 1
+check 20 7 6 walk
+wait 20
+keys 20 RRRRRRRRRU
+wait 0 U
+wait 12 Z
+auto 5000
+var 22 1
+wait 20
+keys 20 DDDDLLLLLL
+wait 0 D
+auto 3000
+check 19 10 6 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRRRRRR
+wait 0 U
+auto 3000
+check 21 8 9 walk
+wait 20
+keys 20 UUUUU
+wait 0 U
+wait 12 Z
+auto 5000
+var 40 1
+wait 20
+keys 20 DDDDD
+wait 0 D
+auto 3000
+check 19 29 6 walk
+wait 20
+keys 20 RRRRRRRR
+wait 0 U
+auto 3000
+check 21 22 9 walk
+wait 20
+keys 20 UUUUU
+wait 0 U
+wait 12 Z
+auto 5000
+var 28 1
+wait 20
+keys 20 DDLLLL
+wait 0 L
+wait 12 Z
+auto 4000
+wait 0 Z
+auto 5000
+var 26 1
+wait 20
+keys 20 LLLUU
+wait 0 U
+wait 12 Z
+auto 4000
+var 38 1
+wait 20
+keys 20 DDDRRRDDRRRR
+wait 0 D
+auto 3000
+check 19 37 6 walk
+wait 20
+keys 20 LLLLLLLLLLLLLLLU
+wait 0 U
+auto 3000
+check 13 22 6 walk
+wait 20
+keys 20 RRRRRRRR
+wait 0 U
+auto 3000
+check 14 10 14 walk
+wait 20
+keys 20 UUUUUUU
+wait 12 D
+auto 8000
+var 11 1
+wait 20
+keys 20 LLLLULU
+wait 0 U
+wait 12 Z
+auto 6000
+var 13 1
+check 14 5 6 walk

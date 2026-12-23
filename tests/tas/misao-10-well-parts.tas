@@ -1,0 +1,137 @@
+# 从 M14 トイレ2(30,10) 出发：返回 M8 1F -> M17 淵の間 -> M32 井戸の底(装备球棒击碎三处岩石，
+# 在 (9,14) 躲过首だけ) -> M33 井戸底2(河洗血，进む，取得「操の顔/目」parts row1) -> 返回 M17 -> M25 祭壇。
+
+# --- c3.tas ---
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 D
+keys 12 D
+auto 6000
+
+# --- c4.tas ---
+keys 12 LLL
+keys 12 UUUU
+keys 12 LLLLL
+keys 12 U
+auto 6000
+
+# --- c5.tas ---
+keys 12 UUUUUUU
+keys 12 LL
+keys 12 U
+keys 12 LLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+
+# --- c6.tas ---
+wait 0 X
+wait 30
+wait 0 Z
+wait 30
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12
+wait 0 Z
+wait 24
+wait 0 X
+wait 24
+keys 12 DDDD
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+
+# --- c7.tas ---
+keys 12 DDD
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+
+# --- c8.tas ---
+keys 12 DDDDDDDDDD
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+
+# --- c15.tas ---
+keys 8 UUUUUUUUL
+wait 300
+wait 400
+
+# --- c16.tas ---
+keys 12 D
+keys 12 R
+keys 12 DDDDDDDDDDDDDDDDDD
+keys 12 D
+auto 4000
+
+# --- c17.tas ---
+keys 12 LLLLLL
+keys 12 UUU
+keys 12 LLLL
+keys 12 UU
+auto 6000
+
+# --- c18.tas ---
+keys 12 UUUUUU
+keys 12 U
+auto 6000
+
+# --- c19.tas ---
+keys 12 UU
+keys 12 L
+keys 12 UU
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 6000
+
+# --- c20.tas ---
+keys 12 DDDD
+keys 12 R
+keys 12 D
+auto 6000
+
+# --- c21.tas ---
+wait 400
+
+# --- c22.tas ---
+keys 12 DDDDDDDDDDDDDD
+keys 12 RRRRRRRRRR
+keys 12 U
+auto 4000
+
+# --- c24.tas ---
+wait 60
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 U
+auto 4000
+
+# --- c25.tas ---
+keys 12 RR
+keys 12 UUUUUUUU
+keys 12 RRRRR
+keys 12 U
+keys 12 U
+auto 4000
+
+# --- checkpoints ---
+check 25 9 15 walk
+var 3 4
+var 900008 4
+cdb 1 0 0 1
+cdb 1 1 0 1
+cdb 1 2 0 1
+cdb 1 3 0 1
+cdb 1 4 0 1
+cdb 1 5 0 1

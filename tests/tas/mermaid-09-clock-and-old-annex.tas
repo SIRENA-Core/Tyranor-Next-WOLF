@@ -1,0 +1,239 @@
+# mermaid-09 clock-and-old-annex: real route segment (native wait/keys commands)
+wait 20
+keys 20 RRRRRRRRRRRRRRRRU
+wait 0 U
+auto 3000
+check 41 16 12 walk
+wait 20
+keys 20 LLLUUUUUUUURRR
+wait 0 U
+check 41 16 4 walk
+wait 30
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+auto 5000
+wait 0 Z
+auto 12000
+var 101 1
+check 41 16 4 walk
+wait 12 Z
+auto 5000
+wait 0 D
+wait 20
+wait 0 R
+wait 20
+wait 0 D
+wait 20
+wait 0 D
+wait 20
+wait 0 D
+wait 20
+wait 0 D
+wait 20
+wait 0 Z
+auto 15000
+var 73 1
+check 41 16 4 walk
+wait 20
+keys 20 LLLDDDDDDDDRRR
+wait 0 D
+auto 3000
+check 34 17 6 walk
+wait 20
+keys 20 DLLLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 31 29 14 walk
+wait 20
+keys 20 DLLLLLLLLLLLLLLLLLLLLLLLLLLLLU
+wait 0 L
+auto 3000
+check 35 23 7 walk
+wait 20
+keys 20 LLLLLLLLLLLLLLLLU
+wait 0 U
+auto 3000
+check 44 10 11 walk
+wait 20
+keys 20 LUUUUURRRRR
+wait 0 U
+wait 12 Z
+auto 5000
+wait 0 Z
+auto 15000
+var 222 1
+check 44 14 6 walk
+wait 20
+keys 20 LLLLLDDDDDR
+wait 0 D
+auto 3000
+check 35 7 6 walk
+wait 20
+keys 20 DRRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 31 1 14 walk
+wait 20
+keys 20 DRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+auto 3000
+check 34 1 7 walk
+wait 20
+keys 20 RRRRRRU
+wait 0 U
+wait 12 Z
+wait 30
+check 34 7 6 walk
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+auto 20000
+var 74 1
+check 34 7 6 walk
+wait 20
+keys 20 DRRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 36 1 7 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRRUUU
+wait 0 U
+auto 3000
+check 60 16 6 walk
+wait 20
+keys 20 DLLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 59 23 7 walk
+wait 20 D
+wait 20
+wait 0 R
+auto 3000
+check 60 1 7 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRRU
+wait 0 U
+auto 3000
+check 36 16 7 walk
+wait 20
+keys 20 LLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 34 23 7 walk
+wait 20
+keys 20 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 31 29 14 walk
+wait 20
+keys 20 DLLLLLLLLLLLLLLLLLLLLLLLLLLLLU
+wait 0 L
+auto 3000
+check 35 23 7 walk
+wait 20
+keys 20 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 38 23 7 walk
+wait 20
+keys 20 LLLLLLLLLLLLLLLUUU
+wait 0 U
+auto 3000
+check 45 8 6 walk
+wait 20
+keys 20 DDRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 50 1 7 walk
+wait 20
+keys 20 RURRRR
+wait 0 R
+wait 30
+check 50 6 6 walk
+wait 30
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+auto 8000
+var 75 1
+check 50 6 6 walk
+wait 20 R
+wait 20
+wait 0 U
+auto 3000
+check 47 11 12 walk
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 20
+keys 20 LLLLUUUUUULLUULL
+wait 0 L
+wait 12 Z
+auto 8000
+var 76 1
+check 47 3 4 walk
+wait 20
+keys 20 RRDDRRDDDDD
+auto 3000
+var 78 1
+check 47 7 11 walk
+wait 20
+keys 20 RRRRRRRRRRRURRU
+wait 0 U
+wait 12 Z
+auto 30000
+var 80 1
+var 220 0
+check 47 20 9 walk
+wait 20
+keys 20 DLLDLLDLLLLL
+wait 0 D
+auto 3000
+check 50 7 6 walk
+wait 20
+keys 20 LLLLLDL
+wait 0 L
+auto 3000
+check 45 23 7 walk
+wait 20
+keys 20 LLLLULLLLLLLLLLL
+wait 0 U
+auto 3000
+check 38 8 7 walk
+wait 20
+keys 20 RRRRRRRRRRRRDRRR
+wait 0 R
+auto 3000
+check 35 1 7 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 31 1 14 walk
+wait 20
+keys 20 DRRRRRRRRRRRRRDR
+wait 0 D
+auto 3000
+check 30 11 12 walk
+wait 20
+keys 20 DDDDDD
+wait 0 D
+auto 3000
+check 4 22 12 walk
+wait 20
+keys 20 DDDLLLLLLL
+wait 0 D
+auto 3000
+check 3 10 17 walk
+wait 20
+keys 20 UUUUUUUUUUUUUUUU
+wait 0 U
+auto 3000
+check 13 22 13 walk

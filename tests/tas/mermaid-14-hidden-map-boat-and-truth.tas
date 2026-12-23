@@ -1,0 +1,120 @@
+# mermaid-14 hidden-map-boat-and-truth: real route segment (native wait/keys commands)
+wait 8
+keys 8 DDD
+wait 0 D
+auto 3000
+check 45 14 6 walk
+wait 8
+keys 8 LLLLLL
+wait 0 U
+auto 3000
+check 38 8 7 walk
+wait 8
+keys 8 RRRRRRRRRRRRDRRR
+wait 0 R
+auto 3000
+check 35 1 7 walk
+wait 8
+keys 8 RRRRRRU
+wait 0 U
+auto 3000
+check 44 10 11 walk
+wait 8
+keys 8 LUUUUURRRRR
+wait 0 U
+wait 12 Z
+auto 10000
+wait 0 D
+wait 0 Z
+auto 30000
+var 205 1
+var 206 1
+check 44 14 6 walk
+wait 8
+keys 8 LLLLLDDDDDR
+wait 0 D
+auto 3000
+check 35 7 6 walk
+wait 8
+keys 8 DRRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 31 1 14 walk
+wait 8
+keys 8 DRRRRRRRRRRRRRDR
+wait 0 D
+auto 4000
+check 30 11 12 walk
+wait 8
+keys 8 DDDDDD
+wait 0 D
+auto 4000
+check 4 22 12 walk
+wait 30
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+auto 30000
+var 207 1
+check 4 22 12 walk
+wait 8
+keys 8 DDRRRRRRRR
+auto 4000
+check 30 11 17 walk
+wait 8
+keys 8 LUUULLLLLLLL
+wait 0 U
+wait 30
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 0 U
+wait 12
+wait 0 L
+wait 12
+wait 0 Z
+auto 15000
+var 208 1
+check 64 14 9 walk
+wait 8
+keys 8 LLLLLLUULL
+wait 0 D
+wait 12 Z
+auto 8000
+var 209 1
+check 64 6 7 walk
+wait 8
+keys 8 RRDDRRRRRR
+wait 0 D
+auto 4000
+check 30 2 13 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRRRU
+wait 0 R
+wait 12 Z
+auto 100000
+var 218 1
+var 210 1
+check 63 16 21 walk
+wait 8
+keys 8 LLLLLLLLLUUUUUUUUU
+wait 0 U
+wait 12 Z
+auto 8000
+wait 0 Z
+auto 80000
+var 219 1
+check 65 36 9 walk
+wait 600
+wait 8
+keys 8 DDDDDLLLLLLLLLLLLDLLLL
+auto 30000
+var 211 1
+wait 8
+keys 8 LLLLLLLLLULLLLLLLUUUUUUUUU
+wait 0 U
+auto 100000
+var 212 1

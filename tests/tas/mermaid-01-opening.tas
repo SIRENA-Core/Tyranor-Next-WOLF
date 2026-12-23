@@ -1,0 +1,17 @@
+# mermaid-01 opening: real route segment (native wait/keys commands)
+title 0
+auto 20000
+check 2 27 3 walk
+var 0 0
+wait 20 L
+wait 20
+wait 0 D
+wait 12 Z
+auto 1200
+var 0 1
+wait 20
+keys 20 LLDDLLLLLDLLLL
+auto 30000
+var 1 1
+check 6 10 12 walk
+wait 60

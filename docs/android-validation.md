@@ -382,3 +382,31 @@ MuMu Android 15 x86_64，MuMu 设备 `127.0.0.1:16384`，TYN 1.78，模块 0.1.0
 ```
 
 结果：BUILD SUCCESSFUL，lint 报告生成。本轮未执行 MuMu 设备重装与真实游戏文本输入回归；因此设备验证状态沿用上方历史记录，不将本地构建作为真机验收。
+
+## 2026-12-22 《狂父》v2.01 全宝石真结局连续回放
+
+MuMu Android 15 x86_64，Android 宿主 `7f33f86`，模块 0.1.0，核心 `ca96601` 加正面交互优先级修复。独立录制包直接启动本地项目，未经过 TYN。录制包 SHA-256 为 `9C363908B26FC2C07FE9481227A37B29D63E7ED3784533561C42683F1F9819EB`。临时测试宿主将展开命令上限调至 20000、模拟帧上限调至 360000，使用独立包名和私有目录，记录交互候选与游戏绘制结果。常规包另行通过 `assembleDebug lintDebug`，未覆盖安装。
+
+- 从空白测试分组开始。按 `tests/tas/README.md` 全 21 宝石路线依次连接前五段，仅开头保留一次 `persist`，省去段间的 `crow-cold`、`lab-cold`、`basement-cold`、`b3-cold`。保留游戏内乌鸦存档、全部解谜和剧情输入。
+- 修复前首个失败断言在第 37346 帧，应接室仍在 (7,6)。从 DATA2 分段复测也在第 18618 帧失败。事件 2 向下扩展的半格覆盖了事件 3 的实际位置。核心优先匹配常规范围内的有效动作后，第 37376 帧已在 (5,5)，第 83790 帧在后院水井拿到第 12 颗宝石。
+- 同一进程第 173400 帧确认 21 颗宝石，第 204446 帧救援变量 23 为 7，第 210072 帧确认地图 35 事件 4，第 227442 帧进入地图 80，第 235182 帧进入地图 95，第 238524 帧返回标题，第 238914 帧通过，共 6802 次输入。另起进程运行 `gallery-unlocked.tas`，地图 101 的菜单和角色查看器通过，第 540 帧结束。
+- 地图 9 仍报告缺失图块 573、608，地图 96 报告 381。静音 TAS 仅验证本路线的游戏进度和画面状态，未验证音频、原版逐帧一致性或 ARM64 真机。
+
+## 2026-12-23 《操（新版）》普通结局与《人鱼沼》真结局 MuMu 全链实测
+
+MuMu Android 15 x86_64（`emulator-5554`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug` 通过。本轮 Android 宿主补充以下改动：
+
+- `native/android.cpp` 修复片头 `branch` 阶段屏蔽 `textInput` 上报的问题，并注册 `set_filename_transcoder`（调用 `TextCodec.alternateFilenames` 实现 GBK ↔ `windows-31j` 跨编码文件名回退）。
+- `DebugReplay.kt` / `GameView.kt` 新增 `text <内容>` 回放指令（复现期间走真实 `submitText` JNI 通道且不弹阻塞对话框），展开命令上限由 `4096` 调至 `16384`；`tools/replay.py` 对超过 20 KB 的 Base64 载荷改用 `adb shell` stdin 传入 `am start` 以规避 Windows `CreateProcess` 32 KB 命令行限制。
+
+实测结果（均为 `LaunchActivity` 直启静音 TAS 回放）：
+
+- **《操（新版）》**（`/sdcard/TynCheck178/MisaoNew`，APK SHA-256 `9B5ABB4A57771B385F276965A009D5D8176F86F98AF47F3BD95D67FA3EF66D60`）：
+  - 串联 `tests/tas/misao-01-opening.tas` ～ `misao-11-altar-ending.tas`（含 `04b`，共 12 段）。
+  - 通过两次真实 `submitText` 文本输入（`frame=162 小秋`、`frame=21072 Maria`）、全 6 个部位收集（`CDB [1,0..5,0]=1`）、祭坛献祭、鬼瓦、倉田与普通结局字幕，`RETURN_TITLE frame=90376`、`TITLE frame=90466 options=4 selection=1`（标题已解锁「真结局」入口），`PASS frame=90466 inputs=3299`（墙钟 139.52 秒）。
+- **《操（旧版）》**（`/sdcard/TynCheck178/MisaoOld`）：开场与文本输入冒烟回放通过（`TEXT_INPUT frame=90 value=小秋`，`PASS frame=9192 inputs=128`，墙钟 8.38 秒）。
+- **《人鱼沼》**（`/sdcard/TynCheck178/MermaidSwamp`，最终 APK SHA-256 `F8E11F57A013B44308AA1A0612562405B94F06E71C49ABAC5C2FBEF97148F051`）：
+  - 串联 `tests/tas/mermaid-01-opening.tas` ～ `mermaid-15-ending.tas`（共 15 段，全员生还真结局路线）。
+  - 通过跨编码贴图加载（`CharaChip/凜.png`）、旧馆与北翼解谜、由香存活线后退与雄太追逐（7 幅画）、山道/村落/沼泽、M48 `op=402` 选择肢、M65 爆破与绳梯倒计时及结局字幕，`RETURN_TITLE frame=194188`、`TITLE frame=194308 options=3 selection=0`，`PASS frame=194308 inputs=6547`（墙钟 314.79 秒）。
+
+边界说明：以上均为 MuMu x86_64 静音 TAS 回放，验证了脚本、地图、事件、文本输入与结局状态推进，未验证实体 ARM64 真机、音频波形一致性、原版逐帧像素一致性或 TYN 游戏库端到端启动。

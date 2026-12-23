@@ -1,0 +1,175 @@
+# 从 M25 祭壇(9,15) 出发：向六个台座献上全部部位(脳/頭/目玉/腕/脚/心臓)，g6=1 ->
+# M5 生徒会室鬼瓦(g6=2) -> M6 保健室装备球棒献祭倉田(g6=3) -> M25 祭壇 E7(g8=5) ->
+# M27 (ビジョン)教室 普通结局/Staffroll/END -> 返回标题(returned 4 1)。
+
+# --- c26.tas ---
+keys 12 L
+keys 12 UU
+keys 12 L
+keys 12 UUUUUUUU
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+
+# --- c27.tas ---
+keys 12 U
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+keys 12 U
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+keys 12 LL
+keys 12 DDD
+keys 12 LLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+keys 12 U
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+
+# --- c28.tas ---
+keys 12 U
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 40000
+check 25 9 5 walk
+var 6 1
+
+# --- c29.tas ---
+keys 12 D
+keys 12 LL
+keys 12 DDDDDDDDD
+keys 12 R
+keys 12 D
+keys 12 R
+auto 4000
+
+# --- c30.tas ---
+keys 12 DDDDDDDDDDDDDDDDDD
+keys 12 D
+auto 4000
+
+# --- c31.tas ---
+keys 12 LL
+keys 12 DDDDD
+keys 12 LLLLL
+keys 12 U
+keys 12 LLLLLL
+keys 12 UUUU
+auto 4000
+
+# --- c32.tas ---
+keys 12 RRR
+keys 12 U
+auto 4000
+
+# --- c33.tas ---
+keys 12 UUU
+keys 12 L
+keys 12 UU
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 20000
+check 5 8 7 walk
+var 6 2
+
+# --- c34.tas ---
+keys 12 DDDDD
+keys 12 R
+keys 12 D
+keys 12 D
+auto 4000
+
+# --- c35.tas ---
+keys 12 LL
+keys 12 U
+keys 12 L
+keys 12 U
+auto 4000
+
+# --- c36.tas ---
+keys 12 DDDDD
+keys 12 RRRRRRRRRRRR
+keys 12 DDDDDDD
+keys 12 RRRRRRRRR
+keys 12 U
+keys 12 R
+keys 12 U
+auto 4000
+
+# --- c37.tas ---
+keys 12 UU
+wait 0 Z
+wait 6
+auto 4000
+keys 12 Z
+auto 30000
+check 8 26 22 walk
+var 6 3
+
+# --- c38a.tas ---
+keys 12 D
+keys 12 LLLLLL
+keys 12 U
+keys 12 L
+keys 12 UUUUUUU
+keys 12 R
+keys 12 UUUUU
+keys 12 LLL
+keys 12 U
+auto 4000
+keys 12 UUUUUUUUUUUUUUUUUU
+keys 12 U
+auto 4000
+
+# --- c38b.tas ---
+keys 12 L
+keys 12 UU
+keys 12 L
+keys 12 UUUUUUUUU
+keys 12 R
+wait 0 Z
+wait 6
+auto 60000
+
+# --- c39.tas ---
+keys 12 Z
+wait 300
+auto 6000
+
+# --- c40.tas ---
+keys 12 Z
+wait 300
+auto 6000
+
+# --- ending ---
+returned 4 1

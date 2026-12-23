@@ -1,0 +1,19 @@
+# 序章：新游戏 -> 女主人公 -> 自动输入主角名 -> 序章 -> 生徒会室自由行动。
+# 起点：无存档标题。终点：Map 5 (9,10) 可自由行走。
+
+# --- open.tas ---
+title 0
+auto 600
+keys 12 Z
+auto 18000
+text 小秋
+auto 18000
+keys 12 Z
+auto 18000
+keys 12 D
+keys 12 Z
+auto 60000
+
+# --- checkpoints ---
+check 5 9 10 walk
+var 8 1

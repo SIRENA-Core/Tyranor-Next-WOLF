@@ -1,0 +1,151 @@
+# mermaid-02 first-day: real route segment (native wait/keys commands)
+wait 20
+keys 20 DDD
+auto 3000
+check 13 7 6 walk
+wait 20
+keys 20 DDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDDDD
+auto 3000
+check 10 17 1 walk
+wait 20
+keys 20 DDLLL
+auto 3000
+check 17 20 7 walk
+wait 20 R
+wait 20
+auto 3000
+check 10 15 3 walk
+wait 20
+keys 20 DDDDDDDDDDDDLLLLLLLLLLLLLLL
+auto 3000
+check 3 19 10 walk
+wait 20
+keys 20 DDLLLLDDLLLDDLDDD
+auto 12000
+var 2 1
+var 3 1
+check 6 10 14 walk
+wait 20
+keys 20 RRUUUUUUURURR
+wait 12 Z
+auto 12000
+var 4 1
+check 6 15 6 walk
+wait 20
+keys 20 LLDLDDDDDDDLLD
+auto 3000
+check 13 7 6 walk
+wait 20
+keys 20 DDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDDDD
+auto 3000
+check 10 17 1 walk
+wait 20
+keys 20 DDLLL
+auto 3000
+check 17 20 7 walk
+wait 20
+keys 20 DDDDLLLLLLU
+wait 0 U
+wait 12 Z
+auto 30000
+var 5 1
+var 6 1
+check 3 10 16 walk
+wait 20
+keys 20 LLUUULLLULLLLL
+auto 3000
+check 9 23 15 walk
+wait 20
+keys 20 LLLLUU
+wait 0 U
+auto 30000
+var 7 1
+wait 20
+keys 20 DLLLL
+auto 3000
+check 9 19 13 walk
+wait 20
+keys 20 LLLLLLLLLLLLUUUUUUUUUUUU
+wait 0 U
+auto 3000
+check 13 4 13 walk
+wait 20
+keys 20 RRRUUUUUUU
+wait 0 U
+auto 3000
+check 6 10 14 walk
+wait 20
+keys 20 LLUUUUUUUUU
+wait 0 U
+wait 12 Z
+auto 8000
+var 14 1
+check 6 8 5 walk
+wait 20
+keys 20 DRRRRRRR
+wait 12 Z
+auto 12000
+var 15 1
+var 10 1
+check 6 15 6 walk
+wait 20
+keys 20 LLDLDDDDDDDLLD
+auto 3000
+check 13 7 6 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRRRRRRRRRR
+wait 0 U
+auto 20000
+var 17 1
+check 6 15 6 walk
+wait 20
+keys 20 LLDLDDDDDDDLLD
+auto 3000
+check 13 7 6 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRRRRRRRRRR
+wait 0 U
+auto 20000
+var 18 1
+wait 20
+keys 20 DDDDDDDD
+auto 3000
+check 13 30 6 walk
+wait 20
+keys 20 DDDRRRRRRRDDDDD
+auto 3000
+check 10 17 1 walk
+wait 20
+keys 20 DDLLL
+auto 3000
+check 17 20 7 walk
+wait 20
+keys 20 LLLLLLLLU
+wait 0 U
+wait 12 Z
+auto 12000
+var 19 1
+check 17 12 6 walk
+wait 20
+keys 20 DLLDDDDDDRR
+wait 0 D
+auto 3000
+check 10 4 13 walk
+wait 20
+keys 20 RRRRRRRRRRRRRRUUUUUUUUUUUU
+wait 0 U
+auto 3000
+check 13 39 13 walk
+wait 20
+keys 20 LLUUUULLLLLLLLLLLLLLLLLLLLLLLLLLLLLLUUU
+wait 0 U
+auto 3000
+check 6 10 14 walk
+wait 20
+keys 20 LLUUUUUUUUU
+wait 0 U
+wait 12 Z
+auto 12000
+var 20 1
+var 21 1
+check 17 12 7 walk

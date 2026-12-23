@@ -1,0 +1,75 @@
+# mermaid-11 village-and-marsh: real route segment (native wait/keys commands)
+wait 8
+keys 8 UUUU
+wait 0 U
+wait 12 Z
+auto 5000
+wait 0 Z
+auto 150000
+var 96 1
+check 57 10 1 walk
+wait 8
+keys 8 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+wait 0 D
+wait 12 Z
+auto 200000
+var 97 1
+var 98 1
+wait 8
+keys 8 LLDLDDDDDDDLL
+wait 0 D
+auto 5000
+check 13 7 6 walk
+wait 8
+keys 8 DDDRRRRRRRRRRRRDDDDRRR
+wait 0 D
+auto 5000
+check 3 10 1 walk
+wait 8
+keys 8 DDDDDDDDDDDDDDDDD
+wait 0 D
+auto 5000
+check 4 15 14 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRR
+auto 5000
+check 30 11 17 walk
+wait 8
+keys 8 UUUUU
+wait 0 U
+auto 5000
+check 31 15 16 walk
+wait 8
+keys 8 LULLLLLLLLLLLLLU
+wait 0 L
+auto 5000
+check 35 23 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 L
+auto 5000
+check 38 23 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLLUUU
+wait 0 U
+auto 5000
+check 45 8 6 walk
+wait 8
+wait 0 U
+auto 5000
+check 38 8 7 walk
+wait 8
+keys 8 RRRRRRRRRRRRDRRR
+wait 0 R
+auto 5000
+check 35 1 7 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRRRRRRRRR
+wait 0 R
+auto 5000
+check 31 1 14 walk
+wait 8
+keys 8 DRRRRRRRRRRRRRDR
+wait 0 D
+auto 5000
+check 30 11 12 walk

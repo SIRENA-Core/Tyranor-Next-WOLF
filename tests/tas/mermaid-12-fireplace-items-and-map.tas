@@ -1,0 +1,343 @@
+# mermaid-12 fireplace-items-and-map: real route segment (native wait/keys commands)
+wait 8
+keys 8 DDRR
+wait 0 D
+wait 12 Z
+auto 8000
+var 107 1
+check 30 13 14 walk
+wait 8
+keys 8 LLUU
+wait 0 U
+auto 3000
+check 31 15 16 walk
+wait 8
+keys 8 RURRRRRRRRRRRRRR
+auto 3000
+check 34 1 7 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 36 1 7 walk
+wait 8
+keys 8 RRRRRRRU
+wait 0 U
+auto 3000
+check 42 7 9 walk
+wait 8
+keys 8 UUUUU
+wait 0 U
+wait 12 Z
+auto 30000
+var 100 1
+check 42 7 4 walk
+wait 8
+keys 8 DDDDD
+wait 0 D
+auto 3000
+check 36 8 6 walk
+wait 8
+keys 8 DRRRRRRRRUUU
+wait 0 U
+auto 3000
+check 60 16 6 walk
+wait 8
+keys 8 LLLLLLLL
+wait 0 U
+auto 3000
+check 61 10 9 walk
+wait 8
+wait 0 D
+auto 3000
+check 60 8 6 walk
+wait 8
+keys 8 RRRRRRRR
+wait 0 U
+auto 3000
+check 36 16 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 34 23 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 31 29 14 walk
+wait 8
+keys 8 DLLLLLLLLLLLLLDL
+wait 0 D
+auto 4000
+check 30 11 12 walk
+wait 8
+keys 8 DDDDDD
+wait 0 D
+auto 4000
+check 4 22 12 walk
+wait 8
+keys 8 DDDLLLLLLL
+wait 0 D
+auto 4000
+check 3 10 17 walk
+wait 8
+keys 8 UUUUUUUUUUUUUUUU
+wait 0 U
+auto 4000
+check 13 22 13 walk
+wait 8
+keys 8 RRRUUUURRRRRRRRRRRRUUU
+wait 0 U
+auto 6000
+check 16 10 14 walk
+wait 8
+keys 8 LUUUUUUUR
+wait 0 D
+wait 12 Z
+auto 6000
+var 102 1
+check 16 10 7 walk
+wait 8
+keys 8 LDDDDDDDR
+wait 0 D
+auto 3000
+check 13 37 6 walk
+wait 8
+keys 8 DDDLLLLLLLLLLLLDDDDLLL
+wait 0 D
+auto 3000
+check 3 10 1 walk
+wait 8
+keys 8 DDDDDDDDDDDDDDDDD
+wait 0 D
+auto 3000
+check 4 15 14 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRR
+auto 4000
+check 30 11 17 walk
+wait 8
+keys 8 UUUUU
+wait 0 U
+auto 3000
+check 31 15 16 walk
+wait 8
+keys 8 LULLLLLLLLLLLLLU
+wait 0 L
+auto 3000
+check 35 23 7 walk
+wait 8
+keys 8 LLLLLLU
+wait 0 U
+auto 3000
+check 43 10 10 walk
+wait 8
+keys 8 LLLLUUUUU
+wait 0 U
+wait 12 Z
+auto 12000
+var 103 1
+check 43 6 5 walk
+wait 8
+keys 8 DD
+auto 20000
+var 67 1
+wait 8
+keys 8 DDDRRRR
+wait 0 D
+auto 3000
+check 35 17 6 walk
+wait 8
+keys 8 DRRRRRR
+wait 0 R
+auto 3000
+check 31 1 14 walk
+wait 8
+keys 8 DRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+auto 3000
+check 34 1 7 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 36 1 7 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRRUUU
+wait 0 U
+auto 3000
+check 60 16 6 walk
+wait 8
+keys 8 LLLLLLLL
+wait 0 U
+auto 3000
+check 61 10 9 walk
+wait 8
+keys 8 UUUUU
+wait 0 L
+wait 12 Z
+auto 5000
+wait 0 Z
+auto 10000
+var 104 1
+check 61 10 4 walk
+wait 8
+keys 8 DDDDD
+wait 0 D
+auto 3000
+check 60 8 6 walk
+wait 8
+keys 8 DLLLLLLL
+wait 0 L
+auto 3000
+check 59 23 7 walk
+wait 8
+keys 8 LLLLLLU
+wait 30
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 0 D
+wait 12
+wait 0 Z
+auto 15000
+var 109 1
+check 39 10 6 walk
+wait 8
+keys 8 LLLLL
+wait 0 U
+wait 12 Z
+auto 8000
+var 111 1
+check 39 5 6 walk
+wait 8
+keys 8 RRRRR
+wait 0 U
+auto 3000
+check 59 17 6 walk
+wait 8
+keys 8 LLLLLLLLLL
+wait 0 U
+auto 3000
+check 40 6 4 walk
+wait 8
+keys 8 LLDDDDRRRRRRRR
+wait 0 D
+wait 12 Z
+auto 5000
+wait 0 Z
+auto 30000
+var 110 1
+check 40 12 8 walk
+wait 8
+keys 8 LLLLLLLLUUUURR
+wait 0 U
+auto 3000
+check 59 7 6 walk
+wait 8
+keys 8 RDDRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 60 1 7 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRRU
+wait 0 U
+auto 3000
+check 36 16 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 34 23 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 31 29 14 walk
+wait 8
+keys 8 DLLLLLLLLLLLLLDL
+wait 0 D
+auto 4000
+check 30 11 12 walk
+wait 8
+keys 8 DDDDDD
+wait 0 D
+auto 4000
+check 4 22 12 walk
+wait 8
+keys 8 DDDLLLLLLL
+wait 0 D
+auto 4000
+check 3 10 17 walk
+wait 8
+keys 8 UUUUUUUUUUUUUUUU
+wait 0 U
+auto 4000
+check 13 22 13 walk
+wait 8
+keys 8 UUUUUUUUUU
+wait 0 U
+auto 4000
+check 19 22 5 walk
+wait 8
+keys 8 DDDDDDDD
+wait 0 D
+auto 4000
+check 24 22 1 walk
+wait 8
+keys 8 DDDDDDDDDDDDDDLLLLLLLLLLL
+wait 0 D
+auto 4000
+check 26 10 10 walk
+wait 8
+keys 8 RRUUUUUL
+wait 0 U
+wait 12 Z
+auto 8000
+var 108 1
+check 26 11 5 walk
+wait 8
+keys 8 RDDDDDLL
+wait 0 D
+auto 3000
+check 24 11 15 walk
+wait 8
+keys 8 LLLLLLLUUUUUUUUUUUUUU
+wait 0 U
+auto 3000
+check 19 4 13 walk
+wait 8
+keys 8 RRUUUURRRRRRRRRRRRRRRRUUUU
+wait 0 U
+auto 3000
+check 13 22 6 walk
+wait 8
+keys 8 DDDDDDD
+wait 0 D
+auto 3000
+check 3 10 1 walk
+wait 8
+keys 8 DDDDDDDDDDDDDDDDD
+wait 0 D
+auto 3000
+check 4 15 14 walk
+wait 8
+keys 8 RRRRRRRRRRRRRRR
+auto 4000
+check 30 11 17 walk
+wait 8
+keys 8 UUUUU
+wait 0 U
+auto 3000
+check 31 15 16 walk
+wait 8
+keys 8 UUUUUUU
+wait 0 U
+auto 3000
+check 31 15 6 walk
+wait 8
+keys 8 UU
+wait 0 U
+auto 4000
+check 37 11 11 walk

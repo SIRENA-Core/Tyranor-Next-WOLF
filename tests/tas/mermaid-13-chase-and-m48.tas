@@ -1,0 +1,72 @@
+# mermaid-13 chase-and-m48: real route segment (native wait/keys commands)
+wait 8
+keys 8 LLLUUUUURRRU
+wait 0 U
+wait 12 Z
+auto 12000
+var 112 1
+check 37 10 6 walk
+wait 8
+keys 8 UR
+wait 0 U
+wait 12 Z
+auto 5000
+wait 0 Z
+auto 15000
+check 62 17 5 walk
+wait 8
+keys 8 DDLLLLLULL
+wait 0 D
+wait 12 Z
+auto 50000
+var 113 1
+check 62 7 6 walk
+wait 8
+keys 8 RRRRRDRRRRRUU
+wait 0 U
+auto 100000
+var 114 1
+wait 8
+wait 0 U
+wait 12 Z
+auto 5000
+wait 0 Z
+auto 20000
+check 37 11 5 walk
+wait 8
+keys 8 LDLLDDDDDRRR
+wait 0 D
+auto 3000
+check 31 15 4 walk
+wait 8
+keys 8 DD
+wait 0 D
+auto 10000
+wait 0 D
+wait 0 Z
+auto 80000
+var 116 1
+var 117 1
+check 35 22 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLLLLLLLL
+wait 0 L
+auto 3000
+check 38 23 7 walk
+wait 8
+keys 8 LLLLLLLLLLLLLLLUUU
+wait 0 U
+auto 3000
+check 45 8 6 walk
+wait 8
+keys 8 RRRRRR
+wait 0 U
+auto 40000
+var 201 1
+wait 0 D
+wait 0 Z
+auto 120000
+var 216 1
+var 117 0
+var 202 0
+check 48 10 9 walk

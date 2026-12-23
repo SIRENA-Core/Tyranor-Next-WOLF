@@ -1,0 +1,130 @@
+# 2-B/2-A 剩余两个花瓶(g4=3) -> 廊下3F 绕开爬行幽灵 -> 屋上宝箱 -> 操の頭(parts row2)。
+# 终点：Map 23 (9,15) 可自由行走。
+
+# --- m18a.tas ---
+keys 12 DD
+keys 12 RRRRRRRRRRRR
+auto 4000
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 4000
+
+# --- m18b.tas ---
+keys 12 U
+keys 12 RRR
+keys 12 UUUUU
+keys 12 RRRRRRRRRRRRRRR
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 4000
+
+# --- m18c.tas ---
+wait 0 X
+wait 30
+wait 0 Z
+wait 30
+wait 12 D
+wait 12
+wait 0 Z
+wait 24
+wait 0 X
+wait 24
+keys 12 UUUUUUUU
+keys 12 RRRR
+keys 12 U
+keys 12 R
+keys 12 R
+wait 24
+keys 12 Z
+auto 3000
+keys 12 Z
+auto 3000
+
+# --- m18d.tas ---
+keys 12 DDDDDDDDD
+keys 12 LLLLL
+keys 12 D
+keys 12 D
+auto 4000
+keys 12 DD
+keys 12 LLLLLL
+keys 12 UU
+keys 12 LL
+keys 12 U
+auto 4000
+keys 12 UUUU
+keys 12 LLLLLLLLLL
+keys 12 U
+keys 12 R
+wait 24
+keys 12 Z
+auto 3000
+keys 12 Z
+auto 4000
+
+# --- m19a.tas ---
+keys 12 DDDDD
+keys 12 RRRRRRRRRR
+keys 12 D
+keys 12 D
+auto 4000
+keys 12 DDD
+keys 12 LLLLLL
+keys 12 DDDDD
+keys 12 RRR
+keys 12 UUU
+auto 4000
+keys 12 D
+keys 12 RRRRR
+keys 12 UUUUUUU
+keys 12 RRRRRRR
+keys 12 R
+auto 4000
+
+# --- m19b.tas ---
+keys 12 U
+keys 12 RRRRRRRRRRRRRRR
+keys 12 DDDDDDDDD
+keys 12 RRRRRRRRRR
+keys 12 UUUUUUUUUU
+keys 12 L
+auto 4000
+
+# --- m19c.tas ---
+keys 12 UUUUUUUUUUUUU
+keys 12 R
+keys 12 U
+wait 24
+keys 12 Z
+auto 2000
+keys 12 Z
+auto 10000
+
+# --- m19d.tas ---
+keys 12 DD
+keys 12 D
+wait 24
+keys 12 Z
+auto 5000
+
+# --- checkpoints ---
+check 23 9 15 walk
+var 4 3
+var 900008 1
+cdb 1 2 0 1

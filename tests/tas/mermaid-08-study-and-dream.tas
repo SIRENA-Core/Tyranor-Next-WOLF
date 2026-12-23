@@ -1,0 +1,104 @@
+# mermaid-08 study-and-dream: real route segment (native wait/keys commands)
+wait 20
+keys 20 LLLLLLLLLLLLLLLL
+wait 0 U
+wait 20
+check 35 7 6 walk
+wait 30
+wait 0 X
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+auto 10000
+var 64 1
+check 44 10 11 walk
+wait 0 D
+auto 3000
+check 35 7 6 walk
+wait 20
+keys 20 DRRRRRRU
+wait 0 L
+wait 12 Z
+wait 30
+wait 0 L
+wait 20
+wait 12 Z
+wait 30
+wait 0 L
+wait 20
+wait 12 Z
+wait 30
+wait 0 L
+wait 20
+wait 12 Z
+wait 30
+wait 0 L
+wait 20
+wait 12 Z
+wait 30
+wait 20
+keys 20 DLL
+wait 0 U
+wait 12 Z
+wait 30
+var 65 1
+check 35 7 7 walk
+wait 20 U
+wait 20
+wait 0 U
+auto 3000
+check 44 10 11 walk
+wait 0 U
+wait 20 Z
+wait 30
+wait 0 U
+wait 20 Z
+wait 30
+wait 20
+keys 20 RUU
+wait 0 L
+wait 20 Z
+wait 30
+wait 0 L
+wait 20 Z
+wait 30
+wait 0 L
+wait 20 Z
+wait 30
+wait 0 L
+wait 20 Z
+wait 30
+wait 0 L
+wait 20 Z
+wait 30
+wait 20
+keys 20 DLL
+wait 0 U
+wait 20 Z
+wait 30
+wait 0 U
+wait 20 Z
+wait 30
+wait 20
+keys 20 RUU
+wait 0 L
+wait 20 Z
+auto 70000
+var 66 1
+var 69 1
+check 44 5 6 walk
+wait 20
+keys 20 DDDDRDRRRR
+wait 0 D
+auto 3000
+check 35 7 6 walk
+wait 20
+keys 20 DRRRRRRRRRRRRRRRR
+wait 0 R
+auto 3000
+check 31 1 14 walk
+wait 20
+keys 20 DRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+auto 3000
+check 34 1 7 walk

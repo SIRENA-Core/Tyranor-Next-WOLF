@@ -1,0 +1,20 @@
+# mermaid-15 ending: real route segment (native wait/keys commands)
+wait 8
+keys 8 DDDDDDD
+wait 0 D
+auto 5000
+check 65 4 5 walk
+wait 8
+keys 8 DDD
+wait 0 L
+wait 12 Z
+auto 100000
+var 381 1
+var 382 1
+check 65 4 7 walk
+wait 8
+keys 8 DDDDDDDRRRRRRRDRRRRRRRRRRRRRURRRRRRRRRRRRUUUUU
+wait 0 U
+wait 12 Z
+auto 60000
+returned 3 0
