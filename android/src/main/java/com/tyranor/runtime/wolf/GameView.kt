@@ -87,8 +87,6 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private val touches = heldKeys.touches
     private val directionKeys = heldKeys.directionKeys
     private var debugWindows = false
-    private val debugButton = RectF()
-    private val speedButton = RectF()
     private var running = false
     private var lastTick = 0L
     private var gameTime = 0L
@@ -562,15 +560,6 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         dx = play.gameX
         dy = play.gameY
         targets.clear()
-        if (BuildConfig.DEBUG) {
-            val half = play.debugWidth * .5f
-            val h = half * .4f
-            debugButton.set(play.debugX - half, play.debugY - h,
-                play.debugX + half, play.debugY + h)
-            val sy = play.debugY + h * 2.4f
-            speedButton.set(play.debugX - half, sy - h,
-                play.debugX + half, sy + h)
-        }
         invalidate()
     }
 
@@ -635,17 +624,6 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         canvas.restore()
         canvas.restore()
         pad.draw(canvas, play, touches.values)
-        if (BuildConfig.DEBUG) {
-            val size = play.debugWidth
-            canvas.box(debugButton, if (debugWindows) MINT else PANEL)
-            canvas.label("F8 调试框", play.debugX, play.debugY, size * .143f,
-                if (debugWindows) DARK else MUTED, true)
-            val fast = speed > 1
-            canvas.box(speedButton, if (fast) MINT else PANEL)
-            canvas.label(if (replay != null) "TAS" else "加速 ${speed}×",
-                speedButton.centerX(), speedButton.centerY(), size * .143f,
-                if (fast) DARK else MUTED, true)
-        }
     }
 
     private fun point(event: MotionEvent, index: Int, buttons: Int): PointerSample =
@@ -680,17 +658,6 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 val x = event.getX(index)
                 val y = event.getY(index)
-                if (BuildConfig.DEBUG && debugButton.contains(x, y)) {
-                    toggleWindows()
-                    return true
-                }
-                if (BuildConfig.DEBUG && !quest && replay == null && speedButton.contains(x, y)) {
-                    speed = if (speed >= 8) 1 else speed * 2
-                    if (speed > 1) sound?.stopEffects()
-                    feedback()
-                    invalidate()
-                    return true
-                }
                 val id = event.getPointerId(index)
                 val button = play.hit(x, y)
                 if (button == PlayLayout.SETTINGS) {
