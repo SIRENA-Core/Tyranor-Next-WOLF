@@ -4,8 +4,8 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 版本 | 0.1.0（开发中） · [更新记录](CHANGELOG.md) |
-| 下载 | [Tyranor-Next-WOLF.apk](../../releases/latest/download/Tyranor-Next-WOLF.apk) · [发布页](../../releases/latest)（首次发布后可用） |
+| 版本 | 0.1.0 · [更新记录](CHANGELOG.md) |
+| 下载 | [Tyranor-Next-WOLF.apk](../../releases/latest/download/Tyranor-Next-WOLF.apk) · [发布页](../../releases/latest) |
 | 系统 | Android 11（API 30）及以上，64 位 ARM 或 x86 |
 | 启动器 | 支持运行时模块协议 v1 的 Tyranor Next，已在 1.78 验证过启动 |
 | 数据 | 自备完整的游戏目录，支持部分散装数据及 `Data.wolf` 封包 |
