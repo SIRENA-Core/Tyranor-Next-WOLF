@@ -1,0 +1,67 @@
+name: Release Tyranor-Next-WOLF
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.0.13004108" "cmake;3.22.1"
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+      - name: Build and inspect Release
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          ./gradlew --no-daemon assembleRelease lintRelease
+          dir=android/build/outputs/apk/release
+          test "$GITHUB_REF_NAME" = "v$(jq -r '.elements[0].versionName' "$dir/output-metadata.json")"
+          apk="$dir/Tyranor-Next-WOLF-release-unsigned.apk"
+          aapt2 dump badging "$apk" > "$RUNNER_TEMP/badging"
+          if grep -q 'application-debuggable' "$RUNNER_TEMP/badging"; then exit 1; fi
+          python3 tools/check_release.py "$apk"
+      - name: Sign with the release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${KEYSTORE_BASE64:?Missing signing key}" "${KEYSTORE_PASSWORD:?}" "${KEY_ALIAS:?}" "${KEY_PASSWORD:?}"
+          umask 077
+          key="$RUNNER_TEMP/wolf.keystore"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$key"
+          apksigner sign --ks "$key" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out Tyranor-Next-WOLF.apk android/build/outputs/apk/release/Tyranor-Next-WOLF-release-unsigned.apk
+          apksigner verify --verbose --print-certs Tyranor-Next-WOLF.apk
+      - name: Include pinned core sources and checksums
+        run: |
+          set -euo pipefail
+          git archive --prefix=Tyranor-Next-WOLF/ HEAD > source.tar
+          git -C wolf-core archive --prefix=Tyranor-Next-WOLF/wolf-core/ HEAD > core.tar
+          tar --concatenate --file=source.tar core.tar
+          gzip -n -c source.tar > Tyranor-Next-WOLF-source.tar.gz
+          sha256sum Tyranor-Next-WOLF.apk Tyranor-Next-WOLF-source.tar.gz > SHA256SUMS
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Tyranor-Next-WOLF.apk Tyranor-Next-WOLF-source.tar.gz SHA256SUMS \
+            --verify-tag --generate-notes --latest
