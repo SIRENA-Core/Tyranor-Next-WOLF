@@ -26,9 +26,9 @@ jobs:
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "ndk;28.0.13004108" "cmake;3.22.1"
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
 
-      - name: Build Debug, Release, and Standalone APKs
+      - name: Build Debug, Release, Standalone, and StandaloneDebug APKs
         run: |
-          ./gradlew --no-daemon assembleDebug lintDebug assembleRelease lintRelease assembleStandalone lintStandalone
+          ./gradlew --no-daemon assembleDebug lintDebug assembleRelease lintRelease assembleStandalone lintStandalone assembleStandaloneDebug
 
       - name: Verify Release and Standalone APKs
         run: |
@@ -40,4 +40,18 @@ jobs:
         with:
           name: Tyranor-Next-WOLF-standalone-apk
           path: android/build/outputs/apk/standalone/Tyranor-Next-WOLF-standalone.apk
+          retention-days: 14
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tyranor-Next-WOLF-debug-apk
+          path: android/build/outputs/apk/debug/Tyranor-Next-WOLF-debug.apk
+          retention-days: 14
+
+      - name: Upload StandaloneDebug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tyranor-Next-WOLF-standalone-debug-apk
+          path: android/build/outputs/apk/standaloneDebug/Tyranor-Next-WOLF-standaloneDebug.apk
           retention-days: 14
