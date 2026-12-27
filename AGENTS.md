@@ -1,12 +1,12 @@
-# wolf-runtime-android 开发约定
+# Tyranor-Next-WOLF 开发约定
 
 ## 仓库边界
 
-这是独立的 WOLF RPG Android 宿主，通过 TYN 模块协议启动。先读 [README](README.md)、[设备验证记录](docs/android-validation.md) 和同级 wolf-core 仓库的 docs/compatibility-goal.md。若使用自定义核心路径，以 Gradle 的 wolfCoreSourceDir 为准。检查两个仓库的 git status --short 和相关 diff，保留已有工作。修改核心时遵守其 AGENTS.md。
+这是独立的 WOLF RPG Android 宿主，通过 TYN 模块协议启动。先读 [README](README.md)、[设备验证记录](docs/android-validation.md) 和 wolf-core 子模块的 docs/compatibility-goal.md。若使用自定义核心路径，以 Gradle 的 wolfCoreSourceDir 为准。检查两个仓库的 git status --short 和相关 diff，保留已有工作。修改核心时遵守其 AGENTS.md。
 
 - android/src/main/java/com/tyranor/runtime/wolf/ 下的 LaunchActivity 管理启动参数、权限和生命周期，GameView 管理输入、画面呈现与平台音频，TextCodec 对接平台字符集。native/android.cpp 负责 JNI、资源缓存、图像解码和平台绘制。
 - 文件格式、事件、变量、数据库、菜单行为、音频指令和时序归 wolf-core。禁止在 Kotlin 或 JNI 按游戏名、特定素材、文字、地图或坐标修补单款游戏。禁止替代菜单、伪造流程或静默吞掉未实现指令。调试模式与真实验收分开。
-- 通过 CMake 引用独立核心。避免把核心源码和二进制再复制一份。只有协议确实缺失时才改 TYN 主仓库，先读其 AGENTS.md。
+- 通过 CMake 引用锁定的 wolf-core 子模块，联调可覆盖 wolfCoreSourceDir。Release 不得包含调试入口、样例任务配置、TAS 回放与测试存档通道。避免把核心源码和二进制再复制一份。只有协议确实缺失时才改 TYN 主仓库，先读其 AGENTS.md。
 - 游戏目录和原始存档只读。缓存和测试存档按游戏隔离。后台、恢复、退出和重启检查资源释放、音频、输入状态与时钟。不得提交素材、APK、截图、设备隐私数据或签名密钥。
 
 ## 构建与设备验收
@@ -15,8 +15,10 @@
 
 ~~~powershell
 git status --short
-.\android\gradlew.bat -p android assembleDebug lintDebug
-Get-FileHash .\android\build\outputs\apk\debug\wolf-runtime-android-debug.apk -Algorithm SHA256
+git submodule update --init --recursive
+.\gradlew.bat assembleDebug lintDebug assembleRelease lintRelease
+python tools/check_release.py android/build/outputs/apk/release/Tyranor-Next-WOLF-release-unsigned.apk
+Get-FileHash .\android\build\outputs\apk\debug\Tyranor-Next-WOLF-debug.apk -Algorithm SHA256
 git diff --check
 ~~~
 

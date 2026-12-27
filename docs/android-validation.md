@@ -565,3 +565,14 @@ MuMu Android 15 x86_64（`127.0.0.1:16384`，未操作物理机），双 ABI（`
   - 串联 `dreamqueen-01-prologue-to-jusuma-rescue` ～ `dreamqueen-09-true-ending`（共 9 段，35,580 字节）：`EVENT frame=124940 map=55 event=6`、`EVENT frame=134864 map=4 event=15`、`VAR frame=134864 [800021]=3 [300001]=1`、`RETURN_TITLE frame=134984`、`CHECK frame=135584 [0, -1, -1, menu]`、`VAR frame=135584 [0]=1`，**`PASS frame=135584 inputs=7410`**（墙钟 427.19 秒）。
 
 未覆盖 TYN 游戏库端到端启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-27 更名与分包构建检查
+
+Windows 本地递归克隆宿主 `04be52e` 与子模块 `8d0985f`，工作区干净。JBR 25.0.3、Android SDK 36、NDK 28.0.13004108、CMake 3.22.1，模块 0.1.0 (1)。从根目录执行 `gradlew.bat assembleRelease lintRelease assembleDebug lintDebug`。两种构建均包含 arm64-v8a 和 x86_64，lint 各 0 错误、13 条警告。NDK 编译提示 `map.cpp` 的 `fonts` 字段缺少显式初始化。
+
+| 干净检出产物 | SHA-256 |
+| --- | --- |
+| Release 未签名 | `90EFB5ACFF8FA15746A5BD391AAFD912F36FA3AF448CCCDF9F3FD43C9B27E298` |
+| Debug | `08E17F9F013E3A2A4349A2B027B7638FE9F814897C04A923E6793563EA6629E6` |
+
+`tools/check_release.py` 通过正式包、拒绝含样例任务设置的 Debug 包。临时密钥签名后通过 APK v3 验签和相同的内容检查。未使用正式发布密钥，未触发远端 Actions。未安装到设备，本次没有新增 TYN 启动、回放、画面或音频验收结果。此前记录中的旧仓库名与旧构建命令保留作历史依据。

@@ -1,6 +1,6 @@
 # MuMu 调试回放
 
-在 wolf-runtime-android 根目录执行，使用已装好调试 APK、已授权访问测试目录的 MuMu。先用 adb devices 核对序列号。运行器需要 Python 3.9 以上和 adb（PATH 或 ANDROID_HOME）。每次开始会停止模拟器里当前 WOLF 模块进程，未保存的会话会结束。
+在 Tyranor-Next-WOLF 根目录执行，使用已装好调试 APK、已授权访问测试目录的 MuMu。先用 adb devices 核对序列号。运行器需要 Python 3.9 以上和 adb（PATH 或 ANDROID_HOME）。每次开始会停止模拟器里当前 WOLF 模块进程，未保存的会话会结束。
 
 ~~~powershell
 python tools/replay.py --serial 127.0.0.1:16384 --folder /sdcard/TynCheck178/WolfSample tests/tas/sample-fixed.tas
