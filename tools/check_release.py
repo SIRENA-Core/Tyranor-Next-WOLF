@@ -1,6 +1,7 @@
 """Check the actual APK, including optimized DEX and both native libraries."""
 import argparse
 import json
+import subprocess
 import zipfile
 
 
@@ -46,9 +47,29 @@ def check(apk):
         require(b"wolf-saves" in lib, f"Missing normal save path in {abi}")
 
 
+def check_identity(path, variant, aapt):
+    def dump(*args):
+        return subprocess.check_output([aapt, "dump", *args], encoding="utf-8", errors="replace")
+
+    standalone = variant == "standalone"
+    package = "com.tyranor.wolf.standalone.test" if standalone else "com.tyranor.runtime.wolf"
+    info = dump("badging", path)
+    require(f"package: name='{package}'" in info, "Unexpected application id")
+    require("application-debuggable" not in info, "Debuggable APK")
+    require(("launchable-activity:" in info) == standalone, "Unexpected launcher visibility")
+    manifest = dump("xmltree", path, "--file", "AndroidManifest.xml")
+    require(("com.tyranor.runtime.action.LAUNCH" in manifest) != standalone,
+            "Unexpected TYN registration")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("apk")
-    with zipfile.ZipFile(parser.parse_args().apk) as archive:
+    parser.add_argument("--variant", choices=("release", "standalone"))
+    parser.add_argument("--aapt", default="aapt2")
+    args = parser.parse_args()
+    if args.variant:
+        check_identity(args.apk, args.variant, args.aapt)
+    with zipfile.ZipFile(args.apk) as archive:
         check(archive)
     print("Release APK checks passed")
