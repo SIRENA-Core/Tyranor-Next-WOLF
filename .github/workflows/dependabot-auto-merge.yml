@@ -1,0 +1,45 @@
+name: Dependabot Auto-Merge
+
+on:
+  workflow_run:
+    workflows: ['CI']
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auto-merge verified wolf-core submodule PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+
+          PR_JSON="$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --head "$HEAD_BRANCH" \
+            --author "app/dependabot" \
+            --state open \
+            --json number,headRefOid,files)"
+
+          PR_NUMBER="$(printf '%s' "$PR_JSON" | jq -r --arg sha "$HEAD_SHA" '
+            map(select(.headRefOid == $sha and (.files | length) == 1 and .files[0].path == "wolf-core"))
+            | .[0].number // empty
+          ')"
+
+          if [ -z "$PR_NUMBER" ]; then
+            echo "Not a wolf-core-only Dependabot PR for commit $HEAD_SHA; skipping."
+            exit 0
+          fi
+
+          echo "CI passed for Dependabot wolf-core PR #$PR_NUMBER ($HEAD_SHA); merging..."
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
