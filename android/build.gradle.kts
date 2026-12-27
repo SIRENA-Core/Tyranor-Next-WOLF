@@ -8,7 +8,7 @@ check(wolfCoreSourceDir.resolve("CMakeLists.txt").isFile) {
     "Missing wolf-core. Run git submodule update --init --recursive or specify -PwolfCoreSourceDir=<absolute path>."
 }
 
-val previewNumber = 3
+val previewNumber = 4
 
 android {
     buildFeatures { buildConfig = true }

@@ -99,7 +99,12 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var wasOpening = false
     private var lastOpening = ""
     private var textDialogShowing = false
-    private val next = Runnable {
+    private val next: Runnable = Runnable {
+        val now = SystemClock.uptimeMillis()
+        if (replay == null && speed == 1 && now - lastTick < 10L) {
+            postOnAnimation(next)
+            return@Runnable
+        }
         val held = heldKeys.direction
         update(if (state.optBoolean("canWalk")
             && state.optJSONArray("options") == null && state.optString("message").isEmpty()) held else -1)
@@ -262,7 +267,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             }
             if (replay == null && state.has("textInput")) showTextInput(state.optInt("textInput", 32))
             invalidate()
-            if (replay != null || state.optBoolean("active")) postOnAnimation(next)
+            if (replay != null || state.optBoolean("active") || heldKeys.direction >= 0) postOnAnimation(next)
             else if (state.has("map")) postDelayed(next, 180)
         } catch (e: Exception) {
             if (BuildConfig.DEBUG && replay != null) Log.e("WolfTAS","FAIL ${replay?.position} ${e.message}")
