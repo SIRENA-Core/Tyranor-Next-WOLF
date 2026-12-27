@@ -88,6 +88,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private val directionKeys = heldKeys.directionKeys
     private var debugWindows = false
     private val debugButton = RectF()
+    private val speedButton = RectF()
     private var running = false
     private var lastTick = 0L
     private var gameTime = 0L
@@ -99,15 +100,47 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var wasOpening = false
     private var lastOpening = ""
     private var textDialogShowing = false
+    private var latchedKey = -1
+    private var latchedUntil = 0L
+    private var frameScheduled = false
     private val next: Runnable = Runnable {
+        frameScheduled = false
         val now = SystemClock.uptimeMillis()
         if (replay == null && speed == 1 && now - lastTick < 10L) {
-            postOnAnimation(next)
+            scheduleFrame()
             return@Runnable
         }
-        val held = heldKeys.direction
-        update(if (state.optBoolean("canWalk")
+        val held = if (latchedKey == 0) -1 else heldKeys.direction
+        update(if (latchedKey == 0 && state.optBoolean("canWalk")
+            && state.optJSONArray("options") == null && state.optString("message").isEmpty()) 0
+            else if (state.optBoolean("canWalk")
             && state.optJSONArray("options") == null && state.optString("message").isEmpty()) held else -1)
+    }
+
+    private fun scheduleFrame() {
+        if (!frameScheduled) {
+            frameScheduled = true
+            postOnAnimation(next)
+        }
+    }
+
+    private fun clearLatch() {
+        latchedKey = -1
+        latchedUntil = 0L
+    }
+
+    private fun latchMask(now: Long): Int {
+        if (latchedKey < 0) return 0
+        if (now >= latchedUntil || !state.optBoolean("canWalk") ||
+            state.optJSONArray("options") != null || state.optString("message").isNotEmpty()) {
+            clearLatch()
+            return 0
+        }
+        return when (latchedKey) {
+            0 -> 1 shl 11
+            12 -> 1 shl 12
+            else -> 0
+        }
     }
 
     init {
@@ -146,6 +179,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     fun pauseGame() {
         running = false
         clearHeldKeys()
+        frameScheduled = false
         removeCallbacks(next)
         sound?.pause()
     }
@@ -198,10 +232,14 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 
     private fun syncHeldKeys() {
-        if (handle != 0L && replay == null) setHeldKeys(handle, heldKeys.mask)
+        if (handle != 0L && replay == null) {
+            val now = SystemClock.uptimeMillis()
+            setHeldKeys(handle, heldKeys.mask or latchMask(now))
+        }
     }
 
     private fun clearHeldKeys() {
+        clearLatch()
         heldKeys.clear()
         pointer.clear()
         syncHeldKeys()
@@ -209,6 +247,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     private fun update(key: Int) {
         if (!running || handle == 0L || padDialog != null) return
+        frameScheduled = false
         removeCallbacks(next)
         try {
             val now = SystemClock.uptimeMillis()
@@ -267,7 +306,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             }
             if (replay == null && state.has("textInput")) showTextInput(state.optInt("textInput", 32))
             invalidate()
-            if (replay != null || state.optBoolean("active") || heldKeys.direction >= 0) postOnAnimation(next)
+            if (replay != null || state.optBoolean("active") || heldKeys.direction >= 0 || latchedKey >= 0) scheduleFrame()
             else if (state.has("map")) postDelayed(next, 180)
         } catch (e: Exception) {
             if (BuildConfig.DEBUG && replay != null) Log.e("WolfTAS","FAIL ${replay?.position} ${e.message}")
@@ -525,8 +564,12 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         targets.clear()
         if (BuildConfig.DEBUG) {
             val half = play.debugWidth * .5f
-            debugButton.set(play.debugX - half, play.debugY - half * .4f,
-                play.debugX + half, play.debugY + half * .4f)
+            val h = half * .4f
+            debugButton.set(play.debugX - half, play.debugY - h,
+                play.debugX + half, play.debugY + h)
+            val sy = play.debugY + h * 2.4f
+            speedButton.set(play.debugX - half, sy - h,
+                play.debugX + half, sy + h)
         }
         invalidate()
     }
@@ -597,11 +640,11 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             canvas.box(debugButton, if (debugWindows) MINT else PANEL)
             canvas.label("F8 调试框", play.debugX, play.debugY, size * .143f,
                 if (debugWindows) DARK else MUTED, true)
-            if (replay != null || speed > 1) {
-                canvas.label(if (replay != null) "TAS" else "${speed}×",
-                    play.debugX, play.debugY + size * .36f, size * .19f, MINT, true)
-                canvas.label("F7  STOP", play.debugX, play.debugY + size * .6f, size * .13f, INK, true)
-            }
+            val fast = speed > 1
+            canvas.box(speedButton, if (fast) MINT else PANEL)
+            canvas.label(if (replay != null) "TAS" else "加速 ${speed}×",
+                speedButton.centerX(), speedButton.centerY(), size * .143f,
+                if (fast) DARK else MUTED, true)
         }
     }
 
@@ -641,6 +684,13 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     toggleWindows()
                     return true
                 }
+                if (BuildConfig.DEBUG && !quest && replay == null && speedButton.contains(x, y)) {
+                    speed = if (speed >= 8) 1 else speed * 2
+                    if (speed > 1) sound?.stopEffects()
+                    feedback()
+                    invalidate()
+                    return true
+                }
                 val id = event.getPointerId(index)
                 val button = play.hit(x, y)
                 if (button == PlayLayout.SETTINGS) {
@@ -651,9 +701,24 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     it.first.contains((x - dx) / scale, (y - dy) / scale)
                 }?.second
                 if (key != null) {
+                    clearLatch()
                     touches[id] = key
                     if (button != null && key >= 0) feedback()
-                    if (key >= 0) update(key)
+                    if (key == 0 || key == 12) {
+                        if (state.optJSONArray("options") == null &&
+                            state.optString("message").isEmpty()) {
+                            latchedKey = key
+                            latchedUntil = SystemClock.uptimeMillis() + 180L
+                        }
+                    }
+                    syncHeldKeys()
+                    if (key >= 0) {
+                        if (key in directionKeys && frameScheduled && state.optBoolean("canWalk")) {
+                            invalidate()
+                        } else {
+                            update(key)
+                        }
+                    }
                 } else {
                     val down = point(event, index, buttons(event, index))
                     if (pointer.down(id, down)) {
@@ -679,12 +744,15 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     if (key == previous) continue
                     touches.remove(id)
                     touches[id] = key
+                    syncHeldKeys()
                     if (key >= 0) {
                         feedback()
-                        update(key)
-                    } else if (previous in directionKeys)
-                        update(touches.values.lastOrNull { it in directionKeys } ?: -1)
-                    else invalidate()
+                        if (frameScheduled && state.optBoolean("canWalk")) invalidate()
+                        else update(key)
+                    } else if (previous in directionKeys) {
+                        if (frameScheduled && state.optBoolean("canWalk")) invalidate()
+                        else update(touches.values.lastOrNull { it in directionKeys } ?: -1)
+                    } else invalidate()
                 }
             }
             MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP -> {
@@ -693,9 +761,13 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 val pointerUp = pointer.up(id, point(event, index, 0))
                 syncHeldKeys()
                 if (pointerUp) update(-1)
-                else if (released != null && released in directionKeys)
-                    update(touches.values.lastOrNull { it in directionKeys } ?: -1)
-                else invalidate()
+                else if (released != null && released in directionKeys) {
+                    if (frameScheduled && state.optBoolean("canWalk")) invalidate()
+                    else update(touches.values.lastOrNull { it in directionKeys } ?: -1)
+                } else if (latchedKey >= 0) {
+                    scheduleFrame()
+                    invalidate()
+                } else invalidate()
             }
             MotionEvent.ACTION_CANCEL -> {
                 pointer.clear()

@@ -6,6 +6,7 @@
 #include <nlohmann/json.hpp>
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <numbers>
 #include <fstream>
@@ -322,8 +323,15 @@ struct Buffer {
     ~Buffer() { AndroidBitmap_unlockPixels(env, bitmap); }
 };
 
+inline int div255(int v) {
+    // Bit-exact for all 0 <= v <= 65025 (255 * 255).
+    return (v + 1 + (v >> 8)) >> 8;
+}
+
 class AndroidScene final : public MapScene {
     std::unordered_map<std::string, Image> textures;
+    std::string last_texture_name;
+    const Image* last_texture = nullptr;
     std::vector<uint32_t> map_pixels;
     std::vector<int> source_x;
     size_t bytes = 0;
@@ -356,12 +364,20 @@ class AndroidScene final : public MapScene {
     }
 
     const Image& texture(const std::string& file) {
+        if (last_texture && last_texture_name == file) return *last_texture;
         auto it = textures.find(file);
-        if (it != textures.end()) return it->second;
+        if (it != textures.end()) {
+            last_texture_name = file;
+            last_texture = &it->second;
+            return it->second;
+        }
         Image image(picture_asset(world.data, file));
         bytes += image.pixels.size() * 4;
         if (bytes > 96 * 1024 * 1024) throw std::runtime_error("Texture cache limit reached");
-        return textures.emplace(file, std::move(image)).first->second;
+        auto [inserted, _] = textures.emplace(file, std::move(image));
+        last_texture_name = file;
+        last_texture = &inserted->second;
+        return inserted->second;
     }
     Point dimensions(const std::string& file) override {
         auto& sheet = texture(file);
@@ -372,24 +388,51 @@ class AndroidScene final : public MapScene {
         const auto& sheet = texture(file);
         if (u < 0 || v < 0 || u+w > sheet.w || v+h > sheet.h)
             throw std::runtime_error("Sprite outside image");
+        const int j0 = std::max(0, -y), j1 = std::min(h, frame->height - y);
+        const int i0 = std::max(0, -x), i1 = std::min(w, frame->width - x);
+        if (j0 >= j1 || i0 >= i1) return;
         // AImageDecoder gives premultiplied RGBA. The map target is always opaque.
-        for (int j = std::max(0,-y); j < std::min(h,frame->height-y); ++j) {
-            auto* row = frame->pixels + (y+j)*frame->stride;
-            const auto* src = sheet.pixels.data() + (v+j)*sheet.w + u;
-            for (int i = std::max(0,-x); i < std::min(w,frame->width-x); ++i) {
-                uint32_t p = src[i];
-                if (!(p >> 24)) continue;
-                auto& dest = row[x+i];
-                if ((p >> 24) == 255 && opacity == 255 && !flash) { dest = p; continue; }
-                const auto remain = 255 - int(p >> 24)*opacity/255;
-                uint32_t rgb = 0xff000000;
-                for (int c = 0; c < 3; ++c) {
-                    auto s = int((p >> (c*8)) & 255) * opacity;
-                    auto d = int((dest >> (c*8)) & 255) * remain;
-                    if (flash) s += int(s * flash * world.effects.tint[c] / 100);
-                    rgb |= uint32_t(std::min(255, (s+d)/255)) << (c*8);
+        if (opacity == 255 && !flash) {
+            for (int j = j0; j < j1; ++j) {
+                auto* row = frame->pixels + (y + j) * frame->stride + x;
+                const auto* src = sheet.pixels.data() + (v + j) * sheet.w + u;
+                for (int i = i0; i < i1; ++i) {
+                    const uint32_t p = src[i];
+                    const uint32_t a = p >> 24;
+                    if (!a) continue;
+                    if (a == 255) { row[i] = p; continue; }
+                    const int remain = 255 - int(a);
+                    const uint32_t d = row[i];
+                    const uint32_t r = std::min(255, int(p & 255) + div255(int(d & 255) * remain));
+                    const uint32_t g = std::min(255, int((p >> 8) & 255) + div255(int((d >> 8) & 255) * remain));
+                    const uint32_t b = std::min(255, int((p >> 16) & 255) + div255(int((d >> 16) & 255) * remain));
+                    row[i] = 0xff000000u | r | (g << 8) | (b << 16);
                 }
-                dest = rgb;
+            }
+            return;
+        }
+        const int op = opacity;
+        for (int j = j0; j < j1; ++j) {
+            auto* row = frame->pixels + (y + j) * frame->stride + x;
+            const auto* src = sheet.pixels.data() + (v + j) * sheet.w + u;
+            for (int i = i0; i < i1; ++i) {
+                const uint32_t p = src[i];
+                const int a = int(p >> 24);
+                if (!a) continue;
+                const int remain = 255 - div255(a * op);
+                const uint32_t d = row[i];
+                int r = int(p & 255) * op;
+                int g = int((p >> 8) & 255) * op;
+                int b = int((p >> 16) & 255) * op;
+                if (flash) {
+                    r += int(r * flash * world.effects.tint[0] / 100);
+                    g += int(g * flash * world.effects.tint[1] / 100);
+                    b += int(b * flash * world.effects.tint[2] / 100);
+                }
+                const uint32_t dr = std::min(255, div255(r + int(d & 255) * remain));
+                const uint32_t dg = std::min(255, div255(g + int((d >> 8) & 255) * remain));
+                const uint32_t db = std::min(255, div255(b + int((d >> 16) & 255) * remain));
+                row[i] = 0xff000000u | dr | (dg << 8) | (db << 16);
             }
         }
     }
@@ -407,23 +450,34 @@ public:
         frame = nullptr;
     }
     static void apply_tone(Buffer& target, const std::array<int,3>& tone) {
-        if (tone != std::array<int,3>{100,100,100}) {
-            for (int y = 0; y < target.height; ++y) {
-                auto* row = target.pixels + y * target.stride;
-                for (int x = 0; x < target.width; ++x) {
-                    const auto p = row[x];
-                    auto channel = [&](int i) {
-                        const int source = (p >> (i*8)) & 255;
-                        return std::min(255,source*tone[i]/100) << (i*8);
-                    };
-                    row[x] = 0xff000000u | channel(0) | channel(1) | channel(2);
-                }
+        if (tone == std::array<int,3>{100,100,100}) return;
+        uint8_t lut[3][256];
+        for (int c = 0; c < 3; ++c) {
+            const int t = tone[c];
+            for (int v = 0; v < 256; ++v) lut[c][v] = uint8_t(std::min(255, v * t / 100));
+        }
+        for (int y = 0; y < target.height; ++y) {
+            auto* row = target.pixels + y * target.stride;
+            for (int x = 0; x < target.width; ++x) {
+                const uint32_t p = row[x];
+                row[x] = 0xff000000u
+                    | uint32_t(lut[0][p & 255])
+                    | (uint32_t(lut[1][(p >> 8) & 255]) << 8)
+                    | (uint32_t(lut[2][(p >> 16) & 255]) << 16);
             }
         }
     }
 };
 
 struct Session {
+#ifdef WOLF_PERF_LOG
+    struct PerfStats {
+        int frames = 0;
+        int64_t vm_us = 0, map_us = 0, pic_us = 0, json_us = 0, total_us = 0, max_us = 0;
+        int64_t top_pic_us = 0;
+        int top_pic_id = -1, top_pic_blend = 0, top_pic_angle = 0, top_pic_dw = 0, top_pic_dh = 0;
+    } perf;
+#endif
     bool pending_text_ready = false;
     std::string pending_text;
     uint16_t held_keys = 0;
@@ -581,6 +635,133 @@ struct Session {
     }
 
     // AImageDecoder already premultiplies the source channels by pixel alpha.
+    struct BlendLut {
+        uint8_t src[3][256];
+        uint8_t alpha[256];
+        bool identity;
+        BlendLut(int opacity, const std::array<int,3>& tone)
+            : identity(opacity == 255 && tone == std::array<int,3>{100,100,100}) {
+            for (int v = 0; v < 256; ++v) {
+                alpha[v] = uint8_t(div255(v * opacity));
+                for (int c = 0; c < 3; ++c)
+                    src[c][v] = uint8_t(std::min(255, v * opacity * tone[c] / 25500));
+            }
+        }
+    };
+    static inline void blend_lut(uint32_t& dst, uint32_t src, int mode, const BlendLut& lut) {
+        const uint32_t sa = src >> 24;
+        if (!sa) return;
+        if (mode == 0 && sa == 255 && lut.identity) {
+            dst = src;
+            return;
+        }
+        const int a = lut.alpha[sa];
+        const int sr = lut.src[0][src & 255];
+        const int sg = lut.src[1][(src >> 8) & 255];
+        const int sb = lut.src[2][(src >> 16) & 255];
+        const uint32_t d = dst;
+        const int dr = int(d & 255), dg = int((d >> 8) & 255), db = int((d >> 16) & 255);
+        int rr, rg, rb;
+        if (mode == 0) {
+            const int inv = 255 - a;
+            rr = std::min(255, sr + div255(dr * inv));
+            rg = std::min(255, sg + div255(dg * inv));
+            rb = std::min(255, sb + div255(db * inv));
+        } else if (mode == 1) {
+            rr = std::min(255, dr + sr);
+            rg = std::min(255, dg + sg);
+            rb = std::min(255, db + sb);
+        } else if (mode == 2) {
+            rr = std::max(0, dr - sr);
+            rg = std::max(0, dg - sg);
+            rb = std::max(0, db - sb);
+        } else {
+            const int inv = 255 - a;
+            rr = std::min(255, div255(dr * (inv + sr) + 127));
+            rg = std::min(255, div255(dg * (inv + sg) + 127));
+            rb = std::min(255, div255(db * (inv + sb) + 127));
+        }
+        dst = 0xff000000u | uint32_t(rr) | (uint32_t(rg) << 8) | (uint32_t(rb) << 16);
+    }
+    // Tight row-level blenders so ARM64 Clang -O2 eliminates per-pixel mode branches and can vectorize.
+    static void blend_row_direct(uint32_t* __restrict dst, const uint32_t* __restrict src,
+                                 int count, int opacity, int mode, const std::array<int,3>& tone,
+                                 const BlendLut& lut) {
+        if (mode == 0 && lut.identity) {
+            for (int i = 0; i < count; ++i) {
+                const uint32_t s = src[i];
+                const uint32_t a = s >> 24;
+                if (!a) continue;
+                if (a == 255) { dst[i] = s; continue; }
+                const int inv = 255 - int(a);
+                const uint32_t d = dst[i];
+                const uint32_t r = std::min(255, int(s & 255) + div255(int(d & 255) * inv));
+                const uint32_t g = std::min(255, int((s >> 8) & 255) + div255(int((d >> 8) & 255) * inv));
+                const uint32_t b = std::min(255, int((s >> 16) & 255) + div255(int((d >> 16) & 255) * inv));
+                dst[i] = 0xff000000u | r | (g << 8) | (b << 16);
+            }
+            return;
+        }
+        if (mode == 0 && tone == std::array<int,3>{100,100,100}) {
+            for (int i = 0; i < count; ++i) {
+                const uint32_t s = src[i];
+                const uint32_t sa = s >> 24;
+                if (!sa) continue;
+                const int inv = 255 - div255(int(sa) * opacity);
+                const uint32_t d = dst[i];
+                const uint32_t r = std::min(255, div255(int(s & 255) * opacity + int(d & 255) * inv));
+                const uint32_t g = std::min(255, div255(int((s >> 8) & 255) * opacity + int((d >> 8) & 255) * inv));
+                const uint32_t b = std::min(255, div255(int((s >> 16) & 255) * opacity + int((d >> 16) & 255) * inv));
+                dst[i] = 0xff000000u | r | (g << 8) | (b << 16);
+            }
+            return;
+        }
+        if (mode == 0) {
+            for (int i = 0; i < count; ++i) {
+                const uint32_t s = src[i];
+                const uint32_t sa = s >> 24;
+                if (!sa) continue;
+                const int inv = 255 - lut.alpha[sa];
+                const uint32_t d = dst[i];
+                const uint32_t r = std::min(255, int(lut.src[0][s & 255]) + div255(int(d & 255) * inv));
+                const uint32_t g = std::min(255, int(lut.src[1][(s >> 8) & 255]) + div255(int((d >> 8) & 255) * inv));
+                const uint32_t b = std::min(255, int(lut.src[2][(s >> 16) & 255]) + div255(int((d >> 16) & 255) * inv));
+                dst[i] = 0xff000000u | r | (g << 8) | (b << 16);
+            }
+        } else if (mode == 1) {
+            for (int i = 0; i < count; ++i) {
+                const uint32_t s = src[i];
+                if (!(s >> 24)) continue;
+                const uint32_t d = dst[i];
+                const uint32_t r = std::min(255, int(d & 255) + int(lut.src[0][s & 255]));
+                const uint32_t g = std::min(255, int((d >> 8) & 255) + int(lut.src[1][(s >> 8) & 255]));
+                const uint32_t b = std::min(255, int((d >> 16) & 255) + int(lut.src[2][(s >> 16) & 255]));
+                dst[i] = 0xff000000u | r | (g << 8) | (b << 16);
+            }
+        } else if (mode == 2) {
+            for (int i = 0; i < count; ++i) {
+                const uint32_t s = src[i];
+                if (!(s >> 24)) continue;
+                const uint32_t d = dst[i];
+                const uint32_t r = std::max(0, int(d & 255) - int(lut.src[0][s & 255]));
+                const uint32_t g = std::max(0, int((d >> 8) & 255) - int(lut.src[1][(s >> 8) & 255]));
+                const uint32_t b = std::max(0, int((d >> 16) & 255) - int(lut.src[2][(s >> 16) & 255]));
+                dst[i] = 0xff000000u | r | (g << 8) | (b << 16);
+            }
+        } else {
+            for (int i = 0; i < count; ++i) {
+                const uint32_t s = src[i];
+                const uint32_t sa = s >> 24;
+                if (!sa) continue;
+                const int inv = 255 - lut.alpha[sa];
+                const uint32_t d = dst[i];
+                const uint32_t r = std::min(255, div255(int(d & 255) * (inv + int(lut.src[0][s & 255])) + 127));
+                const uint32_t g = std::min(255, div255(int((d >> 8) & 255) * (inv + int(lut.src[1][(s >> 8) & 255])) + 127));
+                const uint32_t b = std::min(255, div255(int((d >> 16) & 255) * (inv + int(lut.src[2][(s >> 16) & 255])) + 127));
+                dst[i] = 0xff000000u | r | (g << 8) | (b << 16);
+            }
+        }
+    }
     static void blend(uint32_t& dst, uint32_t src, int opacity, int mode,
                       const std::array<int,3>& tone = {100,100,100}) {
         if (!(src >> 24) || !opacity) return;
@@ -589,13 +770,13 @@ struct Session {
             dst = src;
             return;
         }
-        const int alpha = int(src >> 24) * opacity / 255;
+        const int alpha = div255(int(src >> 24) * opacity);
         uint32_t result = 0xff000000u;
         for (int shift : {0, 8, 16}) {
             int d = (dst >> shift) & 255;
             int s = std::min(255, int((src >> shift) & 255) * opacity * tone[shift/8] / 25500);
             int value = mode == 1 ? d+s : mode == 2 ? d-s :
-                        mode == 3 ? (d*(255-alpha+s)+127)/255 : s+d*(255-alpha)/255;
+                        mode == 3 ? div255(d*(255-alpha+s)+127) : s+div255(d*(255-alpha));
             result |= uint32_t(std::clamp(value, 0, 255)) << shift;
         }
         dst = result;
@@ -621,13 +802,20 @@ struct Session {
                 return int(int64_t(tick) * speed / 100 % period);
             };
             const auto dx = offset(f.speed_x, fog->w), dy = offset(f.speed_y, fog->h);
+            const BlendLut lut(std::clamp(f.opacity, 0, 255), {100, 100, 100});
+            const int mode = f.blend;
+            std::vector<int> sx_map(static_cast<size_t>(width));
+            for (int x = 0; x < width; ++x)
+                sx_map[size_t(x)] = (x * config.width / width - dx + fog->w) % fog->w;
+            std::vector<uint32_t> tmp_row(static_cast<size_t>(width));
+            const int fog_op = std::clamp(f.opacity, 0, 255);
+            const std::array<int,3> unit_tone = {100, 100, 100};
             for (int y = 0; y < height; ++y) {
                 const int sy = (y * config.height / height - dy + fog->h) % fog->h;
-                for (int x = 0; x < width; ++x) {
-                    const int sx = (x * config.width / width - dx + fog->w) % fog->w;
-                    blend(screen.pixels[y*screen.stride+x], fog->pixels[sy*fog->w+sx],
-                          std::clamp(f.opacity, 0, 255), f.blend);
-                }
+                const auto* src_row = fog->pixels.data() + sy * fog->w;
+                for (int x = 0; x < width; ++x) tmp_row[size_t(x)] = src_row[sx_map[size_t(x)]];
+                blend_row_direct(screen.pixels + y * screen.stride, tmp_row.data(),
+                                 width, fog_op, mode, unit_tone, lut);
             }
         };
         bool fog_drawn = false;
@@ -734,20 +922,32 @@ struct Session {
             const int64_t left = int64_t(spec.x) + spec.offset_x - offset.x - (spec.anchor == 1 ? dw/2 : spec.anchor == 3 || spec.anchor == 4 ? dw : 0);
             const int64_t top = int64_t(spec.y) + spec.offset_y - offset.y - (spec.anchor == 1 ? dh/2 : spec.anchor == 2 || spec.anchor == 4 ? dh : 0);
             if (spec.angle) {
-                // Inverse map pixel centres. Rotation is clockwise in tenths of a degree.
+                // Inverse map pixel centres inside the rotated quad's tight bounding box.
                 const double radians = (spec.angle % 3600) * std::numbers::pi / 1800;
                 const double c = std::cos(radians), s = std::sin(radians);
-                const double cx = left + dw*0.5, cy = top + dh*0.5;
-                for (int y = 0; y < height; ++y) {
-                    const double dy = (y+0.5)*config.height/height - cy;
-                    for (int x = 0; x < width; ++x) {
-                        const double dx = (x+0.5)*config.width/width - cx;
-                        const double px = (dx*c+dy*s)/dw + 0.5;
-                        const double py = (dy*c-dx*s)/dh + 0.5;
-                        if (px < 0 || px >= 1 || py < 0 || py >= 1) continue;
-                        const int sx = u + int(px*sw), sy = v + int(py*sh);
-                        blend(screen.pixels[y*screen.stride+x],image.pixels[sy*image.w+sx],
-                              opacity,spec.blend,spec.tone);
+                const double cx = left + dw * 0.5, cy = top + dh * 0.5;
+                const double hx = dw * 0.5, hy = dh * 0.5;
+                const double ext_x = std::abs(hx * c) + std::abs(hy * s);
+                const double ext_y = std::abs(hx * s) + std::abs(hy * c);
+                const int rx0 = clip_x(int64_t(std::floor(cx - ext_x)));
+                const int rx1 = clip_x(int64_t(std::ceil(cx + ext_x)));
+                const int ry0 = clip_y(int64_t(std::floor(cy - ext_y)));
+                const int ry1 = clip_y(int64_t(std::ceil(cy + ext_y)));
+                if (rx0 >= rx1 || ry0 >= ry1) continue;
+                const BlendLut lut(opacity, spec.tone);
+                const int mode = spec.blend;
+                const double inv_dw = 1.0 / double(dw), inv_dh = 1.0 / double(dh);
+                const double step_px = c * inv_dw, step_py = -s * inv_dh;
+                for (int y = ry0; y < ry1; ++y) {
+                    const double dy = (y + 0.5) - cy;
+                    const double dx0 = (rx0 + 0.5) - cx;
+                    double px = (dx0 * c + dy * s) * inv_dw + 0.5;
+                    double py = (dy * c - dx0 * s) * inv_dh + 0.5;
+                    auto* dst_row = screen.pixels + y * screen.stride;
+                    for (int x = rx0; x < rx1; ++x, px += step_px, py += step_py) {
+                        if (px < 0.0 || px >= 1.0 || py < 0.0 || py >= 1.0) continue;
+                        const int sx = u + int(px * sw), sy = v + int(py * sh);
+                        blend_lut(dst_row[x], image.pixels[sy * image.w + sx], mode, lut);
                     }
                 }
                 continue;
@@ -755,15 +955,48 @@ struct Session {
             const int x0 = clip_x(left), x1 = clip_x(left+dw);
             const int y0 = clip_y(top), y1 = clip_y(top+dh);
             if (x0 == x1 || y0 == y1) continue;
-            for (int y = y0; y < y1; ++y) {
-                const int row = int((y-top) * sh / dh);
-                const int sy = window ? vertical->sample(row) : v + row;
+#ifdef WOLF_PERF_LOG
+            const auto tl0 = std::chrono::steady_clock::now();
+#endif
+            const BlendLut lut(opacity, spec.tone);
+            const int mode = spec.blend;
+            const int count = x1 - x0;
+            if (!window && dw == sw && dh == sh) {
+                const int src_x0 = u + int(x0 - left);
+                for (int y = y0; y < y1; ++y) {
+                    const int sy = v + int(y - top);
+                    blend_row_direct(screen.pixels + y * screen.stride + x0,
+                                     image.pixels.data() + sy * image.w + src_x0,
+                                     count, opacity, mode, spec.tone, lut);
+                }
+            } else {
+                std::vector<int> sx_map(static_cast<size_t>(count));
                 for (int x = x0; x < x1; ++x) {
-                    const int col = int((x-left) * sw / dw);
-                    const int sx = window ? horizontal->sample(col) : u + col;
-                    blend(screen.pixels[y*screen.stride+x], image.pixels[sy*image.w+sx], opacity, spec.blend, spec.tone);
+                    const int col = int((x - left) * sw / dw);
+                    sx_map[size_t(x - x0)] = window ? horizontal->sample(col) : u + col;
+                }
+                std::vector<uint32_t> tmp_row(static_cast<size_t>(count));
+                for (int y = y0; y < y1; ++y) {
+                    const int row = int((y - top) * sh / dh);
+                    const int sy = window ? vertical->sample(row) : v + row;
+                    const auto* src_row = image.pixels.data() + sy * image.w;
+                    for (int i = 0; i < count; ++i) tmp_row[size_t(i)] = src_row[sx_map[size_t(i)]];
+                    blend_row_direct(screen.pixels + y * screen.stride + x0,
+                                     tmp_row.data(), count, opacity, mode, spec.tone, lut);
                 }
             }
+#ifdef WOLF_PERF_LOG
+            const int64_t lus = std::chrono::duration_cast<std::chrono::microseconds>(
+                std::chrono::steady_clock::now() - tl0).count();
+            if (lus > perf.top_pic_us) {
+                perf.top_pic_us = lus;
+                perf.top_pic_id = spec.id;
+                perf.top_pic_blend = spec.blend;
+                perf.top_pic_angle = spec.angle;
+                perf.top_pic_dw = int(dw);
+                perf.top_pic_dh = int(dh);
+            }
+#endif
         }
         if (!fog_drawn) draw_fog();
         return active;
@@ -771,7 +1004,6 @@ struct Session {
 
     json frame(Buffer& screen, uint64_t now, int key, int pointer_x, int pointer_y, int buttons) {
         json out = json::object();
-        out["fonts"] = font_specs;
         auto sample = [&](World& world) {
             world.set_held_keys(held_keys);
             world.set_pointer(pointer_x, pointer_y, buttons);
@@ -811,14 +1043,17 @@ struct Session {
         };
         auto emit = [&](const Sound& cue) {
             std::string path;
+            bool long_se = false;
             if (!cue.file.empty()) {
                 const auto file = audio_asset(data, cue.file);
-                if (fs::file_size(file) > 64 * 1024 * 1024)
+                const auto sz = fs::file_size(file);
+                if (sz > 64 * 1024 * 1024)
                     throw std::runtime_error("Audio file exceeds playback limit");
+                long_se = bool(opening) || sz > 256 * 1024;
                 path = utf8(file);
             }
             out["sounds"].push_back({path,cue.volume,cue.pitch,cue.pan,int(cue.channel),cue.fade,
-                                     bool(opening) || (scene && scene->world.continuous()),cue.seek_ms});
+                                     long_se,cue.seek_ms});
         };
         auto play_title_sounds = [&] {
             while (title_sound < title.sounds.size() && tick >= title.sounds[title_sound].frame)
@@ -951,7 +1186,14 @@ struct Session {
         }
         if (scene) {
             auto& w = scene->world;
+#ifdef WOLF_PERF_LOG
+            const auto t_map0 = std::chrono::steady_clock::now();
+#endif
             scene->draw(screen, now);
+#ifdef WOLF_PERF_LOG
+            const auto t_map1 = std::chrono::steady_clock::now();
+            perf.map_us += std::chrono::duration_cast<std::chrono::microseconds>(t_map1 - t_map0).count();
+#endif
             if (replay_mode) {
                 const auto view = scene->rendered_camera();
                 out["camera"] = {view.x,view.y};
@@ -964,7 +1206,14 @@ struct Session {
             out["item"] = w.inventory();
             out["gold"] = w.money();
             out["party"] = 1 + w.followers.size();
+#ifdef WOLF_PERF_LOG
+            const auto t_pic0 = std::chrono::steady_clock::now();
+#endif
             const bool layers = w.continuous() && draw_layers(screen, tick, out, &w);
+#ifdef WOLF_PERF_LOG
+            const auto t_pic1 = std::chrono::steady_clock::now();
+            perf.pic_us += std::chrono::duration_cast<std::chrono::microseconds>(t_pic1 - t_pic0).count();
+#endif
             const auto flash = w.effects.screen_flash();
             if (flash[3]) out["screenFlash"] = flash;
             out["active"] = scene->walking() || w.waiting() || w.effects.animated() ||
@@ -1185,8 +1434,44 @@ Java_com_tyranor_runtime_wolf_GameView_render(JNIEnv* env, jobject, jlong handle
                                              jlong now, jint key, jint x, jint y, jint buttons) {
     try {
         auto& session = *reinterpret_cast<Session*>(handle);
+#ifdef WOLF_PERF_LOG
+        const auto t0 = std::chrono::steady_clock::now();
+        const int64_t map_before = session.perf.map_us;
+        const int64_t pic_before = session.perf.pic_us;
+#endif
         Buffer screen(env, bitmap, session.title.startup);
-        auto encoded = session.frame(screen, now, key, x, y, buttons).dump();
+        auto out = session.frame(screen, now, key, x, y, buttons);
+#ifdef WOLF_PERF_LOG
+        const auto t_json0 = std::chrono::steady_clock::now();
+#endif
+        auto encoded = out.dump();
+#ifdef WOLF_PERF_LOG
+        const auto t1 = std::chrono::steady_clock::now();
+        const int64_t total_us = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
+        const int64_t json_us = std::chrono::duration_cast<std::chrono::microseconds>(t1 - t_json0).count();
+        const int64_t map_us = session.perf.map_us - map_before;
+        const int64_t pic_us = session.perf.pic_us - pic_before;
+        session.perf.vm_us += std::max<int64_t>(0, total_us - json_us - map_us - pic_us);
+        session.perf.json_us += json_us;
+        session.perf.total_us += total_us;
+        if (total_us > session.perf.max_us) session.perf.max_us = total_us;
+        if (++session.perf.frames >= 60) {
+            const double n = session.perf.frames * 1000.0;
+            const std::string m = out.contains("map") && out["map"].is_string()
+                ? out["map"].get<std::string>() : "(title)";
+            const size_t nlayers = out.contains("layers") && out["layers"].is_array()
+                ? out["layers"].size() : 0;
+            __android_log_print(ANDROID_LOG_INFO, "WolfPerf",
+                "avg(ms) vm=%.2f map=%.2f pic=%.2f json=%.2f total=%.2f | max=%.2f | topPic(id=%d %.2fms %dx%d b=%d a=%d) | map=%s layers=%zu",
+                session.perf.vm_us / n, session.perf.map_us / n, session.perf.pic_us / n,
+                session.perf.json_us / n, session.perf.total_us / n, session.perf.max_us / 1000.0,
+                session.perf.top_pic_id, session.perf.top_pic_us / 1000.0,
+                session.perf.top_pic_dw, session.perf.top_pic_dh,
+                session.perf.top_pic_blend, session.perf.top_pic_angle,
+                m.c_str(), nlayers);
+            session.perf = {};
+        }
+#endif
         auto bytes = env->NewByteArray(jsize(encoded.size()));
         if (bytes) env->SetByteArrayRegion(bytes, 0, jsize(encoded.size()),
                                             reinterpret_cast<const jbyte*>(encoded.data()));

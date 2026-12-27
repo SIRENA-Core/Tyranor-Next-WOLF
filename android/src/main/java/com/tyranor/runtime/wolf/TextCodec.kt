@@ -16,6 +16,32 @@ object TextCodec {
     @JvmStatic
     fun decodeAuto(bytes: ByteArray): String {
         if (bytes.isEmpty()) return ""
+        val utf8 = try {
+            Charsets.UTF_8.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT)
+                .decode(ByteBuffer.wrap(bytes))
+                .toString()
+        } catch (_: Exception) {
+            null
+        }
+        if (utf8 != null) {
+            var hasNonAscii = false
+            var suspicious = false
+            for (c in utf8) {
+                val u = c.code
+                if (u < 0x80) continue
+                hasNonAscii = true
+                // Reject 2-byte UTF-8 Latin/Cyrillic/etc. false positives from legacy GBK bytes
+                // and private-use/replacement code points.
+                if ((u in 0x0080..0x1FFF && u != 0x00B7 && u != 0x00D7 && u != 0x00F7) ||
+                    u == 0xFFFD || (u in 0xE000..0xF8FF)) {
+                    suspicious = true
+                    break
+                }
+            }
+            if (!hasNonAscii || !suspicious) return utf8
+        }
         val gbk = decode(bytes, "GBK")
         val sjis = decode(bytes, "windows-31j")
         fun inspect(text: String): Pair<Int, Int> {

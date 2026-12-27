@@ -8,7 +8,7 @@ check(wolfCoreSourceDir.resolve("CMakeLists.txt").isFile) {
     "Missing wolf-core. Run git submodule update --init --recursive or specify -PwolfCoreSourceDir=<absolute path>."
 }
 
-val previewNumber = 4
+val previewNumber = 8
 
 android {
     buildFeatures { buildConfig = true }
@@ -25,6 +25,26 @@ android {
             // Keep the original preview's identity and local test certificate.
             versionNameSuffix = "-test$previewNumber"
             signingConfig = signingConfigs.getByName("debug")
+        }
+        create("standaloneDebug") {
+            initWith(getByName("standalone"))
+            isDebuggable = true
+            isMinifyEnabled = false
+            versionNameSuffix = "-dev$previewNumber"
+            externalNativeBuild {
+                cmake {
+                    arguments += listOf("-DWOLF_PERF_LOG=ON")
+                    cppFlags += listOf("-O2")
+                }
+            }
+        }
+    }
+    sourceSets {
+        getByName("standaloneDebug") {
+            manifest.srcFile("src/standalone/AndroidManifest.xml")
+            java.directories.add("src/standalone/java")
+            kotlin.directories.add("src/standalone/java")
+            res.directories.add("src/standalone/res")
         }
     }
     defaultConfig {
@@ -55,6 +75,11 @@ abstract class BundleLicenses : Sync() {
 
 androidComponents.onVariants(androidComponents.selector().withBuildType("standalone")) { variant ->
     variant.applicationId.set("com.tyranor.wolf.standalone.test")
+    variant.outputs.forEach { it.versionCode.set(previewNumber) }
+}
+
+androidComponents.onVariants(androidComponents.selector().withBuildType("standaloneDebug")) { variant ->
+    variant.applicationId.set("com.tyranor.wolf.standalone.debug")
     variant.outputs.forEach { it.versionCode.set(previewNumber) }
 }
 
