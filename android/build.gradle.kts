@@ -2,14 +2,23 @@ plugins {
     id("com.android.application") version "9.3.3"
 }
 
-val wolfCoreSourceDir = (project.findProperty("wolfCoreSourceDir") as String?)
-    ?: rootProject.projectDir.parentFile.parentFile.resolve("wolf-core").absolutePath
+val wolfCoreSourceDir = providers.gradleProperty("wolfCoreSourceDir")
+    .map { file(it) }.getOrElse(file("../wolf-core"))
+check(wolfCoreSourceDir.resolve("CMakeLists.txt").isFile) {
+    "Missing wolf-core. Run git submodule update --init --recursive or specify -PwolfCoreSourceDir=<absolute path>."
+}
 
 android {
     buildFeatures { buildConfig = true }
     namespace = "com.tyranor.runtime.wolf"
     compileSdk = 36
     ndkVersion = "28.0.13004108"
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
     defaultConfig {
         applicationId = "com.tyranor.runtime.wolf"
         minSdk = 30
@@ -30,4 +39,23 @@ android {
             version = "3.22.1"
         }
     }
+}
+
+abstract class BundleLicenses : Sync() {
+    @get:OutputDirectory abstract val assetDir: DirectoryProperty
+}
+
+androidComponents.onVariants { variant ->
+    val licenses = tasks.register<BundleLicenses>("bundle${variant.name.replaceFirstChar { it.uppercase() }}Licenses") {
+        into(assetDir)
+        into("licenses") {
+            from("../LICENSE", "../NOTICE.md")
+            from(wolfCoreSourceDir) {
+                include("LICENSE", "NOTICE.md", "licenses/lz4.txt", "licenses/nlohmann-json.txt")
+                into("wolf-core")
+            }
+            from(androidComponents.sdkComponents.ndkDirectory.map { it.file("NOTICE.toolchain") })
+        }
+    }
+    variant.sources.assets?.addGeneratedSourceDirectory(licenses) { it.assetDir }
 }

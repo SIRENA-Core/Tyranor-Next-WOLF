@@ -11,6 +11,8 @@ __pycache__/
 build/
 target/
 local.properties
+*.p12
+*.pfx
 *.jks
 *.keystore
 
@@ -23,6 +25,7 @@ Save/
 *.wolf
 *.mps
 *.sav
+*.wcs
 *.exe
 *.dll
 *.zip

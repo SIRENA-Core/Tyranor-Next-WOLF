@@ -86,6 +86,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var dx = 0f
     private var dy = 0f
     private var lastMap = ""
+    private var wasOpening = false
     private var lastOpening = ""
     private var textDialogShowing = false
     private val next = Runnable {
@@ -195,7 +196,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         try {
             val now = SystemClock.uptimeMillis()
             var input = key
-            val script = replay
+            val script = if (BuildConfig.DEBUG) replay else null
             if (script != null && key >= 0) {
                 Log.i("WolfTAS","CANCEL ${script.position}")
                 stopReplay()
@@ -230,36 +231,17 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             state = JSONObject(render(handle, frame, gameTime, input,
                 point.x, point.y, point.buttons).decodeToString())
             if (state.optBoolean("quit")) {
-                if (replay != null) Log.e("WolfTAS","FAIL ${replay?.position} unexpected exit")
+                if (BuildConfig.DEBUG && replay != null) Log.e("WolfTAS","FAIL ${replay?.position} unexpected exit")
                 host.finish()
                 return
-            }
-            val map = state.optString("map", state.optString("startupMap"))
-            if (map != lastMap) {
-                Log.i("WolfRuntime", "Map $map size=" + frame.width + "x" + frame.height + " deferred=${state.optJSONArray("deferred")} parallel=${state.optJSONArray("parallelIssues")}")
-                lastMap = map
             }
             val time = gameTime
             if (state.optBoolean("returnedToTitle")) sound?.stopAll()
             sound?.update(time)
-            if (state.has("openingFrame")) {
-                val layers = state.optJSONArray("layers")
-                val issue = state.optJSONArray("issue")
-                val eventId = state.optInt("event", -1)
-                val face = if (state.optString("message").isEmpty()) -1 else state.optInt("face", -1)
-                val position = if (state.has("map")) {
-                    " x=${state.getInt("x")} y=${state.getInt("y")} walk=${state.optBoolean("canWalk")}"
-                } else ""
-                val status = "layers=$layers event=$eventId face=$face saved=${state.optInt("saved")}" +
-                    " loaded=${state.optInt("loaded")}$position issue=$issue"
-                if (lastOpening != status) {
-                    Log.i("WolfRuntime", "Opening frame=" + state.getInt("openingFrame") + " " + status)
-                    lastOpening = status
-                }
-            } else {
-                if (lastOpening.isNotEmpty()) sound?.stopEffects()
-                lastOpening = ""
-            }
+            val opening = state.has("openingFrame")
+            if (wasOpening && !opening) sound?.stopEffects()
+            wasOpening = opening
+            if (BuildConfig.DEBUG) logFrame(opening)
             state.optJSONArray("sounds")?.let { list ->
                 for (i in 0 until list.length()) {
                     val cue = list.getJSONArray(i)
@@ -271,8 +253,33 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             if (replay != null || state.optBoolean("active")) postOnAnimation(next)
             else if (state.has("map")) postDelayed(next, 180)
         } catch (e: Exception) {
-            if (replay != null) Log.e("WolfTAS","FAIL ${replay?.position} ${e.message}")
+            if (BuildConfig.DEBUG && replay != null) Log.e("WolfTAS","FAIL ${replay?.position} ${e.message}")
             host.showError(e)
+        }
+    }
+
+    private fun logFrame(opening: Boolean) {
+        val map = state.optString("map", state.optString("startupMap"))
+        if (map != lastMap) {
+            Log.i("WolfRuntime", "Map $map size=" + frame.width + "x" + frame.height + " deferred=${state.optJSONArray("deferred")} parallel=${state.optJSONArray("parallelIssues")}")
+            lastMap = map
+        }
+        if (opening) {
+            val layers = state.optJSONArray("layers")
+            val issue = state.optJSONArray("issue")
+            val eventId = state.optInt("event", -1)
+            val face = if (state.optString("message").isEmpty()) -1 else state.optInt("face", -1)
+            val position = if (state.has("map")) {
+                " x=${state.getInt("x")} y=${state.getInt("y")} walk=${state.optBoolean("canWalk")}"
+            } else ""
+            val status = "layers=$layers event=$eventId face=$face saved=${state.optInt("saved")}" +
+                " loaded=${state.optInt("loaded")}$position issue=$issue"
+            if (lastOpening != status) {
+                Log.i("WolfRuntime", "Opening frame=" + state.getInt("openingFrame") + " " + status)
+                lastOpening = status
+            }
+        } else {
+            lastOpening = ""
         }
     }
 
@@ -418,7 +425,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     private fun Canvas.menu(list: JSONArray) {
         val rows = state.optJSONArray("optionRuns")
-        if (debugWindows || rows == null) return debugMenu(list)
+        if (debugWindows || rows == null) return fallbackMenu(list)
         val selected = state.optInt("selection")
         val first = selected / 7 * 7
         val end = min(rows.length(), first + 7)
@@ -457,7 +464,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         }
     }
 
-    private fun Canvas.debugMenu(list: JSONArray) {
+    private fun Canvas.fallbackMenu(list: JSONArray) {
         val selected = state.optInt("selection")
         val count = list.length()
         val first = selected / 7 * 7
@@ -543,7 +550,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         }
         canvas.restore()
         canvas.controls()
-        if (replay != null || speed > 1) {
+        if (BuildConfig.DEBUG && (replay != null || speed > 1)) {
             canvas.label(if (replay != null) "TAS" else "${speed}×", 78f, 58f, 19f, MINT, true)
             canvas.label("F7  STOP", 78f, 82f, 13f, INK, true)
         }
@@ -599,7 +606,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 } else {
                     val down = point(event, index, buttons(event, index))
                     if (pointer.down(id, down)) {
-                        if (replay != null) {
+                        if (BuildConfig.DEBUG && replay != null) {
                             Log.i("WolfTAS", "CANCEL ${replay?.position}")
                             stopReplay()
                         }
@@ -873,7 +880,7 @@ private class BackgroundTrack(private val loop: Boolean = true) {
             setVolume()
             current.playbackParams = PlaybackParams().setSpeed(rate).setPitch(rate)
             current.start()
-            Log.i("WolfRuntime", "Background playing rate=$rate volume=$gain duration=${current.duration}")
+            if (BuildConfig.DEBUG) Log.i("WolfRuntime", "Background playing rate=$rate volume=$gain duration=${current.duration}")
         } catch (failure: RuntimeException) {
             Log.e("WolfRuntime", "Cannot start background track", failure)
             release()

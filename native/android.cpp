@@ -494,6 +494,7 @@ struct Session {
     size_t selected = 0, intro = 0, title_sound = 0;
     std::optional<Branch> branch;
     std::unique_ptr<AndroidScene> scene;
+#ifdef WOLF_DEBUG
     std::unique_ptr<AndroidScene> checkpoint;
     bool replay_mode;
     bool quest_preview;
@@ -520,10 +521,21 @@ struct Session {
         return game_save_dir(base, path);
     }
 
+#else
+    static constexpr bool replay_mode = false;
+    static constexpr bool quest_preview = false;
+    static fs::path save_directory(const fs::path& cache, const fs::path& path, bool, bool, int) {
+        return game_save_dir(cache.parent_path() / "files" / "wolf-saves", path);
+    }
+#endif
     Session(fs::path path, fs::path cache, bool quest, bool replay, int profile)
         : game_root(path), data(prepare_data(path, cache)),
           title(read_title(data, save_directory(cache,path,quest,replay,profile))),
-          selected(title.selection), replay_mode(replay), quest_preview(quest) {
+          selected(title.selection)
+#ifdef WOLF_DEBUG
+          , replay_mode(replay), quest_preview(quest)
+#endif
+    {
         prepare_title();
     }
 
@@ -775,6 +787,7 @@ struct Session {
             pending_text.clear();
         }
         if (!started) started = now;
+#ifdef WOLF_DEBUG
         if (key == -3 || key == -4) {
             if (!replay_mode || !scene || opening || !scene->world.continuous() ||
                 !scene->world.save_dir.empty())
@@ -787,6 +800,7 @@ struct Session {
             }
             key = -1;
         }
+#endif
         int tick = int(std::min<uint64_t>((now - *started) * 60 / 1000, 0x7fffffff));
         // Direction codes are WOLF's cardinal values. 5 confirms, 0 cancels,
         // -1 just advances time, and 100+i selects a visible menu entry.
@@ -911,7 +925,9 @@ struct Session {
             opening.reset();
             menu.reset();
             branch.reset();
+#ifdef WOLF_DEBUG
             checkpoint.reset();
+#endif
             prepare_title();
             started = now;
             tick = chosen_at = 0;
@@ -1100,6 +1116,7 @@ Java_com_tyranor_runtime_wolf_GameView_open(JNIEnv* env, jobject, jbyteArray fol
     } catch (const std::exception& e) { fail(env, e); return 0; }
 }
 
+#ifdef WOLF_DEBUG
 extern "C" JNIEXPORT jintArray JNICALL
 Java_com_tyranor_runtime_wolf_GameView_replayActor(JNIEnv* env, jobject, jlong handle, jint event) {
     try {
@@ -1144,6 +1161,7 @@ Java_com_tyranor_runtime_wolf_GameView_replayCell(JNIEnv* env, jobject, jlong ha
     } catch (const std::exception& e) { fail(env, e); return 0; }
 }
 
+#endif
 extern "C" JNIEXPORT jint JNICALL
 Java_com_tyranor_runtime_wolf_GameView_frameSize(JNIEnv*, jobject, jlong handle) {
     const auto& config = reinterpret_cast<Session*>(handle)->title.startup;

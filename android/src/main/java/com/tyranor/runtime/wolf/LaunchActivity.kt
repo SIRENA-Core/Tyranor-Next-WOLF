@@ -55,9 +55,9 @@ class LaunchActivity : Activity() {
             val settings = intent.getStringExtra(extra + "SETTINGS")?.takeIf { it.length <= 49152 }
                 ?.let { runCatching { JSONObject(it) }.getOrNull() }
                 ?.takeIf { it.opt("version") == 1 }?.optJSONObject("values")
-            val quest = settings?.opt("quest") as? Boolean ?: false
+            val quest = BuildConfig.DEBUG && settings?.opt("quest") == true
             val audio = settings?.opt("sound") as? Boolean ?: true
-            Log.i("WolfRuntime", "Launch protocol=$protocol folder=${root.name} quest=$quest sound=$audio")
+            if (BuildConfig.DEBUG) Log.i("WolfRuntime", "Launch protocol=$protocol folder=${root.name} quest=$quest sound=$audio")
             val replay = if (BuildConfig.DEBUG && !quest) {
                 intent.getStringExtra("wolf.debug.TAS")?.let { encoded ->
                     require(encoded.length <= 48000)
