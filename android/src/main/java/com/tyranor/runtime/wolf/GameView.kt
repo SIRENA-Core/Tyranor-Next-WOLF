@@ -45,13 +45,15 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     private external fun open(folder: ByteArray, cacheFolder: ByteArray, quest: Boolean, replay: Boolean,
                               saveProfile: Int): Long
-    private external fun render(handle: Long, image: Bitmap, time: Long, key: Int): ByteArray
+    private external fun render(handle: Long, image: Bitmap, time: Long, key: Int,
+                                pointerX: Int, pointerY: Int, buttons: Int): ByteArray
     private external fun frameSize(handle: Long): Int
     private external fun replayCell(handle: Long, table: Int, row: Int, field: Int): Int
     private external fun replayGlobal(handle: Long, index: Int): Int
     private external fun replayActor(handle: Long, event: Int): IntArray
     private external fun fontInfo(handle: Long): ByteArray
     private external fun submitText(handle: Long, text: String)
+    private external fun setHeldKeys(handle: Long, mask: Int)
     private external fun close(handle: Long)
 
     private var handle = open(root.path.toByteArray(Charsets.UTF_8),
@@ -69,9 +71,11 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     // TAS can rewind the VM clock. MediaPlayer state is external to the VM.
     private val sound = if (audio && replay == null) EffectsAudio() else null
     private var state = JSONObject()
-    private val touches = mutableMapOf<Int, Int>()
-    private val heldKeys = LinkedHashMap<Int, Int>()
-    private val directionKeys = setOf(2, 4, 6, 8)
+    private val heldKeys = HeldKeys()
+    private val pointer = GamePointer()
+    private var replayPointer = PointerSample.Outside
+    private val touches = heldKeys.touches
+    private val directionKeys = heldKeys.directionKeys
     private var debugWindows = false
     private val debugButton = RectF(831f, 42f, 929f, 82f)
     private var running = false
@@ -85,8 +89,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var lastOpening = ""
     private var textDialogShowing = false
     private val next = Runnable {
-        val held = touches.values.lastOrNull { it in directionKeys }
-            ?: heldKeys.values.lastOrNull() ?: -1
+        val held = heldKeys.direction
         update(if (state.optBoolean("canWalk")
             && state.optJSONArray("options") == null && state.optString("message").isEmpty()) held else -1)
     }
@@ -125,8 +128,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     fun pauseGame() {
         running = false
-        touches.clear()
-        heldKeys.clear()
+        clearHeldKeys()
         removeCallbacks(next)
         sound?.pause()
     }
@@ -142,7 +144,9 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     private fun stopReplay() {
         replay = null
+        replayPointer = PointerSample.Outside
         speed = 1
+        if (handle != 0L) setHeldKeys(handle, 0)
         lastTick = SystemClock.uptimeMillis()
     }
 
@@ -152,23 +156,37 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         val input = EditText(host)
         input.filters = arrayOf(InputFilter.LengthFilter(maxLength.coerceIn(1, 256)))
         input.setSingleLine(true)
+        // Submitting can synchronously open another prompt. The old
+        // dialog's later onDismiss must not submit that prompt as well.
+        var submitted = false
         fun finish(text: String) {
-            if (!textDialogShowing) return
+            if (submitted || handle == 0L) return
+            submitted = true
             textDialogShowing = false
             submitText(handle, text)
             update(-1)
         }
         val dialog = AlertDialog.Builder(host)
-            .setTitle("????")
+            .setTitle(R.string.wolf_text_input)
             .setView(input)
-            .setPositiveButton("??") { _, _ -> finish(input.text.toString()) }
-            .setNegativeButton("??") { _, _ -> finish("") }
+            .setPositiveButton(android.R.string.ok) { _, _ -> finish(input.text.toString()) }
+            .setNegativeButton(android.R.string.cancel) { _, _ -> finish("") }
             .setOnCancelListener { finish("") }
             .create()
         dialog.setOnDismissListener { finish(input.text.toString()) }
         dialog.show()
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
         input.requestFocus()
+    }
+
+    private fun syncHeldKeys() {
+        if (handle != 0L && replay == null) setHeldKeys(handle, heldKeys.mask)
+    }
+
+    private fun clearHeldKeys() {
+        heldKeys.clear()
+        pointer.clear()
+        syncHeldKeys()
     }
 
     private fun update(key: Int) {
@@ -194,6 +212,10 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 }
                 if (step == null) stopReplay() else if (step.text != null) {
                     submitText(handle, step.text)
+                } else if (step.pointer != null) {
+                    replayPointer = step.pointer
+                } else if (step.heldMask >= 0) {
+                    setHeldKeys(handle, step.heldMask)
                 } else {
                     gameTime += step.milliseconds
                     input = step.key
@@ -201,9 +223,12 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             } else if (script == null) {
                 val elapsed = (now-lastTick).coerceAtLeast(0)
                 gameTime += if (speed == 1) elapsed else minOf(500L,elapsed*speed)
+                syncHeldKeys()
             }
             lastTick = now
-            state = JSONObject(render(handle, frame, gameTime, input).decodeToString())
+            val point = if (replay != null) replayPointer else pointer.read(gameTime)
+            state = JSONObject(render(handle, frame, gameTime, input,
+                point.x, point.y, point.buttons).decodeToString())
             if (state.optBoolean("quit")) {
                 if (replay != null) Log.e("WolfTAS","FAIL ${replay?.position} unexpected exit")
                 host.finish()
@@ -525,13 +550,38 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         canvas.restore()
     }
 
+    private fun point(event: MotionEvent, index: Int, buttons: Int): PointerSample =
+        PointerSample.fromViewport(
+            ((event.getX(index) - dx) / scale - screen.left) / screen.width(),
+            ((event.getY(index) - dy) / scale - screen.top) / screen.height(),
+            frame.width, frame.height, buttons
+        )
+
+    private fun buttons(event: MotionEvent, index: Int): Int =
+        if (event.getToolType(index) == MotionEvent.TOOL_TYPE_MOUSE) event.buttonState and 7 else 1
+
+    override fun onGenericMotionEvent(event: MotionEvent): Boolean {
+        if (replay == null && event.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE) {
+            val sample = when (event.actionMasked) {
+                MotionEvent.ACTION_HOVER_EXIT -> PointerSample.Outside
+                MotionEvent.ACTION_HOVER_ENTER, MotionEvent.ACTION_HOVER_MOVE,
+                MotionEvent.ACTION_BUTTON_PRESS, MotionEvent.ACTION_BUTTON_RELEASE ->
+                    point(event, 0, buttons(event, 0))
+                else -> return super.onGenericMotionEvent(event)
+            }
+            if (pointer.hover(sample)) update(-1)
+            return true
+        }
+        return super.onGenericMotionEvent(event)
+    }
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
         fun target(index: Int, directionsOnly: Boolean = false): Int {
             val x = (event.getX(index) - dx) / scale
             val y = (event.getY(index) - dy) / scale
             val hit = targets.firstOrNull { it.first.contains(x, y) }?.second
             if (directionsOnly) return hit?.takeIf { it in directionKeys } ?: -1
-            return hit ?: if (screen.contains(x, y) && !state.has("options")) 5 else -1
+            return hit ?: -1
         }
         val index = event.actionIndex
         when (event.actionMasked) {
@@ -541,15 +591,30 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     toggleWindows()
                     return true
                 }
+                val id = event.getPointerId(index)
                 val key = target(index)
                 if (key >= 0) {
-                    touches[event.getPointerId(index)] = key
+                    touches[id] = key
                     update(key)
+                } else {
+                    val down = point(event, index, buttons(event, index))
+                    if (pointer.down(id, down)) {
+                        if (replay != null) {
+                            Log.i("WolfTAS", "CANCEL ${replay?.position}")
+                            stopReplay()
+                        }
+                        // Preserve tap-to-confirm unless the script polls the cursor.
+                        val confirm = down.buttons == 1 && !state.has("options") &&
+                            !state.optBoolean("usesPointer")
+                        if (confirm) touches[id] = 5
+                        update(if (confirm) 5 else -1)
+                    }
                 }
             }
             MotionEvent.ACTION_MOVE -> {
                 for (i in 0 until event.pointerCount) {
                     val id = event.getPointerId(i)
+                    if (pointer.move(id, point(event, i, buttons(event, i)))) update(-1)
                     val previous = touches[id] ?: continue
                     if (previous != -1 && previous !in directionKeys) continue
                     val key = target(i, directionsOnly = true)
@@ -563,15 +628,20 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 }
             }
             MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP -> {
-                val released = touches.remove(event.getPointerId(index))
-                if (released != null && released in directionKeys)
+                val id = event.getPointerId(index)
+                val released = touches.remove(id)
+                val pointerUp = pointer.up(id, point(event, index, 0))
+                syncHeldKeys()
+                if (pointerUp) update(-1)
+                else if (released != null && released in directionKeys)
                     update(touches.values.lastOrNull { it in directionKeys } ?: -1)
                 else invalidate()
             }
             MotionEvent.ACTION_CANCEL -> {
-                val hadDirection = touches.values.any { it in directionKeys }
+                pointer.clear()
                 touches.clear()
-                if (hadDirection) update(-1) else invalidate()
+                syncHeldKeys()
+                if (replay == null) update(-1) else invalidate()
             }
         }
         return true
@@ -584,6 +654,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         }
         if (BuildConfig.DEBUG && !quest && (code == KeyEvent.KEYCODE_F6 || code == KeyEvent.KEYCODE_F7)) {
             if (event.repeatCount != 0) return true
+            clearHeldKeys()
             when {
                 replay != null -> {
                     Log.i("WolfTAS","CANCEL ${replay?.position}")
@@ -594,45 +665,25 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 state.has("openingFrame") && !state.optBoolean("canWalk") && !state.has("options") ->
                     replay = DebugReplay("auto 18000", live = true)
             }
-            touches.clear()
-            heldKeys.clear()
             if (replay != null || speed > 1) sound?.stopEffects()
             update(-1)
             return true
         }
-        val key = when (code) {
-            KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_W -> 8
-            KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_S -> 2
-            KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_A -> 4
-            KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_D -> 6
-            KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_Z, KeyEvent.KEYCODE_SPACE,
-            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_BUTTON_A -> 5
-            KeyEvent.KEYCODE_X, KeyEvent.KEYCODE_ESCAPE, KeyEvent.KEYCODE_BUTTON_B -> 0
-            KeyEvent.KEYCODE_SHIFT_LEFT, KeyEvent.KEYCODE_SHIFT_RIGHT -> 12
-            else -> return super.onKeyDown(code, event)
-        }
-        if (key in directionKeys) {
-            if (event.repeatCount == 0) {
-                heldKeys.remove(code)
-                heldKeys[code] = key
-                update(key)
-            } else if (state.optJSONArray("options") != null) {
-                update(key)
-            }
-        } else if (event.repeatCount == 0) {
-            update(key)
-        }
+        val key = heldKeys.press(code, event.repeatCount != 0, state.optJSONArray("options") != null)
+            ?: return super.onKeyDown(code, event)
+        if (key >= 0) update(key)
         return true
     }
 
     override fun onKeyUp(code: Int, event: KeyEvent): Boolean {
-        if (heldKeys.remove(code) != null) return true
-        return super.onKeyUp(code, event)
+        if (!heldKeys.release(code)) return super.onKeyUp(code, event)
+        syncHeldKeys()
+        return true
     }
 
     override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
         super.onWindowFocusChanged(hasWindowFocus)
-        if (!hasWindowFocus) heldKeys.clear()
+        if (!hasWindowFocus) clearHeldKeys()
     }
 }
 

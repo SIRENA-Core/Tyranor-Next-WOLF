@@ -5,7 +5,8 @@ import org.json.JSONObject
 
 /** Each step drives the ordinary host input path. Only the clock is virtual. */
 class DebugReplay(script: String, private val live: Boolean = false) {
-    data class Step(val milliseconds: Long, val key: Int = -1, val text: String? = null)
+    data class Step(val milliseconds: Long, val key: Int = -1, val text: String? = null, val heldMask: Int = -1,
+                    val pointer: PointerSample? = null)
     /** -1 keeps saves in memory. Plain persist uses the original profile 0. */
     var saveProfile = -1
         private set
@@ -115,8 +116,14 @@ class DebugReplay(script: String, private val live: Boolean = false) {
             if (!started) {
                 require(op == "title" && args.size == 2)
                 if (options == 0) {
+                    if (state.has("textInput") || walk) {
+                        started = true
+                        pc++
+                        continue
+                    }
                     check(++titleWait <= 1200) { "Title timeout" }
-                    return Step(500)
+                    val confirmSplash = state.optBoolean("keyWait") || state.optString("message").isNotEmpty()
+                    return Step(500, if (confirmSplash) 5 else -1)
                 }
                 val index = args[1].toInt()
                 require(index in 0 until options)
@@ -219,6 +226,37 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                     pc++
                     return Step(0, text = value)
                 }
+                "mouse" -> {
+                    require(args.size == 4)
+                    val point = PointerSample(args[1].toInt(), args[2].toInt(), args[3].toInt())
+                    record(args.joinToString(" "))
+                    pc++
+                    return Step(0, pointer = point)
+                }
+                "hold" -> {
+                    require(args.size == 2)
+                    val spec = args[1]
+                    var mask = 0
+                    if (spec != "-" && spec != "none") {
+                        require(spec.isNotEmpty() && spec.all { it in "UDLRZXS" })
+                        for (c in spec) {
+                            val wolf = when (c) {
+                                'U' -> 8
+                                'D' -> 2
+                                'L' -> 4
+                                'R' -> 6
+                                'Z' -> 10
+                                'X' -> 11
+                                'S' -> 12
+                                else -> 0
+                            }
+                            if (wolf > 0) mask = mask or (1 shl wolf)
+                        }
+                    }
+                    record(args.joinToString(" "))
+                    pc++
+                    return Step(0, heldMask = mask)
+                }
                 "at", "wait" -> {
                     require(args.size in 2..3)
                     if (target < 0) {
@@ -246,6 +284,10 @@ class DebugReplay(script: String, private val live: Boolean = false) {
                         "D" -> 2
                         "L" -> 4
                         "R" -> 6
+                        "DL", "LD" -> 1
+                        "DR", "RD" -> 3
+                        "UL", "LU" -> 7
+                        "UR", "RU" -> 9
                         else -> error("Unknown input")
                     }
                     return input(key,args[2])

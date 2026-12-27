@@ -292,9 +292,11 @@ struct Image {
         auto header = AImageDecoder_getHeaderInfo(raw);
         w = AImageDecoderHeaderInfo_getWidth(header);
         h = AImageDecoderHeaderInfo_getHeight(header);
-        if (w <= 0 || h <= 0 || w > 4096 || h > 8192 || int64_t(w)*h > 8*1024*1024 ||
-            AImageDecoder_setAndroidBitmapFormat(raw, ANDROID_BITMAP_FORMAT_RGBA_8888))
-            throw std::runtime_error("Unsupported image dimensions");
+        if (!valid_texture_size(w,h))
+            throw std::runtime_error("Unsupported image dimensions: " + std::to_string(w) +
+                                     "x" + std::to_string(h));
+        if (AImageDecoder_setAndroidBitmapFormat(raw, ANDROID_BITMAP_FORMAT_RGBA_8888))
+            throw std::runtime_error("Unsupported image pixel format");
         pixels.resize(w * h);
         if (AImageDecoder_decodeImage(raw, pixels.data(), w * 4, pixels.size() * 4))
             throw std::runtime_error("Image decode failed");
@@ -356,7 +358,7 @@ class AndroidScene final : public MapScene {
     const Image& texture(const std::string& file) {
         auto it = textures.find(file);
         if (it != textures.end()) return it->second;
-        Image image(asset(world.data, file, ".png"));
+        Image image(picture_asset(world.data, file));
         bytes += image.pixels.size() * 4;
         if (bytes > 96 * 1024 * 1024) throw std::runtime_error("Texture cache limit reached");
         return textures.emplace(file, std::move(image)).first->second;
@@ -424,6 +426,7 @@ public:
 struct Session {
     bool pending_text_ready = false;
     std::string pending_text;
+    uint16_t held_keys = 0;
     std::optional<World> opening;
     int chosen_at = 0;
     std::map<std::string, Image> textures;
@@ -495,6 +498,17 @@ struct Session {
     bool replay_mode;
     bool quest_preview;
 
+    // A live title or prologue may already be running its own event VM
+    // before the first map scene is created. Never inspect a stale snapshot.
+    World& replay_world() {
+        if (replay_mode) {
+            if (scene) return scene->world;
+            if (opening) return *opening;
+            if (menu) return *menu;
+        }
+        throw std::runtime_error("Variable check requires an active replay");
+    }
+
     // Persisted replays must never overwrite a player's ordinary slots.
     static fs::path save_directory(const fs::path& cache, const fs::path& path,
                                    bool quest, bool replay, int profile) {
@@ -558,6 +572,11 @@ struct Session {
     static void blend(uint32_t& dst, uint32_t src, int opacity, int mode,
                       const std::array<int,3>& tone = {100,100,100}) {
         if (!(src >> 24) || !opacity) return;
+        if (mode == 0 && opacity == 255 && (src >> 24) == 255 &&
+            tone == std::array<int,3>{100,100,100}) {
+            dst = src;
+            return;
+        }
         const int alpha = int(src >> 24) * opacity / 255;
         uint32_t result = 0xff000000u;
         for (int shift : {0, 8, 16}) {
@@ -573,6 +592,10 @@ struct Session {
     bool draw_layers(Buffer& screen, int tick, json& out, const World* vm) {
         const auto& config = title.startup;
         const int width = screen.width, height = screen.height;
+        // Buffer is always at the game's logical resolution. Clip only the
+        // destination; sampling must stay relative to the original origin.
+        const auto clip_x = [width](int64_t x) { return int(std::clamp<int64_t>(x,0,width)); };
+        const auto clip_y = [height](int64_t y) { return int(std::clamp<int64_t>(y,0,height)); };
         bool active = tick < title.menu_frame;
         if (!vm || !vm->on_map()) {
             for (int y = 0; y < height; ++y)
@@ -616,14 +639,13 @@ struct Session {
                 const auto offset = vm && spec.linked ? vm->camera_origin() : Point{};
                 const int64_t left = int64_t(spec.x) + spec.offset_x - offset.x - (spec.anchor == 1 ? dw/2 : spec.anchor == 3 || spec.anchor == 4 ? dw : 0);
                 const int64_t top = int64_t(spec.y) + spec.offset_y - offset.y - (spec.anchor == 1 ? dh/2 : spec.anchor == 2 || spec.anchor == 4 ? dh : 0);
-                for (int y = 0; y < height; ++y) {
-                    const auto py = y * config.height / height - top;
-                    if (py < 0 || py >= dh) continue;
-                    const int row = int(py * sh / dh);
-                    for (int x = 0; x < width; ++x) {
-                        const auto px = x * config.width / width - left;
-                        if (px < 0 || px >= dw) continue;
-                        const int col = int(px * sw / dw);
+                const int x0 = clip_x(left), x1 = clip_x(left+dw);
+                const int y0 = clip_y(top), y1 = clip_y(top+dh);
+                if (!opacity || x0 == x1 || y0 == y1) continue;
+                for (int y = y0; y < y1; ++y) {
+                    const int row = int((y-top) * sh / dh);
+                    for (int x = x0; x < x1; ++x) {
+                        const int col = int((x-left) * sw / dw);
                         uint32_t src = 0;
                         if (proc.kind == ProceduralWindow::Kind::frame) {
                             if (col != 0 && row != 0 && col != sw - 1 && row != sh - 1) continue;
@@ -683,15 +705,15 @@ struct Session {
                         if (run.icon >= 0 && !icons.at(run.icon).empty())
                             out["captionIcons"][std::to_string(spec.id)].push_back(run.icon);
             }
-            const bool window = spec.window_width > 0;
+            const bool window = spec.window_width > 0 || spec.window_height > 0;
             const int sw = window ? spec.window_width : image.w / spec.columns;
             const int sh = window ? spec.window_height : image.h / spec.rows;
+            if (!sw || !sh || !opacity) continue;
             std::optional<WindowAxis> horizontal, vertical;
             if (window) {
                 horizontal.emplace(image.w,sw);
                 vertical.emplace(image.h,sh);
             }
-            if (!sw || !sh) continue;
             const int u = ((spec.pattern-1) % spec.columns) * sw;
             const int v = ((spec.pattern-1) / spec.columns % spec.rows) * sh;
             const int64_t dw = std::max<int64_t>(1, int64_t(sw)*spec.scale/100);
@@ -718,15 +740,14 @@ struct Session {
                 }
                 continue;
             }
-            for (int y = 0; y < height; ++y) {
-                const auto py = y * config.height / height - top;
-                if (py < 0 || py >= dh) continue;
-                const int row = int(py * sh / dh);
+            const int x0 = clip_x(left), x1 = clip_x(left+dw);
+            const int y0 = clip_y(top), y1 = clip_y(top+dh);
+            if (x0 == x1 || y0 == y1) continue;
+            for (int y = y0; y < y1; ++y) {
+                const int row = int((y-top) * sh / dh);
                 const int sy = window ? vertical->sample(row) : v + row;
-                for (int x = 0; x < width; ++x) {
-                    const auto px = x * config.width / width - left;
-                    if (px < 0 || px >= dw) continue;
-                    const int col = int(px * sw / dw);
+                for (int x = x0; x < x1; ++x) {
+                    const int col = int((x-left) * sw / dw);
                     const int sx = window ? horizontal->sample(col) : u + col;
                     blend(screen.pixels[y*screen.stride+x], image.pixels[sy*image.w+sx], opacity, spec.blend, spec.tone);
                 }
@@ -736,9 +757,16 @@ struct Session {
         return active;
     }
 
-    json frame(Buffer& screen, uint64_t now, int key) {
+    json frame(Buffer& screen, uint64_t now, int key, int pointer_x, int pointer_y, int buttons) {
         json out = json::object();
         out["fonts"] = font_specs;
+        auto sample = [&](World& world) {
+            world.set_held_keys(held_keys);
+            world.set_pointer(pointer_x, pointer_y, buttons);
+        };
+        if (scene) sample(scene->world);
+        if (opening) sample(*opening);
+        if (menu) sample(*menu);
         if (pending_text_ready) {
             pending_text_ready = false;
             if (scene && scene->world.awaiting_text()) scene->world.submit_text(pending_text);
@@ -755,6 +783,7 @@ struct Session {
             else {
                 if (!checkpoint) throw std::runtime_error("Missing TAS checkpoint");
                 scene = std::make_unique<AndroidScene>(*checkpoint);
+                sample(scene->world);
             }
             key = -1;
         }
@@ -812,9 +841,14 @@ struct Session {
             branch.emplace();
             chosen_at = tick;
             opening.emplace(*title.continuation);
+            sample(*opening);
             opening->advance_title(0, -1);
         } else if (!branch) {
             choose(selected, title.choices.size());
+            if (title.live_menu && !menu) {
+                World::update_menu(title, menu, selected, 0);
+                sample(*menu);
+            }
             World::update_menu(title,menu,selected,tick-title.menu_frame);
             if (menu) {
                 for (const auto& cue : menu->sounds) emit(cue);
@@ -829,9 +863,11 @@ struct Session {
                     chosen_at = tick;
                     opening.emplace(World::choose_title(title, selected, tick - title.menu_frame,
                                                         std::move(menu)));
+                    sample(*opening);
                     branch->messages.clear();
                 } else {
                     scene = std::make_unique<AndroidScene>(data, std::move(*branch->target));
+                    sample(scene->world);
                     if (quest_preview) scene->world.enable_sample_quest();
                     branch->target.reset();
                 }
@@ -849,6 +885,11 @@ struct Session {
                 scene->update(now);
             }
             else if (key == 2 || key == 4 || key == 6 || key == 8) scene->step(Facing(key), now);
+            else if (key == 1 || key == 3 || key == 7 || key == 9) {
+                const Facing h = (key == 1 || key == 7) ? Facing::left : Facing::right;
+                const Facing v = (key == 1 || key == 3) ? Facing::down : Facing::up;
+                scene->step_diagonal(h, v, now);
+            }
         }
         auto options = [&](const std::vector<Choice>& items, size_t cursor) {
             for (const auto& c : items) {
@@ -972,6 +1013,8 @@ struct Session {
             out["textInput"] = menu->text_input_max();
         if (branch && intro < branch->messages.size()) out["message"] = branch->messages[intro];
         const World* vm = scene ? &scene->world : opening ? &*opening : nullptr;
+        if (const World* input = vm ? vm : menu.get(); input && input->uses_pointer())
+            out["usesPointer"] = true;
         if (vm) {
             out["centered"] = vm->message_centered;
             out["face"] = vm->face_id();
@@ -1081,10 +1124,8 @@ Java_com_tyranor_runtime_wolf_GameView_replayActor(JNIEnv* env, jobject, jlong h
 extern "C" JNIEXPORT jint JNICALL
 Java_com_tyranor_runtime_wolf_GameView_replayGlobal(JNIEnv* env, jobject, jlong handle, jint index) {
     try {
-        const auto& session = *reinterpret_cast<Session*>(handle);
-        if (!session.replay_mode || !session.scene)
-            throw std::runtime_error("Variable check requires a replay map");
-        return session.scene->world.global_number(index);
+        auto& session = *reinterpret_cast<Session*>(handle);
+        return session.replay_world().global_number(index);
     } catch (const std::exception& e) { fail(env, e); return 0; }
 }
 
@@ -1094,10 +1135,8 @@ Java_com_tyranor_runtime_wolf_GameView_replayCell(JNIEnv* env, jobject, jlong ha
     // Only read a requested cell at an assertion boundary. No database dump
     // in the per-frame JSON and no fallback to a missing row's default.
     try {
-        const auto& session = *reinterpret_cast<Session*>(handle);
-        if (!session.replay_mode || !session.scene)
-            throw std::runtime_error("Database check requires a replay map");
-        auto& tables = session.scene->world.db.state;
+        auto& session = *reinterpret_cast<Session*>(handle);
+        auto& tables = session.replay_world().db.state;
         if (size_t(table) < tables.size()) {
             if (const auto* cell = tables[table].numeric_cell(row,field)) return *cell;
         }
@@ -1125,11 +1164,11 @@ Java_com_tyranor_runtime_wolf_GameView_fontInfo(JNIEnv* env, jobject, jlong hand
 
 extern "C" JNIEXPORT jbyteArray JNICALL
 Java_com_tyranor_runtime_wolf_GameView_render(JNIEnv* env, jobject, jlong handle, jobject bitmap,
-                                             jlong now, jint key) {
+                                             jlong now, jint key, jint x, jint y, jint buttons) {
     try {
         auto& session = *reinterpret_cast<Session*>(handle);
         Buffer screen(env, bitmap, session.title.startup);
-        auto encoded = session.frame(screen, now, key).dump();
+        auto encoded = session.frame(screen, now, key, x, y, buttons).dump();
         auto bytes = env->NewByteArray(jsize(encoded.size()));
         if (bytes) env->SetByteArrayRegion(bytes, 0, jsize(encoded.size()),
                                             reinterpret_cast<const jbyte*>(encoded.data()));
@@ -1146,6 +1185,12 @@ Java_com_tyranor_runtime_wolf_GameView_submitText(JNIEnv* env, jobject, jlong ha
     session.pending_text = chars;
     session.pending_text_ready = true;
     env->ReleaseStringUTFChars(text, chars);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_tyranor_runtime_wolf_GameView_setHeldKeys(JNIEnv*, jobject, jlong handle, jint mask) {
+    if (!handle) return;
+    reinterpret_cast<Session*>(handle)->held_keys = uint16_t(mask & 0x1fde);
 }
 
 extern "C" JNIEXPORT void JNICALL
