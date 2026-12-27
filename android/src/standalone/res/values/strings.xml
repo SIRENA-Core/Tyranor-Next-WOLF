@@ -1,0 +1,16 @@
+<resources>
+    <string name="test_name">WOLF RPG 试用版</string>
+    <string name="parent_folder">上一级</string>
+    <string name="open_local">打开本机游戏</string>
+    <string name="grant_rationale">请为试用版开启「所有文件访问权限」，以读取已解压的游戏目录。此权限范围较广，测试后可在系统设置中关闭。</string>
+    <string name="grant_access">前往授权</string>
+    <string name="grant_manually">请到系统设置中搜索「所有文件访问权限」，允许 WOLF RPG 试用版访问。</string>
+    <string name="reading">读取目录中…</string>
+    <string name="internal_storage">内部存储</string>
+    <string name="found_data">已找到 WOLF 游戏数据</string>
+    <string name="empty_dir">没有找到游戏数据或可访问的子目录，请返回上一级。</string>
+    <string name="select_dir">请选择包含 Data.wolf 或 Data 文件夹的游戏根目录。</string>
+    <string name="start_game">启动游戏</string>
+    <string name="refresh_folder">刷新目录</string>
+    <string name="build_caption" translatable="false">WOLF RPG　/　%1$s</string>
+</resources>

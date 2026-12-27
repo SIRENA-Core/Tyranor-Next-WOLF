@@ -8,6 +8,8 @@ check(wolfCoreSourceDir.resolve("CMakeLists.txt").isFile) {
     "Missing wolf-core. Run git submodule update --init --recursive or specify -PwolfCoreSourceDir=<absolute path>."
 }
 
+val previewNumber = 2
+
 android {
     buildFeatures { buildConfig = true }
     namespace = "com.tyranor.runtime.wolf"
@@ -17,6 +19,12 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        create("standalone") {
+            initWith(getByName("release"))
+            // Keep the original preview's identity and local test certificate.
+            versionNameSuffix = "-test$previewNumber"
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     defaultConfig {
@@ -43,6 +51,11 @@ android {
 
 abstract class BundleLicenses : Sync() {
     @get:OutputDirectory abstract val assetDir: DirectoryProperty
+}
+
+androidComponents.onVariants(androidComponents.selector().withBuildType("standalone")) { variant ->
+    variant.applicationId.set("com.tyranor.wolf.standalone.test")
+    variant.outputs.forEach { it.versionCode.set(previewNumber) }
 }
 
 androidComponents.onVariants { variant ->

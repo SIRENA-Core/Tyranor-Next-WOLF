@@ -13,6 +13,13 @@ import android.widget.TextView
 import org.json.JSONObject
 import java.io.File
 
+internal fun hasWolfData(root: File): Boolean {
+    val data = File(root, "Data")
+    return File(root, "Data.wolf").isFile ||
+        (data.isDirectory && data.canonicalFile == data &&
+            File(data, "BasicData/Game.dat").isFile && File(data, "MapData").isDirectory)
+}
+
 class LaunchActivity : Activity() {
     private var game: GameView? = null
     private var requested = false
@@ -35,7 +42,7 @@ class LaunchActivity : Activity() {
             val folder = intent.getStringExtra(extra + "FOLDER_PATH")
             val protocol = intent.getIntExtra(extra + "PROTOCOL_VERSION", 1)
             require(protocol == 1 && !folder.isNullOrBlank() && File(folder).isAbsolute) {
-                "请从 Tyranor Next 的游戏库启动 WOLF 游戏"
+                "未收到有效的游戏目录，请从游戏列表重新启动"
             }
             if (!Environment.isExternalStorageManager()) {
                 check(!requested) { "需要所有文件访问权限才能读取游戏目录" }
@@ -45,11 +52,7 @@ class LaunchActivity : Activity() {
                 return
             }
             val root = File(folder).canonicalFile
-            val data = File(root, "Data")
-            val archive = File(root, "Data.wolf")
-            val looseData = data.isDirectory && data.canonicalFile == data &&
-                File(data, "BasicData/Game.dat").isFile && File(data, "MapData").isDirectory
-            require(looseData || archive.isFile) {
+            require(hasWolfData(root)) {
                 "未找到可读的 WOLF 游戏数据或 Data.wolf 封包"
             }
             val settings = intent.getStringExtra(extra + "SETTINGS")?.takeIf { it.length <= 49152 }
@@ -81,7 +84,7 @@ class LaunchActivity : Activity() {
         setContentView(TextView(this).apply {
             gravity = Gravity.CENTER
             textSize = 19f
-            text = "WOLF RPG\n\n${error.message}\n\n点按返回游戏库"
+            text = "WOLF RPG\n\n${error.message}\n\n点按返回"
             setOnClickListener { finish() }
         })
     }

@@ -1,0 +1,15 @@
+<resources>
+    <string name="test_name">WOLF RPG Test</string>
+    <string name="parent_folder">Up</string>
+    <string name="open_local">Open a local game</string>
+    <string name="grant_rationale">Allow All files access to read extracted games. This is a broad permission. You can turn it off in Settings after testing.</string>
+    <string name="grant_access">Open settings</string>
+    <string name="grant_manually">Find All files access in Settings and allow WOLF RPG Test.</string>
+    <string name="reading">Reading folder…</string>
+    <string name="internal_storage">Internal storage</string>
+    <string name="found_data">WOLF game data found</string>
+    <string name="empty_dir">No game data or accessible folders here. Go up one level.</string>
+    <string name="select_dir">Open the game folder that contains Data.wolf or the Data folder.</string>
+    <string name="start_game">Start game</string>
+    <string name="refresh_folder">Refresh</string>
+</resources>
