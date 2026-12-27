@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: ['main', 'master']
+  pull_request:
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android build tools
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;28.0.13004108" "cmake;3.22.1"
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+
+      - name: Build Debug, Release, and Standalone APKs
+        run: |
+          ./gradlew --no-daemon assembleDebug lintDebug assembleRelease lintRelease assembleStandalone lintStandalone
+
+      - name: Verify Release and Standalone APKs
+        run: |
+          python3 tools/check_release.py android/build/outputs/apk/release/Tyranor-Next-WOLF-release-unsigned.apk --variant release
+          python3 tools/check_release.py android/build/outputs/apk/standalone/Tyranor-Next-WOLF-standalone.apk --variant standalone
+
+      - name: Upload Standalone Test APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tyranor-Next-WOLF-standalone-apk
+          path: android/build/outputs/apk/standalone/Tyranor-Next-WOLF-standalone.apk
+          retention-days: 14
