@@ -1,3 +1,8 @@
 <resources>
     <string name="wolf_text_input">输入文字</string>
+    <string name="pad_settings">虚拟按键</string>
+    <string name="pad_size">按键大小　%1$d%%</string>
+    <string name="pad_position">按键位置（高 → 低）　%1$d%%</string>
+    <string name="pad_vibration">按键触感</string>
+    <string name="pad_reset">恢复默认</string>
 </resources>

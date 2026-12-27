@@ -1,3 +1,8 @@
 <resources>
     <string name="wolf_text_input">Enter text</string>
+    <string name="pad_settings">Virtual controls</string>
+    <string name="pad_size">Button size　%1$d%%</string>
+    <string name="pad_position">Position (high → low)　%1$d%%</string>
+    <string name="pad_vibration">Haptic feedback</string>
+    <string name="pad_reset">Reset</string>
 </resources>

@@ -1,3 +1,8 @@
 <resources>
     <string name="wolf_text_input">文字を入力</string>
+    <string name="pad_settings">仮想ボタン</string>
+    <string name="pad_size">ボタンサイズ　%1$d%%</string>
+    <string name="pad_position">ボタン位置（上 → 下）　%1$d%%</string>
+    <string name="pad_vibration">振動フィードバック</string>
+    <string name="pad_reset">初期設定に戻す</string>
 </resources>

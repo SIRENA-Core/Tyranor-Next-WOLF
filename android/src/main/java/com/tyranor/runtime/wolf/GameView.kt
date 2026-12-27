@@ -6,6 +6,7 @@ import android.text.InputFilter
 
 import android.app.AlertDialog
 
+import android.graphics.Insets
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Rect
@@ -23,6 +24,8 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import android.util.Log
+import android.view.HapticFeedbackConstants
+import android.view.WindowInsets
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -63,7 +66,14 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
     private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
     private val pixels = Paint().apply { isFilterBitmap = false }
-    private val screen = RectF(160f, 30f, 800f, 510f)
+    private val aspect = frame.width.toFloat() / frame.height
+    // The game's logical height stays 480. The frame, text and pointer share its transform.
+    private val screen = RectF(0f, 0f, 480f * aspect, 480f)
+    private val pad = PadPainter()
+    private val preferences = PadSettings(host)
+    private var padDialog: AlertDialog? = null
+    private var cutout = Insets.NONE
+    private var play = PlayLayout(1, 1, aspect)
     private val unitX = screen.width() / frame.width
     private val unitY = screen.height() / frame.height
     private val windowImages = mutableMapOf<String, Bitmap?>()
@@ -77,7 +87,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private val touches = heldKeys.touches
     private val directionKeys = heldKeys.directionKeys
     private var debugWindows = false
-    private val debugButton = RectF(831f, 42f, 929f, 82f)
+    private val debugButton = RectF()
     private var running = false
     private var lastTick = 0L
     private var gameTime = 0L
@@ -123,6 +133,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     fun resumeGame() {
         lastTick = SystemClock.uptimeMillis()
         running = true
+        if (padDialog != null) return
         sound?.resume()
         update(-1)
     }
@@ -136,6 +147,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     fun release() {
         pauseGame()
+        padDialog?.dismiss()
         windowImages.clear()
         CaptionRaster.clearIcons()
         sound?.release()
@@ -191,7 +203,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 
     private fun update(key: Int) {
-        if (!running || handle == 0L) return
+        if (!running || handle == 0L || padDialog != null) return
         removeCallbacks(next)
         try {
             val now = SystemClock.uptimeMillis()
@@ -295,15 +307,6 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         drawRoundRect(rect, radius, radius, paint)
     }
 
-    private fun Canvas.control(x: Float, y: Float, key: Int, text: String, radius: Float) {
-        val hit = RectF(x-radius, y-radius, x+radius, y+radius)
-        targets.add(hit to key)
-        val active = key in touches.values
-        box(hit, if (active) MINT else PANEL, radius)
-        label(text, x, y, if (key == 12) 15f else 23f,
-            if (active) DARK else if (key == 5) MINT else INK, true)
-    }
-
     // The session supplies validated filenames and vertical frame counts.
     // UI animation follows the same logical clock as replay and fast-forward.
     private fun Canvas.drawSkin(key: String, bounds: RectF? = null, origin: PointF? = null): Boolean {
@@ -366,7 +369,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             val originY = origin?.getInt(1)?.takeUnless { it == -1 }
             val bare = originX == null && originY == null && state.optInt("face", -1) == 0 && state.has("openingFrame")
             val x = originX?.let { screen.left + it * unitX } ?: (screen.left + 14f)
-            val wrapWidth = min(564f, (screen.right - x - 16f).coerceAtLeast(64f))
+            val wrapWidth = min(screen.width() - 76f, screen.right - x - 16f).coerceAtLeast(64f)
             paint.textAlign = Paint.Align.LEFT
             paint.textSize = size
             paint.color = android.graphics.Color.WHITE
@@ -394,24 +397,25 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         paint.textSize = if (debugWindows) 17f else fontSize ?: 17f
         paint.textAlign = Paint.Align.LEFT
         paint.color = INK
-        val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, 564)
+        val textWidth = (screen.width().toInt() - 76).coerceAtLeast(1)
+        val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, textWidth)
             .setAlignment(if (centered) Layout.Alignment.ALIGN_CENTER else Layout.Alignment.ALIGN_NORMAL)
             .setIncludePad(false).build()
-        val top = 472f - layout.height
+        val top = screen.bottom - 38f - layout.height
         if (!bare) {
-            val bounds = RectF(174f, top-18, 786f, 498f)
+            val bounds = RectF(14f, top - 18f, screen.right - 14f, screen.bottom - 12f)
             if (debugWindows) box(bounds, PANEL) else window(bounds)
         }
         paint.color = if (debugWindows) INK else android.graphics.Color.WHITE
         if (!debugWindows) paint.setShadowLayer(1f, 1f, 1f, android.graphics.Color.BLACK)
         save()
-        translate(196f, top)
+        translate(36f, top)
         layout.draw(this)
         restore()
         paint.clearShadowLayer()
         paint.typeface = previousTypeface
-        if (debugWindows) label("▾", 764f, 480f, 18f, MINT, true)
-        else if (!bare) drawSkin("pause", origin = PointF(196f, top))
+        if (debugWindows) label("▾", screen.right - 36f, screen.bottom - 30f, 18f, MINT, true)
+        else if (!bare) drawSkin("pause", origin = PointF(36f, top))
     }
 
     private fun Canvas.window(bounds: RectF) {
@@ -440,7 +444,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         val inset = 5f
         val width = min(widest + 2 * inset, screen.width() - 28f)
         val size = base * min(1f, (width - 2 * inset) / widest.coerceAtLeast(1f))
-        val x = screen.left + state.optDouble("menuX", screen.width() / 2.0).toFloat()
+        // Native menu positions use a normalized 640 x 480 coordinate space.
+        val x = screen.left + state.optDouble("menuX", 320.0).toFloat() * screen.width() / 640f
         val height = (end - first) * step + pad * 2
         // Scripts can position the built-in choices offscreen and draw their own pictures.
         val top = if (state.has("menuY")) screen.top + state.getDouble("menuY").toFloat() else screen.bottom - height
@@ -491,19 +496,53 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         }
     }
 
-    private fun Canvas.controls() {
-        control(80f, 306f, 8, "↑", 28f)
-        control(34f, 362f, 4, "←", 28f)
-        control(126f, 362f, 6, "→", 28f)
-        control(80f, 418f, 2, "↓", 28f)
-        control(875f, 244f, 12, "Shift", 32f)
-        control(905f, 330f, 5, "Z", 40f)
-        control(855f, 418f, 0, "X", 36f)
-        if (BuildConfig.DEBUG) {
-            box(debugButton, if (debugWindows) MINT else PANEL)
-            label("F8 调试框", debugButton.centerX(), debugButton.centerY(), 14f,
-                if (debugWindows) DARK else MUTED, true)
+    override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
+        val safe = insets.getInsets(WindowInsets.Type.displayCutout())
+        if (safe != cutout) {
+            cutout = safe
+            arrange()
         }
+        return super.onApplyWindowInsets(insets)
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        arrange()
+    }
+
+    private fun arrange() {
+        if (width == 0 || height == 0) return
+        play = PlayLayout(width, height, aspect, preferences.size, preferences.position,
+            cutout.left, cutout.top, cutout.right, cutout.bottom)
+        scale = play.gameHeight / screen.height()
+        dx = play.gameX
+        dy = play.gameY
+        targets.clear()
+        if (BuildConfig.DEBUG) {
+            val half = play.debugWidth * .5f
+            debugButton.set(play.debugX - half, play.debugY - half * .4f,
+                play.debugX + half, play.debugY + half * .4f)
+        }
+        invalidate()
+    }
+
+    private fun configurePad() {
+        if (padDialog != null || !running) return
+        clearHeldKeys()
+        removeCallbacks(next)
+        sound?.pause()
+        val dialog = preferences.dialog(::arrange)
+        padDialog = dialog
+        dialog.setOnDismissListener {
+            preferences.save()
+            padDialog = null
+            if (running && handle != 0L) resumeGame()
+        }
+        dialog.show()
+    }
+
+    private fun feedback() {
+        if (preferences.vibration) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
     }
 
     private fun toggleWindows() {
@@ -515,9 +554,6 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     override fun onDraw(canvas: Canvas) {
         canvas.drawColor(DARK)
         targets.clear()
-        scale = min(width / 960f, height / 540f)
-        dx = (width - 960*scale)/2
-        dy = (height - 540*scale)/2
         canvas.save()
         canvas.translate(dx,dy)
         canvas.scale(scale,scale)
@@ -549,12 +585,19 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             canvas.drawColor(android.graphics.Color.argb(it.getInt(3), it.getInt(0), it.getInt(1), it.getInt(2)))
         }
         canvas.restore()
-        canvas.controls()
-        if (BuildConfig.DEBUG && (replay != null || speed > 1)) {
-            canvas.label(if (replay != null) "TAS" else "${speed}×", 78f, 58f, 19f, MINT, true)
-            canvas.label("F7  STOP", 78f, 82f, 13f, INK, true)
-        }
         canvas.restore()
+        pad.draw(canvas, play, touches.values)
+        if (BuildConfig.DEBUG) {
+            val size = play.debugWidth
+            canvas.box(debugButton, if (debugWindows) MINT else PANEL)
+            canvas.label("F8 调试框", play.debugX, play.debugY, size * .143f,
+                if (debugWindows) DARK else MUTED, true)
+            if (replay != null || speed > 1) {
+                canvas.label(if (replay != null) "TAS" else "${speed}×",
+                    play.debugX, play.debugY + size * .36f, size * .19f, MINT, true)
+                canvas.label("F7  STOP", play.debugX, play.debugY + size * .6f, size * .13f, INK, true)
+            }
+        }
     }
 
     private fun point(event: MotionEvent, index: Int, buttons: Int): PointerSample =
@@ -583,26 +626,29 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        fun target(index: Int, directionsOnly: Boolean = false): Int {
-            val x = (event.getX(index) - dx) / scale
-            val y = (event.getY(index) - dy) / scale
-            val hit = targets.firstOrNull { it.first.contains(x, y) }?.second
-            if (directionsOnly) return hit?.takeIf { it in directionKeys } ?: -1
-            return hit ?: -1
-        }
+        if (padDialog != null) return true
         val index = event.actionIndex
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
-                if (BuildConfig.DEBUG && debugButton.contains(
-                        (event.getX(index) - dx) / scale, (event.getY(index) - dy) / scale)) {
+                val x = event.getX(index)
+                val y = event.getY(index)
+                if (BuildConfig.DEBUG && debugButton.contains(x, y)) {
                     toggleWindows()
                     return true
                 }
                 val id = event.getPointerId(index)
-                val key = target(index)
-                if (key >= 0) {
+                val button = play.hit(x, y)
+                if (button == PlayLayout.SETTINGS) {
+                    configurePad()
+                    return true
+                }
+                val key = button ?: targets.firstOrNull {
+                    it.first.contains((x - dx) / scale, (y - dy) / scale)
+                }?.second
+                if (key != null) {
                     touches[id] = key
-                    update(key)
+                    if (button != null && key >= 0) feedback()
+                    if (key >= 0) update(key)
                 } else {
                     val down = point(event, index, buttons(event, index))
                     if (pointer.down(id, down)) {
@@ -624,12 +670,14 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     if (pointer.move(id, point(event, i, buttons(event, i)))) update(-1)
                     val previous = touches[id] ?: continue
                     if (previous != -1 && previous !in directionKeys) continue
-                    val key = target(i, directionsOnly = true)
+                    val key = play.direction(event.getX(i), event.getY(i), previous) ?: -1
                     if (key == previous) continue
                     touches.remove(id)
                     touches[id] = key
-                    if (key >= 0) update(key)
-                    else if (previous in directionKeys)
+                    if (key >= 0) {
+                        feedback()
+                        update(key)
+                    } else if (previous in directionKeys)
                         update(touches.values.lastOrNull { it in directionKeys } ?: -1)
                     else invalidate()
                 }
@@ -690,7 +738,10 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
         super.onWindowFocusChanged(hasWindowFocus)
-        if (!hasWindowFocus) clearHeldKeys()
+        if (!hasWindowFocus) {
+            clearHeldKeys()
+            invalidate()
+        }
     }
 }
 
