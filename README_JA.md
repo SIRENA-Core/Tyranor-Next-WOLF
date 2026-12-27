@@ -28,33 +28,11 @@
 
 ## アーキテクチャ概要
 
-```mermaid
-flowchart TB
-    subgraph Entry["起動元 (Launchers)"]
-        direction LR
-        TYN["Tyranor Next 本体\nマニフェスト検出 · Intent v1 連携"]
-        Standalone["スタンドアロン試用版\nフォルダ選択内蔵 · 独立セーブ"]
-    end
-
-    subgraph Host["Tyranor-Next-WOLF (Kotlin + JNI · GPL-3.0-or-later)"]
-        direction LR
-        UI["GameView & 描画\n60 Hz ペーシング · Canvas/Bitmap\n調整可能な仮想パッド · タッチ対応"]
-        Audio["音声・文字コード\nSoundPool SE · MediaPlayer BGM\nフォント照合 · UTF-8 / Shift-JIS / GBK"]
-        JNI["native/android.cpp\nLUT 合成 · テクスチャキャッシュ\nJNI ブリッジ・性能計測ログ"]
-    end
-
-    subgraph Core["wolf-core サブモジュール (C++20 · Apache-2.0)"]
-        direction LR
-        VM["イベント VM & 60 Hz クロック\nマップ/コモン/並列 · 当たり判定"]
-        Data["アーカイブ・分離セーブ\nData.wolf 展開キャッシュ\n専用 .wcs セーブスロット"]
-    end
-
-    TYN -->|"com.tyranor.runtime.action.LAUNCH"| Host
-    Standalone --> Host
-    UI --> JNI
-    Audio --> JNI
-    JNI --> Core
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+  <img alt="Tyranor-Next-WOLF アーキテクチャ図" src="docs/assets/architecture-light.svg" width="100%">
+</picture>
 
 ## APK の選び方
 

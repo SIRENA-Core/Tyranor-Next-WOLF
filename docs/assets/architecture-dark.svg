@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" width="960" height="626" role="img" aria-label="Tyranor-Next-WOLF Architecture">
+<defs>
+  <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.28"/>
+  </filter>
+  <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6E7681"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="960" height="626" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+<text x="32" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#F0F6FC">Tyranor-Next-WOLF Architecture</text>
+<text x="32" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#8B949E">Independent Android runtime module APK powered by Kotlin/JNI and the embedded C++20 wolf-core engine</text>
+<rect x="28" y="84" width="904" height="154" rx="12" fill="#0C2D48" stroke="#1F6FEB" stroke-width="1.2"/>
+<rect x="44" y="98" width="134" height="24" rx="12" fill="#38BDF8"/>
+<text x="111.0" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#082F49">ENTRY LAUNCHERS</text>
+<text x="914" y="114" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#7DD3FC">Isolated Process · Android 11+ (API 30+)</text>
+<rect x="44.0" y="132" width="429.0" height="90" rx="9" fill="#161B22" stroke="#388BFD" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="58.0" y="144" width="28" height="3.5" rx="1.75" fill="#38BDF8"/>
+<text x="58.0" y="167" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F6FC">Tyranor Next App</text>
+<text x="58.0" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Discovers module manifest &amp; scans game folders</text>
+<text x="58.0" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Hands off folder path &amp; per-game settings via Intent v1</text>
+<rect x="487.0" y="132" width="429.0" height="90" rx="9" fill="#161B22" stroke="#388BFD" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="501.0" y="144" width="28" height="3.5" rx="1.75" fill="#38BDF8"/>
+<text x="501.0" y="167" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F6FC">Standalone Preview Build</text>
+<text x="501.0" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Built-in folder picker (defaults to Games/WOLF)</text>
+<text x="501.0" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Separate package ID &amp; private saves — coexists with TYN</text>
+<rect x="28" y="290" width="904" height="154" rx="12" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.2"/>
+<rect x="44" y="304" width="182" height="24" rx="12" fill="#818CF8"/>
+<text x="135.0" y="320" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1E1B4B">TYRANOR-NEXT-WOLF HOST</text>
+<text x="914" y="320" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#A5B4FC">Kotlin + JNI · arm64-v8a &amp; x86_64 · GPL-3.0-or-later</text>
+<rect x="44.0" y="338" width="281.3" height="90" rx="9" fill="#161B22" stroke="#818CF8" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="58.0" y="350" width="28" height="3.5" rx="1.75" fill="#818CF8"/>
+<text x="58.0" y="373" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F6FC">GameView &amp; Input</text>
+<text x="58.0" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">60 Hz frame pacing &amp; Bitmap blit</text>
+<text x="58.0" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Resizable virtual D-pad &amp; touch</text>
+<rect x="339.3" y="338" width="281.3" height="90" rx="9" fill="#161B22" stroke="#818CF8" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="353.3" y="350" width="28" height="3.5" rx="1.75" fill="#818CF8"/>
+<text x="353.3" y="373" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F6FC">Audio &amp; Text Codec</text>
+<text x="353.3" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">SoundPool SE &amp; MediaPlayer BGM</text>
+<text x="353.3" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Font match · UTF-8 / SJIS / GBK</text>
+<rect x="634.7" y="338" width="281.3" height="90" rx="9" fill="#161B22" stroke="#818CF8" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="648.7" y="350" width="28" height="3.5" rx="1.75" fill="#818CF8"/>
+<text x="648.7" y="373" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="700" fill="#F0F6FC">native/android.cpp</text>
+<text x="648.7" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">LUT pixel blend &amp; texture cache</text>
+<text x="648.7" y="412" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">JNI bridge &amp; debug perf logs</text>
+<rect x="28" y="476" width="904" height="132" rx="12" fill="#063529" stroke="#10B981" stroke-width="1.2"/>
+<rect x="44" y="490" width="168" height="24" rx="12" fill="#34D399"/>
+<text x="128.0" y="506" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#022C22">WOLF-CORE SUBMODULE</text>
+<text x="914" y="506" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="500" fill="#6EE7B7">C++20 Static Library · Zero UI Dependency · Apache-2.0</text>
+<rect x="44.0" y="524" width="429.0" height="68" rx="9" fill="#161B22" stroke="#34D399" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="58.0" y="536" width="28" height="3.5" rx="1.75" fill="#34D399"/>
+<text x="58.0" y="559" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F6FC">Event VM &amp; 60 Hz Clock</text>
+<text x="58.0" y="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Map, common &amp; parallel events, 8-dir collision &amp; battle</text>
+<rect x="487.0" y="524" width="429.0" height="68" rx="9" fill="#161B22" stroke="#34D399" stroke-width="1.2" filter="url(#cardShadow)"/>
+<rect x="501.0" y="536" width="28" height="3.5" rx="1.75" fill="#34D399"/>
+<text x="501.0" y="559" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#F0F6FC">Archives &amp; Private Saves</text>
+<text x="501.0" y="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA3AF">Data.wolf private cache &amp; isolated .wcs save slots</text>
+<line x1="255" y1="238" x2="255" y2="288" stroke="#6E7681" stroke-width="2" marker-end="url(#arrowHead)"/>
+<rect x="177.0" y="252.0" width="156" height="22" rx="11" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="255.0" y="267.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#C9D1D9">ACTION_LAUNCH (v1)</text>
+<line x1="705" y1="238" x2="705" y2="288" stroke="#6E7681" stroke-width="2" marker-end="url(#arrowHead)"/>
+<rect x="625.0" y="252.0" width="160" height="22" rx="11" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<text x="705.0" y="267.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#C9D1D9">Direct Folder Launch</text>
+<line x1="480" y1="444" x2="480" y2="474" stroke="#6E7681" stroke-width="2" marker-end="url(#arrowHead)"/>
+</svg>

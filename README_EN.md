@@ -28,33 +28,11 @@
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    subgraph Entry["Launchers"]
-        direction LR
-        TYN["Tyranor Next App\nManifest Scan · Intent v1 Handoff"]
-        Standalone["Standalone Build\nBuilt-in Folder Picker · Isolated Saves"]
-    end
-
-    subgraph Host["Tyranor-Next-WOLF (Kotlin + JNI · GPL-3.0-or-later)"]
-        direction LR
-        UI["GameView & Renderer\n60 Hz Pacing · Canvas/Bitmap\nAdjustable Virtual Pad · Touch"]
-        Audio["Audio & Text Codec\nSoundPool SE · MediaPlayer BGM\nFont Match · UTF-8 / Shift-JIS / GBK"]
-        JNI["native/android.cpp\nLUT Pixel Blit · Texture Cache\nJNI Bridge & Perf Diagnostics"]
-    end
-
-    subgraph Core["wolf-core Submodule (C++20 · Apache-2.0)"]
-        direction LR
-        VM["Event VM & 60 Hz Clock\nMap/Common/Parallel · Collision"]
-        Data["Archives & Isolated Saves\nData.wolf Extraction Cache\nPrivate .wcs Save Slots"]
-    end
-
-    TYN -->|"com.tyranor.runtime.action.LAUNCH"| Host
-    Standalone --> Host
-    UI --> JNI
-    Audio --> JNI
-    JNI --> Core
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+  <img alt="Tyranor-Next-WOLF Architecture" src="docs/assets/architecture-light.svg" width="100%">
+</picture>
 
 ## Choosing an APK
 

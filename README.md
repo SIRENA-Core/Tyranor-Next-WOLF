@@ -28,33 +28,11 @@
 
 ## 架构概览
 
-```mermaid
-flowchart TB
-    subgraph Entry["启动入口 (Launchers)"]
-        direction LR
-        TYN["Tyranor Next 主应用\n扫描清单 · Intent v1 交棒"]
-        Standalone["独立试用版 (Standalone)\n内置目录浏览 · 独立包名与存档"]
-    end
-
-    subgraph Host["Tyranor-Next-WOLF (Kotlin + JNI · GPL-3.0-or-later)"]
-        direction LR
-        UI["GameView & 渲染\n60 Hz 帧步进 · Canvas/Bitmap\n可调虚拟十字键 · 触控映射"]
-        Audio["音频与编码\nSoundPool 短音效 · MediaPlayer BGM\n字体匹配 · UTF-8 / Shift-JIS / GBK"]
-        JNI["native/android.cpp\nLUT 像素混合 · 纹理缓存\nJNI 桥接与性能日志"]
-    end
-
-    subgraph Core["wolf-core 子模块 (C++20 · Apache-2.0)"]
-        direction LR
-        VM["事件虚拟机 & 60 Hz 时钟\n地图/公共/并行事件 · 碰撞寻路"]
-        Data["封包与隔离存档\nData.wolf 解包缓存\n私有 .wcs 存档槽位"]
-    end
-
-    TYN -->|"com.tyranor.runtime.action.LAUNCH"| Host
-    Standalone --> Host
-    UI --> JNI
-    Audio --> JNI
-    JNI --> Core
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+  <img alt="Tyranor-Next-WOLF 架构图" src="docs/assets/architecture-light.svg" width="100%">
+</picture>
 
 ## 选择安装包
 
