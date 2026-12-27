@@ -11,6 +11,15 @@
 | 数据 | 自备完整的游戏目录，支持部分散装数据及 `Data.wolf` 封包 |
 | 许可 | [宿主 GPL-3.0-or-later](LICENSE) · [核心 Apache-2.0](wolf-core) · [第三方声明](NOTICE.md) |
 
+## 选择安装包
+
+| 用途 | 如何打开 | 本地构建命令 |
+| --- | --- | --- |
+| TYN 正式模块 | 在 Tyranor Next 的游戏库中启动，无桌面入口 | 首次创建密钥后执行 `python tools/sign_release.py sign` |
+| 独立试用版 | 点击桌面的「WOLF RPG 试用版」，授权后选择游戏根目录，点「启动游戏」 | `python tools/sign_release.py test` |
+
+独立试用版无需 TYN，优先浏览内部存储的 `Games/WOLF`，也可以进入其他文件夹。它使用单独的包名和私有存档，可以与模块共存。两者都不含游戏或调试回放功能。发布页只自动分发 TYN 正式模块。详见[本地签名与试用版分发](docs/release.md)。
+
 ## 安装与启动
 
 1. 安装 Tyranor Next 和本模块的 APK。在 Tyranor Next 的「引擎模块管理」中启用 **WOLF RPG**。1.78 版的入口在「工具」中。
@@ -72,7 +81,7 @@ git submodule update --init --recursive
 python tools/check_release.py android/build/outputs/apk/release/Tyranor-Next-WOLF-release-unsigned.apk
 ```
 
-本地 Release 产物未签名，需签名后安装。[标签发布流程](docs/release.md)使用固定密钥签名并上传 `Tyranor-Next-WOLF.apk`。Release 不提供样例任务调试、调试窗口、倍速或 TAS 回放。
+直接运行 `assembleRelease` 生成未签名 APK。首次发布在本机执行 `python tools/sign_release.py init` 创建专用密钥，已有发布密钥请直接复用。之后运行 `python tools/sign_release.py sign` 生成已签名的 `build/release/Tyranor-Next-WOLF.apk`。[标签发布流程](docs/release.md)使用固定密钥签名并上传 `Tyranor-Next-WOLF.apk`。Release 不提供样例任务调试、调试窗口、倍速或 TAS 回放。
 
 如需联调独立的核心工作区，可以临时覆盖源码位置，不改变子模块指针。
 

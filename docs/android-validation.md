@@ -576,3 +576,11 @@ Windows 本地递归克隆宿主 `04be52e` 与子模块 `8d0985f`，工作区干
 | Debug | `08E17F9F013E3A2A4349A2B027B7638FE9F814897C04A923E6793563EA6629E6` |
 
 `tools/check_release.py` 通过正式包、拒绝含样例任务设置的 Debug 包。临时密钥签名后通过 APK v3 验签和相同的内容检查。未使用正式发布密钥，未触发远端 Actions。未安装到设备，本次没有新增 TYN 启动、回放、画面或音频验收结果。此前记录中的旧仓库名与旧构建命令保留作历史依据。
+
+## 2026-12-27 独立试用版和本地签名
+
+宿主构建代码 `5294621`，子模块 `8d0985f`。在本地递归克隆中应用相同代码后，执行 `assembleDebug lintDebug assembleRelease lintRelease assembleStandalone lintStandalone`，均成功。JBR 25、Android SDK 36、NDK 28.0.13004108、CMake 3.22.1。各构建 lint 均为 0 错误，Debug 13 条警告，Release 14 条，Standalone 13 条。两种非调试包均含 arm64-v8a 和 x86_64。
+
+- TYN 模块 0.1.0 (1) 只有协议入口。临时 PKCS12 密钥初始化、签名、v3 验签和内容校验通过。重复初始化、仓库内密钥路径、缺失密钥被拒绝，密码错误未覆盖已有签名产物。临时密钥已删除。
+- 独立试用版 0.1.0-test2 (2) 只有桌面入口，游戏 Activity 不导出。Android 测试签名与 test1 证书指纹一致。实际工作区的试用 APK SHA-256 为 `ED9B00FD49ED92D1ACA1DCC9A66D8E9A095027F01BAAC3795A4D34DD05A2DD2C`。
+- 指定 `--variant release` 时，检查脚本拒绝 Debug 及独立试用版。正式签名密钥未创建，未执行远端发布。没有安装到设备，试用版目录授权、游戏启动、存读档、覆盖升级及 TYN 联动仍需设备验证。
