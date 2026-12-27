@@ -1,0 +1,38 @@
+# TAS 12：Map26 真结局后半（G2=10 专用事件）→ Map1 结局确认 → 返回标题画面
+# 接续 11；在 Map26 四段 WAITKEY 后进入 Map1，按确认触发 GAMEOVER 结局动画并回到 3 项标题菜单。
+# Map25 终局长廊 → Map26 真结局事件1：沿路抵达顶部出口进入真结局剧情，直至四段 WAITKEY 等待处
+keys 12 U
+keys 12 RRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 R
+keys 12 UUUUUUUUUUUU
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LLLL
+keys 12 U
+keys 12 LLLLLLLL
+keys 12 UUUUUUUUUUUUU
+keys 12 L
+keys 12 UU
+auto 60000
+check 26 10 7 key
+event 1
+
+# advance 4 WAITKEY prompts in map26 true ending
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+event 0
+check 1 13 10 key
+
+wait 0 Z
+auto 6000
+returned 3 0

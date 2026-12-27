@@ -1,0 +1,49 @@
+# Sakura Monogatari: title, prologue, choose Shionko companion, first-floor entrance check.
+# 樱色物语 真结局（ネコトゥルー）探索脚本 -> 固定帧 TAS
+title 0
+auto 20000
+check 0 10 6 walk
+# Map000_B -> Map001_A
+keys 12 DDD
+wait 60
+auto 20000
+check 1 9 3 walk
+var 0 2
+# 进入紫音子房间并选择同伴
+keys 12 DDDDD
+keys 12 LL
+wait 60
+check 4 13 6 walk
+keys 12 LLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+event 4
+check 4 8 7 menu
+keys 12 Z
+auto 6000
+check 3 9 2 walk
+var 2 1
+var 9 1
+# Map003 -> Map007 -> Map008 -> Map009
+keys 12 DDDDD
+keys 12 RRRRRR
+wait 60
+auto 3000
+check 7 3 5 walk
+var 5 1
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRR
+wait 60
+check 8 1 6 walk
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 60
+check 9 1 6 walk
+# 玄关初次检查
+keys 12 DDDDDDDD
+keys 12 RRRRRRRRR
+wait 60
+auto 6000
+check 9 11 13 walk
+var 12 1

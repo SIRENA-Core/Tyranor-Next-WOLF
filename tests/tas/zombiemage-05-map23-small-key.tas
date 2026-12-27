@@ -1,0 +1,39 @@
+# TAS 05：Map21 洞窟（common 227 暗闇演出，v20 修复 op=150 负高度）→ Map23 茶之书与小さなカギ
+# 接续 04；洞窟事件3进入 Map23，取茶之书 item7 解锁出口、取小さなカギ item2，回 Map7(15,6)。
+# Map21(11,5) 面向右与洞窟事件3交互，common227 演出后转入 Map23(4,6)
+wait 0 Z
+wait 6
+event 3
+auto 6000
+check 23 4 6 walk
+cdb 7 2 0 0
+# map23 brown book event1 at (14,4): approach (14,5), face U, interact
+keys 12 U
+keys 12 RRRRRRRRRR
+wait 0 U
+wait 0 Z
+wait 6
+event 1
+auto 6000
+check 23 14 5 walk
+cdb 7 7 0 1
+cdb 7 2 0 0
+# small key event14 at (21,10): approach (21,8), face D (blocked wall), interact
+keys 12 RRR
+keys 12 DDD
+keys 12 RRRR
+wait 0 D
+wait 0 Z
+wait 6
+event 14
+auto 6000
+check 23 21 8 walk
+cdb 7 2 0 1
+# exit event0 at (24,12): approach/touch
+keys 12 RR
+keys 12 DDD
+keys 12 R
+wait 0 D
+wait 6
+auto 6000
+check 7 15 6 walk

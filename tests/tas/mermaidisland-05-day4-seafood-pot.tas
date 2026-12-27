@@ -1,0 +1,120 @@
+# Mermaid Island (151124) - 05 day 4: cook 美味海味锅 and eat it,
+# gather chicken/scallop/wine/wood/egg/grape/onion, sunset -> day 5 morning.
+# Day5 event: eat mermaid handmade meal (option 1) + tell truth (option 1) = +4 affection.
+# Start: day4 (5,8), 体力54 体调75 气力64, 好感度2.
+check 0 5 8 walk
+var 9 4
+var 7 2
+var 2 54
+var 3 75
+var 4 64
+cdb 7 92 0 2
+keys 12 UUU
+keys 12 U
+wait 0 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDD
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 X
+wait 30
+keys 12 X
+wait 30
+keys 12 X
+wait 30
+keys 12 D
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 L
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 DD
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 U
+keys 12 RRR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 UU
+keys 12 RR
+keys 12 U
+keys 12 R
+keys 12 UUU
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 RR
+keys 12 D
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 LR
+wait 30
+keys 12 LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR
+wait 30
+auto 12000
+keys 12 D
+keys 12 Z
+auto 800
+keys 12 D
+keys 12 Z
+auto 12000
+# End: day5 morning (5,8), 好感度6, red wine/egg/onion/bird stored.
+check 0 5 8 walk
+var 9 5
+var 7 6
+var 2 44
+var 3 58
+var 4 63
+cdb 7 1 0 1
+cdb 7 6 0 1
+cdb 7 8 0 1
+cdb 7 11 0 1
+cdb 7 13 0 2
+cdb 7 15 0 1
+cdb 7 18 0 2
+cdb 7 20 0 3
+cdb 7 24 0 1
+cdb 7 42 0 1
+cdb 7 45 0 1
+cdb 7 53 0 1
+cdb 7 92 0 3

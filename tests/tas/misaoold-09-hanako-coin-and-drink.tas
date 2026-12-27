@@ -1,0 +1,97 @@
+# bathleave
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 D
+wait 120
+keys 12 RR
+wait 0 U
+wait 120
+# toiletknock
+keys 12 U
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+keys 30 ZZZ
+wait 0 U
+wait 30
+# stall5
+keys 12 D
+keys 12 RRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 30
+# stall5more
+keys 40 ZZZZZZ
+# toiletpart
+keys 12 LLLLLLLLLLLL
+keys 12 UUUUU
+wait 0 U
+wait 8
+wait 0 Z
+wait 30
+keys 30 ZZZZZ
+# toiletpart2
+wait 180
+keys 30 ZZZ
+# toiletpart3
+wait 600
+# hanalure
+keys 8 DDDDD
+keys 8 LLLL
+wait 180
+# hanadodge2
+wait 300
+keys 8 DD
+keys 8 RRRRRRRRRRRRRRRR
+keys 8 UUUUUUU
+# lasttoilet
+wait 0 Z
+wait 30
+keys 30 ZZZZZZZZZ
+# hanacoinexit
+keys 8 DDDDDDD
+keys 8 LLLLLLLLLLLLLLL
+wait 0 D
+wait 120
+# hanasmell
+keys 30 ZZZZZZZZZZZZ
+# vending
+keys 12 LLLLLLLLLLLL
+wait 0 D
+wait 120
+keys 12 DD
+keys 12 LLLLLLLLLLLLLLL
+keys 12 U
+keys 12 LLLL
+wait 0 U
+wait 8
+wait 0 Z
+wait 60
+# vending2
+keys 30 ZZZZZ
+# vending3
+wait 0 Z
+wait 30
+keys 30 ZZZ
+# vending4
+wait 0 D
+wait 8
+wait 0 Z
+wait 60
+wait 0 X
+wait 30
+wait 0 Z
+wait 30
+keys 12 DD
+wait 0 Z
+wait 30
+wait 0 X
+wait 30
+wait 0 Z
+wait 30
+keys 30 ZZZZZZZZZ
+check 8 19 15 walk
+cdb 0 2 0 1
+cdb 0 3 0 1

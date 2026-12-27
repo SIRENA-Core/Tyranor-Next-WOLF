@@ -1,0 +1,1030 @@
+# DreamQueen progress segment (v21 Worker stop point)
+# Covers: Map040_2 bee password/item -> Jusuma affection 4 -> garden rescue/Fessel -> Marr carry quest -> Map007 Event 6 menu.
+# Stopped before choosing option 0 at Map007 Event 6 because the next required op=250 (named database lookup on linked state table 7) is unsupported in wolf-core native database().
+# Final state assertions: Map007 (9,11), Event 6 active, choice menu [可以] / [不可以].
+keys 12 Z
+auto 6000
+wait 60
+keys 12 D
+keys 12 RR
+keys 12 DD
+keys 12 R
+keys 12 DD
+keys 12 RR
+keys 12 DD
+auto 8000
+keys 12 Z
+auto 8000
+wait 60
+hold D
+wait 0 D
+hold -
+wait 30
+keys 12 D
+keys 12 L
+keys 12 DD
+keys 12 LLLLL
+keys 12 UUU
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 UUUUUUUUUUUUUUUUUUUU
+keys 12 L
+auto 6000
+wait 60
+wait 0 U
+wait 60
+keys 12 DDDD
+auto 3000
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+auto 3000
+wait 30
+keys 12 DD
+keys 12 L
+keys 12 DD
+keys 12 L
+keys 12 D
+keys 12 LLLLLL
+auto 3000
+wait 30
+keys 12 U
+keys 12 LLLLLLLLLL
+keys 12 UUUU
+keys 12 LLL
+wait 30
+wait 0 U
+auto 3000
+wait 30
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLL
+auto 3000
+wait 30
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LL
+keys 12 UU
+keys 12 LL
+wait 30
+wait 0 U
+wait 10
+wait 0 Z
+wait 60
+keys 12 UU
+auto 6000
+keys 12 R
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 R
+wait 30
+wait 0 R
+wait 10
+wait 0 Z
+wait 60
+keys 12 RRRRR
+wait 30
+wait 0 R
+wait 10
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 LLLLL
+wait 0 Z
+wait 6
+wait 60
+keys 12 DD
+keys 12 L
+keys 12 DDDDDDDDDDDDDDDDDDDDDDD
+keys 12 L
+keys 12 D
+keys 12 DDDDD
+wait 60
+keys 12 DDDD
+auto 6000
+keys 12 DD
+keys 12 RR
+keys 12 D
+keys 12 RRRRRR
+wait 60
+keys 12 D
+keys 12 RRRRRRRRRRRRR
+keys 12 DD
+keys 12 RRR
+wait 60
+keys 12 LLLLLLLL
+keys 12 UU
+keys 12 LLLLL
+wait 30
+wait 0 U
+wait 10
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+auto 6000
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+auto 3000
+wait 30
+keys 12 U
+wait 20
+keys 12 RR
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 RRRRR
+wait 20
+keys 12 D
+wait 20
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 Z
+wait 30
+auto 6000
+wait 30
+keys 12 U
+keys 12 LLLLL
+keys 12 DDDDDDDDD
+keys 12 LL
+keys 12 D
+wait 60
+keys 12 DD
+keys 12 RRRRRRR
+keys 12 UUUU
+keys 12 RRR
+wait 30
+wait 0 U
+wait 60
+keys 12 UU
+keys 12 LLLLLLLLLLLLLLLLL
+wait 60
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LL
+keys 12 UU
+keys 12 LL
+wait 30
+wait 0 U
+wait 10
+wait 0 Z
+wait 60
+keys 12 UU
+auto 6000
+keys 12 R
+keys 12 UUUUUUUUUUUUUU
+keys 12 R
+wait 30
+wait 0 R
+wait 10
+wait 0 Z
+wait 60
+keys 12 UU
+keys 12 RRRRRRRRRRRRR
+wait 30
+wait 0 U
+wait 10
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+auto 3000
+wait 30
+keys 12 LLLLLLLL
+keys 12 D
+keys 12 LLLLL
+wait 30
+wait 0 L
+wait 10
+wait 0 Z
+wait 60
+keys 12 DD
+keys 12 L
+keys 12 DDDDDDDDDDDD
+keys 12 L
+keys 12 D
+wait 60
+keys 12 DDDD
+keys 12 RR
+keys 12 D
+keys 12 RRRRRR
+wait 60
+keys 12 D
+keys 12 RRRRRRRRRRRRR
+keys 12 DD
+keys 12 RRR
+wait 60
+keys 12 LLLLLLLL
+keys 12 UU
+keys 12 LLLLL
+wait 30
+wait 0 U
+wait 10
+wait 0 Z
+wait 30
+auto 3000
+wait 30
+keys 12 U
+wait 20
+keys 12 RR
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 U
+wait 20
+keys 12 RRRRR
+wait 20
+keys 12 D
+wait 20
+wait 0 D
+wait 10
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 DD
+keys 12 Z
+wait 60
+auto 6000
+keys 12 U
+keys 12 LLLLL
+keys 12 DDDDDDDDD
+keys 12 LL
+keys 12 D
+wait 60
+keys 12 DD
+keys 12 RRRRRRR
+keys 12 UUUU
+keys 12 RRR
+wait 30
+wait 0 U
+wait 60
+keys 12 U
+keys 12 LLLLLLLLLLLL
+keys 12 DDDD
+keys 12 LL
+wait 30
+wait 0 D
+wait 30
+auto 6000
+wait 30
+wait 0 U
+wait 30
+wait 0 D
+wait 20
+wait 0 D
+wait 30
+wait 0 Z
+wait 30
+auto 6000
+wait 30
+wait 0 U
+wait 20
+wait 0 U
+wait 20
+keys 12 UUUUU
+keys 12 LLL
+wait 60
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LL
+keys 12 UU
+keys 12 LL
+wait 30
+wait 0 U
+wait 10
+wait 0 Z
+wait 60
+keys 12 UU
+auto 6000
+keys 12 R
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 R
+wait 30
+wait 0 R
+wait 10
+wait 0 Z
+wait 60
+keys 12 RRRRR
+wait 30
+wait 0 R
+wait 10
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 Z
+wait 30
+auto 6000
+wait 30
+var 300000 3
+var 800010 1
+keys 12 U
+keys 12 Z
+wait 30
+auto 6000
+wait 30
+var 300000 3
+var 800010 1
+keys 12 LLLLL
+wait 0 Z
+wait 6
+wait 60
+keys 12 DD
+keys 12 L
+keys 12 DDDDDDDDDDDDDDDDDDDDDDD
+keys 12 L
+keys 12 D
+keys 12 DDDDD
+wait 60
+keys 12 DDDD
+keys 12 RR
+keys 12 D
+keys 12 RRRRRR
+wait 60
+keys 12 L
+wait 60
+keys 12 U
+keys 12 R
+wait 60
+keys 12 L
+wait 60
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 U
+auto 3000
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 RR
+wait 0 Z
+wait 6
+wait 60
+keys 12 RRRRR
+wait 0 Z
+wait 6
+wait 60
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+wait 0 R
+wait 10
+wait 0 D
+wait 10
+wait 0 Z
+wait 10
+wait 0 U
+wait 10
+wait 0 Z
+wait 10
+wait 0 L
+wait 10
+wait 0 Z
+wait 10
+wait 0 R
+wait 10
+wait 0 R
+wait 10
+wait 0 Z
+wait 30
+var 800016 5213
+auto 3000
+wait 30
+var 800012 1
+var 300000 3
+keys 12 LLLLL
+wait 0 Z
+wait 6
+wait 60
+keys 12 DD
+keys 12 L
+keys 12 DDDDDDDDDDDDDDDDDDDDDDD
+keys 12 L
+keys 12 D
+keys 12 DDDDD
+wait 60
+keys 12 DDDD
+keys 12 RR
+keys 12 D
+keys 12 RRRRRR
+wait 60
+keys 12 DDDDD
+keys 12 RR
+wait 30
+wait 0 D
+wait 30
+wait 0 D
+wait 30
+auto 2000
+wait 30
+var 800010 2
+keys 12 UUUU
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 DDDD
+keys 12 RR
+keys 12 R
+keys 12 DDDD
+keys 12 RR
+wait 30
+wait 0 D
+wait 30
+wait 0 D
+wait 30
+auto 3000
+wait 30
+wait 0 Z
+wait 30
+auto 3000
+wait 30
+keys 12 DD
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+wait 30
+var 800010 6
+keys 12 DDDDDDDDDDDDDDD
+keys 12 LLLLLLLLLLLLL
+wait 30
+wait 0 D
+wait 30
+var 900006 2
+wait 0 U
+wait 30
+wait 0 D
+wait 30
+auto 3000
+wait 30
+keys 12 D
+wait 0 Z
+wait 6
+wait 60
+auto 4000
+wait 30
+keys 12 D
+keys 12 Z
+wait 30
+auto 4000
+wait 30
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+wait 60
+auto 4000
+wait 30
+keys 12 D
+keys 12 Z
+wait 30
+auto 4000
+wait 30
+keys 12 Z
+wait 30
+auto 4000
+wait 30
+var 300000 4
+keys 12 U
+keys 12 L
+wait 30
+wait 0 U
+wait 30
+auto 2000
+keys 12 U
+keys 12 Z
+wait 30
+auto 3000
+wait 60
+var 900002 2
+keys 12 UUU
+keys 12 RRRRRRRRRRRR
+keys 12 UUUUUUU
+keys 12 R
+keys 12 UUUUUUUUUUU
+keys 12 R
+wait 30
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+wait 30
+wait 0 U
+wait 30
+wait 0 U
+wait 30
+auto 5000
+wait 30
+wait 0 Z
+wait 30
+wait 1500
+auto 3000
+wait 30
+keys 12 Z
+wait 30
+auto 5000
+wait 30
+var 900019 3
+keys 12 UU
+wait 30
+wait 0 U
+wait 30
+auto 3000
+wait 60
+keys 12 UUU
+keys 12 RRRRRRRRRRRRRR
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUU
+wait 30
+keys 12 LLLLLLLLLLLLLL
+wait 30
+keys 12 DD
+wait 60
+keys 12 LLLLLLLLLLLLL
+wait 0 Z
+wait 6
+wait 60
+keys 12 U
+keys 12 R
+wait 60
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 UUUUU
+keys 12 RRR
+wait 60
+keys 12 U
+keys 12 RRRRRRRRRRR
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDD
+wait 30
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 UUUU
+keys 12 LL
+wait 30
+wait 0 U
+wait 30
+keys 12 DDDD
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUU
+wait 30
+keys 12 LLLLLLLLLLLLLL
+wait 30
+keys 12 DD
+wait 60
+keys 12 LLLLLLLLLLLLLL
+wait 30
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 LLLLL
+wait 0 Z
+wait 6
+wait 60
+wait 0 Z
+wait 100
+auto 1000
+wait 30
+var 800013 2
+keys 12 R
+keys 12 U
+keys 12 RRRRR
+wait 60
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 UUUUU
+keys 12 RRR
+wait 60
+keys 12 U
+keys 12 RRRRRRRRRRR
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDD
+wait 30
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 UUUU
+keys 12 LL
+wait 30
+keys 12 L
+keys 12 UU
+keys 12 R
+wait 30
+wait 0 D
+wait 30
+wait 0 D
+wait 30
+wait 0 U
+wait 30
+keys 12 DDDDDD
+wait 30
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUU
+wait 30
+keys 12 U
+keys 12 R
+wait 0 Z
+wait 6
+wait 60
+auto 3000
+wait 30
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+wait 60
+auto 3000
+wait 100
+var 800013 4
+keys 12 RR
+wait 60
+keys 12 U
+keys 12 R
+keys 12 UU
+keys 12 RR
+keys 12 UU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUU
+wait 0 Z
+wait 6
+wait 60
+keys 12 UUUUU
+auto 6000
+keys 12 UU
+keys 12 LLLLLLLL
+wait 60
+keys 12 UU
+keys 12 LLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+wait 0 Z
+wait 100
+auto 1000
+wait 30
+keys 12 DD
+keys 12 RRRRRRRR
+wait 60
+keys 12 R
+keys 12 DD
+keys 12 RR
+keys 12 DD
+keys 12 RR
+keys 12 D
+keys 12 RR
+keys 12 D
+wait 60
+keys 12 DDDDDDDDDDDDDD
+keys 12 LL
+wait 0 Z
+wait 6
+wait 60
+wait 0 Z
+wait 120
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+wait 60
+keys 12 U
+keys 12 LLLLLL
+wait 0 Z
+wait 6
+wait 60
+wait 0 Z
+wait 120
+keys 12 LLL
+wait 0 Z
+wait 6
+wait 60
+auto 3000
+wait 30
+wait 0 Z
+wait 120
+auto 3000
+wait 30
+keys 12 U
+keys 12 Z
+wait 30
+auto 3000
+wait 60
+var 900006 3
+keys 12 RRRRRRR
+wait 60
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 DD
+keys 12 R
+keys 12 DDDDDDDDDDDD
+keys 12 R
+keys 12 D
+wait 60
+keys 12 DDD
+keys 12 LL
+keys 12 DD
+keys 12 LLLLLL
+wait 60
+keys 12 D
+keys 12 LL
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDD
+wait 30
+keys 12 DDD
+keys 12 LLLLLLLLLLLLL
+wait 30
+wait 0 D
+wait 60
+keys 12 D
+wait 0 Z
+wait 6
+wait 60
+auto 4000
+wait 30
+keys 12 U
+keys 12 Z
+wait 30
+auto 4000
+wait 60
+var 900002 1
+keys 12 U
+keys 12 L
+wait 30
+wait 0 U
+wait 30
+auto 3000
+wait 60
+keys 12 RRRRRRRRRRRRRR
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUUUUU
+wait 30
+wait 60
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+wait 30
+wait 0 U
+wait 30
+wait 0 U
+wait 30
+wait 0 U
+wait 60
+auto 3000
+wait 30
+keys 12 UUU
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+wait 60
+auto 5000
+wait 30
+wait 0 Z
+wait 120
+auto 5000
+wait 30
+var 900018 2
+keys 12 DD
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 30
+wait 0 D
+wait 30
+wait 0 D
+wait 60
+wait 138
+wait 0 D
+wait 30
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+wait 90
+keys 12 DDDDDDDDDDDDDDDDDDD
+wait 30
+keys 12 LLLLLLLLLLLLL
+wait 30
+keys 12 DDD
+wait 30
+wait 0 D
+wait 60
+keys 12 L
+wait 30
+wait 0 U
+wait 30
+auto 3000
+wait 60
+keys 12 RRRRRRRRRRRRRR
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUUUUU
+wait 30
+keys 12 U
+keys 12 RRR
+wait 60
+keys 12 U
+keys 12 R
+keys 12 UU
+keys 12 RR
+keys 12 UU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 UUUUUUUUUUUUUU
+keys 12 LL
+wait 0 Z
+wait 6
+wait 60
+keys 12 U
+keys 12 LLLLLL
+wait 30
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+wait 60
+auto 3000
+wait 30
+keys 12 Z
+wait 30
+auto 4000
+wait 30
+var 900007 1
+keys 12 RRRRRRR
+wait 30
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 DD
+keys 12 R
+keys 12 DDDDDDDDDDDD
+keys 12 R
+keys 12 D
+wait 60
+keys 12 DDD
+keys 12 LL
+keys 12 DD
+keys 12 LLLLLL
+wait 60
+keys 12 D
+keys 12 LLLLLLLLLLLLL
+keys 12 DD
+keys 12 LLL
+wait 60
+keys 12 LL
+keys 12 U
+keys 12 LLLLL
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 UU
+keys 12 R
+keys 12 UU
+keys 12 R
+keys 12 UUUUU
+keys 12 RR
+keys 12 D
+keys 12 RRR
+wait 30
+wait 0 Z
+wait 60
+auto 8000
+wait 30
+var 900007 2
+keys 12 U
+keys 12 LLLLL
+keys 12 DDDDDDDDD
+keys 12 LL
+keys 12 D
+wait 60
+auto 6000
+wait 30
+keys 12 Z
+wait 30
+auto 5000
+wait 30
+var 900007 3
+keys 12 DD
+keys 12 RRRRRRRRRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+wait 60
+keys 12 U
+keys 12 R
+keys 12 UU
+keys 12 RR
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+wait 60
+keys 12 UUU
+wait 30
+wait 0 U
+wait 60
+keys 12 DDDDDDDDDDDDDDDDDDDDD
+keys 12 R
+keys 12 DDDD
+keys 12 R
+keys 12 DDDDDD
+keys 12 R
+keys 12 D
+keys 12 RRR
+keys 12 D
+keys 12 RR
+keys 12 D
+keys 12 R
+keys 12 DDDDDDDDDDDD
+keys 12 L
+keys 12 DD
+keys 12 L
+keys 12 DDD
+keys 12 L
+keys 12 D
+keys 12 LLLLLLLLLLLLLLL
+keys 12 U
+keys 12 L
+keys 12 UUUUUUUUUUUUUUU
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+var 300000 4
+var 900002 2
+var 900006 3
+var 900007 3
+var 900011 1
+var 900018 2
+var 900019 3
+var 800010 6
+var 800013 4
+event 6
+check 7 9 11 menu

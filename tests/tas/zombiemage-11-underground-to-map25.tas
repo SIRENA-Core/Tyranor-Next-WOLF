@@ -1,0 +1,19 @@
+# TAS 11：Map8 地下分支演出 → Map12 终局通道 → Map24 追击剧情 → Map25 最终长廊
+# 接续 10；触发 Map18/11 事件链，进入 Map12 并沿终局线路到 Map25(1,32)。
+# Map8 地下入口事件2 触发 Map18→Map11→Map8 居民入侵演出，G200002=1，自动回到 Map8 后转入 Map12(9,5)
+wait 0 Z
+auto 6000
+check 12 9 5 walk
+var 200002 1
+var 200007 1
+var 2 10
+
+# map12 -> map24 via exit event3 at (29,7)
+keys 12 DDDDDDD
+keys 12 RRRRRRRRRRR
+keys 12 U
+keys 12 R
+keys 12 UUUU
+keys 12 RRRRRRRR
+auto 6000
+check 25 1 32 walk

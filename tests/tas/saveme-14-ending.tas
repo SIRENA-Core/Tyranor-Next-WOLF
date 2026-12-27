@@ -1,0 +1,23 @@
+# Leave through the main entrance. Verify the epilogue before credits.
+keys 12 DDDDD
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 UU
+keys 12 U
+auto 12000
+check 9 56 26 walk
+keys 12 LLLUUUU
+auto 12000
+check 4 57 25 walk
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 D
+keys 12 L
+var 200042 1
+check 4 29 27 walk
+keys 12 DZ
+event 27
+wait 460
+check 42 7 13 busy
+event 2
+auto 12000
+returned 3 0

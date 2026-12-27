@@ -1,0 +1,705 @@
+# Endless Rain (150902) - title through Map023 rescue to Map032.
+title 0
+wait 1000
+wait 0 Z
+wait 300
+auto 20000
+wait 0 Z
+wait 300
+auto 30000
+wait 0 Z
+wait 300
+auto 30000
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LL
+keys 12 UU
+keys 12 LLLL
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+wait 100
+auto 20000
+wait 0 Z
+wait 200
+auto 30000
+keys 12 U
+wait 0 Z
+wait 6
+wait 100
+auto 15000
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+auto 6000
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+auto 15000
+keys 12 UUUU
+keys 12 L
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLLLL
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DD
+keys 12 RRRRRRRRRRRRRRRRRRRR
+keys 12 UUUUUUUUUUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDDDDDDDDDD
+keys 12 LLLLLLLLLLLLLLLLLL
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+keys 12 LLLLLLLLLLL
+keys 12 UUU
+keys 12 LLLLLLLLLL
+keys 12 UUUUUUUU
+wait 0 Z
+wait 6
+auto 8000
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 8000
+keys 12 DDDDDDDDD
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 RRRRRRR
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 RRRRRR
+keys 12 D
+wait 200
+keys 12 DDDDDDDDDDDD
+keys 12 LLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+wait 200
+keys 12 UUUUU
+keys 12 L
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 Z
+auto 8000
+var 39 1
+keys 12 DDDDDD
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRR
+wait 200
+keys 12 UUUU
+keys 12 RRRRRRRRRRRRR
+keys 12 UUUUUUUUUU
+keys 12 RRRRRR
+wait 200
+keys 12 UUUUUUUUUUUUUUU
+keys 12 RRRRRRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDDDDDD
+keys 12 LLL
+keys 12 DDDDDDDD
+keys 12 LLLLLLLLLL
+keys 12 D
+wait 200
+keys 12 DDDDDDDDDDD
+keys 12 RRRRRRR
+keys 12 U
+keys 12 RRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 8000
+keys 12 D
+keys 12 LLLLL
+keys 12 UUUUUUUUUUUUU
+keys 12 LLLLLL
+wait 200
+keys 12 UUUUUUUUUUUUUUUU
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 6000
+var 10 2
+var 42 1
+keys 12 D
+keys 12 LLLLLL
+keys 12 D
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 10000
+var 8 1
+keys 12 U
+keys 12 RR
+keys 12 DDDDDDDDDDDDD
+keys 12 RRRRRRR
+keys 12 D
+keys 12 RRRRRRRRRR
+keys 12 D
+wait 200
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 LLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 12000
+var 8 3
+keys 12 UUUUUUUUUUUU
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 10000
+var 8 5
+keys 12 DDD
+keys 12 LL
+keys 12 DDDDDDDDDDD
+keys 12 LLL
+keys 12 DDDDDDDD
+keys 12 LLLLLLLLLL
+keys 12 D
+wait 200
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 LLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 8000
+keys 12 Z
+auto 8000
+keys 12 U
+wait 0 Z
+wait 6
+auto 8000
+keys 12 U
+keys 12 Z
+auto 15000
+var 8 6
+keys 12 U
+keys 12 L
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 Z
+auto 6000
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 Z
+auto 8000
+var 32 1
+keys 12 RRRRR
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 LLLLLLLLLLLLLLLLLLL
+keys 12 L
+wait 200
+keys 12 U
+keys 12 R
+wait 200
+var 32 2
+keys 12 DD
+keys 12 RRRRRRRRRRRRRRRRRRR
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 20000
+var 8 7
+keys 12 D
+wait 200
+keys 12 D
+keys 12 RRR
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+wait 200
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 LLLLLLLL
+keys 12 UUU
+keys 12 LLLLLLLLLL
+keys 12 UUUUUUUU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+var 8 8
+var 23 1
+keys 12 DDDDDDDDD
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 RRRRRRR
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 RRRRRR
+keys 12 D
+wait 200
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 LLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+var 11 1
+keys 12 UUUUUUUU
+keys 12 RRRR
+keys 12 UUUUUUUU
+auto 6000
+keys 12 RR
+auto 12000
+var 11 2
+keys 12 DDDDDDDDDDDDDDDDDD
+keys 12 LLLLLL
+keys 12 DDDDDD
+keys 12 L
+keys 12 DDDD
+keys 12 RRRR
+keys 12 DDDDDDDDDDDDDDDDDDDD
+keys 12 RRRRRRRRRRRRR
+keys 12 U
+wait 200
+auto 15000
+var 13 1
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 UUUUUUUUU
+keys 12 RR
+auto 3000
+keys 12 R
+keys 12 U
+keys 12 R
+wait 0 Z
+wait 6
+auto 20000
+var 24 1
+keys 12 DDD
+keys 12 LLL
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 DDDDDDD
+keys 12 LLL
+keys 12 D
+wait 200
+auto 6000
+keys 12 LLLLLLL
+keys 12 UUUUUUUUUUUUUUUUUUUUU
+keys 12 LLLLLLL
+keys 12 LLLLL
+keys 12 DD
+keys 12 UUUUU
+keys 12 RRR
+keys 12 UU
+keys 12 RR
+wait 200
+keys 12 UUUUUUUUU
+keys 12 LLL
+keys 12 U
+keys 12 LLLL
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUU
+auto 6000
+keys 12 UUUUUUUUUUUUUUUUUUUUU
+keys 12 RRRRRRRR
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+wait 100
+wait 0 Z
+wait 60
+wait 12 R
+wait 12 R
+wait 12 Z
+wait 12 D
+wait 12 D
+wait 12 L
+wait 12 Z
+wait 12 D
+wait 12 Z
+wait 12 Z
+wait 100
+auto 10000
+keys 12 DDD
+keys 12 LLLLLLL
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 RR
+keys 12 D
+keys 12 RRR
+keys 12 DDDDD
+keys 12 DDDDDDDDD
+wait 200
+keys 12 DDD
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+wait 300
+auto 6000
+keys 12 LLLLLLLLLLLLL
+wait 200
+keys 12 U
+keys 12 LLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 20000
+keys 12 LLLLLLLL
+auto 8000
+keys 12 Z
+auto 12000
+keys 12 LLLLLLLLLLLLLLLLLLLL
+auto 30000
+keys 12 LLLLLL
+auto 6000
+auto 30000
+var 20 2
+keys 12 DD
+keys 12 LLLLLLLLLLLLLLLLLLLL
+keys 12 DDDDDDDDDDDDDDDDD
+keys 12 LLLLLLLLLLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLL
+keys 12 LLLLLLLLLLLLLLLL
+auto 30000
+auto 15000
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+auto 10000
+keys 12 U
+keys 12 LLLLLLLLLL
+keys 12 U
+keys 12 L
+wait 300
+auto 15000
+keys 12 LLL
+auto 30000
+var 21 9
+var 22 1
+keys 12 D
+keys 12 LL
+hold R
+wait 12 R
+hold -
+hold D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+hold -
+wait 30
+keys 12 DDDDDDDDDD
+wait 40
+auto 12000
+keys 12 DDDDD
+keys 12 R
+keys 12 DDDDDDDDDDDDDDDDDDDDD
+keys 12 RRRRRRRRRRRR
+wait 12 U
+wait 0 Z
+auto 12000
+keys 12 LLLLL
+keys 12 UUUUUUUUUU
+keys 12 LLLLLL
+keys 12 UUUUUUUUUUUUUUUUU
+wait 12 U
+wait 0 Z
+wait 40
+keys 12 UUUUUUUUU
+hold R
+wait 12 R
+hold -
+hold U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+hold -
+wait 30
+keys 12 RRR
+wait 12 U
+wait 0 Z
+wait 20
+auto 8000
+keys 12 UU
+keys 12 RRRRR
+wait 40
+hold R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 12 R
+hold -
+wait 40
+keys 12 U
+keys 12 RRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 400
+keys 12 R
+wait 12 U
+wait 20
+auto 8000
+wait 12 U
+wait 40
+auto 8000
+keys 12 U
+keys 12 RRRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 20
+auto 8000
+keys 12 DD
+keys 12 LLLLLL
+wait 30
+auto 8000
+keys 12 LLLLLLLLLL
+keys 12 U
+keys 12 L
+wait 40
+keys 12 DD
+keys 12 LLLLLLL
+hold R
+wait 12 R
+hold -
+hold D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+hold -
+wait 30
+keys 12 DDDDDDDDDD
+wait 40
+keys 12 DDDDD
+keys 12 LLLL
+wait 60
+wait 12 U
+auto 3000
+wait 0 Z
+auto 8000
+keys 12 RRRRRRR
+wait 0 Z
+wait 6
+wait 20
+auto 12000
+keys 12 LLLLLL
+wait 12 U
+wait 20
+wait 12 L
+wait 20
+keys 12 UUUUU
+keys 12 RRRR
+wait 12 U
+wait 0 Z
+wait 40
+keys 12 UUUUUUUUU
+hold R
+wait 12 R
+hold -
+hold U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+wait 12 U
+hold -
+wait 30
+keys 12 UU
+keys 12 RRRRRRRR
+hold R
+wait 12 R
+wait 12 R
+wait 12 R
+wait 12 R
+hold -
+wait 40
+keys 12 RRRRRRRR
+wait 12 U
+auto 8000
+keys 12 U
+keys 12 RRRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 20
+auto 12000
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+wait 0 Z
+auto 12000
+keys 12 DD
+keys 12 LLLLLL
+wait 30
+auto 8000
+keys 12 LLLLLLLLLL
+keys 12 U
+keys 12 L
+wait 40
+keys 12 DD
+keys 12 LLLLLLL
+hold R
+wait 12 R
+hold -
+hold D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+wait 12 D
+hold -
+wait 30
+keys 12 DDDDDDDDDD
+wait 40
+keys 12 DDDDD
+keys 12 LLLL
+wait 12 U
+wait 40
+keys 12 DDDD
+keys 12 RRRR
+keys 12 DDDDDDD
+keys 12 RRRRRR
+keys 12 DDDDDDD
+keys 12 LLLLLLL
+keys 12 UUUUUU
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 60
+keys 12 UUUUUUUUUUUUUUU
+keys 12 LLLLLLL
+wait 60
+keys 12 LLLLLLLLLLLL
+wait 0 Z
+wait 6
+wait 20
+auto 8000
+keys 12 RRRRRRRRRRRRR
+wait 40
+keys 12 DDD
+keys 12 RRRRR
+keys 12 DDDDDDDDDDDDD
+keys 12 R
+wait 60
+keys 12 DDDDDD
+keys 12 RRRRRRRRR
+keys 12 UUUUUUUUUUUU
+keys 12 RRRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 20
+auto 8000
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 8000
+keys 12 UUUU
+wait 0 Z
+wait 6
+wait 60
+keys 12 DDD
+keys 12 RRR
+keys 12 D
+auto 6000
+wait 60
+keys 12 RRRR
+wait 0 Z
+wait 6
+wait 20
+auto 12000
+keys 12 LLLLLLLLLLLLL
+wait 60
+auto 8000
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 60
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLL
+keys 12 DDDDDDDDDDDDDDDDD
+keys 12 LLLLLLLLLLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLL
+wait 60
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+wait 60

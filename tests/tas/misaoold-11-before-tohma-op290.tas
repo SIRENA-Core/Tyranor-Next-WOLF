@@ -1,0 +1,39 @@
+# third
+keys 12 DDDDDDDDD
+keys 12 LLLLL
+keys 12 D
+wait 0 D
+wait 120
+keys 12 DDD
+keys 12 LLL
+keys 12 DDDDDDDD
+keys 12 LLLLLL
+keys 12 U
+keys 12 LL
+keys 12 U
+keys 12 L
+wait 0 U
+wait 120
+# class3a
+keys 12 RRRRRRRRR
+keys 12 UUUUUUUUU
+keys 12 RR
+wait 0 U
+wait 120
+# tohmaapproach
+wait 0 X
+wait 30
+wait 0 Z
+wait 30
+keys 12 DDD
+wait 0 Z
+wait 30
+wait 0 X
+wait 30
+keys 12 UUUUUUUUUUU
+keys 12 R
+keys 12 U
+keys 12 RRRRRRRRRRRRRRRRR
+check 21 20 5 walk
+var 900008 3
+cdb 0 3 0 1

@@ -1,0 +1,206 @@
+# Joshua: password, hand, blue book, fork and cake. Collect shard 5.
+keys 12 DDDDDDDDDDD
+wait 0 Z
+wait 6
+auto 24000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 24000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 24000
+keys 12 UUUUUUUUUU
+wait 0 Z
+wait 6
+auto 24000
+keys 12 D
+keys 12 Z
+auto 24000
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 24000
+keys 12 Z
+auto 24000
+keys 12 L
+keys 12 UU
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 Z
+auto 24000
+keys 12 Z
+auto 24000
+keys 12 L
+keys 12 DDDDDDD
+keys 12 LLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 24000
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 UUUUUU
+keys 12 LLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 Z
+auto 24000
+var 100000 5
+keys 12 D
+keys 12 RRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+var 26 1
+keys 12 Z
+auto 24000
+keys 12 Z
+auto 24000
+text 6315
+auto 24000
+var 26 2
+keys 12 D
+keys 12 LL
+keys 12 DDDDD
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 24000
+keys 12 D
+keys 12 RRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 UUU
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+var 26 3
+keys 12 DDD
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 24000
+keys 12 D
+keys 12 LLLLLLLLLLLL
+keys 12 U
+keys 12 L
+keys 12 UU
+wait 0 Z
+wait 6
+auto 24000
+var 26 4
+keys 12 UUUUUUUU
+keys 12 LLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 UUUU
+keys 12 LLLLL
+keys 12 UUU
+keys 12 RRRRR
+wait 0 Z
+wait 6
+auto 24000
+var 26 5
+keys 12 LLLLL
+keys 12 DDDDD
+keys 12 RRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 24000
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 24000
+var 26 6
+keys 12 UU
+keys 12 LL
+keys 12 UUUUU
+wait 0 Z
+wait 6
+auto 24000
+var 26 7
+keys 12 Z
+auto 24000
+keys 12 D
+keys 12 Z
+auto 24000
+var 26 8
+keys 12 RRRR
+keys 12 U
+keys 12 R
+wait 0 Z
+wait 6
+auto 24000
+var 26 9
+keys 12 D
+keys 12 LLLLLLL
+wait 0 Z
+wait 6
+auto 24000
+keys 12 Z
+auto 24000
+var 26 10
+keys 12 D
+keys 12 RRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 Z
+auto 24000
+var 26 11
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 24000
+keys 12 Z
+auto 24000
+var 26 12
+keys 12 D
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+auto 24000
+keys 12 Z
+auto 24000
+var 26 13
+check 52 16 4 walk
+var 100000 5

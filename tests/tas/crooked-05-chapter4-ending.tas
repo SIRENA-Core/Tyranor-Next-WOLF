@@ -1,0 +1,496 @@
+# The Crooked Man (Siquila CN) - Chapter 4, Final Chapter, Final Boss, True Ending -> Bonus Room (Map 124)
+# --- c4a ---
+keys 4 X
+wait 20
+keys 4 X
+auto 8000
+# --- c4b ---
+keys 12 UUUUUUUUUUUU
+keys 12 RR
+keys 12 U
+auto 2500
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+auto 200
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+auto 4000
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 DDDDDD
+keys 12 LLLL
+keys 12 D
+keys 12 LL
+keys 12 D
+auto 4000
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 4000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 200
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 600
+keys 12 Z
+auto 8000
+# --- c5a ---
+keys 12 U
+keys 12 Z
+auto 12000
+# --- c5b ---
+keys 4 X
+wait 20
+keys 4 X
+auto 5000
+keys 12 UUUUUUUUUUU
+keys 4 U
+wait 15
+keys 8 X
+wait 20
+keys 8 Z
+wait 20
+keys 8 UL
+wait 10
+keys 8 Z
+wait 20
+keys 8 Z
+auto 600
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 R
+keys 12 U
+keys 12 RRRR
+keys 4 D
+keys 4 Z
+auto 600
+var 227 1
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 RRRRRRRRR
+keys 12 U
+keys 4 R
+keys 4 Z
+auto 600
+var 228 1
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 R
+keys 12 UUUUUUUUU
+keys 12 RR
+wait 0 Z
+wait 6
+auto 600
+var 230 1
+keys 12 R
+keys 12 R
+auto 200
+keys 12 U
+keys 12 RR
+wait 0 Z
+wait 6
+auto 1000
+var 231 2
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+auto 200
+keys 12 U
+keys 12 RRRRRRR
+wait 0 Z
+wait 6
+auto 600
+var 229 1
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 5000
+# --- c5c1 ---
+keys 8 X
+wait 30
+auto 600
+keys 8 DD
+keys 8 LLLLLLLL
+keys 8 RRRRRRRRRRRRRRRR
+keys 1 L
+wait 20
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+keys 8 RRRRRRRRRRRRRRRR
+keys 1 L
+wait 20
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+# --- c5c2 ---
+keys 8 RRRRRRRRRRRRRRRR
+keys 1 L
+wait 20
+keys 4 Z
+wait 100
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+# --- c5c3 ---
+keys 8 RRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 1 L
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+keys 8 RRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 1 L
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDDDDDDDDDDDDDDD
+keys 8 RRRRRRRRRRRRRRRR
+keys 1 L
+wait 20
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+keys 8 RRRRRRRRRRRRRRRR
+keys 1 L
+wait 20
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+# --- c5c4 ---
+keys 8 RRRRRRRRRRRRRRRR
+keys 1 L
+wait 20
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUU
+wait 100
+keys 8 UUUU
+keys 8 LLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+keys 8 RRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 1 L
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDD
+keys 8 RRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 1 L
+keys 4 Z
+wait 6
+keys 8 R
+keys 8 UUUUUUU
+keys 8 LLLLLLLLLLLLLLLL
+keys 8 D
+keys 1 R
+wait 20
+keys 4 Z
+wait 6
+keys 8 L
+keys 8 DDDDDDDDDDDDDDDDDDD
+keys 8 RRRRRRRRRRRRRRRR
+keys 1 L
+wait 20
+keys 4 Z
+wait 6
+auto 8000
+keys 8 LLLLLL
+keys 8 UUUUUU
+keys 4 Z
+auto 600
+keys 4 Z
+auto 30000
+# --- c5d ---
+keys 4 Z
+auto 60000
+check 124 10 7 walk

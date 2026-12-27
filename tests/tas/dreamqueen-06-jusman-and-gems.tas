@@ -1,0 +1,383 @@
+# DreamQueen 06 - Priest truth flag, gems and Jusman; evade the rose corridor legally.
+keys 12 UUUUU
+keys 12 R
+keys 12 UUUUUUUUUUU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+wait 12
+auto 3000
+keys 12 UUU
+keys 12 LLLL
+keys 12 UUUUUU
+keys 12 RRR
+keys 12 DD
+keys 12 R
+wait 12
+auto 3000
+keys 12 DDDD
+keys 12 L
+keys 12 D
+wait 12
+auto 3000
+keys 12 DDDDDDDDDDDDDDDDDD
+auto 6000
+keys 12 D
+keys 12 L
+keys 12 DDDDDDDDDDDD
+keys 12 R
+keys 12 D
+wait 12
+auto 3000
+keys 12 DDDD
+keys 12 LL
+keys 12 D
+keys 12 LLLLL
+wait 12
+auto 3000
+keys 12 R
+keys 12 U
+keys 12 RRRRRRRR
+keys 12 D
+keys 12 RRRRRR
+wait 12
+auto 3000
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 RRRRRRRR
+wait 12
+auto 3000
+keys 12 D
+keys 12 LLLLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLLLLL
+keys 12 U
+wait 30
+auto 3000
+keys 12 UUU
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+keys 12 D
+keys 12 RR
+keys 12 UU
+keys 12 RRRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+wait 30
+auto 6000
+wait 0 Z
+wait 60
+auto 6000
+event 6
+check 16 42 6 menu
+keys 12 Z
+wait 30
+auto 5000
+var 900012 4
+check 16 42 6 walk
+keys 12 DDDDD
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+auto 6000
+wait 0 Z
+wait 60
+auto 3000
+keys 8 U
+keys 8 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 8 DD
+wait 30
+auto 3000
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+wait 30
+auto 3000
+keys 12 U
+keys 12 R
+keys 12 UU
+keys 12 RR
+keys 12 UU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+keys 12 UUUUUUUUUUUUUU
+keys 12 LL
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+var 900005 1
+var 900016 2
+check 14 16 8 walk
+keys 12 UU
+keys 12 LLLLLL
+keys 12 U
+keys 12 LL
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+wait 0 Z
+wait 60
+auto 3000
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 5000
+event 5
+keys 12 DDDDD
+keys 12 Z
+wait 30
+auto 6000
+var 900012 3
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 6000
+keys 12 DD
+keys 12 Z
+wait 30
+auto 6000
+keys 12 RRRRRRR
+wait 0 Z
+wait 6
+wait 30
+auto 6000
+keys 12 DD
+keys 12 R
+keys 12 DDDDDDDDDDDD
+keys 12 R
+keys 12 D
+wait 30
+auto 3000
+keys 12 DDD
+keys 12 LL
+keys 12 DD
+keys 12 LLLLLL
+wait 30
+auto 3000
+keys 12 DDDDD
+keys 12 L
+keys 12 DDDDDDDDDDDDDDDDD
+keys 12 LLLLLLLLLLLL
+keys 12 D
+keys 12 LL
+wait 30
+auto 3000
+keys 12 DDDDD
+keys 12 RRRRRRR
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+wait 0 Z
+wait 60
+auto 3000
+keys 12 UUU
+keys 12 LLLL
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+keys 12 U
+keys 12 Z
+wait 30
+auto 5000
+var 900002 1
+keys 12 UUU
+keys 12 LL
+wait 30
+auto 3000
+keys 12 UUU
+keys 12 LLLLLLLLLL
+keys 12 UUUUUUU
+keys 12 L
+keys 12 UUUUUUUUUUU
+auto 6000
+keys 12 UUUUU
+keys 12 RRRRRRRRRR
+keys 12 DD
+keys 12 RRR
+wait 30
+auto 5000
+keys 12 DDD
+keys 12 LLLLLLLLLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+keys 12 D
+keys 12 RRRRR
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+wait 0 Z
+wait 60
+auto 5000
+keys 12 L
+keys 12 DD
+keys 12 LLL
+keys 12 DDD
+keys 12 LLLL
+wait 0 Z
+wait 6
+wait 30
+auto 5000
+wait 0 U
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 5000
+keys 12 RR
+keys 12 UUUUU
+keys 12 RRRRRR
+wait 30
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 5000
+keys 12 LLLLL
+keys 12 U
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+keys 12 U
+keys 12 RRRRRRRRRRRRRRRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 3000
+keys 12 DD
+wait 0 Z
+wait 6
+wait 30
+wait 0 Z
+wait 60
+auto 5000
+keys 12 UU
+wait 0 Z
+wait 6
+keys 12 UUUU
+keys 12 LLLLLLL
+keys 12 UUUUU
+keys 12 LLL
+keys 12 UU
+keys 12 LLLLLLLLLLLLLL
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 UUUUUUUU
+auto 6000
+keys 12 UUUU
+keys 12 R
+wait 16 U
+wait 16 U
+wait 16 U
+wait 16 U
+wait 48 U
+wait 0 R
+wait 16 R
+wait 8
+keys 12 U
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+keys 12 U
+keys 12 L
+keys 12 UUUUUUUUUU
+keys 12 R
+wait 0 Z
+wait 6
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 UUUUUUU
+auto 6000
+keys 12 DD
+keys 12 LLLL
+keys 12 DDDDDDDD
+keys 12 RR
+keys 12 D
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDD
+keys 12 R
+keys 12 U
+keys 12 L
+keys 12 LL
+keys 12 U
+keys 12 DDD
+keys 12 R
+keys 12 D
+keys 12 DDDD
+keys 12 RR
+keys 12 DD
+keys 12 R
+keys 12 U
+keys 12 RRRRR
+keys 12 RRR
+auto 6000
+keys 12 R
+auto 5000
+check 50 6 8 walk
+var 900018 4
+var 900012 3
+var 900002 1

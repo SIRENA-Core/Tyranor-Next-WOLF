@@ -1,0 +1,257 @@
+# 接仓库脱出。回玄关触发玛丽房间反锁事件，取铜钥匙与心之药试作2后斯特尔入队；收集3块红铜碎片合成为红铜钥匙并取仓库宝箱心之药试作1。
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 12000
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UU
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 36000
+keys 12 UUU
+keys 12 LLLLL
+keys 12 U
+keys 12 L
+wait 0 Z
+wait 6
+auto 36000
+# From Mary room (Map006_3) right after Ster joins (v0=6, v3=0):
+# 1. Check Bed (ev 4 -> choose 2 掀枕头 -> v3=1)
+keys 12 U
+keys 12 LL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DD
+keys 12 Z
+auto 12000
+# 2. Leave Mary room -> Rosetta room (ev 5) -> Poker (ev 16) + Lantern (ev 18)
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 6000
+keys 12 DDDDDDDDDD
+keys 12 L
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 L
+keys 12 DD
+keys 12 LLLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 R
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+auto 6000
+# 3. Entrance (touch 0) -> Painting (touch 2 -> item 35 #1)
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+auto 6000
+# 4. 1F (touch 9) -> Medicine room (ev 5) -> Moon cabinet (ev 1 -> choose 0 用火钳取 -> item 35 #2)
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 6000
+keys 12 UUUUUU
+keys 12 RR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 RRRRRRRRRRR
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+# 5. Bathroom (ev 6 -> ev 7 -> ev 4 湯 -> item 35 #3 -> ev 3 -> 1F)
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 L
+keys 12 U
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 6000
+# 6. Kitchen (ev 2 -> ev 8 食器2 -> Red Copper Key)
+keys 12 UUUUUUUUUU
+keys 12 RRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 12000
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+# 7. Warehouse (ev 3 -> ev 7 宝箱 -> Prototype 1 Medicine, v3=2!)
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 D
+keys 12 L
+keys 12 DDDDD
+keys 12 L
+keys 12 D
+keys 12 LLL
+keys 12 UUUUUU
+wait 0 Z
+wait 6
+auto 12000
+var 0 6
+var 3 2

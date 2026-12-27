@@ -1,0 +1,20 @@
+# 《女子高中生和若隐若现的幽灵》TAS 10：离开旧馆 -> 1F 职员室事件 -> 分断剧情
+# 从 Map005_A (12,12) 走 (28,4) 出口回到 1F Map003_A (1,5)；
+# 调查 1F 职员室（事件 30）：v10 2->3，并自动触发分断事件 35/37：v10 3->4->5。
+# 断言：结束位于 Map003_A (13,4) 可走动；v10=5。
+check 5 12 12 walk
+var 10 2
+keys 12 UUUUUUU
+keys 12 RR
+keys 12 U
+keys 12 RRRRRRRRRRRRRR
+auto 4000
+keys 12 U
+keys 12 RRRRRR
+keys 12 U
+keys 12 R
+wait 0 Z
+wait 6
+auto 6000
+# check 3 13 4 walk
+# var 10 5

@@ -1,0 +1,1270 @@
+﻿# The Crooked Man - 第二章（学校 → 地下室逃脱 → 礼堂Boss战 → 存档Slot1 → 第三章医院入口）
+# --- c2a ---
+keys 12 UUU
+keys 12 U
+auto 300
+keys 12 DDDDD
+keys 12 RRRRR
+keys 12 U
+keys 12 RRRR
+keys 12 UUU
+keys 12 U
+auto 2500
+keys 12 DDD
+keys 12 RRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 RRRRR
+keys 12 U
+auto 200
+# --- c2b ---
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LLL
+keys 4 L
+keys 4 Z
+auto 300
+keys 4 Z
+wait 8
+auto 300
+keys 4 Z
+auto 300
+keys 4 D
+wait 8
+keys 4 Z
+wait 8
+auto 300
+keys 12 DD
+keys 12 RRRRR
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 LLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 L
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 RRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 RRRRR
+keys 12 U
+auto 200
+keys 12 U
+keys 12 R
+keys 12 UUUU
+keys 12 LLLLL
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 RRRRR
+keys 12 DDDDD
+keys 12 L
+keys 12 D
+auto 200
+keys 12 D
+keys 12 RRRRRR
+keys 12 U
+keys 12 RRR
+keys 12 U
+auto 200
+keys 12 UU
+keys 12 RRR
+keys 12 UUU
+keys 12 LL
+keys 12 U
+keys 4 Z
+auto 600
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 DDD
+keys 12 L
+keys 12 D
+keys 12 LL
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 LLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 12 LLLLLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLLL
+keys 12 U
+auto 200
+keys 12 UU
+keys 12 RRRR
+keys 12 UU
+keys 12 L
+keys 4 L
+keys 4 Z
+auto 600
+keys 12 R
+keys 12 DDDD
+keys 12 LLLL
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 LLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LLLLLLLLLLLLL
+keys 12 U
+auto 200
+keys 12 UUU
+keys 12 LLLLL
+keys 4 L
+keys 4 Z
+auto 400
+keys 12 RRRR
+keys 4 U
+keys 4 Z
+auto 600
+# --- c2c ---
+keys 12 DDD
+keys 12 R
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 RRRRRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 R
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 RRRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 RRRRR
+keys 12 U
+auto 200
+keys 12 U
+keys 12 L
+keys 12 UU
+keys 12 R
+keys 4 R
+keys 4 Z
+auto 400
+keys 12 L
+keys 12 DDD
+keys 12 R
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 LLLLL
+keys 12 L
+auto 200
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 12 LLLLLLLLLLLLL
+keys 12 U
+keys 12 L
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 UUUU
+keys 12 RR
+keys 12 U
+keys 12 RR
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 RRR
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 L
+keys 12 DDDD
+keys 12 LLLL
+keys 12 D
+keys 12 LL
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 RRRRRRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 RRRR
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LLLLLLLLLLLLLL
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 UU
+keys 12 LLLL
+keys 12 UUUU
+keys 12 RRRR
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 LLLL
+keys 12 DDDDDD
+keys 12 RRRR
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 RRRRRRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 RRRR
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 RRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 RRRRR
+keys 12 U
+auto 200
+keys 12 U
+keys 12 R
+keys 12 UUUU
+keys 12 R
+keys 4 U
+keys 4 Z
+auto 200
+keys 6 UURDDDDDRURDDDDDZ
+auto 400
+# --- c2d_p ---
+keys 12 DDDDD
+keys 12 LL
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 LLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LL
+keys 12 UUU
+keys 12 U
+auto 2500
+keys 12 D
+keys 12 LLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLLL
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 UU
+keys 12 L
+keys 12 UUUUU
+keys 12 LLLLLL
+keys 12 UU
+keys 12 RRRR
+keys 4 U
+keys 4 Z
+auto 600
+# --- c2d2 ---
+wait 15
+keys 4 X
+wait 20
+keys 4 Z
+wait 20
+keys 4 D
+wait 15
+keys 4 D
+wait 15
+keys 4 D
+wait 15
+keys 4 Z
+wait 20
+keys 4 Z
+auto 600
+keys 12 LLLL
+keys 12 DD
+keys 12 RRRRR
+keys 12 DDDDDDD
+keys 12 RR
+keys 12 R
+auto 200
+keys 12 DD
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 RRRRR
+keys 12 U
+auto 200
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LLL
+keys 4 L
+keys 4 Z
+auto 300
+keys 4 D
+wait 8
+keys 4 Z
+wait 8
+auto 300
+keys 4 D
+wait 8
+keys 4 Z
+wait 8
+auto 300
+keys 12 DDD
+keys 12 RRRRR
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 LLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 L
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LLLLLLLLLLLLL
+keys 12 U
+auto 200
+keys 12 UUU
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 U
+keys 12 RR
+keys 4 U
+keys 4 Z
+auto 200
+keys 6 URDDDDRUUUURDDDZ
+auto 400
+keys 12 DD
+keys 12 LLLLLLLLLL
+keys 4 L
+keys 4 Z
+auto 1000
+# --- c2f_chase ---
+keys 12 DD
+keys 12 RRR
+keys 12 D
+keys 12 RR
+keys 12 D
+auto 1000
+# --- c2f_out ---
+keys 8 RR
+keys 8 DDDD
+keys 8 LL
+keys 12 D
+auto 1200
+keys 4 U
+# --- c2f_lock ---
+wait 15
+keys 4 X
+wait 20
+keys 4 Z
+wait 20
+keys 4 D
+wait 15
+keys 4 R
+wait 15
+keys 4 Z
+wait 20
+auto 1500
+var 96 1
+# --- c2g ---
+keys 12 DD
+keys 12 RRRRRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 R
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 DDDD
+keys 12 LLLLLLLLL
+keys 12 D
+keys 12 L
+keys 4 Z
+auto 400
+keys 12 UUU
+keys 12 RRRRRRRR
+keys 12 U
+auto 4500
+keys 12 U
+keys 12 R
+keys 12 UUU
+keys 12 RRRRRR
+keys 12 U
+keys 12 RRR
+keys 4 U
+keys 4 Z
+auto 600
+keys 12 D
+keys 12 L
+keys 12 DDDDDDD
+keys 12 LLLL
+keys 12 D
+auto 200
+keys 12 LLLLLLLLLLLLLLLLLLL
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 RRRRRRR
+keys 12 D
+keys 12 RR
+keys 4 U
+keys 4 Z
+auto 600
+keys 12 UUU
+keys 12 LLLLLLLLL
+keys 12 UUU
+keys 12 L
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 RRRRRRRR
+keys 12 D
+keys 12 RRR
+keys 12 D
+auto 200
+keys 12 UU
+keys 12 RRRRR
+keys 12 U
+keys 12 RRRR
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 L
+keys 12 UU
+keys 12 L
+keys 12 U
+auto 200
+keys 12 DD
+keys 12 LLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLLL
+keys 12 U
+auto 200
+keys 12 UU
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 UU
+keys 12 RR
+keys 12 U
+keys 4 U
+keys 4 Z
+auto 200
+keys 6 RDDDDRURDZ
+auto 400
+# --- c2h ---
+keys 12 D
+keys 12 LL
+keys 12 DDDDD
+keys 12 RR
+keys 12 D
+auto 200
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 R
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 DDDD
+keys 12 LLLLLLLLL
+keys 12 D
+auto 200
+keys 12 UUU
+keys 12 LLLLLL
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 UUUUUUU
+keys 12 LL
+keys 12 U
+keys 4 U
+keys 4 Z
+auto 600
+keys 12 D
+keys 12 RRRRRRR
+keys 4 U
+keys 4 Z
+auto 2500
+keys 20 DDDDDDDD
+keys 20 LLLL
+keys 12 D
+auto 200
+keys 20 DD
+keys 20 RRR
+keys 20 D
+keys 20 RRR
+keys 12 D
+auto 200
+keys 20 U
+keys 20 LLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 20 LLLLLLLLLLLLL
+keys 20 U
+keys 20 L
+keys 12 U
+auto 200
+keys 20 UUUU
+keys 20 LLLL
+keys 20 UU
+keys 20 L
+wait 0 Z
+wait 6
+auto 1500
+keys 12 R
+keys 12 DDDDDD
+keys 12 RRRR
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 RRRRRRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 RRRR
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 DD
+keys 12 LLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLLL
+keys 12 U
+auto 200
+keys 12 D
+keys 12 LLLLLLL
+keys 4 U
+keys 4 Z
+auto 600
+keys 12 RRRRR
+keys 12 U
+keys 12 RR
+keys 12 R
+auto 200
+keys 12 D
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+keys 12 RRRR
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 RRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRR
+keys 12 U
+keys 12 RRR
+keys 12 U
+auto 200
+keys 12 UU
+keys 12 LL
+keys 12 U
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 200
+keys 6 DRDRDDRUZ
+auto 600
+keys 12 DD
+keys 12 RRR
+keys 12 D
+keys 12 RR
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 LLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LL
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LLLL
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 UUUUUUUU
+keys 12 RRRRRR
+wait 0 Z
+wait 6
+auto 600
+keys 12 D
+keys 12 LLLLLL
+keys 12 DDDDDDD
+keys 12 D
+auto 6000
+keys 12 RRRRRR
+keys 12 DDDDDDD
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 RRRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 RRRR
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LLLL
+keys 4 U
+keys 4 Z
+auto 200
+keys 6 URUUUURUUUURUURUUUURDDDDZ
+auto 600
+keys 12 U
+keys 12 RRRR
+keys 12 UUUU
+keys 12 LLL
+keys 12 U
+keys 4 U
+keys 4 Z
+auto 600
+# --- c2i1 ---
+keys 12 D
+keys 12 RRR
+keys 12 DDDDD
+keys 12 LLLL
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 RRRR
+keys 12 R
+auto 200
+keys 12 RRRRRRRRRRRRRRRRRRRRRR
+auto 6000
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 R
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 R
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 200
+keys 12 DDDD
+keys 12 LLLLL
+keys 12 D
+keys 4 Z
+auto 600
+keys 12 Z
+auto 2000
+keys 12 U
+auto 6000
+keys 12 LLLLL
+keys 4 U
+keys 4 Z
+auto 400
+keys 12 DD
+keys 12 RRRRRRRRRR
+keys 12 RRRRRRR
+keys 4 R
+keys 4 Z
+auto 400
+keys 12 D
+keys 12 R
+keys 4 R
+keys 8 X
+wait 20
+keys 8 Z
+wait 20
+# --- c2i2 ---
+keys 8 U
+wait 10
+keys 8 Z
+wait 20
+keys 8 Z
+auto 1500
+keys 12 U
+keys 12 LLLLLLLL
+auto 6000
+keys 12 LLLL
+auto 6000
+keys 12 U
+keys 12 LL
+keys 4 U
+keys 8 X
+wait 20
+keys 8 Z
+wait 20
+keys 8 L
+wait 10
+keys 8 Z
+wait 20
+keys 8 Z
+auto 5000
+# --- c2i3 ---
+keys 12 R
+keys 12 UUUUUUUUUUUUUUUUUU
+keys 12 U
+auto 6000
+# --- c2j ---
+keys 12 DDDDDD
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 L
+keys 12 D
+auto 200
+keys 12 DD
+keys 12 RRRRRRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 DD
+keys 12 RRRRRRRRRRRRR
+keys 12 D
+auto 200
+keys 12 UUU
+keys 12 LLLLLLLLLLL
+keys 12 UUU
+keys 12 U
+auto 200
+keys 12 D
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+auto 6000
+# --- c2k1 ---
+keys 12 Z
+auto 4000
+# --- c2k2 ---
+keys 8 X
+wait 30
+auto 600
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+auto 6000
+# --- c2k2_extra ---
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+auto 6000
+# --- c2k2_fin ---
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+auto 6000
+# --- c2k2_kill ---
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+auto 6000
+# --- c2k2_kill2 ---
+keys 8 LLL
+keys 1 D
+wait 20
+keys 4 Z
+keys 8 U
+keys 8 LLLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLL
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRRR
+keys 8 UUUUU
+keys 1 D
+wait 10
+keys 4 Z
+keys 8 UUUUU
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLL
+keys 1 R
+wait 10
+keys 4 Z
+keys 8 LLLLLL
+keys 8 DDDDD
+keys 1 U
+wait 10
+keys 4 Z
+keys 8 DDDDD
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+keys 8 RRRRR
+keys 1 L
+wait 10
+keys 4 Z
+auto 6000
+# --- c2_save ---
+keys 8 Z
+wait 20
+keys 8 Z
+wait 30
+keys 8 X
+wait 20
+keys 8 X
+auto 2500
+check 66 11 10 walk

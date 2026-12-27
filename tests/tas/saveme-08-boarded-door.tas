@@ -1,0 +1,69 @@
+# Go through the door and collect the nail puller in the small room.
+keys 12 RRRRU
+wait 0 Z
+wait 6
+check 26 8 9 walk
+keys 12 UUU
+wait 0 Z
+auto 3000
+cdb 1 19 1 1
+keys 12 DDD
+wait 0 Z
+wait 6
+check 24 11 5 walk
+keys 12 LLDDDDD
+wait 0 Z
+wait 6
+check 20 21 18 walk
+keys 12 LLLLLLLLLLLLLLLLL
+keys 12 UUUU
+auto 3000
+check 21 6 19 walk
+keys 12 LLLUUUUU
+auto 3000
+check 25 7 19 walk
+keys 12 RRRRRRRRRRUU
+wait 0 X
+wait 60
+keys 12 LLL
+wait 0 Z
+auto 4000
+var 200024 1
+cdb 1 19 1 0
+wait 0 Z
+wait 6
+check 27 3 11 walk
+
+# Free Yunko, pick up the cellar key and leave by the second door.
+keys 12 UUUUUURRRRRRRRU
+keys 12 Z
+auto 12000
+var 200026 1
+check 27 11 5 walk
+keys 12 RRRRRRDDDDDDR
+keys 12 Z
+auto 12000
+cdb 1 20 1 1
+check 27 17 11 walk
+keys 12 LD
+keys 12 Z
+auto 12000
+var 200025 1
+check 25 30 18 walk
+
+# Return through the corridors and meet the group in the bedroom.
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLUUU
+auto 12000
+check 21 3 19 walk
+keys 12 RRRUUUU
+auto 12000
+check 20 3 19 walk
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRUU
+keys 12 Z
+auto 12000
+check 23 9 9 walk
+keys 12 UU
+keys 12 Z
+auto 12000
+var 200027 1
+check 23 10 8 walk

@@ -1,0 +1,23 @@
+# Second coffin and personal belonging
+keys 12 UU
+wait 0 Z
+wait 6
+auto 4000
+wait 0 Z
+auto 4000
+keys 12 RRRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 4000
+check 2 13 9 menu
+event 3
+var 2 1
+wait 0 Z
+auto 4000
+keys 12 UUU
+wait 0 U
+wait 8
+auto 4000
+check 3 6 10 walk
+var 4 2

@@ -1,0 +1,190 @@
+# Second floor: safe retreat in office chase, legal staircase route
+# v27 stage 02 partial: legal first-floor chase and office key; stop before route54 issue
+# p2-dodge-state
+keys 8 DD
+keys 8 LLLLLLLLLLLLLLLLLL
+wait 24
+# p2-dodge-top
+wait 24
+keys 8 UUU
+keys 8 LLLLLLLLLLLLLLLLL
+keys 8 DDD
+wait 0 D
+wait 0 Z
+wait 30
+auto 500
+check 8 10 2 walk
+# p2-office
+wait 300
+wait 0 U
+wait 12
+wait 0 Z
+wait 30
+auto 300
+keys 12 UUU
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+wait 0 U
+wait 12
+wait 0 Z
+wait 30
+auto 1000
+keys 12 U
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 800
+var 200006 1
+keys 12 D
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+auto 300
+keys 12 D
+keys 12 LLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 800
+keys 12 LLLLLL
+wait 0 U
+wait 12
+wait 0 X
+wait 60
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 500
+wait 0 Z
+wait 60
+auto 500
+check 15 14 10 walk
+# p2-secret
+keys 12 U
+keys 12 L
+keys 12 UUUU
+keys 12 LLLL
+keys 12 DDDD
+keys 12 L
+wait 0 L
+wait 12
+wait 0 X
+wait 60
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 500
+var 200008 1
+wait 0 Z
+wait 60
+auto 300
+# p2-office-key
+keys 12 U
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 800
+keys 12 D
+keys 12 R
+auto 300
+keys 12 UUUUU
+keys 12 LLLLL
+keys 12 U
+wait 0 R
+wait 12
+wait 0 X
+wait 60
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 500
+var 200009 1
+wait 0 Z
+wait 30
+auto 1500
+check 15 3 3 walk
+var 200009 1
+keys 8 D
+keys 8 RRRRRR
+keys 8 LLLLLL
+keys 8 U
+wait 200
+auto 1500
+check 15 3 3 walk
+keys 12 DD
+keys 12 RRRRRRRR
+keys 12 DDDDD
+keys 12 RRR
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+keys 12 D
+keys 12 RRRRRRRRRRRRR
+keys 12 R
+wait 12
+wait 0 X
+wait 60
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 500
+var 200010 1
+wait 0 Z
+wait 60
+auto 300
+keys 12 UUUUUU
+keys 12 RR
+keys 12 D
+auto 300
+keys 12 U
+auto 300
+keys 12 D
+auto 300
+keys 12 LL
+keys 12 UUUUU
+keys 12 RR
+keys 12 D
+auto 300
+keys 12 U
+auto 300
+keys 12 LL
+keys 12 DDDDDD
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 300
+keys 12 U
+keys 12 LLLLLLLLLL
+auto 6000
+keys 12 LL
+wait 0 D
+wait 30
+auto 1500
+wait 0 Z
+wait 30
+auto 1200
+var 200043 1
+check 18 33 3 walk

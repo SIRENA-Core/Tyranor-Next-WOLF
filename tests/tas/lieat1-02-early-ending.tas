@@ -1,0 +1,8 @@
+# Go alone on the first night
+keys 12 RRRUUUUUUULLUUUU
+auto 12000
+event 7
+check 23 8 18 key 30
+keys 12 Z
+wait 300
+returned 3 0

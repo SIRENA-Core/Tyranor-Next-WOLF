@@ -1,0 +1,75 @@
+# Leave the hall and return to the starting area
+keys 12 URL
+keys 6 Z
+auto 24000
+keys 12 DDDDDDDDDDRDDDDDDDDDDDDDLLD
+auto 18000
+keys 12 DDDDDDDDDDDDDDDD
+keys 6 Z
+auto 18000
+var 0 11
+check 1 14 28 walk
+
+# Reach the corridor
+keys 12 UUUUUUUUUUUUUUUU
+keys 6 Z
+auto 12000
+keys 12 UUUUUUUULULUUUUURUUUUUUUUUU
+keys 6 Z
+auto 24000
+keys 12 DDDDDDDDDDDLDDDDDDDDDDDDDRRD
+auto 6000
+keys 12 DDLLLLLLLLLLLLUUUUUUURUUURRRRRRRRRRUUU
+auto 24000
+var 0 12
+var 1 1
+check 3 16 12 walk
+
+# Question all four maids
+keys 12 UUUUUUUUUUU
+keys 6 Z
+auto 12000
+keys 12 DDDDDLLLLLU
+keys 6 Z
+auto 6000
+keys 12 UUUUUUUUUU
+keys 6 Z
+auto 12000
+keys 12 DDDDDDDDDDRD
+auto 6000
+keys 12 DLLLLLLLLU
+keys 6 Z
+auto 6000
+keys 12 UUUULLUUUUUU
+keys 6 Z
+auto 18000
+wait 4 L
+wait 2
+wait 2 Z
+auto 18000
+keys 12 ULL
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+keys 12 RR
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+keys 12 RR
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+keys 12 RR
+wait 4 U
+wait 2
+wait 2 Z
+auto 18000
+var 1 5
+var 2 2
+var 3 2
+var 4 2
+var 5 2
+check 7 15 5 walk

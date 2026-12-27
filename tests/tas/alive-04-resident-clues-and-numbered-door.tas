@@ -1,0 +1,76 @@
+keys 11 DDDDDDDD
+keys 7 D
+wait 30
+keys 11 D
+keys 11 LLL
+keys 7 L
+wait 30
+keys 11 L
+keys 11 U
+keys 11 LLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 7 U
+wait 30
+keys 11 UUU
+keys 11 LLL
+keys 11 U
+keys 11 L
+keys 11 UUUUU
+keys 7 R
+wait 0 Z
+wait 6
+auto 1000
+keys 11 D
+keys 11 RR
+keys 11 U
+keys 7 R
+wait 0 Z
+wait 6
+auto 1000
+keys 11 D
+keys 11 RR
+keys 11 U
+keys 7 R
+wait 0 Z
+wait 6
+auto 1000
+keys 11 D
+keys 11 LLLL
+keys 11 DDDDDDD
+keys 11 RRR
+keys 11 D
+keys 11 R
+keys 7 D
+wait 30
+keys 11 RRRRRRRRRRRRRRRRR
+keys 7 U
+wait 30
+keys 11 UU
+keys 11 LL
+keys 11 U
+keys 11 L
+keys 11 UUU
+keys 11 R
+keys 7 R
+wait 0 Z
+wait 6
+auto 1000
+keys 11 D
+keys 11 L
+keys 11 DDDD
+keys 11 RRR
+keys 11 D
+keys 7 D
+wait 30
+keys 11 D
+keys 11 RRRRRRRRRRRRR
+keys 7 R
+wait 30
+keys 11 R
+keys 11 U
+keys 11 RRRRRRRRRR
+keys 7 U
+wait 30
+check 21 14 5 message
+var 1 3
+var 13 1
+var 14 1

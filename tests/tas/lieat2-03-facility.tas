@@ -1,0 +1,166 @@
+# Facility scroll and return to the inn
+keys 12 U
+wait 30
+auto 12000
+keys 12 DDDRDDD
+wait 90
+keys 12 DDDRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 30
+keys 12 UU
+wait 30
+keys 120 Z
+keys 12 UULLUUUUR
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 LDDDDRRDD
+wait 60
+keys 12 D
+wait 150
+keys 12 DDLLLLLLLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 30
+keys 12 UU
+wait 90
+keys 120 Z
+keys 12 UURRUUU
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+var 2 3
+var 3 4
+check 7 12 8 walk
+
+# Investigate the rooms and question Will
+keys 12 DDDLLDDD
+wait 150
+keys 12 DDDRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 30
+keys 12 UU
+wait 30
+keys 120 Z
+keys 12 UULLUUUUR
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 LDDDDRRDD
+wait 60
+keys 12 D
+wait 150
+keys 12 DDLLLLLUU
+wait 60
+keys 120 Z
+keys 12 UULLUUUUR
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 LDDDDRRDD
+wait 60
+keys 12 D
+wait 210
+auto 12000
+wait 60
+keys 12 LDDDDLDLD
+wait 90
+auto 12000
+wait 60
+keys 12 RRRUU
+wait 60
+keys 120 Z
+keys 12 UURRUUULL
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+auto 12000
+wait 60
+keys 12 DDDRRRRUUU
+wait 60
+keys 12 L
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+auto 12000
+wait 60
+keys 12 DDD
+wait 150
+keys 12 DDDRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRR
+wait 90
+keys 60 Z
+auto 12000
+wait 60
+keys 12 RRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRR
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UURRRUUUUL
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 RDDDDLLLDD
+wait 60
+keys 12 D
+wait 150
+keys 12 D
+wait 60
+keys 12 L
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 D
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 60
+auto 3000
+wait 80
+keys 20 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+keys 12 U
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 RRRRRR
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UULLUUUUR
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+var 4 7
+var 5 7
+var 6 1
+var 7 1
+check 15 9 7 walk

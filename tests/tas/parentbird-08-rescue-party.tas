@@ -1,0 +1,137 @@
+# Rescue party and return to second floor via legal corridor
+# Rescue both companions; first floor story
+keys 12 UU
+keys 12 L
+keys 12 UUUU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+check 35 24 10 walk
+keys 12 UU
+keys 12 LLLLLLLLLLLLLL
+keys 12 UUUUU
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+check 33 9 7 walk
+keys 12 U
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+event 3
+wait 0 U
+wait 12
+wait 0 U
+wait 12
+wait 0 Z
+wait 150
+var 200017 3
+keys 12 U
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+check 25 8 2 walk
+keys 8 L
+wait 120
+keys 8 RRR
+keys 8 DDDDDDDDDDDDD
+keys 8 LLL
+wait 0 Z
+wait 12
+check 26 16 7 walk
+keys 12 U
+keys 12 LLL
+keys 12 U
+keys 12 LLLLL
+wait 0 U
+wait 12
+wait 0 X
+wait 60
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 500
+var 200030 1
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+auto 2000
+var 300007 1
+keys 12 U
+wait 0 Z
+wait 6
+auto 12000
+var 300007 2
+keys 12 D
+keys 12 RRRRRRR
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 12000
+var 300007 3
+keys 12 R
+wait 0 Z
+wait 6
+check 25 7 15 walk
+keys 8 DDDD
+wait 80
+keys 8 RRR
+keys 8 UUUUUUUUUUUUUUUUU
+keys 8 LL
+wait 0 U
+wait 8
+wait 0 Z
+wait 6
+auto 12000
+check 33 9 7 walk
+keys 12 U
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+event 3
+wait 0 U
+wait 12
+wait 0 U
+wait 12
+wait 0 Z
+wait 150
+var 200017 1
+keys 12 U
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+check 43 24 4 walk
+keys 12 DDDDDDDDDDDDDDDDDDDDDD
+keys 12 R
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+event 0
+auto 15000
+var 300007 4
+var 300007 4
+check 31 21 9 walk

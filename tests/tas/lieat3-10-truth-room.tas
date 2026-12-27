@@ -1,0 +1,29 @@
+# LiEat 3 (150414) - truth room and return to the final corridor
+# Walk east, watch the Cyril scene on the corridor, then enter the door at (59,4) -> Map023_A.
+keys 12 UU
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+auto 6000
+keys 12 UU
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 6 Z
+keys 6 Z
+keys 6 Z
+keys 6 Z
+keys 6 Z
+wait 60
+keys 12 Z
+auto 12000
+
+# Advance the Enos/Teo/Gene conversation and leave through the bottom exit back to Map009_6.
+keys 12 UU
+auto 30000
+keys 12 DDR
+keys 12 D
+auto 18000
+
+# Assertions: back at Map009_6 start, blobs spawned
+check 20 0 7 walk
+var 16 2
+var 17 1
+var 18 1

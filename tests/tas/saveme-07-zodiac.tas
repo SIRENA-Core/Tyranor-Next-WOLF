@@ -1,0 +1,37 @@
+# Saveme - zodiac puzzle, snake, rabbit, horse, tiger, dog.
+check 24 7 5 walk
+var 200022 0
+wait 0 Z
+wait 6
+event 1
+wait 0 Z
+wait 18
+check 24 7 5 message 21 30 100
+wait 0 Z
+wait 20
+check 24 7 5 busy 21 22 23 24 25 26 27 28 29 30 40
+mouse 213 120 1
+wait 4
+mouse 213 120 0
+wait 6
+mouse 266 120 1
+wait 4
+mouse 266 120 0
+wait 6
+mouse 107 120 1
+wait 4
+mouse 107 120 0
+wait 6
+mouse 54 120 1
+wait 4
+mouse 54 120 0
+wait 6
+mouse 160 120 1
+wait 4
+mouse 160 120 0
+wait 6
+mouse -1 -1 0
+wait 420
+auto 3000
+var 200022 1
+check 24 7 5 walk !21 !22 !23 !24 !25 !26 !27 !28 !29 !30 !40

@@ -1,0 +1,186 @@
+persist
+# 《少女与魔女》(140619，丝绮拉汉化) TAS 01：标题 -> 首次进入纳户（灯火后自由行动）
+# 已通过进度：新游戏开场 -> 屋内取菜刀/磨刀 -> 移开床铺与柜子 -> 割开壁纸 -> 屋外取斧 ->
+#             破墙 -> 暗房间被送回 -> 屋外吃日光槭叶 -> 再次进入纳户（灯火）自由行动。
+# 引擎偏差说明：见工作汇报；下一段“第二次进入纳户”会在纳户事件0的 op130 动态坐标处触发
+#             unsupported=130（wolf-core/native/world.cpp:715 未对 op130 的事件编号参数求值）。
+# 已验证环境：sim_official_v23.exe --run；起点为无存档标题。
+
+# --- 新游戏・开场（屋外 -> 屋内） ---
+title 0
+wait 2
+wait 0 Z
+wait 6
+auto 6000
+check 0 14 4 walk
+var 1 1
+var 31 0
+var 24 0
+var 25 0
+
+# --- 出入屋外一次，使屋内初始化事件在返回时重新执行（EV0 定位暗道墙 EV27） ---
+keys 20 DDD
+keys 20 LLLLLL
+keys 20 DDDD
+keys 20 LLL
+keys 20 D
+wait 60
+auto 3000
+check 1 3 15 walk
+keys 20 U
+wait 60
+auto 3000
+check 0 5 11 walk
+
+# --- 洗碗槽取菜刀（EV14），碗橱按 盘子 -> 内侧 磨刀（EV15） ---
+keys 20 U
+keys 20 L
+keys 20 UUUU
+keys 20 R
+keys 20 U
+wait 0 Z
+wait 6
+auto 3000
+check 0 5 5 menu
+keys 12 Z
+auto 3000
+keys 20 D
+keys 20 R
+keys 20 U
+wait 0 Z
+wait 6
+auto 3000
+check 0 6 5 menu
+keys 12 DDD
+keys 12 Z
+auto 3000
+check 0 6 5 menu
+keys 12 D
+keys 12 Z
+auto 3000
+check 0 6 5 walk
+
+# --- 从下方调查并移开左侧床铺（EV7）与柜子（EV13） ---
+keys 20 RRRRR
+keys 20 U
+wait 0 Z
+wait 60
+auto 3000
+check 0 11 5 walk
+keys 20 R
+keys 20 U
+wait 0 Z
+wait 60
+auto 3000
+check 0 12 5 walk
+
+# --- 调查异常墙壁并割开壁纸（EV27，var 31: 0 -> 1） ---
+keys 20 U
+keys 20 U
+wait 0 Z
+wait 6
+auto 3000
+check 0 12 4 menu
+var 31 0
+keys 12 Z
+auto 3000
+check 0 12 4 walk
+var 31 1
+
+# --- 屋外取斧（屋外 EV5） ---
+keys 20 DDD
+keys 20 LLLL
+keys 20 DDDD
+keys 20 LLL
+keys 20 D
+wait 60
+auto 3000
+check 1 3 15 walk
+keys 20 U
+wait 60
+auto 3000
+check 0 5 11 walk
+keys 20 D
+wait 60
+auto 3000
+check 1 3 15 walk
+keys 20 D
+keys 20 RRR
+keys 20 D
+wait 0 Z
+wait 6
+auto 3000
+check 1 6 17 menu
+keys 12 Z
+auto 3000
+keys 36 UU
+keys 36 LLL
+keys 20 U
+wait 60
+auto 3000
+check 0 5 11 walk
+
+# --- 回屋内用斧破墙（EV27，var 31: 1 -> 2），进入暗房间后自动被送回 ---
+keys 36 U
+keys 36 RR
+keys 36 UUUUU
+keys 36 RRRRR
+keys 36 U
+keys 20 U
+wait 0 Z
+wait 6
+auto 3000
+check 0 12 4 menu
+var 31 1
+keys 12 Z
+auto 3000
+check 0 12 4 walk
+var 31 2
+keys 20 U
+wait 60
+auto 3000
+check 0 12 4 walk
+var 25 1
+
+# --- 屋外调查画架上的日光槭并吃叶（EV13，var 24/26 置 1） ---
+keys 20 DDD
+keys 20 LLLL
+keys 20 DDDD
+keys 20 LLL
+keys 20 D
+wait 60
+auto 3000
+check 1 3 15 walk
+keys 20 RRRRRRRR
+wait 0 Z
+wait 6
+auto 3000
+check 1 11 15 menu
+keys 12 Z
+auto 3000
+check 1 11 15 walk
+var 24 1
+var 26 1
+
+# --- 回屋内再次进入纳户（灯火后自由行动，EV0 教程分支将 var 26 清 0） ---
+keys 20 LLLLLLLL
+keys 20 U
+wait 60
+auto 3000
+check 0 5 11 walk
+keys 20 U
+keys 20 RR
+keys 20 UUUUU
+keys 20 RRRRR
+keys 20 U
+keys 20 U
+wait 60
+auto 3000
+check 2 8 8 walk
+var 1 1
+var 24 1
+var 25 1
+var 26 0
+var 31 2
+var 5 0
+var 6 0

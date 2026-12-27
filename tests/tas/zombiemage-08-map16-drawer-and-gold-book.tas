@@ -1,0 +1,35 @@
+# TAS 08：Map16 开木箱取金之书 item5 → 上锁抽屉用小钥匙 item2 换古いコイン item1
+# 接续 07；先在(12,10)面向右使用螺丝刀，再交互木箱取得金之书，随后到(13,6)抽屉交互。
+# Map16 木箱(12,10) 面向右使用螺丝刀 item13 打开上锁木箱（G100001=1）
+keys 12 U
+keys 12 RR
+wait 0 X
+wait 40
+wait 0 Z
+wait 60
+keys 12 LDDDD
+wait 0 Z
+wait 40
+auto 3000
+check 16 12 10 walk
+var 100001 1
+cdb 7 13 0 0
+# open crate event2 at (13,10), get gold book item5
+wait 0 Z
+wait 6
+event 2
+auto 6000
+check 16 12 10 walk
+cdb 7 5 0 1
+var 100001 2
+# drawer event1 at (13,5): stand (13,6), face U, interact -> old coin item1
+keys 12 UUUU
+keys 12 R
+wait 0 U
+wait 0 Z
+wait 6
+event 1
+auto 6000
+check 16 13 6 walk
+cdb 7 1 0 1
+cdb 7 2 0 0

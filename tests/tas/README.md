@@ -46,6 +46,10 @@ python tools/replay.py --serial 127.0.0.1:16384 --folder /sdcard/TynCheck178/Mad
 | save / load | 在地图场景保存或恢复单个内存快照，下一次 save 覆盖旧快照。load 后绝对帧号回到保存时刻，可以跨地图恢复。 |
 | camera 0 128 | 检查本帧绘制地图时视口左上角的像素位置。 |
 | gold 100 | 比对核心读取的持有金钱。适用于使用标准金钱字段的项目。 |
+| mouse 213 120 1 | 将指针移到游戏画面像素 (213,120) 并按下左键。指令本身不推进时间，状态保持到下一次 mouse。用 wait 4 等待 4 帧后再松开。 |
+| mouse 213 120 0 | 在同一位置松开按键。坐标范围为 0 到 65535，按键掩码为 0 到 7，目前事件只支持查询左键。 |
+| mouse -1 -1 0 | 将指针移出画面并释放所有按键。 |
+| text saeki | 在游戏请求文字输入时提交答案，不推进逻辑帧。需要在提交后等待一帧时显式写 `wait 1`。 |
 | cdb 1 9 1 0 | 比对可变数据库的表、行、字段与期望整数。只读取，不修改。 |
 | var 0 8 | 断言普通变量 0 等于 8。只读取，不修改。 |
 | actor 3 28 22 8 | 比对当前地图事件 3 的半格横坐标、半格纵坐标、朝向。仅写 `actor 3` 可记录当前值，录制脚本会保留完整断言。 |
@@ -164,3 +168,41 @@ python tools/replay.py --serial 127.0.0.1:16384 --timeout 600 --folder /sdcard/T
 ~~~
 
 普通调试启动的 F6 依次切换 2、4、8、1 倍。正常速度下进入剧情按 F7 自动推进，再按 F7 或手动输入中断。倍速下按 F7 恢复正常速度。临时加速不改变存档位置，快速推进时丢弃音效，不作为音频验收。正式构建和任务调试模式禁用这些入口。
+
+## 丝绮拉汉化版分支回放
+
+在运行时仓库根目录执行。先用 `adb devices -l` 核对 MuMu 序列号，将 `$serial` 设为该序列号，`$folder` 设为设备上对应版本的目录。示例使用标准调试包，游戏目录内含 `Data.wolf`。每行路线均从标题开始，使用内存槽，按表中顺序把所列文件交给同一次回放。文件名省略了 `tests/tas/` 和 `.tas`。不要将互斥分支一起传入。
+
+~~~powershell
+python tools/replay.py --serial $serial --folder $folder --timeout 500 tests/tas/lieat1-01-town.tas tests/tas/lieat1-02-investigation.tas tests/tas/lieat1-03-good-ending.tas
+~~~
+
+| 游戏版本 | 路线 | 依次使用的脚本 |
+| --- | --- | --- |
+| LiEat 140702 | 胜利 | `lieat1-01-town` → `lieat1-02-investigation` → `lieat1-03-good-ending` |
+| 同上 | 败北 | `lieat1-01-town` → `lieat1-02-investigation` → `lieat1-03-bad-ending` |
+| 同上 | 第一夜独行 | `lieat1-01-town` → `lieat1-02-early-ending` |
+| 小红帽之狼 150204 | 共同段 | `redhood-01-house-intro` → `redhood-02-moon-medicine` → `redhood-03-chase` |
+| 同上 | ED1 / ED3 | 共同段 → `redhood-04-ed1` 或 `redhood-04-ed3` |
+| 同上 | ED2 | 共同段 → `redhood-04-dodge` → `redhood-05-ed2` |
+| 同上 | 三日月药 | 共同段 → `redhood-04-dodge` → `redhood-05-crescent` |
+| 同上 | ED7 真结局 | 共同段 → `redhood-04-dodge` → `redhood-05-crescent` → `redhood-06-clues` → `redhood-07-warehouse` → `redhood-08-mary-room` → `redhood-09-forest-safe` → `redhood-10-true-ending` |
+| Alice Mare 140221 | ED7 真结局 | `alicemare-01-prologue` → `alicemare-02-letty-sign` → `alicemare-03-letty-party` → `alicemare-04-letty-end` → `alicemare-05-chelsea-medicine` → `alicemare-06-chelsea-end` → `alicemare-07-joshua-lock` → `alicemare-08-joshua-end` → `alicemare-09-stella-end` → `alicemare-10-final-school` → `alicemare-11-school-rooms` → `alicemare-12-library-trial` → `alicemare-13-final-shard` → `alicemare-14-ed7` |
+| 神大人的心脏 150808 | 真结局 | `godheart-01-axe` → `godheart-02-doll` → `godheart-03-library` → `godheart-04-field-maze` → `godheart-05-crossroads` → `godheart-06-boxes` → `godheart-07-trial` → `godheart-08-chase` → `godheart-09-ending-trials` → `godheart-10-final-escape` → `godheart-11-true-ending` |
+| LiEat 2 141025 | 食梦龙战胜利结局 | `lieat2-01-day1-to-lie-battle` → `lieat2-02-day2-to-facility` → `lieat2-03-facility` → `lieat2-04-investigation` → `lieat2-05-casino` → `lieat2-06-liar` → `lieat2-07-dragon` → `lieat2-08-good-ending` |
+| 樱色物语 151010 | 紫音子真结局 | `sakura-01-prologue-companion` → `sakura-02-first-floor-jades` → `sakura-03-second-floor-keys` → `sakura-04-third-floor-book-powder` → `sakura-05-quiz-and-sakura` → `sakura-06-true-ending` |
+| LiEat 3 150414 | 好/真结局 | `lieat3-01-prologue` → `lieat3-02-maids` → `lieat3-03-clues` → `lieat3-04-rooftop` → `lieat3-05-brett` → `lieat3-06-iris` → `lieat3-07-neil-entry` → `lieat3-08-neil-boxes` → `lieat3-09-final-prep` → `lieat3-10-truth-room` → `lieat3-11-level-grind` → `lieat3-12-final-gate` → `lieat3-13-happy-ending` → `lieat3-14-true-ending` |
+| 女子高中生和若隐若现的幽灵 140503 | TRUE END | `jkghost-01-opening-title` ～ `jkghost-22-true-ending`（共 22 段，按文件名升序串联） |
+| 丧尸千金与魔法使 140812 | 真结局 | `zombiemage-01-prologue-to-silver-key` ～ `zombiemage-12-true-ending`（共 12 段，按文件名升序串联） |
+| SecreTalk 160617 | 真结局 | `secretalk-01-prologue-to-button-room` ～ `secretalk-07-true-ending`（共 7 段，按文件名升序串联） |
+| 亲鸟之子 130805 | 真结局 | `parentbird-01-prologue-first-floor` ～ `parentbird-12-true-ending`（共 12 段，按文件名升序串联） |
+| 救了个命 130427 | 救出孔蒂，选择数码相机，尾声后返回标题 | `saveme-01` 至 `saveme-14-ending`，共 14 段，按文件名升序串联 |
+| 偏执狂 131117 | GOOD / BAD 双结局 | `paranoia-01-opening-to-phone` ～ `paranoia-07-cellar-to-choice` → `paranoia-08-good-ending` 或 `paranoia-08-bad-ending` |
+| 不停止的雨 150902 | 两人结局（真结局） | `endlessrain-01-to-bridge` ～ `endlessrain-06-two-person-ending`（共 6 段，按文件名升序串联） |
+| 幻梦女王 150528 | 真结局 | `dreamqueen-01-prologue-to-jusuma-rescue` ～ `dreamqueen-09-true-ending`（共 9 段，按文件名升序串联） |
+
+《救了个命》07 在地图 24 等待谜题图片出现，依次点蛇、兔、马、虎、狗。每次按下 4 帧，松开 6 帧。完成时检查变量 200022 从 0 变为 1，且图片 21–30 和 40 全部消失。14 核对地图 4 事件 27、地图 42 事件 2 和 `returned 3 0`。
+
+《LiEat 2》八段从标题连续运行。第 06 段击败镇上的骗子，第 07 段先回旅馆休息再挑战食梦龙。第 08 段核对胜利分支变量、两次结局图按键等待和脚本返回标题。
+
+《Alice Mare》的 `auto` 在键盘输入处停下，`text 136` 通过宿主提交答案，不消耗逻辑帧。《小红帽之狼》在剧情内自动写入 99 号槽，以上回放未启用 `persist`。

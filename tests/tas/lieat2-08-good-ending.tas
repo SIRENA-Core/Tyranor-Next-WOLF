@@ -1,0 +1,26 @@
+# Victory branch, leave the room and return to town
+keys 12 DDRDDRD
+wait 120
+auto 12000
+var 8 21
+var 15 1
+check 7 10 11 walk
+keys 12 DDD
+wait 120
+keys 12 DDRRRRRRRRRRRRRRRRRRR
+wait 120
+auto 12000
+check 6 3 5 walk
+
+# Talk to Sofia, confirm both ending pictures, require a script-driven return
+keys 12 RRRRRDDRDDDDDDDDDDDDDDDRRRRRD
+keys 6 Z
+auto 12000
+event 12
+check 6 13 26 key 30
+keys 12 Z
+auto 12000
+check 6 13 26 key 30
+keys 12 Z
+wait 300
+returned 3 0

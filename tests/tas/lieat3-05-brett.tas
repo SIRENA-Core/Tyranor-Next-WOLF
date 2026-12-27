@@ -1,0 +1,42 @@
+# Recruit Brett, follow the shadow portals and return to the hub
+keys 12 UUUUUURRRRUUUUUUULL
+wait 12 U
+wait 6 Z
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 LLLLLLLLLLLL
+wait 12 U
+wait 6 Z
+auto 6000
+keys 12 UUUULLLLL
+wait 12 U
+auto 3000
+keys 12 UUUU
+auto 3000
+keys 12 UULLLLLL
+wait 12 U
+auto 3000
+keys 12 UUU
+auto 3000
+keys 12 DDDLLLLLL
+wait 12 D
+auto 3000
+keys 12 RRRRRR
+auto 3000
+keys 12 UUUU
+auto 3000
+keys 12 LLUUULR
+keys 6 Z
+auto 6000
+keys 12 URR
+wait 12 U
+wait 6 Z
+auto 6000
+keys 12 DDRRD
+wait 12 D
+auto 6000
+var 9 1
+var 11 1
+var 12 1
+check 15 2 5 walk

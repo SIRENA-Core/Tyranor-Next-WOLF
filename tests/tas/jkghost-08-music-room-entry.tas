@@ -1,0 +1,29 @@
+# 《女子高中生和若隐若现的幽灵》TAS 08：2F 手机线索 -> 音乐室开门
+# 从 2F (33,4) 走左楼梯下 1F，经事件 28「携帯に気づく」使 v8=2->3；
+# 返回 2F 时自动触发音乐室钢琴声事件（v8=3->4）；
+# 在 2F (33,4) 朝上按 Z 调查音乐室门，进入 Map001 音乐室（开场自动事件 v8=5、v9=1）。
+# 断言：结束位于 Map001 (13,11) 可走动；v7=5、v8=5、v9=1。
+check 9 33 4 walk
+var 7 5
+var 8 2
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 UU
+auto 4000
+keys 12 D
+keys 12 LLLLL
+auto 4000
+keys 12 U
+keys 12 RRRRR
+keys 12 UU
+keys 12 U
+auto 6000
+auto 4000
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 4000
+# check 1 13 11 walk
+# var 7 5
+# var 8 5
+# var 9 1

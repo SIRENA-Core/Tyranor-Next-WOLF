@@ -1,0 +1,46 @@
+# TAS 09：Map16 → Map13 带血房间(M13 Ev3) → Map15 转盘锁抽屉取得書庫のカギ item12
+# 接续 08；乘 G200006=1 已满足进入 Map15，按 1161 开锁取书库钥匙。
+# exit map16 -> map13 (12,6)
+keys 12 DD
+keys 12 L
+keys 12 DD
+keys 12 LL
+keys 12 D
+wait 0 D
+wait 6
+auto 6000
+check 13 12 6 walk
+# map13 event3 at (18,5) -> map15 (11,11)
+keys 12 RRRRRR
+wait 0 U
+wait 6
+auto 6000
+check 15 11 11 walk
+
+# Map15 上锁抽屉：四位转盘锁，密码 1161（初始光标在千位索引3，数字全0；U增1/R移一位）
+keys 12 UUUUU
+wait 0 U
+wait 0 Z
+auto 3000
+event 10
+check 15 11 6 key
+# dial: initial cursor index 3, digits 0000; enter 1161
+wait 0 U
+wait 12
+wait 0 R
+wait 12
+wait 0 U
+wait 12
+wait 0 R
+wait 12
+keys 12 UUUUUU
+wait 0 R
+wait 12
+wait 0 U
+wait 12
+wait 0 Z
+wait 40
+auto 6000
+check 15 11 6 walk
+cdb 7 12 0 1
+var 200001 2

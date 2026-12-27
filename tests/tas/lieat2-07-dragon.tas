@@ -1,0 +1,55 @@
+# Return to the inn and rest before the Dream-Eating Dragon
+keys 12 RU
+wait 30
+keys 12 Z
+auto 12000
+keys 12 UUUUUUUULLLLLLLLLLLLL
+wait 120
+keys 12 LLLLLLLLLLLLLLLLLLUU
+keys 120 Z
+check 24 10 13 walk
+keys 12 UURRUUULR
+keys 6 Z
+auto 12000
+check 24 12 8 menu
+keys 12 Z
+auto 12000
+keys 12 DDDLDDLD
+wait 120
+keys 12 DDRRRRRUU
+keys 120 Z
+check 25 10 13 walk
+
+# Neil, then the last battle
+keys 12 UULLUU
+keys 6 Z
+auto 12000
+var 8 16
+check 25 8 10 walk
+keys 12 UU
+keys 6 Z
+auto 12000
+event 1
+check 25 8 8 key 10000
+keys 30 ZZZDZDLZZ
+auto 12000
+keys 30 ZZZZRZZ
+auto 12000
+keys 30 ZZZZULZZ
+auto 12000
+keys 30 ZZZZZZ
+auto 12000
+keys 30 ZLRZZZZZ
+auto 12000
+keys 30 ZLDDZZZRZZ
+auto 12000
+keys 30 ZZZZLZZ
+auto 12000
+check 25 8 8 key 16001
+keys 30 Z
+auto 12000
+check 25 8 8 key 16021
+keys 30 Z
+auto 12000
+var 8 20
+check 25 8 9 walk

@@ -1,0 +1,195 @@
+# LiEat 3 (150414) - level grind in the final corridor (Map009_6)
+# Map021 checks the hero level at event 0: obtain level >= 12 for the happy/true ending.
+# Heal with chocolate puffs (item 0, +30 HP) and fight the lying blob at (9,7) choosing the lie.
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 Z
+wait 60
+keys 24 XXX
+wait 60
+# Move to the tile left of the first lying blob (9,7).
+keys 12 RRRRRRRRR
+
+# Battle 1: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 2: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 3: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 4: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 5: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 6: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 7: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 8: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 9: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 10: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 11: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 12: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZ
+
+# Open menu, use chocolate puff(s), close menu.
+wait 12 X
+wait 60
+keys 24 ZZZ
+wait 60
+keys 24 XXX
+wait 60
+
+# Battle 13: talk to the blob at (9,7), choose the first option (lie), confirm battle.
+keys 6 Z
+auto 6000
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZ
+
+# Assertions: level 12 reached at the first blob tile
+check 20 8 7 walk
+cdb 0 1 4 12
+var 17 1
+var 18 1

@@ -1,0 +1,52 @@
+# LiEat 3 (150414) - final preparation and gatekeeper (Map015 -> Map009_6)
+# Equip Efina with the legendary cookie (weapon 20005) through the equip menu.
+wait 12 X
+wait 60
+keys 24 D
+keys 24 Z
+keys 24 Z
+keys 24 Z
+keys 24 Z
+keys 24 D
+keys 24 Z
+wait 60
+keys 24 X
+keys 24 X
+keys 24 X
+wait 60
+
+# Rest at the bed (Map015 event 80) to restore HP/SP.
+keys 12 DDDDD
+keys 12 LLLLLLLLLL
+keys 12 DDDD
+keys 12 LLLLLLLL
+keys 12 L
+keys 6 Z
+keys 6 Z
+keys 12 Z
+auto 6000
+
+# Walk to the gatekeeper blob (Map015 event 77), defeat it and clear the reward dialogs.
+keys 12 RR
+keys 12 D
+keys 12 RRR
+keys 12 D
+keys 12 RRR
+keys 12 D
+keys 12 RR
+keys 12 DDDD
+keys 12 D
+auto 6000
+keys 12 Z
+keys 12 Z
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+
+# Touch the final gate on the south wall (event 2), advance the cutscene and enter Map009_6.
+keys 12 DDDD
+auto 18000
+
+# Assertions: Map009_6 entry state
+check 20 1 7 walk
+var 16 0
+var 17 0
+var 18 0

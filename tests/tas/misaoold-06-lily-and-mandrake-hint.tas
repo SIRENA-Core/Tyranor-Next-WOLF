@@ -1,0 +1,91 @@
+# lockers
+keys 12 UU
+keys 12 R
+keys 12 UUUUUU
+keys 12 RR
+keys 12 LLLLLLLLLLLLLLLL
+keys 12 U
+keys 12 L
+wait 120
+keys 12 D
+keys 12 LLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+# lockers2
+wait 120
+# lockers3
+keys 12 D
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+wait 180
+keys 12 D
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+wait 180
+# backhall
+keys 12 DDDDD
+keys 12 L
+keys 12 LLLLLLLLLLLL
+wait 120
+# tolibrary
+keys 12 DD
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 DDDDDDD
+keys 12 LLLLLLL
+keys 12 UUU
+keys 12 L
+wait 120
+keys 12 RRRRRRR
+keys 12 UUUUUUUUU
+keys 12 LLL
+wait 0 U
+wait 120
+# lily2
+keys 12 UUUUUUUUUU
+keys 12 RRRRRRRRRRR
+wait 0 R
+wait 8
+wait 0 Z
+wait 30
+# lily3
+wait 0 Z
+wait 30
+# lily4
+keys 30 ZZZ
+# lily5
+wait 0 Z
+wait 60
+keys 12 LLLLL
+keys 12 U
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+# tohkoagain
+keys 6 ZZ
+keys 12 D
+keys 12 LLLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+keys 6 ZZZ
+# tohkomenu
+wait 30
+# tohko2
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+# tohko3
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+check 9 9 8 walk
+cdb 0 1 0 1
+var 100003 3

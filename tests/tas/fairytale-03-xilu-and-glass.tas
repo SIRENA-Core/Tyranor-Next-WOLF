@@ -1,0 +1,93 @@
+# fairytale-03-xilu-and-glass
+keys 12 LLLL
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 1000
+keys 12 R
+wait 0 Z
+wait 6
+auto 1000
+keys 12 R
+wait 0 Z
+wait 6
+auto 1000
+keys 12 R
+keys 12 D
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 1000
+keys 12 DD
+keys 12 RR
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 1000
+keys 12 L
+keys 12 DDD
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 1000
+keys 12 U
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 1000
+wait 0 Z
+wait 6
+auto 1000
+keys 12 UU
+keys 12 LL
+wait 0 Z
+wait 6
+auto 1000
+keys 12 U
+wait 0 U
+wait 8
+wait 0 Z
+wait 6
+wait 0 Z
+wait 6
+auto 500
+text xilu
+wait 6
+auto 2000
+keys 12 R
+wait 0 U
+wait 8
+wait 0 Z
+wait 6
+auto 1000
+wait 0 D
+wait 6
+wait 0 Z
+wait 6
+auto 2000
+keys 12 D
+keys 12 RRR
+auto 6000
+keys 12 R
+wait 0 D
+wait 8
+wait 0 Z
+wait 6
+auto 1000
+keys 12 UU
+keys 12 UU
+keys 12 L
+wait 0 U
+wait 8
+wait 0 Z
+wait 6
+auto 1000
+check 1 13 8 walk
+var 9 1
+var 11 1
+var 12 2
+var 6 0

@@ -1,0 +1,88 @@
+# Continue from 07: stab Loretta (sixth doll), finish the first-trial cutscene,
+# leave the trial hall through the upper wall object -> Map032 -> Map029,
+# trigger the pursuer scene, and stop at the chase state that requires
+# autonomous movement type 3 (approach/chase) on Map029 event 20 page 1.
+keys 13 LLLLLLL
+keys 13 D
+wait 0 Z
+wait 6
+wait 30
+wait 0 Z
+wait 6
+wait 30
+wait 0 Z
+wait 6
+wait 30
+event 4
+keys 12 Z
+auto 6000
+var 0 3
+var 1 1
+var 2 7
+var 4 1
+check 28 4 5 walk
+# Touch the upper-wall object event 0 on Map028 to warp to Map032.
+keys 13 U
+keys 13 R
+keys 13 R
+keys 13 R
+keys 13 R
+keys 13 R
+keys 13 U
+check 32 9 12 walk
+var 0 3
+var 1 1
+var 2 7
+var 4 1
+# Step onto Map032 event 0 (page 2) to warp to Map029.
+keys 13 R
+auto 6000
+var 0 3
+var 1 0
+var 2 0
+var 4 1
+check 29 14 9 walk
+# Approach Map029 event 20 and finish its first scene.
+keys 13 U
+keys 13 U
+keys 13 U
+keys 13 U
+keys 13 U
+keys 13 L
+keys 13 L
+keys 13 L
+keys 13 L
+event 20
+# Confirm the pursuer scene manually so control returns right before Event 20's chase catches us.
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+var 0 3
+var 4 1
+check 29 10 7 walk

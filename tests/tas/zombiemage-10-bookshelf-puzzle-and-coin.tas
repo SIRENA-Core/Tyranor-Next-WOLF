@@ -1,0 +1,175 @@
+# TAS 10：Map8 双书架机关（G0=G1=1 → G3=1）→ 在(7,4)面向up使用古いコイン（G200007=1）
+# 接续 09；左书架：金→茶→赤，右书架：银→绿→蓝；完成后门机关自动播放(G4=1)，再开启地下铁板。
+# map15 exit -> map13 (18,6)
+# v31 retrieve green book from statue/painting before bookshelf
+keys 12 DDDDD
+wait 0 D
+wait 6
+auto 5000
+check 13 18 6 walk
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 5000
+
+keys 12 D
+keys 12 RRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+auto 3000
+auto 3000
+auto 3000
+auto 3000
+auto 3000
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+
+auto 3000
+keys 12 R
+wait 0 Z
+wait 6
+auto 3000
+
+keys 12 D
+keys 12 R
+wait 0 U
+wait 0 Z
+wait 6
+auto 3000
+
+wait 0 D
+wait 12
+wait 0 Z
+wait 6
+auto 3000
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+cdb 7 4 0 1
+
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 L
+auto 3000
+keys 12 LLL
+check 13 18 6 walk
+cdb 7 4 0 1
+
+# map13 -> map7 (16,5) via left exit event0 at (2,6)
+keys 12 LLLLLLLLLLLLLLL
+wait 0 L
+wait 6
+auto 6000
+check 7 16 5 walk
+# map7 -> map8 via library door event1 at (9,2), consume item12
+keys 12 D
+keys 12 LL
+keys 12 U
+keys 12 L
+keys 12 UU
+keys 12 LLLL
+wait 0 U
+wait 6
+auto 6000
+cdb 7 12 0 0
+check 8 9 11 walk
+
+# map8 left bookshelf event9 at (8,7), approach (8,8) face U
+keys 12 UUU
+keys 12 L
+wait 0 U
+wait 0 Z
+auto 3000
+check 8 8 8 walk
+wait 0 Z
+auto 3000
+event 9
+check 8 8 8 menu
+# Event9 success: 金色 (index1), 茶色 (index1), 红色 (index0)
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+check 8 8 8 menu
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+check 8 8 8 menu
+wait 0 Z
+wait 60
+var 0 1
+check 8 8 8 walk
+cdb 7 3 0 0
+cdb 7 5 0 0
+cdb 7 7 0 0
+cdb 7 9 0 1
+# map8 right bookshelf event13 at (11,7), approach (11,8) face U
+keys 12 RRR
+wait 0 U
+wait 0 Z
+auto 3000
+check 8 11 8 walk
+wait 0 Z
+auto 3000
+event 13
+check 8 11 8 menu
+# choose 银色 index2, 绿色 index0, 蓝色 index0
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+check 8 11 8 menu
+wait 0 Z
+wait 30
+check 8 11 8 menu
+wait 0 Z
+wait 120
+var 3 1
+cdb 7 4 0 0
+cdb 7 6 0 0
+cdb 7 8 0 0
+cdb 7 10 0 1
+auto 3000
+var 4 1
+check 8 11 8 walk
+keys 12 LLLLL
+keys 12 UUUU
+keys 12 R
+wait 0 U
+wait 0 Z
+auto 3000
+check 8 7 4 walk
+
+# use old coin item1 at map8 (7,4) facing up (item list: initial p3 item18 -> L p2 -> D p0 item1)
+wait 20
+wait 0 X
+wait 40
+wait 0 Z
+wait 60
+wait 0 L
+wait 20
+wait 0 D
+wait 20
+wait 0 Z
+wait 40
+auto 6000
+check 8 7 4 walk
+var 200007 1
+cdb 7 1 0 0

@@ -1,0 +1,325 @@
+# 接手枪。回玄关推进归还事件，浴室目击、偷听玛丽房间、取收音机、让卡缪待机并放置开启收音机，藏入壁橱引出真凶；取玛丽隐藏室玻璃珠并投掷脱逃至玄关触发终局与制作人员表，确认 ED7「小红帽之狼」插画与 2300007=1 后返回标题（解锁附赠房间）。
+keys 12 L
+auto 36000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+auto 6000
+keys 12 UUUUUU
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+# Look into the bath (touch 7) -> triggers sighting of enemy02!
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 12000
+# Exit Bathroom (touch 0 -> v100003=2!)
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 12000
+# Go to Entrance -> 2F -> Mary room door (interact 3 -> v100003=3 or 4!)
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 6000
+keys 12 UUUUUUUUUUUUUUUUU
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 24000
+keys 12 D
+keys 12 Z
+auto 24000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+auto 6000
+keys 12 UUUUUUUUUUUUUUUUU
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 6000
+keys 12 UUUUUU
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 L
+auto 6000
+keys 12 D
+keys 12 Z
+auto 6000
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 6000
+keys 12 UUUUUUUUUU
+keys 12 RRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 R
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 Z
+auto 6000
+keys 12 LLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+wait 310
+keys 12 D
+auto 6000
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LLLL
+wait 4 U
+wait 2
+wait 2 Z
+auto 6000
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 6000
+# Choose 4 (丢玻璃珠)
+keys 12 UU
+keys 12 Z
+auto 6000
+# Now on 2F (Map004_1) at (5,5), run to Entrance (ev 0 at 9,24) while dodging killer
+keys 8 DDDDDDDDDDDDDDDDDDD
+auto 6000
+var 100003 13
+keys 9 LLLLLDLDDDDDDRRRRRRRD
+wait 0 Z
+wait 6
+auto 12000
+check 2 23 19 key 1
+event 3
+wait 2 Z
+wait 0 confirm
+wait 30
+wait 0 confirm
+var 300007 1
+auto 6000
+returned 4 0

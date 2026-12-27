@@ -1,0 +1,162 @@
+# Investigate locked door and trigger Sano
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 LLLLLL
+auto 3000
+
+# Meet Sano and enter room
+wait 120
+auto 3000
+keys 12 D
+keys 12 RRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+check 23 9 9 walk
+
+# Read clues and obtain ladder
+keys 12 U
+keys 12 RR
+wait 0 Z
+wait 6
+auto 3000
+cdb 1 16 1 1
+keys 12 U
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 LL
+wait 0 Z
+wait 6
+auto 3000
+keys 12 RR
+keys 12 DDD
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+check 20 30 18 walk
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 UUUU
+auto 3000
+check 21 6 19 walk
+
+# Bridge broken floor and obtain drawer key
+keys 12 RRRRRRRRRRRRRRRRR
+wait 0 R
+wait 12
+wait 0 X
+wait 60
+wait 0 L
+wait 12
+wait 0 L
+wait 12
+wait 0 L
+wait 12
+wait 0 Z
+auto 4000
+cdb 1 16 1 0
+var 200021 1
+keys 12 RRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+check 22 9 10 walk
+keys 12 UUUU
+keys 12 RRR
+wait 0 U
+wait 12
+wait 0 Z
+auto 3000
+cdb 1 17 1 1
+
+# Return to drawer
+keys 12 DDDDD
+keys 12 LLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+check 21 30 18 walk
+keys 12 D
+keys 12 LLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLLLLLL
+keys 12 UU
+keys 12 L
+keys 8 U
+wait 120
+check 20 3 19 walk
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+check 23 9 9 walk
+keys 12 LL
+wait 0 U
+wait 12
+
+# Unlock zodiac room and take lubricant
+wait 0 X
+wait 60
+wait 0 L
+wait 12
+wait 0 L
+wait 12
+wait 0 L
+wait 12
+wait 0 Z
+auto 4000
+cdb 1 17 1 0
+cdb 1 18 1 1
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+check 20 30 18 walk
+keys 12 LLLLLLLLL
+wait 0 U
+wait 12
+wait 0 X
+wait 60
+wait 0 L
+wait 12
+wait 0 L
+wait 12
+wait 0 L
+wait 12
+wait 0 Z
+auto 4000
+cdb 1 18 1 0
+var 200023 1
+wait 0 Z
+wait 6
+check 24 9 9 walk
+keys 12 UU
+keys 12 RR
+wait 0 Z
+wait 6
+auto 3000
+cdb 1 21 1 1
+
+# Checkpoint before zodiac puzzle
+keys 12 UU
+keys 12 LLLL
+wait 0 U
+wait 12
+check 24 7 5 walk
+var 200022 0
+cdb 1 21 1 1
+cdb 1 22 1 1
+cdb 1 30 1 1
+check 24 7 5 walk

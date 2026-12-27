@@ -1,0 +1,84 @@
+# Block the pursuer with the crate before opening the drawer.
+keys 12 LDDRUZ
+wait 30
+keys 12 DDD
+keys 12 RRRR
+keys 12 U
+keys 12 X
+wait 60
+keys 12 LLLL
+keys 12 Z
+auto 12000
+var 200032 1
+cdb 1 23 1 0
+keys 12 Z
+auto 12000
+# Leave the first two butterflies, take the last two.
+keys 12 DZ
+auto 12000
+keys 12 DZ
+auto 12000
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+cdb 1 24 1 1
+check 33 13 9 walk
+keys 12 LLLLUUUUZ
+wait 30
+keys 12 UUZ
+auto 12000
+var 200031 4
+check 31 5 7 walk
+keys 12 R
+keys 12 UU
+keys 12 RRRRRRRRRRRRRRRRRR
+keys 12 U
+keys 12 X
+wait 60
+keys 12 LLLL
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+var 200033 1
+check 34 10 13 walk
+
+# Pick up the back scratcher and unlock the safe (8569).
+keys 12 UUUU
+keys 12 LLLLLLLL
+keys 12 UZ
+auto 12000
+cdb 1 25 1 1
+keys 12 RRRRRRRRRR
+keys 12 UU
+keys 12 RRRRR
+keys 12 UUU
+keys 12 LLLLLLLLLL
+keys 12 UZ
+auto 12000
+check 35 33 9 walk
+keys 12 UU
+keys 12 LLLLLLLLLLLLLLLLLLL
+keys 12 UZ
+auto 12000
+keys 12 DDRUUUUURDDDDRDZ
+auto 12000
+cdb 1 27 1 1
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRRRRRR
+keys 12 RZ
+auto 12000
+check 36 8 6 walk
+
+# Pull the note out of the gap.
+keys 12 U
+keys 12 RRR
+keys 12 X
+wait 60
+keys 12 LLLL
+keys 12 Z
+wait 2
+auto 12000
+cdb 1 26 1 1
+check 36 11 5 walk

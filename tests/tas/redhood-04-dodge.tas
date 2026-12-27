@@ -1,0 +1,15 @@
+# 接第三段，选「躲避」，下楼找卡缪，对话后可寻找解药。
+keys 12 D
+keys 12 Z
+auto 18000
+var 3 2
+keys 12 LLLLL
+keys 12 D
+keys 12 L
+keys 12 DDDDDD
+keys 12 RRRRRRR
+keys 12 R
+keys 12 Z
+auto 6000
+var 2 2
+check 4 9 15 walk

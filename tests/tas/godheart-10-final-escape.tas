@@ -1,0 +1,56 @@
+# Finish the final escape rooms (Map024_1 -> Map051 -> Map051_1), clear the
+# flashback that raises v0 to 11, then return to the Map020_1 locked door.
+keys 13 R
+keys 13 UU
+keys 13 R
+keys 13 U
+auto 1000
+keys 13 U
+auto 1000
+keys 13 U
+auto 1000
+keys 12 Z
+auto 4000
+keys 13 UUUUUUUUUUUUU
+auto 6000
+keys 13 UUUUUU
+keys 9 U
+keys 13 UUUUUUUUUUUUU
+auto 6000
+keys 13 UUUUUUUUU
+keys 13 UUUU
+keys 9 U
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 U
+wait 60
+keys 13 UUUUUUUUUU
+keys 9 U
+auto 30000
+keys 13 DDDDDDDDDDDD
+keys 9 D
+keys 13 DDDDDDDDDDDDD
+keys 9 D
+keys 13 DDDDDDDDDDDDD
+keys 9 D
+var 200002 12
+var 0 11
+var 1 4
+var 4 1
+check 49 12 7 walk

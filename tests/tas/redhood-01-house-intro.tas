@@ -1,0 +1,209 @@
+# 《小红帽之狼》Part 1: 开场 -> 摘小花束 -> 会合卡米尔进屋 -> 玛丽房间花瓶/火钳 -> 厨房取水浇花 -> 女佣房读日记 -> 进入关闭的房间
+# --- s01 ---
+title 0
+auto 18000
+keys 12 D
+keys 12 Z
+auto 18000
+# --- s02 ---
+keys 12 DDDDDDDDDDD
+keys 12 RRRRRRRRR
+auto 6000
+# --- s03 ---
+keys 12 DDD
+keys 12 RRRRRRRR
+keys 12 DD
+keys 12 RRRRRR
+keys 12 D
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 UUUUUUUUUUUUUUU
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRR
+auto 6000
+# --- s04 ---
+cdb 7 11 0 1
+keys 12 UUU
+keys 12 R
+keys 12 UUU
+keys 12 RRRRRR
+keys 12 UUUUUUUUUUU
+auto 18000
+keys 12 RRRRRRRR
+keys 12 UUU
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 6000
+cdb 7 12 0 1
+keys 12 DDDD
+keys 12 LLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 18000
+# --- s05 ---
+keys 12 UUUUU
+keys 12 LLLLLLLL
+keys 12 UUUUUU
+keys 12 RRRRRR
+keys 12 UUUUUUU
+keys 12 R
+auto 6000
+# --- s06 ---
+keys 12 UUUUUUUUUUUUUUUUU
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 18000
+# --- s07 ---
+keys 12 L
+auto 18000
+keys 12 UU
+keys 12 RRR
+keys 12 U
+keys 12 Z
+auto 6000
+cdb 7 13 0 1
+keys 12 LLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 U
+keys 12 RR
+keys 12 U
+keys 12 Z
+auto 6000
+# --- s08 ---
+keys 12 D
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+cdb 7 14 0 1
+keys 12 DDD
+keys 12 RRRRRRRRR
+keys 12 D
+keys 12 RRRR
+auto 6000
+keys 12 DDDDDDDDDDDDDDDDDD
+keys 12 R
+auto 6000
+keys 12 DDDDDDD
+keys 12 RRRRR
+keys 12 D
+keys 12 R
+keys 12 DDDD
+keys 12 LL
+keys 12 U
+keys 12 LLLLL
+keys 12 UU
+keys 12 L
+auto 6000
+# --- s09 ---
+keys 12 UUUUUUUUUUUUUUUUUU
+keys 12 RRR
+keys 12 R
+keys 12 Z
+auto 6000
+keys 12 U
+keys 12 RRRRRRRRR
+keys 12 D
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+cdb 7 15 0 1
+keys 12 UU
+keys 12 R
+keys 12 U
+keys 12 Z
+auto 6000
+# --- s10 ---
+keys 12 Z
+auto 6000
+cdb 7 16 0 1
+keys 12 DD
+keys 12 LLLLLLLLLLL
+auto 6000
+keys 12 DDDDDDDDDDDDDDDDDD
+keys 12 LL
+auto 6000
+keys 12 DD
+keys 12 LLLLLLL
+keys 12 UUUUUU
+keys 12 RRRRRR
+keys 12 UUUUUUU
+keys 12 R
+auto 6000
+keys 12 UUUUUUUUUUUUUUUUUUU
+keys 12 U
+keys 12 Z
+auto 6000
+# --- s11 ---
+keys 12 Z
+auto 6000
+keys 12 LLL
+keys 12 U
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+cdb 7 17 0 1
+keys 12 D
+keys 12 RRRR
+keys 12 R
+keys 12 Z
+auto 6000
+# --- s12 ---
+keys 12 R
+auto 6000
+keys 12 RRR
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 18000
+keys 12 U
+keys 12 LLL
+keys 12 D
+keys 12 LLL
+auto 6000
+keys 12 U
+keys 12 LLLL
+keys 12 L
+keys 12 Z
+auto 6000
+keys 12 L
+keys 12 U
+keys 12 LLLLLLL
+keys 12 UU
+keys 12 L
+keys 12 U
+keys 12 Z
+auto 6000
+cdb 7 18 0 1
+keys 12 DDD
+keys 12 RRRRRR
+keys 12 D
+keys 12 RRRR
+auto 6000
+keys 12 DDDDDDDDDDDDDDDDDD
+keys 12 R
+auto 6000
+keys 12 DDDDDD
+keys 12 LLLLLLL
+keys 12 U
+keys 12 Z
+auto 6000
+# --- checkpoint ---
+check 9 10 13 walk
+cdb 7 14 0 1

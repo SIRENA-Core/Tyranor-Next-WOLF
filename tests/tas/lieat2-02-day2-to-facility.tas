@@ -1,0 +1,100 @@
+# LiEat 2 (141025_LiEat2) segment 2/8
+# Continues right after lieat2-01-day1-to-lie-battle.tas (no title command).
+# Route: battle end -> guard office -> town -> inn lobby/room -> Harold (v1=6)
+#    -> sleep event -> wake in room 24 (v1=7 v2=1) -> inn lobby day 2
+#    -> town day 2 -> facility Map008_A_1 (mapId 19) interior (10,9).
+# Segment 03 enters event 2 and exercises character property 4 in common event 221.
+# End: Map008_A_1.mps (mapId 19) at (10,9), walk, v0=12 v1=7 v2=1.
+# guard office visit (Map005_2 id 17) then back to town
+
+keys 12 DDDDDDDDDDDDDDDDDDDD
+wait 30
+check 17 10 8 walk
+var 0 12
+var 1 5
+keys 12 UUUUUU
+wait 30
+wait 0 Z
+wait 60
+check 6 14 28 walk
+# town -> inn lobby Map001 (id 1) -> Map007 (id 7) at (10,13)
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUU
+wait 10
+keys 12 LLLLLLLLL
+wait 10
+keys 12 DD
+wait 10
+keys 12 LLLL
+wait 10
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 10
+keys 12 UU
+wait 10
+wait 0 Z
+wait 30
+check 7 10 13 walk
+var 1 5
+# walk around furniture to Harold (9,8), talk (auto advances dialogue) -> v1=6
+keys 12 UU
+wait 10
+keys 12 LL
+wait 10
+keys 12 UUU
+wait 10
+keys 12 R
+wait 10
+wait 0 Z
+wait 30
+auto 8000
+wait 30
+var 1 6
+check 7 9 8 walk
+# interact with room sleep event from (12,8), choose 要睡了, auto through sleep -> room Map007_A_A_2 (id 24) pos (14,7)
+keys 12 RRRRRRRR
+wait 20
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+auto 12000
+wait 30
+var 0 12
+var 1 7
+var 2 1
+check 24 14 7 walk
+# leave bedroom -> inn lobby Map001_2 (id 22) -> town day 2 Map006_2 (id 18)
+keys 12 LLLL
+wait 20
+keys 12 DDDDDDDDDD
+wait 20
+keys 12 LL
+wait 20
+keys 12 DDDDD
+wait 30
+check 22 2 9 walk
+keys 12 RRRRRRRRRRRRRRRRRRRR
+wait 30
+check 18 4 5 walk
+var 0 12
+var 1 7
+var 2 1
+# town (14,3) -> door (14,2) -> facility Map008_A_1 (id 19) at (10,18)
+keys 12 RRRRRRRRRR
+wait 20
+keys 12 UUU
+wait 20
+wait 0 Z
+wait 30
+check 19 10 18 walk
+# walk up 9 tiles and stop at (10,9); stepping onto (10,8) triggers event 2
+keys 12 UUUUUUUUU
+wait 30
+var 0 12
+var 1 7
+var 2 1
+var 8 0
+check 19 10 9 walk

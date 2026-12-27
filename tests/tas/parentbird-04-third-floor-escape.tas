@@ -1,0 +1,14 @@
+# Lure the pursuer north and use its pause to cross the corridor
+keys 8 U
+keys 8 LLLLLLLL
+wait 100
+wait 65
+wait 20
+keys 8 DD
+keys 8 LLLLLLLLLLLL
+keys 8 UUUUUUUU
+wait 0 U
+wait 8
+wait 0 Z
+wait 6
+check 33 9 7 walk

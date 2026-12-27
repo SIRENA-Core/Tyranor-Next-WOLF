@@ -1,0 +1,80 @@
+# Equip both characters, rest and defeat the maid
+wait 12 X
+wait 60
+keys 24 DZZZZ
+wait 60
+keys 24 XXXX
+wait 60
+wait 12 X
+wait 60
+keys 24 DZDZZZ
+wait 60
+keys 24 XXXX
+wait 60
+keys 12 UULLLL
+wait 12 U
+wait 6 Z
+auto 6000
+keys 12 UUUUUUUUULLLLL
+keys 6 Z
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 DDDDRRDDDDRDRR
+wait 12 D
+auto 6000
+keys 12 LLLLLLLLLLL
+wait 12 U
+wait 6 Z
+auto 6000
+keys 12 UUUUUUUUUURDU
+keys 6 Z
+auto 6000
+keys 12 Z
+auto 6000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+check 11 12 4 walk
+
+# Take the stairs and finish the next fight
+keys 12 DDDDDDDDDD
+wait 12 D
+auto 6000
+keys 12 RRRRRUUUUR
+wait 12 U
+auto 12000
+keys 12 UU
+auto 12000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+var 6 3
+check 14 3 23 walk
+
+# Reach the rooftop and enter 8018 on the keypad
+keys 12 UURRRRRRRRRRRRUUUUUUUUUUUUUUUULLLLLLLL
+wait 12 U
+wait 6 Z
+auto 12000
+keys 12 UUUUUUUUUUUUUURRR
+keys 6 Z
+auto 6000
+keys 12 ULLU
+keys 6 Z
+auto 6000
+keys 12 DDLLL
+keys 6 Z
+auto 6000
+keys 12 DDRZDZUUULZDDRZDRZ
+auto 6000
+var 6 6
+check 15 10 14 walk
+
+# Approach Iris
+keys 12 DDDD
+auto 6000
+keys 12 DRR
+auto 12000
+var 6 9
+var 7 1
+check 15 12 18 walk

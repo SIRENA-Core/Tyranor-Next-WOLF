@@ -1,0 +1,65 @@
+# Oil and turn the wheel, then use the safe key.
+keys 12 DDDDD
+keys 12 L
+keys 12 DZ
+auto 12000
+check 37 3 5 walk
+keys 12 DDDDDD
+keys 12 RRRRRRRRRRRRRRRRR
+keys 12 RR
+keys 12 U
+keys 12 X
+wait 60
+keys 12 LLL
+keys 12 Z
+auto 12000
+var 200034 1
+cdb 1 21 1 0
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+keys 12 X
+wait 60
+keys 12 LLLLL
+keys 12 Z
+auto 12000
+var 200035 1
+cdb 1 27 1 0
+keys 12 Z
+auto 12000
+check 38 22 15 walk
+keys 12 UUUUUUUU
+keys 12 LLLLL
+keys 12 DD
+keys 12 LLLLL
+keys 12 DZ
+auto 12000
+var 200036 1
+cdb 1 28 1 1
+
+# Hide in the far corner until the patrol returns and leaves.
+keys 12 LLLLLLLLUUUU
+wait 1500
+keys 12 DD
+keys 12 RRRRRRRRRRRRRRRRR
+keys 12 DDDDDDDD
+keys 12 R
+keys 12 DZ
+auto 12000
+check 37 35 11 walk
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 UUUUUU
+keys 12 UZ
+auto 12000
+keys 12 UUUU
+keys 12 LLL
+keys 12 LZ
+auto 12000
+keys 12 DD
+keys 12 LLLL
+keys 12 DZ
+auto 12000
+check 34 7 4 walk

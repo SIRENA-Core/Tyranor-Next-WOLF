@@ -1,0 +1,80 @@
+# 丧尸千金与魔法使（151108）真结局 TAS 01：标题 → 序章 → 洋馆探索 → 取得银钥匙
+# v31: title, Map18/14/13/7/19/17 and legal Map20/22 path; statue/painting green book moved to segment 10.
+# 关键断言：绘本 item17（段内）；银钥匙 item20（段末）。
+title 0
+auto 6000
+keys 12 Z
+auto 60000
+keys 12 D
+keys 12 LLLL
+keys 12 UU
+wait 0 Z
+wait 6
+auto 3000
+keys 12 R
+wait 0 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 L
+keys 12 DDDDD
+keys 12 D
+wait 30
+keys 12 LLLL
+wait 30
+keys 12 LLLLLLLLLLLL
+keys 8 L
+wait 30
+keys 12 L
+keys 12 U
+keys 12 LLL
+wait 0 U
+wait 0 Z
+wait 6
+auto 3000
+cdb 7 17 0 1
+keys 12 D
+keys 12 LLLLLLLLL
+wait 60
+keys 12 L
+wait 30
+keys 12 L
+wait 30
+auto 12000
+
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 5000
+
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 5000
+
+keys 12 R
+keys 12 DDD
+keys 12 RRRRRRRR
+wait 0 Z
+wait 6
+auto 3000
+wait 0 D
+wait 12
+wait 0 Z
+wait 6
+auto 3000
+cdb 7 20 0 1
+check 22 13 10 walk

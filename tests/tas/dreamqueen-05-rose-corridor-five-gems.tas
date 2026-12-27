@@ -1,0 +1,331 @@
+# v29 verified Marr quest checkpoint
+keys 12 D
+keys 12 R
+keys 12 DDDDDDDDDDDD
+keys 12 L
+keys 12 DDDDDDDD
+keys 12 R
+keys 12 DDDDDD
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 DDDDDDDDDDDD
+wait 60
+auto 6000
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+wait 60
+auto 6000
+wait 30
+keys 12 DDDD
+keys 12 RRR
+keys 12 D
+keys 12 RRRRR
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 UUUUU
+keys 12 RRR
+wait 60
+auto 6000
+wait 30
+keys 12 UU
+keys 12 RRRRRRRRRRRRRR
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 R
+keys 12 UU
+keys 12 RR
+keys 12 UU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUU
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 UUUUU
+keys 12 LLLLLLLL
+wait 60
+auto 6000
+wait 30
+keys 12 LLLLLLLLLLLLLLLLLLL
+wait 0 Z
+wait 6
+wait 30
+auto 6000
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 RRRRRRRRRRRRRRRRRRRR
+wait 60
+auto 6000
+wait 30
+keys 12 D
+keys 12 R
+keys 12 DD
+keys 12 RR
+keys 12 DD
+keys 12 RR
+keys 12 D
+keys 12 RR
+keys 12 D
+wait 60
+auto 6000
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+wait 60
+auto 6000
+wait 30
+keys 12 DDD
+keys 12 LL
+keys 12 DD
+keys 12 LLLLLL
+wait 60
+auto 6000
+wait 30
+keys 12 D
+keys 12 LLLLLLLLLLLLL
+keys 12 DD
+keys 12 LLL
+wait 60
+auto 6000
+wait 30
+keys 12 LLLLLLLLLL
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 L
+keys 12 UU
+keys 12 LL
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUU
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 UUUUUUUUUUU
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 UUUUUU
+keys 12 L
+keys 12 UUUUUUUUU
+keys 12 R
+keys 12 UUUUUUUUUUUU
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+wait 30
+auto 6000
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 DDDDDDDDDDDDD
+keys 12 L
+keys 12 DDDDDDDD
+keys 12 R
+keys 12 DDDDDD
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 DDDDDDDDDDDD
+wait 60
+auto 6000
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+wait 60
+auto 6000
+wait 30
+keys 12 DDDD
+keys 12 RRR
+keys 12 D
+keys 12 RRRRR
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 UUUUU
+keys 12 RRR
+wait 60
+auto 6000
+wait 30
+keys 12 UU
+keys 12 RRRRRRRRRRRRRR
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 R
+keys 12 UU
+keys 12 RR
+keys 12 UU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 LL
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 LLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+wait 30
+auto 6000
+wait 30
+keys 12 D
+keys 12 RRRRRRRRRRR
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 DD
+keys 12 R
+keys 12 DDDDDDDDDDDDDDDDDDDDDDD
+keys 12 R
+keys 12 D
+wait 60
+auto 6000
+wait 30
+keys 12 DDD
+keys 12 LL
+keys 12 DD
+keys 12 LLLLLL
+wait 60
+auto 6000
+wait 30
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 U
+keys 12 L
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+wait 30
+auto 6000
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 UUUUU
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 UUUU
+auto 6000
+keys 12 U
+keys 12 LLL
+keys 12 UUUUUU
+wait 30
+wait 0 L
+wait 30
+wait 0 Z
+wait 30
+auto 6000
+wait 30
+wait 0 Z
+wait 60
+auto 6000
+wait 30
+keys 12 Z
+wait 30
+auto 6000
+wait 30
+keys 12 DDDDDD
+keys 12 RR
+keys 12 UUU
+keys 12 R
+wait 60
+auto 6000
+wait 30
+keys 12 D
+keys 12 RRR
+keys 12 DDDDDDDD
+keys 12 LLLL
+keys 12 D
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+var 900012 5
+check 48 6 22 walk

@@ -1,0 +1,28 @@
+# Paranoiac (131117_偏执狂) - 08: 选择第二项，接听电话后回书斋进入 BAD END。
+check 1 11 17 menu
+keys 12 DZ
+auto 12000
+var 201 0
+var 202 1
+check 1 11 17 walk
+keys 8 UUUUUUURRRRRRRRRRR
+auto 12000
+keys 8 RRRRRRRRRRUU
+keys 12 Z
+auto 12000
+check 7 10 11 walk
+keys 8 LLLLLUUUUUU
+keys 12 Z
+auto 12000
+var 203 1
+check 12 5 6 walk
+keys 8 RRRRDDDDDD
+keys 12 Z
+auto 12000
+keys 8 RRRRRRRRRRRRRRRRU
+keys 12 Z
+auto 12000 17
+wait 180
+event 2
+auto 35000
+returned 3 0

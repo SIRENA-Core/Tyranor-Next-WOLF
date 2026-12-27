@@ -1,0 +1,250 @@
+# Alice Mare - 01 Prologue (Real World -> Wonderland -> Doors Hub)
+title 0
+auto 6000
+keys 12 LL
+keys 12 D
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 D
+keys 12 LLLLLL
+keys 12 Z
+auto 3000
+keys 12 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Stella (ev 5)
+keys 12 L
+keys 12 UU
+keys 12 LLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Joshua (ev 4)
+keys 12 D
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Chelsy (ev 3)
+keys 12 D
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Letty (ev 2)
+keys 12 D
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+# Return to entrance hall (ev 1) -> 1F hallway (ev 0) -> Teacher's room (ev 0)
+keys 12 DDD
+keys 12 RRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 3000
+keys 12 RRRRRRRRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 3000
+keys 12 RRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+# Talk to Teacher (p2) -> teleports to mapId=4 dining room
+keys 12 UU
+keys 12 RRRRR
+wait 0 Z
+wait 6
+auto 12000
+# Exit dining room (ev 0) -> 1F hallway
+keys 12 DDDDDDDDDD
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+# Go to entrance hall -> rooms hallway
+keys 12 DDDDDDD
+keys 12 LLLLLLLLLLLLLL
+keys 12 Z
+auto 3000
+keys 12 LLLLLLLLLLLLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Letty (ev 2)
+keys 12 L
+keys 12 UU
+keys 12 LLLLLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Stella (ev 5)
+keys 12 D
+keys 12 RRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Chelsy (ev 3)
+keys 12 D
+keys 12 LLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+# Talk to Joshua (ev 4)
+keys 12 D
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+wait 0 Z
+wait 6
+auto 3000
+keys 12 DDD
+keys 12 RRRRRRRRRR
+wait 0 Z
+wait 6
+auto 3000
+keys 12 R
+keys 12 UUU
+keys 12 RRRRRRRRR
+keys 12 UU
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUUUUU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+# Inspect butterfly and choose rescue (cutscene auto-exits to 2F m12)
+keys 12 UUUUUUUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 12000
+# 2F -> 1F entrance -> rooms hallway -> Allen's room (ev 0)
+keys 12 DDDDDD
+keys 12 LLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+keys 12 DDDDD
+keys 12 LLLLLLLLLL
+wait 0 Z
+wait 6
+auto 3000
+keys 12 L
+keys 12 UU
+keys 12 LLLLLLLLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+# Step onto (9,11) to enter Wonderland (m17)
+keys 12 U
+auto 12000
+# Walk north through forest -> triggers Cheshire Cat at (10,11) -> exit at (10,1)
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 R
+keys 12 U
+auto 12000
+keys 12 UUUU
+keys 12 R
+keys 12 UUU
+keys 12 L
+keys 12 UU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UUUUUUUUUU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+keys 12 L
+keys 12 UUUU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000

@@ -1,0 +1,86 @@
+# TAS 02：Map22 银钥匙/驱动工具（ドライバー）→ Map21 青之书/バルブ
+# 接续 01；含 Map22 推椅、取得螺丝刀 item13、开保险箱/床，回 Map21 取蓝书 item6 与阀门 item16。
+# 关键断言：银钥匙/驱动工具/蓝书/阀门在段内原始 cdb 断言中逐项校验。
+keys 12 LLLLL
+keys 12 U
+wait 0 R
+wait 0 Z
+wait 30
+keys 12 R
+wait 0 R
+wait 0 Z
+wait 30
+keys 12 R
+wait 0 R
+wait 0 Z
+wait 30
+keys 12 R
+wait 0 R
+wait 0 Z
+wait 30
+keys 12 D
+keys 12 RR
+wait 0 U
+wait 0 Z
+wait 30
+keys 12 U
+wait 0 U
+wait 0 Z
+wait 30
+keys 12 U
+wait 0 U
+wait 0 Z
+wait 30
+keys 12 U
+wait 0 U
+wait 0 Z
+wait 30
+keys 12 U
+wait 0 U
+wait 0 Z
+wait 30
+auto 3000
+cdb 7 13 0 1
+cdb 7 20 0 1
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 5000
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 5000
+keys 12 D
+keys 12 LLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 5000
+cdb 7 6 0 1
+cdb 7 16 0 1
+cdb 7 20 0 0

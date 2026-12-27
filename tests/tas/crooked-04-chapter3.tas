@@ -1,0 +1,2274 @@
+# The Crooked Man (Siquila CN) - Chapter 3 (Hospital, Clinic, Rooftop Revolver Boss, Morgue)
+# Continuation from Save Slot 1 persisted by crooked-01..03 (Map 66 Hospital Entrance).
+persist
+# --- c3_load ---
+title 1
+wait 30
+keys 8 Z
+wait 30
+auto 2500
+check 66 11 10 walk
+# --- c3a ---
+keys 12 UUU
+keys 12 U
+auto 4000
+keys 12 D
+keys 12 L
+keys 12 DDDDDDDD
+keys 12 LLLL
+keys 12 DD
+keys 12 LLLL
+keys 12 UU
+keys 12 L
+keys 12 UUU
+keys 12 L
+auto 400
+keys 12 RRRRRR
+keys 4 U
+keys 4 Z
+auto 600
+# --- c3b ---
+keys 12 UUUU
+keys 1 Z
+wait 15
+keys 12 U
+keys 12 L
+keys 1 Z
+wait 15
+keys 12 RR
+keys 1 Z
+wait 15
+keys 12 DD
+keys 12 LL
+keys 1 Z
+wait 15
+keys 12 RR
+keys 1 Z
+wait 100
+auto 600
+# --- c3c ---
+keys 12 LLLLLL
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+auto 400
+keys 12 UUUUUUUU
+keys 12 D
+auto 800
+keys 12 LLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 600
+keys 12 DDDDDD
+keys 12 RRRRRRR
+keys 12 DD
+keys 12 R
+keys 12 D
+auto 200
+keys 12 LLLLLLLLLLLLL
+keys 12 UUUUUUUUUUUUUUUUUUUUU
+keys 12 RRRRRR
+keys 12 U
+auto 200
+keys 12 D
+keys 12 LLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 400
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 600
+keys 12 D
+keys 12 RRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+auto 400
+keys 12 DD
+keys 12 LL
+keys 12 D
+keys 12 L
+keys 12 DD
+keys 12 LLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 U
+keys 12 RRR
+keys 12 UUUUU
+keys 12 RRR
+keys 12 U
+auto 200
+keys 12 LLLLLLLLLLLLL
+keys 12 UU
+auto 6000
+keys 12 LLLL
+keys 12 L
+auto 200
+keys 12 LLLLLLLLLL
+wait 0 Z
+wait 6
+auto 1500
+keys 12 RRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 DDDDDDDDDD
+keys 12 LLLLLLLLL
+keys 12 D
+auto 200
+keys 12 LLLLLLL
+keys 12 U
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 600
+keys 12 RRRRRRRR
+keys 12 R
+auto 200
+keys 12 L
+keys 12 UUUU
+keys 12 LLLLLLLLLLLLLLLLLLL
+keys 12 UUUUUUUUUUUUUUUUUUUU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 400
+keys 12 Z
+auto 600
+keys 12 UU
+wait 0 Z
+wait 6
+auto 1500
+keys 12 DD
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+auto 5000
+keys 12 U
+keys 12 LLL
+keys 12 UUUUU
+keys 12 RRR
+keys 12 U
+auto 200
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 LLLLLLLLLLL
+keys 12 DD
+keys 12 LLLL
+keys 12 UU
+keys 12 L
+keys 12 UUU
+keys 12 L
+auto 200
+keys 12 D
+keys 12 LLLLL
+keys 12 D
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 600
+# --- c3d ---
+wait 15
+keys 8 X
+wait 20
+keys 8 Z
+wait 20
+keys 8 DDR
+wait 10
+keys 8 Z
+wait 20
+keys 8 Z
+auto 400
+keys 12 RRRR
+keys 12 U
+keys 12 RR
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 R
+keys 12 DDDDD
+keys 12 RRRRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 600
+keys 6 UUUURUUUURDDRDZ
+auto 600
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+keys 12 U
+auto 400
+keys 12 UUUUUUU
+keys 12 RRR
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 600
+keys 12 LL
+keys 12 D
+keys 12 L
+keys 12 DDDDDD
+keys 12 D
+auto 200
+keys 12 RRRRRRR
+keys 12 U
+auto 400
+keys 12 UU
+wait 0 Z
+wait 6
+auto 600
+# --- c3e ---
+keys 12 LLLL
+keys 12 UUUU
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 800
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+auto 600
+keys 12 LLLL
+keys 12 DDDDDD
+keys 12 RRRR
+keys 12 D
+auto 200
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 RRRRR
+keys 12 U
+auto 3500
+keys 12 DDDD
+keys 12 D
+auto 200
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 600
+keys 12 RRRRRRRRRRRRRR
+keys 12 U
+auto 400
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 RRRRRRR
+keys 12 UU
+wait 0 Z
+wait 6
+auto 600
+keys 12 DD
+keys 12 LLLLLLL
+keys 12 DDD
+keys 12 RR
+keys 12 D
+auto 200
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+# --- c3f ---
+keys 12 D
+keys 12 RRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 600
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 DDDDDDD
+keys 12 RR
+keys 12 DD
+keys 12 RRRR
+keys 12 DDDDDDDDDDDDDDDDDDDD
+keys 12 RR
+keys 12 D
+auto 200
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+auto 200
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 DDDDDDD
+keys 12 LLLLLLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 400
+keys 12 U
+keys 12 RRRRRRR
+keys 12 UUUU
+auto 6000
+keys 12 U
+keys 12 LLLLLLLLLLLLLLL
+keys 4 U
+keys 4 Z
+auto 1500
+keys 12 RR
+keys 12 DD
+keys 12 RRRRRRRRRRRRR
+keys 12 DDD
+keys 12 LLLLLLL
+keys 12 D
+auto 200
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 DDDDDD
+keys 12 LLLL
+keys 12 D
+keys 12 LL
+keys 12 D
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRR
+keys 4 U
+keys 4 Z
+auto 600
+keys 12 U
+keys 12 RR
+keys 12 UUU
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 1200
+keys 12 LLLL
+keys 12 U
+keys 12 LLL
+keys 4 U
+keys 4 Z
+auto 600
+keys 12 RR
+keys 12 DDD
+keys 12 RR
+keys 12 DDD
+keys 12 LL
+keys 12 D
+auto 200
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 DDDDD
+keys 12 RRRRRRRRRRRR
+keys 12 D
+auto 200
+keys 12 UU
+wait 0 Z
+wait 6
+auto 3500
+# --- c3g1 ---
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 D
+auto 200
+keys 12 D
+keys 12 RRRRRR
+keys 4 D
+keys 4 Z
+auto 800
+keys 12 U
+keys 12 LLLLLL
+keys 12 L
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 RRRRRRRR
+keys 12 U
+auto 200
+keys 12 UUUUUUU
+keys 12 LLL
+keys 12 U
+keys 12 LLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 600
+keys 12 RRRRR
+keys 12 D
+keys 12 R
+keys 12 DDDDDD
+keys 12 D
+auto 200
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 DDDDDD
+keys 12 RRRRRRRRRR
+keys 12 D
+auto 200
+keys 12 D
+keys 12 RRRRRR
+keys 4 D
+wait 15
+keys 8 X
+wait 20
+keys 8 Z
+wait 20
+# --- c3g2 ---
+keys 8 DDDR
+wait 10
+keys 8 Z
+wait 20
+keys 8 Z
+auto 1500
+keys 12 U
+keys 12 LLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 2500
+keys 12 RRRRRRRRRRR
+keys 12 R
+auto 1500
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+auto 200
+keys 12 UU
+keys 12 LLLL
+keys 12 UUUU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 600
+keys 12 D
+keys 12 LLLL
+keys 12 DDDDDD
+keys 12 RRRR
+keys 12 D
+auto 200
+keys 12 DDDDDDDDD
+keys 12 LLLLL
+keys 12 DDDDDDDDDDDDDDDDDDDD
+keys 12 LL
+keys 12 D
+auto 200
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+auto 200
+keys 12 UU
+keys 12 LLLLLLL
+keys 4 D
+keys 4 Z
+auto 600
+keys 12 RRRRRR
+keys 12 DD
+keys 12 R
+keys 12 D
+auto 200
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 LLLLLLLLLLL
+keys 12 DD
+keys 12 LLLL
+keys 12 UU
+keys 12 L
+keys 12 UUU
+keys 12 L
+auto 200
+keys 12 D
+keys 12 RRRRRR
+keys 12 DD
+keys 12 R
+keys 4 D
+keys 4 Z
+auto 400
+keys 12 Z
+auto 600
+keys 12 L
+keys 12 UUU
+keys 12 LLLLLL
+keys 12 U
+auto 200
+keys 12 DDD
+keys 12 R
+keys 12 DDDDD
+keys 12 RRRRRRR
+keys 12 D
+keys 12 RR
+keys 12 D
+auto 200
+# --- c3h ---
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 LLLLL
+wait 0 Z
+wait 6
+auto 400
+keys 12 D
+keys 12 Z
+auto 800
+keys 12 RRRRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 D
+keys 12 LL
+keys 12 D
+keys 12 LL
+keys 12 D
+keys 12 LLLLLLLL
+wait 0 Z
+wait 6
+auto 400
+keys 12 U
+keys 12 Z
+auto 800
+keys 12 R
+keys 12 U
+keys 12 RRRRRRR
+keys 12 UU
+keys 12 RRRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 U
+keys 12 LLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 400
+keys 12 D
+keys 12 Z
+auto 800
+keys 12 DD
+keys 12 RRRRRRRRRR
+keys 12 R
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 200
+var 178 1
+var 179 1
+var 180 1
+keys 12 DDDDDDDDDDDDDDDDDDD
+wait 0 Z
+wait 6
+auto 400
+keys 6 DDDRURDDDDZ
+auto 600
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 800
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 RRRRRRRR
+keys 12 U
+auto 200
+keys 12 UUUUUU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 600
+keys 12 D
+keys 12 R
+keys 12 DDDDDD
+keys 12 D
+auto 200
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 RRRR
+auto 6000
+keys 12 RRR
+keys 4 U
+keys 4 Z
+auto 600
+keys 12 UU
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 1000
+keys 12 RRR
+keys 12 UUUUUUUU
+keys 12 LLL
+keys 4 U
+keys 4 Z
+auto 600
+# --- c3i1 ---
+keys 12 D
+keys 12 RRR
+keys 12 DDDDDDDDD
+keys 12 D
+auto 200
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 200
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 UU
+keys 12 RR
+keys 4 U
+wait 15
+keys 8 X
+wait 20
+keys 8 Z
+wait 20
+# --- c3i2 ---
+keys 8 D
+wait 10
+keys 8 Z
+wait 20
+keys 8 Z
+auto 5000
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 400
+keys 12 Z
+auto 400
+keys 12 U
+keys 12 R
+wait 0 Z
+wait 6
+auto 600
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 400
+keys 12 Z
+auto 400
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 R
+auto 200
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 UUUUU
+keys 12 LLLLLLLLLLL
+keys 12 U
+auto 3000
+# --- c3j1 ---
+keys 20 R
+keys 20 DDD
+keys 20 RRR
+keys 20 DD
+keys 20 RRR
+keys 12 D
+auto 200
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 L
+keys 20 U
+keys 20 U
+keys 20 U
+keys 20 U
+auto 200
+keys 20 DDDD
+keys 20 RRRRRRRRRRRRRRRRRRR
+auto 6000
+keys 20 RRRRRRRRRRRR
+auto 2000
+# --- c3j2 ---
+keys 20 L
+keys 20 UUU
+keys 20 LLLLLLLLLLLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+auto 200
+keys 12 UU
+keys 12 LLLL
+keys 12 UUUU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 600
+keys 12 DDD
+keys 12 Z
+auto 400
+keys 12 D
+keys 12 Z
+auto 400
+keys 12 UU
+keys 12 Z
+auto 400
+keys 12 UUU
+keys 12 Z
+auto 400
+keys 12 DD
+keys 12 Z
+auto 400
+keys 12 Z
+auto 1200
+keys 12 LLLLLLL
+keys 4 U
+keys 4 Z
+auto 800
+keys 12 R
+keys 12 DDDDDDD
+keys 12 RRRRRR
+keys 12 D
+auto 4000
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 D
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 200
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 U
+auto 5000
+# --- c3k ---
+keys 8 X
+wait 30
+auto 600
+keys 8 LLLL
+keys 8 D
+keys 8 LL
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+keys 4 Z
+wait 36
+auto 6000
+# --- c3l ---
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+auto 200
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+auto 200
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 R
+keys 12 U
+keys 12 U
+auto 200
+keys 12 DDDDDDD
+keys 12 RR
+keys 12 DD
+keys 12 RRRR
+keys 12 DDDDDDDDDDDDDDDDDDDD
+keys 12 RR
+keys 12 D
+auto 200
+keys 12 UU
+keys 12 L
+keys 12 UUUUUUUUUUUUU
+keys 12 R
+keys 4 U
+keys 4 Z
+auto 2000
+keys 12 D
+keys 12 L
+keys 12 DDDDDDDDDDDDDD
+keys 12 R
+keys 12 D
+auto 200
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+auto 200
+keys 12 D
+keys 12 RRRRRRRRRRRR
+keys 4 U
+keys 4 Z
+auto 10000

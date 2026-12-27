@@ -1,0 +1,29 @@
+# 《女子高中生和若隐若现的幽灵》TAS 18：Map008 -> 3F -> 2F -> 1F 厕所入口
+# 从理科室 (6,13) 走出口回 3F (10,4)，经 3F 左楼梯下 2F (7,4)、2F 左楼梯下 1F (7,4)，
+# 走到 1F (43,4) 调查厕所入口事件 11（v17==1 分支），传送到 Map007 厕所 (3,13)。
+check 8 6 13 walk
+var 100002 1
+var 100001 0
+keys 12 LL
+keys 12 D
+auto 6000
+auto 3000
+check 4 10 4 walk
+keys 12 LLLLLLL
+keys 12 UU
+auto 3000
+check 9 7 4 walk
+keys 12 LLLL
+keys 12 UU
+auto 6000
+auto 3000
+check 3 7 4 walk
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 5000
+check 7 3 13 walk
+var 17 1
+var 100001 0

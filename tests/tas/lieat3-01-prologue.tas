@@ -1,0 +1,49 @@
+# LiEat 3 (150414), new game
+title 0
+auto 12000
+check 6 14 28 walk
+
+# Enter the hall and return to the entrance
+keys 12 UUUUUUUUUUUUUUUU
+keys 6 Z
+auto 12000
+keys 12 UUUUUUUULULUUUUURUUUUUUUUUUULR
+keys 6 Z
+auto 12000
+keys 12 DDDDDDDDDDDDLDDDDDDDDDDDDDRRD
+auto 6000
+keys 12 DDLLLLLLLLLLLLUUUUUUURUU
+keys 6 Z
+auto 12000
+keys 12 DDDLDDDDDDRRRURRRRRRRRU
+keys 6 Z
+auto 12000
+var 0 2
+check 8 12 33 walk
+keys 12 UUUUUUUURURUUUUUUUUUUUUUUUURL
+keys 6 Z
+auto 18000
+keys 12 D
+keys 6 Z
+auto 18000
+keys 12 UUUULU
+keys 6 Z
+auto 18000
+keys 12 RU
+keys 6 Z
+auto 18000
+var 0 6
+check 8 13 10 walk
+
+# Choose the lie and fight
+keys 12 UR
+keys 6 Z
+auto 18000
+event 40
+check 8 14 9 menu
+keys 12 Z
+auto 18000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 18000
+var 0 7
+check 8 14 9 walk

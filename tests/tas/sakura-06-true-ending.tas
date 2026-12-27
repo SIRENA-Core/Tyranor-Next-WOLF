@@ -1,0 +1,14 @@
+# Return to corridor, reach sakura tree, play Neko True Ending and return to title.
+# 回廊 -> 樱花树 -> 真结局
+keys 12 D
+wait 60
+check 38 10 5 walk
+keys 12 D
+keys 12 RRRRRRRRR
+wait 60
+check 39 1 6 walk
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 180
+auto 60000
+returned 3 0
+check -1 -1 -1 menu

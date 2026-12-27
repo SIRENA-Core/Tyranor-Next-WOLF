@@ -1,0 +1,60 @@
+# returnlab
+keys 12 R
+keys 12 DDDDDDDDD
+keys 12 R
+keys 12 DD
+wait 120
+keys 12 D
+keys 12 RRR
+keys 12 DDDDDDDD
+keys 12 LLLLL
+keys 12 UU
+wait 0 U
+wait 120
+keys 12 RRR
+keys 12 UUUUUUUU
+keys 12 RRRRRRR
+keys 12 U
+keys 12 RRRRRRRRRRRRRRRRRRRRRR
+wait 0 R
+wait 120
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 UUUU
+keys 12 RRRRRRR
+wait 0 R
+wait 120
+# lure1
+keys 12 D
+keys 12 RRRRRRRRRRRRRRR
+keys 12 DDDDDDD
+keys 12 LLLLL
+wait 180
+# lure2
+keys 12 RRRR
+wait 180
+keys 12 UUUUUU
+keys 12 R
+wait 360
+keys 12 U
+wait 180
+# lure4
+keys 12 LLL
+wait 240
+keys 12 U
+wait 180
+keys 8 DLLU
+wait 240
+# saltgood
+keys 12 D
+wait 0 R
+wait 8
+wait 0 Z
+wait 30
+keys 30 ZZZZZ
+# saltgood2
+wait 180
+keys 30 ZZZ
+check 7 14 14 walk
+cdb 0 6 0 1
+var 100006 2

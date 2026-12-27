@@ -1,0 +1,180 @@
+# Alice Mare - 12 Library trial: SENC, principal apple riddles, witnesses, pen/paper, murder puzzle (var55 10 -> 21).
+keys 12 DD
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 DDDD
+keys 12 RRRRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 2000
+keys 12 RRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 12000
+var 55 11
+check 90 16 7 walk
+keys 12 RRRRRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 2000
+keys 12 R
+keys 12 UUU
+keys 12 RRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UUUUUUU
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 7000
+var 55 12
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 5000
+text 3
+auto 8000
+var 55 13
+keys 12 U
+keys 12 RRR
+keys 12 UU
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 5000
+keys 12 Z
+auto 8000
+var 55 14
+keys 12 DDD
+keys 12 LLLLL
+wait 0 Z
+wait 6
+auto 7000
+keys 12 D
+keys 12 Z
+auto 6000
+text 4
+auto 10000
+var 55 15
+check 96 10 9 walk
+keys 12 L
+keys 12 DDDDDDDD
+wait 0 Z
+wait 6
+auto 2000
+keys 12 DDDD
+keys 12 LLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 2000
+keys 12 L
+keys 12 UU
+keys 12 LLLLLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UUUUUUUUU
+wait 0 Z
+wait 6
+auto 10000
+var 55 16
+keys 12 R
+keys 12 UUUUU
+keys 12 RRRRRR
+wait 0 Z
+wait 6
+auto 10000
+var 55 17
+keys 12 DDDD
+keys 12 LL
+keys 12 DDDDDD
+keys 12 LLL
+keys 12 DDDD
+wait 0 Z
+wait 6
+auto 2000
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 2000
+keys 12 L
+keys 12 UUU
+keys 12 LLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UUUUU
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 8000
+var 55 18
+keys 12 DDDD
+keys 12 RRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 D
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UU
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 8000
+var 55 19
+keys 12 RR
+keys 12 D
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 DDDD
+keys 12 RRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 2000
+keys 12 R
+keys 12 UU
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UUUUUUUUU
+keys 12 R
+keys 12 UUUUU
+keys 12 RRRRRR
+wait 0 Z
+wait 6
+auto 20000
+var 55 20
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 8000
+keys 12 D
+keys 12 Z
+auto 3000
+keys 12 UU
+keys 12 Z
+auto 10000
+var 55 21
+check 99 16 4 walk

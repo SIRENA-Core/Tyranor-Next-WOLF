@@ -1,0 +1,13 @@
+# LiEat 3 (150414) - true ending epilogue: return to title screen
+# Move to (13,19), inspect event 21 at (13,20), choose the first option (yes) and wait for the title.
+keys 12 R
+keys 12 D
+keys 6 Z
+wait 60
+keys 6 Z
+keys 12 Z
+wait 600
+
+# Assertions: title screen with 3 options, default selection 0
+check -1 -1 -1 menu
+returned 3 0

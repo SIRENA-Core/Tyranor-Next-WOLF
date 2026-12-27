@@ -1,0 +1,101 @@
+# 《幸福的黑猫》TAS 01：序章 → 初次入睡（抵达变形后的房间）
+# 说明：仅包含在 sim_official_v7 上通过验证的进度；后续剧情因通用引擎未支持
+# 键盘等待指令 op=123（请按下 H 键）而阻塞，详见工作汇报。
+# 起点：无存档标题画面。终点：Map002_1 (13,7) 自由行走，持有 1 个『幸福的记忆』。
+
+# --- 新游戏・序章 ---
+title 0
+auto 30000
+check 2 4 2 walk
+var 21 0
+
+# --- 离开拉迪房间，前往鲁丽房间 ---
+keys 20 DD
+keys 20 RR
+keys 20 DDDDDDDD
+keys 20 LL
+keys 20 D
+wait 0 Z
+wait 6
+auto 3000
+check 1 32 10 walk
+
+# --- 进入鲁丽房间 ---
+keys 20 D
+keys 20 LLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 20 U
+wait 0 Z
+wait 6
+auto 6000
+check 5 10 13 walk
+var 5 0
+
+# --- 叫醒鲁丽 ---
+keys 20 UUUUUUUU
+keys 20 L
+keys 20 U
+keys 20 LL
+wait 0 Z
+wait 6
+auto 12000
+check 5 7 4 walk
+var 5 1
+
+# --- 返回走廊 ---
+keys 20 DDDDDD
+keys 20 RR
+keys 20 D
+keys 20 R
+keys 20 D
+wait 0 Z
+wait 6
+auto 6000
+check 1 3 10 walk
+
+# --- 庭院剧情：拾起第 1 个『幸福的记忆』 ---
+keys 20 D
+keys 20 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+auto 12000
+check 4 11 8 walk
+var 6 0
+var 21 0
+
+keys 20 DDDDDDDD
+keys 20 RRRRRRRRRRRRRRR
+keys 20 U
+keys 20 RRRRRR
+keys 20 UUU
+auto 12000
+check 4 32 6 walk
+var 6 1
+var 21 1
+
+# --- 母亲对话后回房，夜晚就寝 ---
+keys 20 DDDDDDDDDD
+keys 20 LLLLLLLLLLLLLLL
+keys 20 U
+keys 20 LLL
+keys 20 UUU
+keys 20 LL
+keys 20 UU
+keys 20 L
+keys 20 U
+wait 0 Z
+wait 6
+auto 12000
+check 2 4 13 walk
+var 9 1
+var 21 1
+
+# --- 入睡进入异变后的宅邸 ---
+keys 20 UUUUU
+keys 20 RRRR
+keys 20 U
+keys 20 RRRRR
+wait 0 Z
+wait 6
+auto 8000
+check 8 13 7 walk
+var 9 0
+var 13 1
+var 21 1

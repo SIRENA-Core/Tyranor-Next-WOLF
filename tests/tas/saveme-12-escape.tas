@@ -1,0 +1,32 @@
+# Escape the pursuer and use the heated oil.
+keys 12 RRRRRRRRRRDDDLLLLDDLLLDDDDDZ
+auto 12000
+check 31 24 5 walk
+keys 8 LLLLLLLLLLLLLLLLLLL
+keys 12 UZ
+auto 12000
+check 30 15 10 walk
+keys 8 UUUUUUZ
+auto 12000
+var 200037 0
+check 30 15 5 walk
+
+# Retrace the stairs to the third floor.
+keys 12 LLLL
+keys 12 U
+keys 12 LLLLLLLLL
+keys 12 UZ
+auto 12000
+check 28 9 9 walk
+keys 12 UUUUUUUUU
+auto 12000
+keys 12 LLLLDDZ
+auto 12000
+check 17 53 6 walk
+keys 12 DLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLUZ
+auto 12000
+keys 12 UUUUU
+auto 12000
+keys 12 RRUUUUU
+auto 12000
+check 19 54 26 walk

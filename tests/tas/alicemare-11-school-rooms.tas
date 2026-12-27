@@ -1,0 +1,180 @@
+# Alice Mare - 11 Final school rooms: animal sounds, feather pen, warm soup, cat riddle, passage key (var55 1 -> 10).
+keys 12 RRRR
+keys 12 DDDDDD
+keys 12 R
+keys 12 D
+keys 12 D
+keys 12 Z
+auto 2000
+check 89 4 5 walk
+keys 12 RRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UUU
+keys 12 RR
+wait 0 Z
+wait 6
+auto 3000
+var 55 2
+keys 12 UU
+keys 12 LLLLL
+wait 0 Z
+wait 6
+auto 4000
+keys 12 Z
+auto 4000
+keys 12 D
+keys 12 Z
+auto 1500
+keys 12 Z
+auto 1500
+keys 12 UU
+keys 12 Z
+auto 4000
+keys 12 U
+keys 12 Z
+auto 1500
+keys 12 D
+keys 12 Z
+auto 1500
+keys 12 UU
+keys 12 Z
+auto 1500
+keys 12 D
+keys 12 Z
+auto 1500
+keys 12 DD
+keys 12 Z
+auto 5000
+var 55 3
+keys 12 D
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+check 91 10 7 walk
+keys 12 DDDDD
+wait 0 Z
+wait 6
+auto 2000
+keys 12 D
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UU
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 4000
+keys 12 Z
+auto 4000
+var 55 4
+keys 12 RR
+keys 12 D
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 DD
+keys 12 RRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UU
+keys 12 LL
+keys 12 UUUU
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 Z
+auto 4000
+keys 12 Z
+auto 6000
+var 55 5
+keys 12 D
+keys 12 RRRRRRRRR
+keys 12 U
+keys 12 Z
+auto 4000
+keys 12 Z
+auto 4000
+keys 12 Z
+auto 4000
+keys 12 D
+keys 12 Z
+auto 8000
+var 55 6
+keys 12 DDD
+keys 12 LLLL
+keys 12 DD
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 LLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UU
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+var 55 7
+keys 12 RR
+keys 12 D
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 D
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UUUUU
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 5000
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 5000
+var 55 8
+keys 12 Z
+auto 3000
+text 1
+auto 8000
+var 55 9
+keys 12 DDDD
+keys 12 RRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+keys 12 D
+keys 12 LLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UUU
+keys 12 RR
+wait 0 Z
+wait 6
+auto 8000
+var 55 10
+check 91 11 9 walk

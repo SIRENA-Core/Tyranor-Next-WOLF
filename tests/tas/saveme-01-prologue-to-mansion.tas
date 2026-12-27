@@ -1,0 +1,71 @@
+# Main story title and opening
+title 0
+auto 10000
+
+# Investigate room and safe
+check 3 15 20 walk
+keys 12 D
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUUU
+keys 12 RRR
+keys 12 UU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+
+# Enter 3492 and obtain warehouse key
+event 3
+keys 12 UUURUUUURDRUUZ
+auto 3000
+
+# Unlock warehouse door
+check 7 14 3 walk
+cdb 1 1 1 1
+keys 12 DDDDDD
+keys 12 LLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 3000
+check 3 13 20 walk
+keys 12 LLLL
+keys 12 UUUUUUUUUUUUUU
+keys 12 L
+wait 0 U
+wait 12
+wait 0 X
+wait 60
+wait 0 R
+wait 12
+wait 0 Z
+auto 3000
+
+# Sister encounter and school flashback
+var 200002 1
+wait 0 Z
+wait 6
+event 0
+auto 3000
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 UU
+keys 12 RR
+keys 12 UUU
+keys 12 LLLL
+keys 12 U
+auto 12000
+
+# Finish school flashback and enter mansion
+check 2 5 3 walk
+keys 12 DDDDDDDDDD
+keys 12 RRR
+keys 12 D
+auto 12000
+check 4 29 26 walk

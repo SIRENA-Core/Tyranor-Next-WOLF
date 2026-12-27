@@ -1,0 +1,67 @@
+# Align to the first box by walking one half-tile from the precise entrance.
+hold R
+keys 12 R
+hold -
+keys 12 UUUUU
+hold ZU
+keys 332 Z
+hold -
+wait 12
+actor 0
+check 17 28 2 walk
+
+keys 12 LLLUL
+hold ZL
+keys 332 Z
+hold -
+wait 12
+actor 3
+check 17 3 1 walk
+
+keys 12 DDR
+hold ZR
+keys 284 Z
+hold -
+wait 12
+actor 4
+check 17 22 3 walk
+
+keys 12 DDDDLLUULL
+hold ZL
+keys 252 Z
+hold -
+wait 12
+actor 5
+check 17 2 5 walk
+
+keys 12 DDDDDDDDDDDDDDDDDDDDDRRRU
+hold ZU
+keys 236 Z
+hold -
+wait 12
+actor 6
+check 17 5 10 walk
+
+keys 12 RRRRRRRRRRRRRRRR
+hold ZR
+keys 44 Z
+hold -
+wait 12
+actor 7
+check 17 24 10 walk
+
+# Collect the key clue, use the shortcut and return to the hall.
+keys 12 DDDDDLLLLLLLLLLDZ
+auto 12000
+var 13 1
+check 17 14 15 walk
+keys 12 UZ
+auto 12000
+check 17 26 23 walk
+keys 12 RDDDDDD
+auto 12000
+var 12 1
+var 13 1
+var 14 1
+var 15 1
+check 15 12 12 walk

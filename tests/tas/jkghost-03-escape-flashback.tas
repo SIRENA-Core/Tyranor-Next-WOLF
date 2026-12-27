@@ -1,0 +1,16 @@
+# 《女子高中生和若隐若现的幽灵》TAS 03：旧校舍 1F 逃离走廊鬼魂 -> Map005_A 回忆/剧情链
+# 避开走廊鬼魂接触事件（(31,5)/(17,6)/(5,5) 的 trigger4 Game Over）：
+# 沿 y=7 绕过 y=5 的鬼魂接触格，再回到左侧出口事件 10；虽然触发范围会改变 v3，但不会踩中接触格。
+# 随后自动播放 Map005_A -> Map010_1 -> Map007 -> Map010_1 -> Map005_A 的回忆剧情链，由事件 9 收尾。
+# 断言：最终位于 Map005_A (13,15) 可走动；v0=-4、v1=2、v2=1、v3=0、v4=6。
+keys 12 DD
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 UU
+keys 12 L
+auto 5000
+check 5 13 15 walk
+var 0 -4
+var 1 2
+var 2 1
+var 3 0
+var 4 6

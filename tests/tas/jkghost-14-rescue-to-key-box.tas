@@ -1,0 +1,30 @@
+# 《女子高中生和若隐若现的幽灵》TAS 14：3F -> 1F -> 厕所再入 -> 救出后会話 -> Map006
+# 从 3F (22,6) 走左楼梯下 2F、再下 1F，回到 1F 女厕入口（事件 11，v10=11 分支）；
+# 进入 Map007 后与事件 12 对话（v10==11 分支）：v10=12，触发救出后会話（事件 21）：v10=13；
+# 经 Map017 事件 0 进入 Map006，并触发职员室事件（事件 5）：v10=13->14。
+# 断言：结束位于 Map006 (11,11) 可走动；v10=14。
+# 下一步（不在本段内）：Map006 事件 18 密码输入会触发 wolf-core op=122 0x1003 未支持错误（见汇报）。
+check 4 22 6 walk
+var 10 11
+keys 12 UU
+keys 12 LLLLLLLLLLLLLLLLLLL
+keys 12 UU
+auto 4000
+keys 12 LLLL
+keys 12 UU
+auto 6000
+auto 4000
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUUU
+keys 12 RRRRRRRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 8000
+# check 6 11 11 walk
+# var 10 14

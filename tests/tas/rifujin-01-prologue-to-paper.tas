@@ -1,0 +1,22 @@
+# Rifujin v31: normal opening and paper-reading scene up to unsupported opcode140.
+title 0
+wait 0 Z
+wait 6
+wait 1200
+keys 60 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 ZZZZZZZZZZ
+keys 60 ZZZZZZZZZZZZZZZZZZZZ
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 120
+check 2 13 5 busy
+event 1
+var 0 1
+var 3 1
+var 10 1
+var 19 20

@@ -1,0 +1,119 @@
+# 《小红帽之狼》第二段，接第一段末尾。寻找黄铜钥匙、药品管理室钥匙与月之药。
+keys 12 U
+auto 18000
+keys 12 LLL
+keys 12 UUUU
+keys 12 R
+keys 12 UUU
+keys 12 U
+keys 12 Z
+auto 18000
+keys 12 DDDDD
+keys 12 L
+keys 12 DD
+keys 12 RR
+keys 12 DD
+auto 6000
+keys 12 U
+keys 12 Z
+auto 18000
+keys 12 RRRR
+keys 12 UUUUUUU
+keys 12 R
+auto 6000
+keys 12 UUUUUUU
+keys 12 LLLL
+keys 12 L
+keys 12 Z
+auto 6000
+keys 12 L
+auto 6000
+keys 12 UU
+keys 12 LLLLLLLL
+keys 12 U
+keys 12 Z
+auto 18000
+keys 12 Z
+auto 6000
+cdb 7 19 0 1
+keys 12 D
+keys 12 RRRRRRR
+keys 12 D
+keys 12 RRR
+auto 6000
+keys 12 UUUUUUUUUUU
+keys 12 L
+keys 12 L
+keys 12 Z
+auto 6000
+keys 12 L
+keys 12 U
+keys 12 LLLLL
+keys 12 U
+keys 12 Z
+auto 6000
+cdb 7 20 0 1
+keys 12 RRRR
+keys 12 D
+keys 12 RRRR
+auto 6000
+keys 12 DDDDDDDDDDDDDDDDDD
+keys 12 R
+auto 6000
+keys 12 DDDDDDD
+keys 12 RRRRR
+keys 12 D
+keys 12 R
+keys 12 DDDD
+keys 12 LL
+keys 12 U
+keys 12 LLLLL
+keys 12 UU
+keys 12 L
+auto 6000
+keys 12 UUUUUUU
+keys 12 RRR
+keys 12 R
+keys 12 Z
+auto 6000
+keys 12 R
+keys 12 UU
+keys 12 RRRRRRRRRRR
+keys 12 U
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+cdb 7 21 0 1
+keys 12 LLLLLLLLLL
+keys 12 DD
+keys 12 LLL
+auto 6000
+keys 12 DDDDDDDD
+keys 12 LL
+auto 6000
+keys 12 DD
+keys 12 LLLLLLL
+keys 12 UUUUUU
+keys 12 RRRRRR
+keys 12 UUUUUUU
+keys 12 R
+auto 6000
+keys 12 UUUUUUUUUUUUUUUUUU
+keys 12 LLLL
+keys 12 L
+keys 12 Z
+auto 6000
+check 11 20 8 walk
+var 0 4
+# 把月之药交给卡缪。剧情自动保存到 99 号槽，触发追逐。
+keys 12 LLLLLLL
+keys 12 L
+keys 12 Z
+auto 18000
+keys 12 Z
+auto 18000
+check 11 14 8 walk
+cdb 7 21 0 0
+var 2 1
+var 5 1

@@ -1,0 +1,50 @@
+# Mermaid Island (151124) - 10 day10: eat remaining 布丁, collect both wood events:
+# event11 (mermaid help, 2000011=1) gives 10 -> wood capped at 20, event10 +1.
+# Next morning (day11) wood>=20 triggers Happy End branch:
+#   好感度 (2000007)>=8 AND 2000011==1 AND 流木 (cdb7 row92)>=20.
+# Ending shows layers 100/101/102 (top.png / "Happy End - fin -" / m1.png),
+# then op=174 returns to title screen; returned 3 0 verifies title menu (3 options, sel0).
+# Start: day10 (3,4), 体力59 体调79 气力86, 好感度10, v11=1, wood12.
+check 0 3 4 walk
+var 9 10
+var 7 10
+var 11 1
+var 2 59
+var 3 79
+var 4 86
+cdb 7 92 0 12
+keys 12 X
+wait 30
+keys 12 D
+wait 30
+keys 12 L
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 DD
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 LLLL
+keys 12 DD
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 LRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLR
+wait 30
+auto 60000
+event 13
+check 0 3 4 key 100 101 102
+var 7 10
+var 11 1
+cdb 7 92 0 20
+keys 12 Z
+wait 60
+auto 60000
+returned 3 0

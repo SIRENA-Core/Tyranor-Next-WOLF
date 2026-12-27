@@ -1,0 +1,296 @@
+# Paranoiac (131117_偏执狂) - 03: 第二天全天至第三天清晨
+# 接续 paranoia-02 终点 Map007 (6,6) walk, v15=2。
+# 内容: 书房书架纸条(v12=1)、客厅保险箱密码 saeki(v108=1)、叔母房间(v113=1)、
+#       试衣间/镜台(v106=v107=1)、厨房来电与薰电话(v109=v110=1)、
+#       庭院假花钥匙(v111=1)、储物间剃须刀(v141=1)、对讲机(v114=1)、
+#       玄关来客(v115=1)与三浦喝茶(v116=1)、餐厅传真(v117=1) -> 第二天追逐(v15=3) ->
+#       试衣间衣柜正确藏身 -> 第三天清晨 v15=4。
+# 终点: Map007 (8,6) walk, v15=4(第三天清晨)。
+# 断言: 内置 var 111/141/114/117=1; 边界 v15=4, check 7 8 6 walk。
+check 7 6 6 walk
+var 15 2
+# Day2: go 2F Study through door 7
+keys 12 DDDD
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+wait 60
+keys 12 LLLLLLLLLL
+keys 12 L
+wait 60
+keys 12 D
+keys 12 LLLLLLL
+keys 12 UUUUU
+keys 12 LLLL
+keys 12 UUUU
+auto 6000
+keys 12 UU
+keys 12 RRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUUUU
+keys 12 RRRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+keys 12 D
+keys 12 LL
+keys 12 DDD
+keys 12 L
+keys 12 D
+keys 12 LLLLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+keys 12 LLLLLLLL
+keys 12 D
+wait 60
+keys 12 DDDDDDDD
+keys 12 LLLLLLLLL
+keys 12 L
+wait 60
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUUUUUU
+keys 12 LLLLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+text saeki
+# 提交文字不消耗帧。保留这一帧等待以对齐后续追逐者的移动时刻。
+wait 1
+wait 60
+auto 8000
+keys 12 DDDDDDD
+keys 12 RRRRRRRRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 RRRR
+wait 60
+keys 12 U
+keys 12 RRRRRRR
+keys 12 UUUU
+keys 12 RR
+keys 12 UUUU
+auto 6000
+keys 12 U
+keys 12 RRRRRRRRRRR
+wait 60
+keys 12 RRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LLLL
+wait 60
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLLLLLL
+wait 60
+keys 12 LLLLLLLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUUUUU
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+keys 12 DDDDDD
+wait 0 Z
+wait 6
+auto 6000
+keys 12 RRRRRRRRRRRR
+wait 60
+keys 12 RRRRRRRRRR
+keys 12 D
+wait 60
+keys 12 DDDDDDDD
+keys 12 RRRRRR
+keys 12 U
+keys 12 RRRRRR
+wait 60
+keys 12 D
+keys 12 RRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 8000
+keys 12 DDDD
+keys 12 RRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 RRRRRR
+keys 12 U
+keys 12 D
+check 4 16 7 walk
+keys 12 R
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDDDDDDDDD
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+wait 60
+auto 8000
+var 111 1
+keys 12 UUUUUUUU
+keys 12 R
+keys 12 UU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 LLLLLLLLLLLLLLL
+keys 12 L
+wait 60
+keys 12 D
+keys 12 LLLLLLL
+keys 12 UUUUU
+keys 12 LLLL
+keys 12 UUUU
+auto 6000
+keys 12 UUU
+keys 12 LLLLLLLLLLL
+wait 60
+keys 12 D
+keys 12 LLLLLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUUU
+keys 12 LLLLL
+keys 12 U
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+wait 60
+auto 6000
+wait 0 L
+wait 12
+wait 0 Z
+wait 60
+auto 8000
+var 141 1
+keys 12 DDDDD
+keys 12 RRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+keys 12 RRRRRRRRRRRR
+wait 120
+var 114 1
+keys 12 RRRRRRRRRR
+keys 12 D
+wait 60
+keys 12 DDDDDDDDDDDDDDDDDDD
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+auto 15000
+keys 12 DDDD
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDD
+keys 12 RRRRRRRR
+keys 12 D
+wait 60
+keys 12 DDDDDDDD
+keys 12 RRRRRR
+keys 12 U
+keys 12 RRRRRR
+wait 60
+keys 12 D
+keys 12 RRRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 UU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 12000
+var 117 1
+var 15 3
+keys 8 LL
+keys 8 D
+keys 8 L
+keys 8 DD
+keys 8 LLLLLLL
+keys 8 D
+wait 0 Z
+auto 3000
+check 4 3 6 walk
+keys 8 LLL
+wait 16
+keys 8 D
+keys 8 LLLLLLLLLLL
+keys 8 UUUUUUUUU
+wait 16
+keys 8 LLLLLLLLLLL
+wait 16
+keys 8 LLLLLLLLLLL
+wait 0 D
+wait 12
+wait 0 Z
+auto 3000
+keys 8 LLLL
+keys 8 UUUUU
+wait 16
+wait 0 Z
+auto 30000
+check 7 8 6 walk
+var 15 4

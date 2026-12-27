@@ -1,0 +1,153 @@
+# emergencyequip
+wait 0 X
+wait 30
+wait 0 Z
+wait 30
+keys 12 DDDDD
+wait 0 Z
+wait 30
+wait 0 X
+wait 30
+keys 12 DDDDDDD
+keys 12 L
+wait 0 D
+wait 8
+check 8 13 14 walk
+# emergencydoor
+keys 12 D
+keys 12 RRRRRRRR
+keys 12 UUUUU
+keys 12 RRRRR
+wait 0 U
+wait 8
+check 17 10 33 walk
+# grave2
+keys 12 UUUUUUUUUUUU
+keys 12 RRR
+wait 0 U
+wait 8
+wait 0 Z
+wait 30
+check 17 13 20 walk
+# far1f
+keys 12 DDDDDDDDDDDDD
+keys 12 LLLL
+wait 0 D
+wait 8
+keys 12 D
+keys 12 RR
+keys 12 DDDD
+keys 12 RRRRRRRRRRRRRRRRRRRRRR
+wait 0 R
+wait 8
+check 12 3 12 walk
+# labdoor
+keys 12 U
+keys 12 RRRRRRRRRR
+keys 12 UUUU
+keys 12 RRRRRRR
+wait 0 R
+wait 8
+check 7 3 13 walk
+# labpasssafe
+keys 12 D
+wait 0 Z
+keys 12 R
+keys 8 RRRRRRRRRRRRRR
+keys 8 UUUU
+wait 0 R
+wait 8
+wait 0 Z
+wait 6
+# labpassword
+wait 0 Z
+wait 6
+# labpower
+wait 0 Z
+wait 6
+wait 0 Z
+wait 60
+# mandrakehint
+wait 0 Z
+wait 30
+keys 12 U
+keys 12 LLLLLL
+keys 12 D
+wait 0 R
+wait 8
+wait 0 Z
+wait 6
+# mandrakehint2
+wait 0 Z
+wait 6
+wait 0 Z
+wait 6
+check 7 12 10 walk
+# mandrake
+keys 12 DDDD
+keys 8 RRRRRR
+keys 8 DDDDDDDDD
+wait 0 R
+wait 8
+wait 0 Z
+wait 6
+# mandrake2
+wait 0 Z
+wait 6
+wait 0 Z
+wait 6
+# mandrake3
+wait 120
+# yoshino
+wait 0 Z
+wait 30
+keys 12 LLLLLLLLL
+wait 0 U
+wait 8
+wait 0 Z
+wait 6
+# yoshino2
+wait 120
+# yoshino3norm
+keys 6 ZZZZZ
+# yoshino4norm
+wait 6
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZ
+check 7 9 23 walk
+# hidecorpse
+keys 12 LL
+keys 12 DDD
+keys 12 RR
+wait 0 U
+wait 8
+wait 0 Z
+wait 6
+# corpseprompt
+keys 6 ZZ
+# hidequick
+wait 0 Z
+wait 180
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+check 7 9 23 walk
+# machine
+keys 12 RRRRRRRRR
+wait 0 Z
+wait 6
+# machine2
+wait 0 Z
+wait 6
+# maschineok
+wait 0 Z
+wait 120
+keys 30 ZZZZZ
+keys 12 U
+keys 12 LL
+wait 0 Z
+wait 30
+var 3 3
+var 100006 1
+wait 0 Z
+wait 30
+check 7 16 22 walk
+var 3 3
+var 100006 1

@@ -1,0 +1,157 @@
+# Trade the spare button for a black one in the gallery.
+keys 13 UULLL
+auto 5000
+keys 13 LLL
+keys 13 U
+keys 13 LLLLLLLL
+keys 13 D
+keys 13 L
+keys 13 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+keys 13 UU
+keys 13 RRRRRRRR
+keys 13 D
+keys 13 RRRR
+keys 13 RRRRRRRR
+auto 5000
+keys 13 UU
+keys 13 RRRRRRR
+keys 13 U
+wait 0 X
+wait 30
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+auto 6000
+keys 13 DDLLLLLLLL
+auto 6000
+var 6 1
+# Replace the button on the doll with the black one.
+keys 13 LLLLLL
+keys 13 LLL
+keys 13 U
+keys 13 LLLLL
+keys 13 U
+keys 13 D
+keys 13 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+wait 60
+keys 30 XZRZ
+auto 6000
+keys 12 Z
+auto 6000
+var 0 2
+# Move the doll through the side exit, then push it onto the road.
+wait 30
+keys 14 RUULDZ
+auto 6000
+keys 13 D
+keys 13 R
+keys 13 DDD
+keys 13 LLLL
+keys 13 UU
+keys 13 RR
+keys 14 RZ
+auto 6000
+keys 14 RZ
+auto 6000
+keys 14 RZ
+auto 6000
+keys 14 RZ
+auto 6000
+keys 14 RZ
+auto 6000
+keys 13 R
+keys 13 D
+keys 13 RRR
+keys 13 UU
+keys 13 LL
+keys 14 DZ
+auto 6000
+keys 13 D
+keys 13 L
+keys 13 D
+keys 14 RZ
+auto 6000
+keys 14 RZ
+auto 6000
+keys 14 RZ
+auto 6000
+keys 14 RZ
+auto 6000
+wait 90
+keys 13 RR
+auto 6000
+check 2 7 16 walk
+var 0 3
+keys 14 Z
+auto 6000
+keys 14 RZ
+auto 6000
+keys 13 D
+keys 13 RR
+keys 14 UZ
+auto 6000
+keys 14 UZ
+auto 6000
+keys 14 UZ
+auto 6000
+keys 14 UZ
+auto 6000
+keys 14 UZ
+auto 6000
+keys 14 UZ
+auto 6000
+keys 14 UZ
+auto 6000
+keys 14 UZ
+auto 6000
+keys 13 U
+keys 13 R
+keys 13 U
+keys 14 LZ
+auto 6000
+keys 14 LZ
+auto 6000
+keys 14 LZ
+auto 6000
+keys 14 LZ
+auto 6000
+keys 13 D
+keys 13 LL
+keys 14 UZ
+auto 6000
+wait 80
+auto 6000
+check 2 5 11 walk
+var 0 4
+# Collect the heart. Use the original button on the drawing.
+keys 13 UUUU
+keys 13 L
+wait 0 Z
+wait 6
+auto 6000
+keys 13 UUU
+keys 13 RRRRRR
+keys 14 U
+keys 30 XZRZ
+auto 6000
+keys 12 Z
+auto 6000
+keys 14 U
+auto 6000
+check 7 10 20 walk
+var 0 5

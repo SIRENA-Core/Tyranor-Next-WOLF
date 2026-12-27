@@ -1,0 +1,520 @@
+# v27: legal corridors and NPC interaction correction
+# compare-123
+# Prologue and first-floor exploration
+title 0
+wait 30
+keys 12 UU
+keys 12 RRRR
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+keys 12 U
+auto 500
+keys 12 UUUUUUUUUUU
+keys 12 D
+keys 12 U
+wait 0 Z
+wait 6
+auto 800
+keys 12 UUUUUU
+keys 12 RRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 300
+keys 12 UU
+keys 12 LLLLLLLLL
+wait 0 Z
+wait 6
+auto 300
+keys 12 DDDD
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 300
+keys 12 DD
+wait 0 Z
+wait 6
+auto 300
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 R
+wait 3
+wait 0 D
+wait 3
+wait 0 D
+wait 3
+wait 0 D
+wait 3
+wait 0 D
+wait 3
+wait 0 D
+wait 3
+wait 0 Z
+wait 30
+auto 500
+keys 12 UU
+keys 12 RRRRRR
+wait 0 Z
+wait 6
+auto 500
+keys 12 DDD
+keys 12 LLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 500
+keys 12 U
+keys 12 RRRRR
+keys 12 R
+wait 20
+wait 0 Z
+wait 30
+auto 500
+# p1-npc
+var 100001 3
+keys 12 U
+keys 12 LLLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 800
+keys 12 RRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 500
+# p1-corridor
+keys 12 DDD
+keys 12 RRR
+keys 12 DDDD
+keys 12 RRRRRRRRRRRRR
+keys 12 DDDD
+auto 500
+# p1-room4
+check 4 7 4 walk
+keys 12 D
+keys 12 RRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 500
+# p1-map5
+keys 12 UU
+keys 12 LLLL
+keys 12 U
+auto 500
+check 3 17 13 walk
+keys 12 UUU
+keys 12 LLLLLLLLLLLLL
+keys 12 UUUU
+keys 12 LLL
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 500
+check 2 14 11 walk
+keys 12 UUUU
+keys 12 RRRR
+wait 0 Z
+wait 6
+auto 500
+# p1-map7
+keys 12 UUU
+keys 12 RRRRRRRRRRRR
+wait 0 U
+wait 12
+wait 0 X
+wait 60
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+auto 500
+wait 0 X
+wait 60
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+auto 500
+wait 30
+keys 12 U
+auto 500
+# p1-map6
+check 7 11 28 walk
+keys 12 UU
+keys 12 LLLLLLL
+keys 12 UUUUUUU
+keys 12 RRR
+keys 12 DD
+keys 12 RRR
+keys 12 UU
+keys 12 RRR
+keys 12 DD
+keys 12 RRRR
+keys 12 UUUUUU
+keys 12 LLLLLLLLLLLL
+keys 12 UUUU
+keys 12 RRRRRRRRR
+keys 12 UUUU
+keys 12 LLLLLLLLL
+keys 12 UUUU
+keys 12 RRRR
+keys 12 UUU
+wait 60
+auto 500
+# p1-treasure-pre
+keys 12 UU
+keys 12 RRRRRRRR
+keys 12 UUU
+keys 12 LLLLLLL
+keys 12 UUUU
+keys 12 L
+keys 68 LLLLLLLL
+keys 68 UUU
+keys 68 RRRRRRR
+keys 68 UUUU
+keys 68 RR
+wait 0 U
+wait 12
+# p1-treasure-story
+wait 0 X
+wait 60
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 120
+wait 120
+wait 120
+wait 120
+wait 120
+wait 120
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+wait 0 Z
+wait 60
+# p1-exit6
+keys 12 L
+keys 12 L
+keys 12 LL
+wait 0 D
+wait 12
+wait 0 Z
+wait 60
+auto 300
+# p1-back7
+keys 12 DD
+keys 12 LLLL
+keys 12 DDDD
+keys 12 RRRRRRRRR
+keys 12 DDDD
+keys 12 LLLLLLLLL
+keys 12 DDDD
+keys 12 RRRRRRRRRRRR
+keys 12 DDDDDD
+keys 12 LLLL
+keys 12 UU
+keys 12 LLL
+keys 12 DD
+keys 12 LLL
+keys 12 UU
+keys 12 LLL
+keys 12 DDDDDDD
+keys 12 R
+auto 500
+keys 12 RRRRRR
+keys 12 DDD
+auto 500
+# p1-top2
+keys 12 DDD
+keys 12 LLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 300
+check 2 18 7 walk
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 300
+check 1 9 2 walk
+keys 12 DDDDDDDDDDDD
+auto 500
+# p1-top-story2
+keys 12 LLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+auto 2000
+check 0 6 6 walk
+keys 12 U
+keys 12 RRRRR
+wait 0 Z
+wait 6
+auto 800
+keys 12 R
+keys 12 U
+auto 500
+# p1-reenter6
+keys 12 UUUUUUUUUUU
+wait 0 Z
+wait 6
+auto 500
+check 2 2 11 walk
+keys 12 UUU
+keys 12 RRRRRRRRRRRRRR
+keys 12 U
+keys 12 RR
+wait 0 Z
+wait 6
+auto 500
+check 5 2 7 walk
+keys 12 UUU
+keys 12 RRRRRRRRRRRR
+keys 12 U
+auto 500
+check 7 11 28 walk
+keys 12 UU
+keys 12 LLLLLLL
+keys 12 UUUUUUU
+keys 12 RRR
+keys 12 DD
+keys 12 RRR
+keys 12 UU
+keys 12 RRR
+keys 12 DD
+keys 12 RRRR
+keys 12 UUUUUU
+keys 12 LLLLLLLLLLLL
+keys 12 UUUU
+keys 12 RRRRRRRRR
+keys 12 UUUU
+keys 12 LLLLLLLLL
+keys 12 UUUU
+keys 12 RRRR
+keys 12 UUU
+auto 500
+check 6 10 13 walk
+# p1-underground-entry
+keys 12 UU
+keys 12 RRRRRRRR
+keys 12 UUU
+keys 12 LLLLLLL
+keys 12 UUUUU
+keys 12 R
+keys 12 L
+keys 68 R
+keys 68 L
+wait 0 Z
+wait 6
+auto 500
+keys 68 LLLLLLLL
+keys 68 UUU
+keys 68 RRRRRRR
+keys 68 UUUUU
+keys 68 R
+wait 0 Z
+wait 6
+auto 1000
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 1000
+# p1-underground12
+check 10 10 3 walk
+keys 12 DDDDDDDDDD
+keys 12 RRRRRRR
+keys 12 UUUUUUUUUUUUU
+auto 500
+check 12 17 13 walk
+keys 12 UUUUUUUUU
+keys 12 LLLLL
+keys 12 DDDDDD
+keys 12 LLLLL
+keys 12 UUUUUUU
+keys 12 LLLL
+keys 12 DDDD
+keys 12 L
+keys 12 D
+wait 0 Z
+wait 6
+auto 800
+# p1-back6
+keys 12 U
+keys 12 R
+keys 12 UUUU
+keys 12 RRRR
+keys 12 DDDDDDD
+keys 12 RRRRR
+keys 12 UUUUUU
+keys 12 RRRRR
+keys 12 DDDDDDDDDD
+auto 500
+check 10 17 1 walk
+keys 12 DDDDDDDDDDDD
+keys 12 LLLLLLL
+keys 12 UUUUUUUUUUUUU
+auto 500
+check 6 10 2 walk
+# p1-exit6b
+keys 12 L
+keys 12 D
+keys 12 DDDDDD
+keys 12 LLLLLLLL
+keys 12 DDDD
+keys 12 RRRRRRRRR
+keys 68 DD
+keys 68 RRRRRRRR
+keys 68 DDDD
+keys 68 LLLLLLLL
+keys 68 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 60
+auto 300
+# p1-map9b
+keys 12 DD
+keys 12 LLLL
+keys 12 DDDD
+keys 12 RRRRRRRRR
+keys 12 DDDD
+keys 12 LLLLLLLLL
+keys 12 DDDD
+keys 12 RRRRRRRRRRRR
+keys 12 DDDDDD
+keys 12 LLLL
+keys 12 UU
+keys 12 LLL
+keys 12 DD
+keys 12 LLL
+keys 12 UU
+keys 12 LLL
+keys 12 DDDDDDD
+keys 12 RRRRRRR
+keys 12 DDD
+auto 500
+check 5 14 4 walk
+keys 12 DDD
+keys 12 LLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 500
+check 2 18 7 walk
+keys 12 UUU
+keys 12 LLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 500
+check 8 10 11 walk
+keys 12 UUU
+keys 12 LL
+keys 12 UUUUU
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 500
+check 9 4 6 walk
+# p1-end
+keys 12 UUU
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+wait 0 U
+wait 12
+wait 0 X
+wait 60
+wait 0 D
+wait 12
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+wait 0 Z
+wait 60
+auto 500
+wait 0 Z
+wait 30
+auto 1200
+check 9 39 4 walk

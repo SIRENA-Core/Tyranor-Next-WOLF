@@ -1,0 +1,56 @@
+# 《女子高中生和若隐若现的幽灵》TAS 02：3F -> 2F -> 1F，触发花子事件、旧校舍厕所镜中无脸幽灵与强制移动
+# 1) 从 Map003_A_1 右侧楼梯下到 Map003_A_2；再右侧楼梯下到 Map003_A。
+# 2) 触发 1F 自动花子事件后进入女厕（Map007），与镜前“脸なし”幽灵对话（v0 2->3->4）。
+# 3) 自动剧情结束后回到 Map003_A，事件 25 的 op=201[-2] 会把角色强制移动；等待 120 帧走完到 (42,5)。
+# 断言：跨图位置与自由状态；v0=4、v2=1、v3=0（未触发走廊鬼魂 Game Over）。
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+auto 3000
+check 9 47 4 walk
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+auto 3000
+check 3 47 4 walk
+var 0 2
+var 2 1
+keys 12 D
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+check 7 3 13 walk
+var 0 2
+keys 12 UUUUU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 5000
+wait 120
+check 3 42 5 walk
+var 0 4
+var 2 1
+var 3 0

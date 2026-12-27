@@ -1,0 +1,18 @@
+# Head north directly, lose the battle
+keys 12 DDDDLLULLLLLLLLLLLLLLLLLLUUUU
+auto 12000
+keys 12 UUUUUUU
+auto 12000
+var 3 15
+keys 12 RUUUUUUUUUUUU
+auto 12000
+var 3 16
+check 23 9 5 key 10000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+var 4 1
+event 2
+check 23 9 5 key 30
+keys 12 Z
+wait 300
+returned 3 0

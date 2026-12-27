@@ -1,0 +1,35 @@
+# 《女子高中生和若隐若现的幽灵》TAS 06：离开理科室 -> 次日放学后剧情链
+# 从 Map008 (12,3) 前往事件 7 出口；返回 3F 触发事件 20「理科室脱出」：
+# v1=4、v5=2、v6=3、v7=1，并进入 Map010_2 的连续自动剧情（v7 1->2->3->4）。
+# 最终被送回旧馆 Map005_A (12,18)，准备抓猫。
+# 断言：结束位于 Map005_A (12,18) 可走动；v1=4、v5=2、v6=3、v7=4。
+check 8 12 3 walk
+var 5 1
+var 6 2
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+# v31: step on legal exit tile (4,14) after final left step.
+keys 12 L
+keys 12 D
+auto 6000
+check 5 12 18 walk
+var 1 4
+var 5 2
+var 6 3
+var 7 4

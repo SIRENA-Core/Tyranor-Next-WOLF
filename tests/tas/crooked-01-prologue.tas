@@ -1,0 +1,270 @@
+# The Crooked Man - 序章（大卫公寓 → 医院 → 房东 → 歪脖男初遇 → 第一章旅馆大厅）
+persist
+title 0
+auto 6000
+# 1. Take driver's license (9,6) from (9,5) facing D
+keys 12 LLL
+keys 12 D
+keys 12 Z
+auto 6000
+# 2. Go to Map 4 hallway -> try front door (10,11) -> triggers phone
+keys 12 R
+keys 12 DDDDD
+keys 12 D
+auto 3000
+keys 12 DDDDDD
+keys 12 D
+auto 6000
+# Return to Map 1 living room (10,3)
+keys 12 UUUUUU
+keys 12 U
+auto 3000
+# 3. Answer phone (16,5) from (16,6) facing U
+keys 12 U
+keys 12 RR
+keys 12 UUU
+keys 12 RRRR
+keys 12 U
+keys 12 Z
+auto 12000
+# 4. Sleep at bed (16,9) from (15,9) facing R
+keys 12 D
+keys 12 LL
+keys 12 DD
+keys 12 R
+keys 12 R
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+# 5. Knock on 201 door: Map 1 -> Map 4 -> Map 5 -> (24,3) from (24,4)
+keys 12 LL
+keys 12 D
+keys 12 LLLL
+keys 12 D
+auto 3000
+keys 12 DDDDDD
+keys 12 D
+auto 3000
+keys 12 RRRRRRRRRRRRRRR
+keys 12 U
+keys 12 Z
+auto 12000
+# 6. Return home (9,3) -> Map 4 -> Map 2 bathroom (12,6) -> sink (8,3)
+keys 12 U
+keys 12 LLLLLLLLLLLLLL
+keys 12 U
+auto 3000
+keys 12 UUUU
+keys 12 R
+keys 12 R
+auto 3000
+keys 12 U
+keys 12 RR
+keys 12 U
+keys 12 U
+keys 12 Z
+auto 12000
+# Leave bathroom (5,6) -> Map 4 -> Map 1 -> Sleep (16,9)
+keys 12 DD
+keys 12 LL
+keys 12 L
+auto 3000
+keys 12 UU
+keys 12 L
+keys 12 U
+auto 3000
+keys 12 U
+keys 12 RRRRR
+keys 12 R
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+# Answer phone (16,5)
+keys 12 LL
+keys 12 UUU
+keys 12 RR
+keys 12 U
+keys 12 Z
+auto 12000
+# Go out to Paul: Map 1 -> Map 4 -> Map 5 -> Paul (12,4)
+keys 12 DD
+keys 12 LL
+keys 12 DDD
+keys 12 LLLL
+keys 12 D
+auto 3000
+keys 12 DDDDDD
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 RRR
+keys 12 U
+keys 12 Z
+auto 30000
+# Hospital Map 6 -> Mom's room (24,3 or 25,3)
+keys 12 UU
+keys 12 RRRRRRRRRRRRRRRRRRRRR
+keys 12 U
+auto 30000
+# Talk to Doctor (8,6) from (9,6) facing L -> Map 5 (23,4)
+keys 12 DD
+keys 12 LLLLLLLLLLLLLLL
+keys 12 L
+keys 12 Z
+auto 30000
+# Enter David's room (9,3) -> Map 4 -> Map 3 study (8,6) -> check drawer (12,4)
+keys 12 LLLLLLLLLLLLLL
+keys 12 U
+auto 3000
+keys 12 UUUU
+auto 6000
+keys 12 L
+keys 12 L
+auto 3000
+keys 12 UUU
+keys 12 R
+keys 12 U
+keys 12 Z
+auto 12000
+# Return to Map 1 -> answer phone (16,5) -> sleep (16,9)
+keys 12 DDD
+keys 12 L
+keys 12 D
+auto 3000
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 3000
+keys 12 U
+keys 12 RR
+keys 12 UUU
+keys 12 RRRR
+keys 12 U
+keys 12 Z
+auto 12000
+keys 12 DD
+keys 12 RRRRR
+keys 12 R
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+# Check TV (12,4) -> Check sink (4,4) -> Sleep (16,9)
+keys 12 LL
+keys 12 UUUU
+keys 12 LL
+keys 12 U
+keys 12 Z
+auto 12000
+keys 12 LLLLLLLLL
+keys 12 U
+keys 12 Z
+auto 12000
+keys 12 DDDD
+keys 12 RRRRRRRRRRR
+keys 12 R
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+# Check outside (Map 1 -> Map 4 -> Map 5) -> Landlord (Map 8 (7,3))
+keys 12 LL
+keys 12 D
+keys 12 LLLL
+keys 12 D
+auto 3000
+keys 12 DDDDDD
+keys 12 D
+auto 6000
+# Return to David's room (9,3) -> Map 4 -> Map 1
+keys 12 U
+keys 12 LLL
+keys 12 U
+auto 3000
+keys 12 UUUUUU
+keys 12 U
+auto 12000
+# Go to 1F Landlord: Map 1 -> Map 4 -> Map 5 -> (26,6) -> Map 8 -> (7,3)
+keys 12 DD
+keys 12 LL
+keys 12 DDD
+keys 12 LLLL
+keys 12 D
+auto 3000
+keys 12 DDDDDD
+keys 12 D
+auto 3000
+keys 12 RRRRRRRRRRRRRRRRR
+keys 12 D
+keys 12 D
+auto 3000
+keys 12 DDD
+keys 12 LL
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLL
+keys 12 U
+keys 12 Z
+auto 18000
+# Return to David's room: Map 8 (26,1) -> Map 5 (9,3) -> Map 4 -> Map 1
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRR
+keys 12 UUU
+keys 12 U
+auto 3000
+keys 12 U
+keys 12 LLLLLLLLLLLLLLLLL
+keys 12 U
+auto 3000
+keys 12 UUUUUU
+keys 12 U
+auto 6000
+# Check crack (14,3) from (14,4) -> Sleep (16,9)
+keys 12 UUUUU
+keys 12 RRRR
+keys 12 U
+keys 12 U
+keys 12 Z
+auto 12000
+keys 12 DD
+keys 12 RRRRR
+keys 12 R
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+# Check study wardrobe: Map 1 -> Map 4 -> Map 3 -> (8,4)
+keys 12 LL
+keys 12 D
+keys 12 LLLL
+keys 12 D
+auto 3000
+keys 12 DD
+keys 12 L
+keys 12 L
+auto 3000
+keys 12 UUU
+keys 12 LLL
+keys 12 U
+keys 12 Z
+auto 18000
+# Return to living room: Map 3 (11,9) -> Map 4 -> Map 1 -> triggers Crooked Man & Hotel!
+keys 12 DDD
+keys 12 RRR
+keys 12 D
+auto 3000
+keys 12 UU
+keys 12 R
+keys 12 U
+auto 60000
+# Cancel Prologue save screen -> enter Map 11 Hotel freely walkable
+wait 24
+keys 12 X
+auto 12000
+# Enter hotel front door (10,7) -> Map 12 Lobby
+keys 12 UUUUUU
+keys 12 U
+auto 6000
+check 12 15 19 walk
+var 20 1

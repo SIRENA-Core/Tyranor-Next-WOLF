@@ -1,0 +1,178 @@
+# Offer an item to the second maid
+keys 12 DDDDDDDDLDLLD
+auto 6000
+keys 12 DRRRRU
+keys 6 Z
+auto 6000
+keys 12 UULLLLLUUUU
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+keys 12 DDDDDRRRDRRD
+auto 6000
+keys 12 DLLLLU
+keys 6 Z
+auto 6000
+keys 12 UUUULLUUUUUR
+wait 4 U
+wait 2
+wait 2 Z
+auto 6000
+event 1
+check 7 11 5 menu
+keys 12 Z
+auto 6000
+keys 10 DDZ
+auto 12000
+var 600005 2
+keys 12 DLDDDDDDDDRRD
+auto 6000
+keys 12 DRDDRRRRRRRRRRRRRRRRRRUUU
+keys 6 Z
+auto 6000
+keys 12 UURRRRRRURUUUUUUL
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+var 600002 1
+keys 12 DD
+keys 6 Z
+auto 12000
+var 600002 2
+keys 12 UU
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+var 600004 1
+keys 12 DDRDDDDDLDLLLLDLLD
+auto 6000
+keys 12 DDDLLLLLUULLLLLLLLLLLLLLU
+keys 6 Z
+auto 6000
+keys 12 UUUULLUUUUUL
+wait 4 U
+wait 2
+wait 2 Z
+auto 6000
+keys 12 Z
+auto 6000
+keys 10 DDRZ
+auto 12000
+check 7 9 5 walk
+
+# Find the photo and show it to the third maid
+keys 12 DDDDDDDDRDRRD
+auto 6000
+keys 12 DRRRRU
+keys 6 Z
+auto 6000
+keys 12 UURRRRRRUUUU
+auto 12000
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+var 600001 1
+keys 12 DDDDDLLLLDLLD
+auto 6000
+keys 12 DDDRRRRRRRRRRRRRRRRRRRUUU
+keys 6 Z
+auto 6000
+keys 12 RUUUUUUURR
+keys 6 Z
+auto 12000
+var 600001 2
+keys 12 LLDDDDDDDD
+auto 6000
+keys 12 DDDLLLLLLLLLUULLLLLLLLLLLLLLU
+keys 6 Z
+auto 6000
+keys 12 UUUURRUUUUUL
+wait 4 U
+wait 2
+wait 2 Z
+auto 6000
+keys 12 Z
+auto 6000
+keys 10 DDZ
+auto 12000
+var 600001 3
+keys 12 RR
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+keys 12 Z
+auto 6000
+keys 10 DDZ
+auto 12000
+var 600003 1
+keys 12 DDDDDDDDLDLLD
+auto 6000
+check 3 3 5 walk
+
+# Finish the clues and collect both weapons
+keys 12 RRRRRRRRRRRRRUD
+keys 6 Z
+auto 12000
+var 600003 2
+keys 12 RDDDRRRRRUUU
+keys 6 Z
+auto 6000
+keys 12 UURRRRRRURUUUUUUL
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+var 600003 3
+keys 12 DDRDDDDDLDLLLLDLLD
+auto 6000
+keys 12 DDDLLLLLLU
+keys 6 Z
+auto 12000
+var 600003 4
+keys 12 LULLLLLLLLU
+keys 6 Z
+auto 6000
+keys 12 UULLLLLLLUUUUUU
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+var 600000 1
+keys 12 LL
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+var 600000 2
+keys 12 DDDDDDRRDRRRRRDRRD
+auto 6000
+keys 12 DLLLLU
+keys 6 Z
+auto 6000
+keys 12 UUUULLUUUUUL
+wait 4 U
+wait 2
+wait 2 Z
+auto 24000
+var 600006 1
+keys 12 LDDDDDDDDRRD
+auto 6000
+keys 12 DRDDRRRRRRRRRRRRRRRRRRRRRRUUU
+keys 6 Z
+auto 6000
+keys 12 RUUUUULLLLDD
+keys 6 Z
+auto 12000
+keys 12 UUUUURRUR
+wait 4 U
+wait 2
+wait 2 Z
+auto 12000
+keys 12 DDDDDDRDDDD
+auto 6000
+check 3 26 5 walk

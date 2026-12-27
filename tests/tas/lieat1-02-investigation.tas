@@ -1,0 +1,239 @@
+# Wake Leo and investigate the north road together
+keys 12 DLDDDDDDRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UULLUULLU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 RRURRRR
+wait 0 Z
+wait 6
+auto 600
+keys 12 Z
+auto 12000
+wait 12 X
+wait 60
+keys 24 DZZZDZ
+wait 60
+keys 24 XXX
+wait 60
+check 7 11 7 walk
+keys 12 DRDDDDLDLD
+auto 4000
+keys 12 LLUUUUUULLUUUUUUURRRRUUUU
+auto 6000
+keys 12 UUUUUUUUUUUUUUUUUU
+auto 12000
+keys 12 Z
+auto 2000
+keys 12 DDDDDDDDDDDDDDDDDDDDDD
+auto 4000
+keys 12 DDDDDLLLLDDDDDDDDDDDDDDDDDDDDRRRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UURRUUURL
+wait 0 Z
+wait 6
+auto 6000
+var 1 8
+keys 12 DDDDLDLD
+auto 2000
+# Day 2, revisit Keith and Rachel
+keys 12 LLUUUUUUURRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 U
+auto 6000
+var 2 1
+keys 12 DDDDDDLD
+auto 4000
+keys 12 DDDLLDDDDDDRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UURRUUURL
+wait 0 Z
+wait 6
+auto 6000
+var 2 5
+keys 12 DDRDRD
+auto 2000
+keys 12 DRRRRURRUUUUUUUURRRUUUUUUUUURRUUUU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UULLUUUUUR
+wait 0 Z
+wait 6
+auto 6000
+var 2 6
+keys 12 LLLLLLULU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UULLUUUURRUZ
+auto 6000
+var 2 7
+keys 12 DLLDDDDRDRD
+auto 4000
+keys 12 DDDDRRRDDDDRRRRDRD
+auto 2000
+var 2 8
+keys 12 DLLLLLLULLLLLUUUU
+auto 600
+keys 12 UUUUUUUUUUUUUUUUUUUURZ
+auto 12000
+# North road and town battle
+keys 12 DDDDDDDDDDDDDDDDDDDDD
+auto 2000
+check 6 0 28 key 10000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+check 6 0 26 walk
+var 2 10
+# Day 2, library and the siblings
+keys 12 UUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UUULLLUULR
+wait 0 Z
+wait 6
+auto 12000
+var 2 11
+keys 12 DDDDRRDRD
+auto 12000
+keys 12 LLLLLUUUUUULLLU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UULLUUUUULLLLLULU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UULLUUUURRUZ
+auto 12000
+var 2 12
+keys 12 DLDLDDDDRD
+auto 12000
+keys 12 DDDDRRRDDDDRRRRDRD
+auto 12000
+keys 12 DDDDDDDDLDDDDDDLLLU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UURRUUURL
+wait 0 Z
+wait 6
+auto 12000
+var 2 13
+var 3 1
+# Night, identify the two lies
+keys 12 DDRDRD
+auto 12000
+var 3 2
+keys 12 RRUUUUUUUUURRUUUU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UULLUUUUUR
+wait 0 Z
+wait 6
+auto 12000
+var 3 3
+keys 12 RRDDRD
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+keys 12 UUUUULLL
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+var 3 4
+keys 12 UD
+wait 0 Z
+wait 6
+auto 12000
+var 3 5
+# Check the door, book and diary
+keys 12 LLDDDDDRD
+wait 0 Z
+wait 6
+auto 12000
+var 3 6
+keys 12 UURRRUUUUUURRRRRRR
+wait 0 Z
+wait 6
+auto 12000
+var 3 7
+keys 12 LU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UULLUUUURRD
+wait 0 Z
+wait 6
+auto 12000
+var 3 8
+keys 12 LLDDDDRDRD
+auto 12000
+keys 12 DDLLLLLLLLLLLLLLLULU
+wait 0 Z
+wait 6
+auto 12000
+var 3 9
+# Fight all three lies for the key
+keys 12 DRD
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+keys 12 LL
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+keys 12 D
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 12000
+var 3 11
+keys 12 URRRRURRRRRU
+wait 0 Z
+wait 6
+auto 12000
+keys 12 UUULLUUUU
+wait 0 Z
+wait 6
+auto 12000
+var 3 12
+# Inspect the locked room
+check 24 10 13 walk
+keys 12 UUUUULUURL
+wait 0 Z
+wait 6
+auto 12000
+var 3 13
+check 22 25 2 walk

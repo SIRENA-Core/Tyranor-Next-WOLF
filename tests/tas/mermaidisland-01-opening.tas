@@ -1,0 +1,20 @@
+# Mermaid Island (151124) - 01 opening: cold title -> new game intro -> gameplay start.
+# Common 80 reads a character sprite beyond the stored CDB rows on the title screen.
+# Transfer to the startup map preserves event locals. Check that the intro runs only once.
+title 0
+wait 60
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+auto 30000
+var 7 0
+var 9 1
+keys 12 D
+keys 12 Z
+auto 30000
+# Gameplay begins at the cave entrance with walk enabled.
+var 0 1
+var 7 1
+var 9 1
+check 0 3 5 walk

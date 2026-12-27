@@ -1,0 +1,134 @@
+# Return to the entrance hall and watch the reunion.
+keys 12 DDLD
+keys 12 Z
+auto 12000
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLDD
+keys 12 Z
+auto 12000
+keys 12 DLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLU
+keys 12 Z
+auto 12000
+check 23 11 7 walk
+keys 12 DDDLLD
+keys 12 Z
+auto 12000
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLUUU
+auto 12000
+check 28 9 2 walk
+
+# Unlock the cellar. Use the oil to light the fire.
+keys 12 DDDDDDDD
+keys 12 X
+wait 60
+keys 12 LLL
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+check 30 2 5 walk
+keys 12 RRRRRRRRRRRRRU
+keys 12 X
+wait 60
+keys 12 LLLL
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+keys 12 Z
+auto 12000
+keys 12 DDDDDD
+keys 12 Z
+auto 12000
+check 31 5 5 walk
+
+# Push the crate through the right door to reach the drawer key.
+keys 12 DRRRRRRRRRRRRRRRR
+keys 12 Z
+wait 45
+keys 12 RZ
+wait 30
+keys 12 RZ
+wait 30
+keys 12 URRDZ
+wait 30
+keys 12 DZ
+wait 30
+keys 12 DDZ
+auto 12000
+var 200031 1
+check 32 9 4 walk
+keys 12 DZ
+wait 30
+keys 12 DZ
+wait 30
+keys 12 RDDLZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 RRRRRUZ
+auto 12000
+cdb 1 23 1 1
+check 32 14 7 walk
+
+# Send the crate back to the corridor, then through the left door.
+keys 12 L
+keys 12 UUU
+keys 12 LLLL
+keys 12 U
+keys 12 UZ
+auto 12000
+keys 12 DDZ
+auto 12000
+keys 12 RDDLUZ
+wait 30
+keys 12 UZ
+wait 30
+keys 12 UUZ
+auto 12000
+var 200031 2
+keys 12 RULZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 LZ
+wait 30
+keys 12 ULLDZ
+wait 30
+keys 12 DZ
+wait 30
+keys 12 DDZ
+auto 12000
+var 200031 3
+check 33 9 4 walk

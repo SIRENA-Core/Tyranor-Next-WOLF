@@ -1,0 +1,166 @@
+title 0
+wait 60
+wait 0 Z
+wait 60
+auto 10000
+keys 11 U
+wait 0 Z
+wait 6
+auto 2000
+keys 11 DDD
+keys 11 RRRRRRR
+wait 0 Z
+wait 6
+auto 2000
+keys 11 L
+keys 11 UUUUUUU
+keys 11 L
+wait 0 Z
+wait 6
+auto 2000
+keys 11 LL
+wait 0 Z
+wait 6
+auto 2000
+keys 11 RRR
+keys 11 D
+keys 11 RRRR
+keys 11 D
+keys 11 RR
+keys 7 R
+wait 30
+keys 11 DD
+keys 11 RRRRRR
+auto 6000
+keys 11 RR
+keys 7 R
+wait 0 Z
+wait 6
+auto 5000
+keys 11 U
+keys 11 RRRRRRRR
+keys 11 U
+wait 0 Z
+wait 6
+auto 1000
+keys 11 D
+keys 11 RRRR
+keys 11 U
+wait 0 Z
+wait 6
+auto 1000
+keys 11 LLLLLLLLLLLLL
+keys 11 U
+keys 11 L
+wait 0 Z
+wait 6
+auto 1000
+keys 11 DDD
+keys 11 RRRRRRRRRRRRRRRRRRR
+keys 7 R
+wait 30
+auto 2000
+keys 11 RRRRRRRRRRRRRRRR
+keys 7 R
+wait 30
+auto 5000
+keys 11 LLLLLLLLLLLLLLLL
+keys 7 L
+wait 30
+keys 11 U
+keys 11 L
+keys 11 U
+keys 11 LLLLLLLLLLLLLLLLLLLLLLL
+keys 7 U
+wait 30
+keys 11 L
+keys 11 DDDDDDDDDD
+wait 0 Z
+wait 6
+auto 3000
+keys 11 U
+keys 11 LLLLLLLLLLLLLL
+keys 11 D
+wait 0 Z
+wait 6
+auto 3000
+keys 11 U
+keys 11 RRRRRRRRRRRRR
+keys 11 U
+keys 11 RR
+keys 7 R
+wait 30
+keys 11 D
+keys 11 LLLL
+keys 7 L
+wait 30
+auto 1000
+keys 11 R
+keys 11 DDD
+keys 11 RR
+keys 11 D
+keys 11 RRRRR
+keys 11 D
+keys 7 D
+wait 30
+auto 1000
+keys 11 UUUUUU
+keys 11 RRRRRRRRRRR
+keys 11 U
+keys 11 R
+keys 7 U
+wait 30
+auto 10000
+keys 11 DDDDD
+auto 6000
+keys 11 DD
+keys 11 RRRRRRRRRRRRRRR
+auto 6000
+keys 11 RR
+keys 7 R
+wait 0 Z
+wait 6
+auto 5000
+keys 11 UU
+keys 11 LLLLLLLLLLLLL
+keys 11 U
+keys 7 U
+wait 30
+auto 10000
+keys 11 DDDDDDD
+keys 7 D
+wait 30
+auto 10000
+keys 11 DDDDDDDDD
+keys 11 R
+keys 11 D
+keys 7 D
+wait 30
+auto 5000
+keys 11 U
+keys 7 U
+wait 0 Z
+wait 6
+auto 1000
+keys 11 UU
+keys 11 L
+wait 0 Z
+wait 6
+auto 1000
+keys 11 UUUUUU
+keys 7 U
+wait 30
+keys 7 R
+keys 7 U
+wait 30
+auto 5000
+wait 0 Z
+wait 30
+wait 0 Z
+wait 30
+keys 15 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 5000
+check 5 22 8 walk
+var 0 1
+var 1 1
+var 3 1

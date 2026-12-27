@@ -1,0 +1,132 @@
+# Mermaid Island (151124) - 07 day 6: cook 爆炒海味 + 布丁, eat one 布丁,
+# gather wood/scallop/fish/salt, sunset -> day 7 morning (day7 visit gives apple/grape/shrimp).
+# Start: day6 (5,8), 体力55 体调87 气力42, 好感度8.
+check 0 5 8 walk
+var 9 6
+var 7 8
+var 2 55
+var 3 87
+var 4 42
+cdb 7 92 0 3
+keys 12 UUU
+keys 12 U
+wait 0 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 DDDDDDDDDDDDDDDDDDDDD
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 DDDD
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 X
+wait 30
+keys 12 X
+wait 30
+keys 12 X
+wait 30
+keys 12 L
+wait 30
+keys 12 D
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 DD
+keys 12 LL
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 DDD
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 U
+keys 12 RRR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 U
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 U
+keys 12 RR
+keys 12 U
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 RRRRR
+keys 12 UU
+keys 12 RRRRRRR
+auto 3000
+auto 3000
+auto 3000
+auto 3000
+auto 3000
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+wait 30
+auto 800
+# End: day7 morning at cave (3,4), 好感度8, all four main dishes stocked.
+check 0 3 4 walk
+var 9 7
+var 7 8
+var 2 52
+var 3 76
+var 4 62
+cdb 7 8 0 2
+cdb 7 9 0 2
+cdb 7 10 0 1
+cdb 7 13 0 2
+cdb 7 17 0 1
+cdb 7 18 0 4
+cdb 7 19 0 1
+cdb 7 20 0 6
+cdb 7 24 0 1
+cdb 7 42 0 1
+cdb 7 45 0 1
+cdb 7 49 0 1
+cdb 7 53 0 1
+cdb 7 92 0 4

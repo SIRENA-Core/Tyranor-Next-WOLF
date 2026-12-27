@@ -1,0 +1,222 @@
+check 19 11 19 walk
+# Enter Letty's door (ev 3)
+keys 12 UUUUUUU
+auto 3000
+keys 12 UUU
+keys 12 LLLLL
+keys 12 UU
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 UUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 L
+keys 12 UU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 12000
+keys 12 D
+# Inspect potted plant (ev 1) -> choose plant seeds
+keys 12 L
+keys 12 DD
+keys 12 R
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+# Get knife (ev 0 at 13,5) -> choose take it
+keys 12 L
+keys 12 UU
+keys 12 L
+keys 12 U
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+# Inspect potted plant again (ev 1) -> cut & get key
+keys 12 DD
+keys 12 RR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+# Exit room via ev 9 @(2,7)
+keys 12 L
+keys 12 U
+keys 12 LLLLLLLLLLL
+keys 12 L
+keys 12 Z
+auto 3000
+# Inspect note (ev 1) -> cabinet (ev 3) -> note again (ev 1)
+keys 12 LLLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+# Inspect bed (ev 4) -> Gold Medal
+keys 12 R
+keys 12 DDDDD
+keys 12 RRRR
+wait 0 Z
+wait 6
+auto 6000
+# Inspect cabinet (ev 3) -> top (0) -> left (1)
+keys 12 LL
+keys 12 UUUU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 D
+keys 12 Z
+auto 6000
+# Exit house via ev 2 @(1,7)
+keys 12 LLLLLLL
+keys 12 D
+keys 12 LLLLLL
+keys 12 L
+keys 12 Z
+auto 6000
+keys 12 LLLLLLLLLLLLLLLLLLLLL
+keys 12 Z
+auto 6000
+# Pick up ED7 Shard #1 (ev 6 at 1,0)
+keys 12 LLLLLLLLLLL
+keys 12 UUU
+keys 12 L
+keys 12 U
+keys 12 LLLL
+keys 12 UU
+keys 12 LLLL
+keys 12 U
+keys 12 LLLLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+# Inspect Letty (ev 0 at 9,7)
+keys 12 RRRRR
+keys 12 DDDDDDD
+keys 12 R
+wait 0 Z
+wait 6
+auto 12000
+# Return right to Map 22 (ev 2 at 29,7)
+keys 12 D
+keys 12 RR
+keys 12 U
+keys 12 RRRRRRRRRRRRRRRRRRR
+keys 12 Z
+auto 3000
+# Inspect well (ev 2 at 18,4) -> draw water (0)
+keys 12 UU
+keys 12 RR
+keys 12 U
+keys 12 RRRRRRRRRRRRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+# Re-enter house (ev 0 at 22,7)
+keys 12 DDD
+keys 12 RRRRR
+keys 12 Z
+auto 3000
+# Go to Map 23 -> get cup (ev 13 at 9,8)
+keys 12 R
+keys 12 U
+keys 12 RRRRRRRRR
+keys 12 D
+keys 12 RRRRR
+wait 0 Z
+wait 6
+auto 3000
+keys 12 R
+keys 12 U
+keys 12 RRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+# Exit Map 23 -> Map 24 -> Map 22
+keys 12 LLLLLL
+keys 12 L
+keys 12 Z
+auto 3000
+keys 12 L
+keys 12 U
+keys 12 LLLLLLLL
+keys 12 D
+keys 12 LLLLLL
+keys 12 L
+keys 12 Z
+auto 3000
+# Inspect bucket (ev 3 at 19,4) -> fill the cup (0)
+keys 12 UUU
+keys 12 L
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+# Go left to Map 25 -> give water to Letty (ev 0 at 9,7)
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLLLLLL
+keys 12 Z
+auto 3000
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 0 Z
+wait 6
+auto 12000
+keys 12 Z
+auto 12000
+# Finish talking to Letty (p3) -> reveals signboard ev 5 at (9,6)
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 12000
+# Inspect signboard (ev 5)
+keys 12 U
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 6000
+var 100000 1
+var 12 14
+keys 12 Z
+auto 6000
+event 5
+text 136
+auto 6000
+check 25 10 6 walk
+var 12 15
+var 14 0

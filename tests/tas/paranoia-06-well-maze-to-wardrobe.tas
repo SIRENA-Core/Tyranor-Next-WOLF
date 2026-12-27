@@ -1,0 +1,138 @@
+# Paranoiac (131117_偏执狂) - 06: 井底破墙后重查洞口，穿过两层迷宫。
+# 井底每次转弯都核对玩家和追逐者的坐标。
+check 25 10 8 walk
+var 172 1
+wait 0 Z
+auto 2500
+check 26 1 4 walk
+keys 8 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+auto 12000
+var 173 1
+check 26 26 4 walk
+check 26 26 4 walk
+var 173 1
+actor 23 44 10 6
+keys 8 RRRRRRRRRRRRRRRRRR
+check 26 44 4 walk
+actor 23 78 10 6
+keys 8 DDDDDDDDDDD
+check 26 44 15 walk
+actor 23 88 22 2
+keys 8 LLLLLLLLLLLLLLLLLLLLLL
+check 26 22 15 walk
+actor 23 52 30 4
+keys 8 UUUU
+check 26 22 11 walk
+actor 23 46 28 8
+keys 8 LLLLLLLLLLLLLLLL
+check 26 6 11 walk
+actor 23 20 22 4
+keys 8 DDDDDDDD
+check 26 6 19 walk
+actor 23 12 30 2
+keys 8 LLL
+check 26 3 19 walk
+actor 23 10 34 2
+keys 8 DDDDDDDDDDDDD
+check 26 3 32 walk
+actor 23 6 56 2
+keys 8 RRRRRRRRRRR
+check 26 14 32 walk
+actor 23 20 64 6
+keys 8 UUUUUUUUU
+check 26 14 23 walk
+actor 23 26 52 8
+keys 8 RRRRRRRRRRRRRRRR
+check 26 30 23 walk
+actor 23 52 46 6
+keys 8 DDDDDD
+check 26 30 29 walk
+actor 23 60 50 2
+keys 8 LLLLLLLL
+check 26 22 29 walk
+actor 23 50 56 4
+keys 8 DDDDDD
+check 26 22 35 walk
+actor 23 44 62 2
+keys 8 RRRRRRRRRRRRRR
+check 26 36 35 walk
+actor 23 64 70 6
+keys 8 UUUUUUUUUUUUU
+check 26 36 22 walk
+actor 23 70 50 8
+keys 8 RRRRRRRRR
+check 26 45 22 walk
+actor 23 82 44 6
+keys 8 DDDDDDDDDDDDDDDDDDDD
+check 26 45 42 walk
+actor 23 90 76 2
+keys 8 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+check 26 7 42 walk
+actor 23 20 82 4
+keys 8 DDDDD
+check 26 7 47 walk
+actor 23 14 86 2
+keys 8 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+check 26 49 47 busy
+actor 23 90 94 6
+event 25
+auto 12000
+check 27 1 4 walk
+keys 8 RRDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDRRRRRUUUUURRRRDDRRRRRRRRRRUUUUUUUULLL
+keys 8 LLLLLLLLLUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRUUUUUURRRRRRRRRRRRRRRRRRDDDDDDDDD
+keys 8 DDLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLDDDDDDDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRDDDDDDDLLLL
+keys 8 LLLLLLLLLLDDDDDDDRRRRRRRRRRRRRRRRRDDDDDDLLLLLLLLLLLLLLLLLLLDD
+auto 12000
+check 28 9 39 walk
+var 173 2
+
+# 穿过映像走廊，调查出口，等待救援与公寓剧情。
+keys 8 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+auto 12000
+keys 8 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+auto 12000
+keys 8 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+auto 12000
+keys 8 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+auto 12000
+check 28 9 4 walk
+keys 12 Z
+auto 12000
+var 174 1
+var 175 1
+var 176 1
+check 29 8 13 walk
+keys 12 UUU
+keys 12 LL
+keys 12 DDDDDD
+keys 12 RRRRRRRRR
+keys 12 Z
+auto 12000
+var 177 1
+var 178 1
+check 12 5 6 walk
+
+# 回到一层，遇到追逐后逃至和室壁柜。
+keys 8 RRRRDDDDDD
+keys 12 Z
+auto 12000
+keys 8 RRRRRRRRDDDD
+auto 12000
+check 1 10 2 walk
+keys 8 DDDDDDDDDDD
+auto 12000
+var 15 7
+var 179 1
+check 1 10 10 walk
+keys 8 RRRRRRRRRRRR
+auto 12000
+keys 8 RRRRRRDDD
+keys 12 Z
+auto 12000
+check 5 9 5 walk
+keys 8 RRRRRU
+keys 12 Z
+auto 12000
+var 193 1
+var 15 8
+check 5 14 5 walk

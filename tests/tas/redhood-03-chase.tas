@@ -1,0 +1,9 @@
+# 《小红帽之狼》第三段，接第二段。逃出房间，下楼触发大厅追逐选项。
+keys 9 RRRDRRRR
+auto 6000
+check 5 8 6 walk
+keys 9 DDDDDDDDDDDDDDDDDD
+auto 6000
+check 4 10 8 menu
+event 7
+var 3 1

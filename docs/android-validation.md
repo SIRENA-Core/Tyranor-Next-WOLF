@@ -410,3 +410,158 @@ MuMu Android 15 x86_64（`emulator-5554`，未操作物理机），双 ABI（`ar
   - 通过跨编码贴图加载（`CharaChip/凜.png`）、旧馆与北翼解谜、由香存活线后退与雄太追逐（7 幅画）、山道/村落/沼泽、M48 `op=402` 选择肢、M65 爆破与绳梯倒计时及结局字幕，`RETURN_TITLE frame=194188`、`TITLE frame=194308 options=3 selection=0`，`PASS frame=194308 inputs=6547`（墙钟 314.79 秒）。
 
 边界说明：以上均为 MuMu x86_64 静音 TAS 回放，验证了脚本、地图、事件、文本输入与结局状态推进，未验证实体 ARM64 真机、音频波形一致性、原版逐帧像素一致性或 TYN 游戏库端到端启动。
+
+## 2026-12-24 《歪脖男》(The Crooked Man) 真结局 MuMu 全链实测
+
+MuMu Android 15 x86_64（`emulator-5554`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug` 通过，调试 APK SHA-256 为 `0C7DB2AF45B5ABFF031D958ECC5ED73BAD4D42FE8A64F928DE68B214038A0F92`。核心纳入 4 项通用修复（`op=290` 单图区间、`op=121` `abs` 二元右值、`trigger=2` 并行 `174`/`175`、`op=124` 位置图块索引 `5..7`）。
+
+- **《歪脖男》丝绮拉汉化版**（`/sdcard/TynCheck178/CrookedManCN`，`LaunchActivity` 直启静音 TAS 回放，零并行报错豁免）：
+  - **Run 1（序章～第 2 章 + 持久化存盘）**：串联 `tests/tas/crooked-01-prologue.tas`、`crooked-02-chapter1.tas`、`crooked-03-chapter2.tas`，完整经过大卫公寓、第 1 章酒店与追逐、第 2 章学校与地下室 Boss，于第 2 章结束界面写入 1 号存档槽后抵达地图 66 医院入口（`CHECK frame=141074 [66, 11, 10, walk]`，`PASS frame=141074 inputs=6417`，墙钟 250.54 秒）。
+  - **Run 2（读档接续第 3 章～第 4 章～最终章真结局）**：串联 `tests/tas/crooked-04-chapter3.tas`、`crooked-05-chapter4-ending.tas`（合并 31,836 字节，处于 36,000 字节上限内），从持久化 1 号存档槽冷启读档至地图 66 `(11,10)`（`CHECK frame=1418`），通过医院钥匙箱 3×3 熄灯谜题、诊所 `4489`、手术楼线索与逃生梯 `716`、`HI` 试剂、院长室 `FAMILY` 拼图、屋顶左轮 Boss、第 4 章天台抉择（选「揍他」）、最终章全部线索（`v227..v231`）、客厅最终 Boss 战、阁楼与完整真结局制作人员表，进入二周目奖励房间地图 124 `(10,7)`（`CHECK frame=126756 [124, 10, 7, walk]`，`PASS frame=126756 inputs=4746`，墙钟 197.58 秒）。
+
+边界说明：以上为 MuMu x86_64 静音 TAS 回放，覆盖全部章节剧情、解谜、跨进程存读档、两场左轮 Boss 战与真结局推进；未验证实体 ARM64 真机、音频波形一致性、原版逐帧像素一致性或 TYN 游戏库端到端启动。
+
+## 2026-12-24 四款汉化样本分支回归
+
+在 MuMu Android 15 x86_64（`emulator-5554`，以 `com.mumu.*` 核实）运行。设备安装了 TYN 1.78，测试使用独立包名，未覆盖原模块。四份 Data.wolf 复制到测试包私有目录后与电脑原件逐一比对 SHA-256。所有脚本关闭任务调试，静音、内存槽且未使用 `allow`。分段顺序见 [TAS 说明](../tests/tas/README.md#丝绮拉汉化版分支回放)。
+
+核心 `1273605` 和宿主 `fb98d3a` 加工作区修改。保留《歪脖男》的前序修改。本轮修复整格步行带半格余量时的接触判定、124 队员信息、长条纹理尺寸检查和手动输入弹窗。双 ABI 调试构建与 lint 成功，lint 0 个错误、12 个警告。标准模块 0.1.0 调试 APK 的 SHA-256 为 `5FAC122A32C130AE8EFF5DB4DF9A2BD8BBD500ABC11F075001C4006F21DF09B9`，下表的设备实跑使用分阶段的隔离包。
+
+| 隔离包 | APK SHA-256 | 测试入口及区别 |
+| --- | --- | --- |
+| A | `CAD80F373C356CB3692CDE54745EF56BC4EC74A3DDF4F55AFA0090EA19C64DBA` | LaunchActivity，修改前复现 |
+| B | `3656C26CA2893E43F08B2E49F9B9FC82D993B379546565378223760513C109C3` | LaunchActivity，加入纹理与半格接触修复 |
+| C | `B335CA7D7311BF3DE21FCA7C02EE7A309ED0AE550C705BBD2A14B5E5B6752A4D` | LaunchActivity，再加入队员信息查询 |
+| D | `37F88435B9914D5BC55D0A599064C7734C41BDD5A53EB456987882294CE4BB43` | 加入弹窗修复。临时 Instrumentation 在主线程驱动未挂窗的 GameView，调用原 DebugReplay、JNI 与位图渲染，不检查窗口合成。临时入口未打入标准包。 |
+
+### LaunchActivity 直启
+
+- 《神大人的心脏》150808 在 A 第 60 帧报告 `Unsupported image dimensions`，图集为 256×9408。B 跑过人偶机关并抵达地图 7 (10,20)，第 12963 帧通过，共 341 次输入。C 的长回放因设备离线中断，不计通过。
+- 《小红帽之狼》150204 在 B 的 ED1 分支第 15840 帧确认变量 300001 为 1，第 16020 帧返回标题并通过，共 960 次输入。一次早期回放对地图 5 的预期为 (9,6)，实际为 (8,6)。采用最终的同格判定后，更新了来自临时宽范围试验的旧断言。C 的三日月药路线在第 13980 帧抵达地图 5 (8,6)，第 15144 帧穿过楼梯到地图 7，第 17424 帧到地图 17 (6,10)，变量 0 为 5，共 1109 次输入。
+- 《LiEat》140702 在 B 的胜利路线通过最终战、两张片尾图与标题检查，第 68160 帧通过，共 2690 次输入。
+- 《Alice Mare》140221 在 C 第 20184 帧向告示牌提交 `136`。第 21168 帧进入地图 28 事件 4 的选择，已越过公共事件 226 下标 82 的队员坐标查询。第 22128 帧变量 100000 为 2，第 22182 帧到地图 29 (2,7)，共 1145 次输入。
+
+### 隔离包 D 后台回放
+
+脚本从标题开始，每条路线单独启动。下列六条结局均执行 `returned 3 0`，确认在返回标题后有三个选项且首项被选中。Windows 本地离线工具把初次标题选择也计入输入数，Android 的 `DebugReplay` 不计，故离线数值比表中多一次。终点逻辑帧按两端实测分别核对。
+
+| 样本 | 分支或终点 | 逻辑帧 | Android 输入数 | 关键断言 |
+| --- | --- | ---: | ---: | --- |
+| LiEat | 胜利 | 68160 | 2690 | 变量 3 为 19，地图 6 事件 24，两张片尾图 |
+| LiEat | 败北 | 59418 | 2522 | 变量 4 为 1，地图 23 事件 2 |
+| LiEat | 第一夜独行 | 22962 | 964 | 地图 23 事件 7 |
+| 小红帽之狼 | ED1 森林之狼 | 16020 | 960 | 变量 300001 为 1 |
+| 小红帽之狼 | ED2 悲哀之狼 | 16038 | 993 | 变量 300002 为 1 |
+| 小红帽之狼 | ED3 影之狼 | 15762 | 958 | 变量 300003 为 1 |
+| 神大人的心脏 | 岔路口 | 53709 | 1868 | 第 41028 帧提交 557，地图 20 (9,8)，变量 4 为 1 |
+| 小红帽之狼 | 三日月药 | 17424 | 1109 | 地图 17 (6,10)，变量 0 为 5 |
+| Alice Mare | 第二枚碎片 | 22182 | 1145 | 变量 100000 为 2，地图 29 (2,7) |
+
+九条路线均与桌面离线回放的终点帧数一致，未报告缺失图块。测试结束后核对安装包哈希并卸载本次临时包。TYN 游戏库端到端、手动键盘及连续弹窗、实机 ARM64、原版逐帧与声音对照均未在本轮验证。
+
+## 2026-12-25 《小红帽之狼》ED7 与《Alice Mare》ED7 真结局 MuMu 全链实测
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`，以 `com.mumu.*` 核实，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug --no-daemon` 通过，核心纳入 `op=121` 非零范围尾部跳过、`0x20` 四分之一图块半格偏移通行与事件页自主移动类型 3（接近玩家）三项通用修复。实测标准调试 APK SHA-256 为 `1574EDF174D1B8FF095F27DB55CB009C943AABADE41EB8DB5745B16498D45DE3`。均为 `LaunchActivity` 直启静音 TAS 回放，零 `allow` 豁免：
+
+- **《小红帽之狼》ED7 真结局**（`/sdcard/TynCheck178/RedhoodCN`，`Data.wolf` SHA-256 `3A0BA16999883854EBDAD1D3D4D3165E8ED5FD1A0A6AD7B99DF77D82F16F15B4`）：
+  - 串联 `redhood-01-house-intro` ～ `redhood-10-true-ending`（共 10 段，合并 22,133 字节 / 4,322 指令），完整通过真实狼追逐、仓库、玛丽房间、森林保险箱、浴室目击、壁橱引凶、玄关终局与 ED7 插画。
+  - 关键实测日志：`VAR frame=53600 [100003]=13`、`CHECK frame=59375 [2, 23, 19, key] layers=[1]`、`EVENT frame=59375 map=2 event=3`、`VAR frame=59407 [300007]=1`、`RETURN_TITLE frame=59467`、`TITLE frame=59617 options=4 selection=0`（解锁「附赠房间」），`PASS frame=59617 inputs=3408`（墙钟 119.29 秒，与桌面离线 `59617` 帧完全一致）。
+- **《Alice Mare》ED7 真结局**（`/sdcard/TynCheck178/AliceMareCN`，`Data.wolf` SHA-256 `B02AAA0FEC4C3D330798A9FC665237524FBBAF790DC54C4015EC03AF2664F9E2`）：
+  - 串联 `alicemare-01-prologue` ～ `alicemare-14-ed7`（共 14 段，合并 26,763 字节 / 5,882 指令），完整通过莱蒂、切尔西、约书亚、斯特拉、最终学校（含 Map88 精确半格床位走出）、图书室推理与终章日记输入。
+  - 关键实测日志：`TEXT_INPUT`（`136` / `7` / `6315` / `1` / `3` / `4` / `David`）、`CHECK frame=79140 [88, 4, 5, walk]` → `CHECK frame=79308 [89, 4, 5, walk]`、`VAR frame=99240 [55]=24 [100000]=9 [59]=1`、`EVENT frame=99312 map=1 event=7`、`TEXT_INPUT frame=99354 value=David`、`RETURN_TITLE frame=108696`、`TITLE frame=108726 options=3 selection=0`，`PASS frame=108726 inputs=5353`（墙钟 197.73 秒）。
+
+另外，随后纳入 `op=124` 角色属性 `4`、`op=250` 目标 `<= 0` 丢弃读取与同时按键持握（`World::set_held_keys` + Android 多点触控/键盘映射 + TAS `hold <keys>`）通用修复后，重新通过双 ABI `assembleDebug lintDebug --no-daemon`（标准调试 APK SHA-256 `978C4DDECB781A0A9BBB69134D47E3A9A6048F4E4D9356672B44331B42CC90A4`），覆盖安装至 MuMu（`127.0.0.1:16384`）完成：
+
+- **《神大人的心脏》真结局**（`/sdcard/TynCheck178/GodheartCN`，`LaunchActivity` 直启静音 TAS 回放，零 `allow` 豁免）：
+  - 串联 `godheart-01-axe` ～ `godheart-11-true-ending`（共 11 段，合并 23,573 字节 / 4,986 指令），完整通过全流程追逐、试炼、收集全部 12 个隐藏“某个东西”、最终逃脱与 Map054 真结局尾声。
+  - 关键实测日志：`TEXT_INPUT frame=40548 value=557`、`VAR frame=111010 [200002]=12`、`VAR frame=120246 [0]=11`、`EVENT frame=128823 map=54 event=1`、`CHECK frame=128823 [54, 3, 5, menu] layers=[1, 3004]`、`RETURN_TITLE frame=128877`、`TITLE frame=128907 options=3 selection=0`，`PASS frame=128907 inputs=4054`（墙钟 438.69 秒）。
+
+边界说明：本轮仍为 MuMu x86_64 静音 TAS 回放，未验证实体 ARM64 真机、音频波形一致性、原版逐帧像素一致性或 TYN 游戏库端到端启动。
+
+## 2026-12-26 《LiEat 2》胜利结局
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`），TYN 1.78 已安装。直接启动 WOLF 0.1.0 的 LaunchActivity，沿用上节 v9 双 ABI Debug APK（SHA-256 `978C4DDECB781A0A9BBB69134D47E3A9A6048F4E4D9356672B44331B42CC90A4`）。当前工作区为 wolf-core `1273605`、wolf-runtime-android `fb98d3a` 加未提交改动。本机重新执行 `assembleDebug lintDebug` 后 APK 整包哈希有差异，逐项比较 ZIP 内的文件名和解压内容均一致。
+
+样本为丝绮拉汉化版 141025，设备和桌面 Data.wolf 的 SHA-256 均为 `5CC94A6B65AE792FC4D983E79832F31DC801AABB1352B1F4A128580B6D0D275F`。从标题按顺序连续回放，静音、关闭任务调试，未使用 `allow` 或 `persist`。
+
+```powershell
+$segments = (Get-ChildItem tests/tas/lieat2-*.tas | Sort-Object Name).FullName
+python tools/replay.py --serial 127.0.0.1:16384 --folder /sdcard/TynCheck178/LiEat2CN --timeout 750 @segments
+```
+
+- 赌场两波战斗后击败镇上的骗子，`VAR frame=107926 [8]=15`。回旅馆休息，在地图 25 触发事件 1，食梦龙战后检查奖励层 16001 和升级层 16021，`VAR frame=114532 [8]=20`。
+- 第 116416 帧检查变量 8 为 21、变量 15 为 1。地图 6 事件 12 在第 123088、123310 帧分别等待确认图层 30，`RETURN_TITLE frame=123412`，`TITLE frame=123622 options=3 selection=0`。
+- MuMu 实测 `PASS frame=123622 inputs=4321`，耗时 181.78 秒。桌面离线模拟器 v10 终帧一致，输入统计为 4322。模拟器用 input(100 + index) 计入标题选择，Android DebugReplay 直接返回 Step(0, 100 + index)，不把标题选择计入 inputs。未覆盖战败分支、TYN 游戏库启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-26 《樱色物语》真结局（含超长图块集与标题警告页修复）
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug --no-daemon` 通过，新调试 APK SHA-256 为 `E96EBA1EB2252452F999BC9044344B8F75E013279A86781EB9BC73DABA07F36F`。纳入 Codex 半格步进/`HeldKeys` 改动，以及本轮新增的 3 项通用修复：`op=201` 循环原地转向步进 1 帧、`valid_texture_size` 单边上限放宽至 `32768`（修复实测捕获的 `256×18144` 长条图块集报错，仍维持 `32 MiB` 总像素上限）、`DebugReplay.kt` 标题前警告页 `keyWait`/对白自动确认。
+
+- **《樱色物语》丝绮拉汉化版 151010**（`/sdcard/TynCheck178/SakuraStoryCN`，设备与本地 `Data.wolf` SHA-256 均为 `3CB8E11F7E6F6647EA166B43E8E659D61446C36A3A40E815FBE895AFC5564EB6`，`LaunchActivity` 直启静音 TAS 回放，零 `allow` / 未启用 `persist`）：
+  - 串联 `sakura-01-prologue-companion` ～ `sakura-06-true-ending`（共 6 段，合并 7,102 字节 / 1,381 指令）。
+  - 关键实测日志：`TEXT_INPUT frame=12090 value=113`、`VAR frame=16524 [27]=2`（紫音子好感度 2）、`VAR frame=25182 [48]=1`（取得ネコちゃん桜）、`RETURN_TITLE frame=29970`、`TITLE frame=30000 options=3 selection=0`，`PASS frame=30000 inputs=1327`（墙钟 50.36 秒）。未覆盖 TYN 游戏库启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-26 《LiEat 3》好/真结局
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug --no-daemon` 通过，新调试 APK SHA-256 为 `CF6EF9C2547EA6076A0FDA18CF82E566C6447BDB2A6CD461FE7BD46CD02BE287`（已纳入循环路线遇阻重试、重叠接触高 ID 优先级、并行 `op=101`/`op=102` 前台交接与 `op=290` `0x21` 角色自动闪烁修复）。
+
+- **《LiEat 3》丝绮拉汉化版 150414**（`/sdcard/TynCheck178/LiEat3CN`，`LaunchActivity` 直启静音 TAS 回放，零 `allow` / 未启用 `persist`）：
+  - 串联 `lieat3-01-prologue` ～ `lieat3-14-true-ending`（共 14 段，合并 14,547 字节 / 3,726 指令），完整通过半格对齐与 `hold ZU/ZL/ZR` 推完 Neil 房 6 个箱子（全部 `ACTOR` 坐标断言通过）、终局真相室、升至 12 级、Sid 最终战与 Map024 后日谈。
+  - 关键实测日志：`VAR frame=63092 [12..15]=1`、`CDB frame=84476 [0,1,4]=12`、`EVENT frame=85274 map=21 event=3`、`VAR frame=85274 [100003]=1`、`CHECK frame=98324 [24, 12, 19, walk]`、`RETURN_TITLE frame=98582`、`TITLE frame=99032 options=3 selection=0`，`PASS frame=99032 inputs=4174`（墙钟 153.62 秒，与桌面离线 `99032` 帧完全一致）。至此《LiEat 1/2/3》全系列均已完成 MuMu 实测验收。未覆盖 TYN 游戏库启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-26 《女子高中生和若隐若现的幽灵》TRUE END
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug --no-daemon` 通过，新调试 APK SHA-256 为 `A41933A680A8E3CDF5E919305CFFD06427AB5E26EA33ED086ABCA7DA5754DF08`（纳入 `op=122` `0x1003`、`op=150` 负尺寸钳零与 `op=124` 属性 `11/13/14/15` 修复）。
+
+- **《女子高中生和若隐若现的幽灵》丝绮拉汉化版 140503**（`/sdcard/TynCheck178/JkGhostCN`，含散装 `Data/` 与 `uzura.ttf`，`LaunchActivity` 直启静音 TAS 回放，零 `allow` / 未启用 `persist`）：
+  - 串联 `jkghost-01-opening-title` ～ `jkghost-22-true-ending`（共 22 段，合并 14,907 字节 / 1,227 指令），完整通过开场原地转向循环、理科室骸骨循环接近路线、音乐室三题、职员室密码箱 `19860904`（`op=122` `0x1003`）、理科室/厕所/音乐室全 3 项 True 标记与 TRUE END。
+  - 关键实测日志：`EVENT frame=30396 map=6 event=18`、`TEXT_INPUT frame=30396 value=19860904`、`CHECK frame=42492 [15, 13, 5, menu]`、`VAR frame=42492 [10]=22 [100001..100003]=1`、`RETURN_TITLE frame=42504`、`TITLE frame=42516 options=3 selection=0`，`PASS frame=42516 inputs=1429`（墙钟 59.22 秒）。未覆盖 TYN 游戏库启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-26 《丧尸千金与魔法使》真结局
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug --no-daemon` 通过，新调试 APK SHA-256 为 `1434B29B4394441A604DDBB506792A2B52FD44A2AA1122A5D879765CBF62701F`。纳入 `World::resume()` 单次预算对齐 `500000`，以及本次 MuMu 真机回放于 `frame=14995` 捕获的渲染层修复：`op=150` 简易窗口（type 3/4）非正尺寸钳零后标记 `simple_window` 并在 `TitlePicture::empty_shape()` / `android.cpp` 中于构造 `WindowAxis` 前跳过零尺寸窗口（消除 `Invalid window skin dimensions`）。
+
+- **《丧尸千金与魔法使》丝绮拉汉化版 140812**（`/sdcard/TynCheck178/ZombieMageCN`，设备与本地 `Data.wolf` SHA-256 均为 `AD1905D49CB41996CB583338B2F155C1B4262DE0846FDBBE4C6117FDA39871A5`，`LaunchActivity` 直启静音 TAS 回放，零 `allow` / 未启用 `persist`）：
+  - 串联 `zombiemage-01-prologue-to-silver-key` ～ `zombiemage-12-true-ending`（共 12 段，合并 17,048 字节 / 2,098 指令），完整通过四色书籍、拨号锁、书架机关、硬币、地下室逃脱与 Map26 真结局。
+  - 关键实测日志：`VAR frame=24059 [200002]=1 [200007]=1 [2]=10`、`CHECK frame=26183 [25, 1, 32, walk]`、`EVENT frame=30155 map=26 event=1`、`RETURN_TITLE frame=34055`、`TITLE frame=34085 options=3 selection=0`，`PASS frame=34085 inputs=1475`（墙钟 56.19 秒，与桌面离线 `34085` 帧完全一致）。未覆盖 TYN 游戏库启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-26 《SecreTalk》真结局
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug --no-daemon` 通过，新调试 APK SHA-256 为 `D487894D36345FF43D0F573BD19D70E278198C5039224B962556CCD6D50DE112`（纳入 `World::value()` 空字符串变量按 `0` 求值与 `DebugReplay.kt` 自定义 live-title `textInput`/`walk` 交接修复）。
+
+- **《SecreTalk》丝绮拉汉化版 160617**（`/sdcard/TynCheck178/SecreTalkCN`，设备与本地 `Data.wolf` SHA-256 均为 `46DB734652724238558A62895B1FB7AA3ED66C73BC79CF31858C9A1D1FD45B53`，`LaunchActivity` 直启静音 TAS 回放，零 `allow` / 未启用 `persist`）：
+  - 串联 `secretalk-01-prologue-to-button-room` ～ `secretalk-07-true-ending`（共 7 段，合并 11,321 字节 / 406 指令），完整通过 Q1 拨号盘 `695`、Q2 通话输入 `SkULL`、Q3 全 32 格点阵解谜、Q4 通话输入 `ut on the sexiest`、Q5 斐波那契与 Staff Roll 返回自定义实时标题（Map 0）。
+  - 关键实测日志：`VAR frame=3970 [100001]=695`、`TEXT_INPUT frame=4408 value=SkULL`、`VAR frame=8402 [3]=32 [4]=1`、`TEXT_INPUT frame=9620 value=ut on the sexiest`、`CHECK frame=12116 [8, 9, 7, menu]`、`RETURN_TITLE frame=17654`、`CHECK frame=17684 [0, -1, -1, key] layers=[1, 7]`，`PASS frame=17684 inputs=402`（墙钟 38.36 秒）。未覆盖 TYN 游戏库启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-26 《亲鸟之子》真结局
+
+MuMu Android 15 x86_64（`127.0.0.1:16384`，未操作物理机），双 ABI（`arm64-v8a`、`x86_64`）`assembleDebug lintDebug --no-daemon` 通过，新调试 APK SHA-256 为 `09012422F6A49C9190D7AD1909CDAFCC7F163A76FD9E2F22D232F3934483EDC4`。纳入本次 MuMu 真机回放于 `frame=22147` 捕获的通用资源路径修复：`asset()` / `picture_asset()` / `audio_asset()` 扩展名校验改为 ASCII 大小写不敏感并补充 `.bmp`，行走图加载统一改走 `picture_asset()`（修复 `SystemGraphic/d.bmp` 与大写后缀 `CharaChip/*.PNG` 报错 `Invalid relative asset path`）。
+
+- **《亲鸟之子》丝绮拉汉化版 130805**（`/sdcard/TynCheck178/ParentBirdCN`，含 `Data.wolf` + `Game.dat`，设备与本地 `Data.wolf` SHA-256 均为 `29994848906541DE01D5CA695AE682BBC895D9648522BD6F5E3C90C3F16A3EF8`，`LaunchActivity` 直启静音 TAS 回放，零 `allow` / 未启用 `persist`）：
+  - 串联 `parentbird-01-prologue-first-floor` ～ `parentbird-12-true-ending`（共 12 段，合并 24,857 字节 / 5,488 指令），完整通过 1–5 层探索、三组密码输入（`1232`/`1740`/`3478`）、推箱、同伴救援、7 轮大教堂追逐（含 6–7 轮反向操作）、True Boss、Map 56–58 尾声与 Staff Roll 返回实时标题（Map 34）。
+  - 关键实测日志：`TEXT_INPUT`（`1232`/`1740`/`3478`）、`VAR frame=65525..71916 [200035]=1..7`、`VAR frame=69831 [200038]=2` → `71098 [200038]=0`、`EVENT frame=72178 map=51 event=27`、`VAR frame=72178 [200035]=7 [200038]=0 [900009]=4`、`RETURN_TITLE frame=85258`、`CHECK frame=85378 [34, -1, -1, key] layers=[3, 6, 7]`、`VAR frame=85378 [900009]=0`，`PASS frame=85378 inputs=4126`（墙钟 159.64 秒）。未覆盖 TYN 游戏库启动、实体 ARM64、音频及原版逐帧画面对照。
+
+## 2026-12-27 《救了个命》生肖谜题、触摸与结局
+
+**环境**　MuMu Android 15，x86_64，`127.0.0.1:16384`。wolf-core `1273605` 和 wolf-runtime-android `fb98d3a` 均包含工作树改动，含方向键状态、指针、空图块绘制与 TAS 回放。隔离 debug 0.1.0 包 `com.tyranor.runtime.wolf.erase2033` 的 APK SHA-256 为 `92B68ACABEFA29C68DEE5FD4AEB1A38FC6693CA06A84FBCC3A33136510AE5990`。直启 LaunchActivity，脚本静音，内存存档，无 `allow` 或 `persist`。未验证 TYN 游戏库端到端启动、音频、外接鼠标或 ARM64 真机。标准包只构建并运行 lint，未安装。
+
+**样本**　130427 丝绮拉汉化版，测试目录为隔离应用的 `files/SaveMeCN`。设备与本地 SHA-256 一致，`Data.wolf` 为 `A9C752BB1AC89A9BE719A30A34A7A3CFEF58CE5F62BF60D438D5985A3D8A74F0`，外置 `Game.dat` 为 `A46644FD6914AB2FB9A6A182BF7A3A89E5D1FC3BCC5F1E8F6F96E9F32C529F9C`。
+
+- 首次在地图 21 第 35,032 帧因自动图块槽 7 没有图片而打开空路径。保留通行属性并跳过该图的绘制后，脚本通过此处。
+- 触摸单测从标题运行到第 37,382 帧的谜题界面，结束脚本控制。在 1920×1080 横屏用 Android 系统触摸事件点击五个按钮，各按住约 105 毫秒。画面从生肖界面回到房间，日志确认图层 40 及 21–30 依次消失。该项只检查触摸路径和画面。
+- 另从标题串联 `saveme-01` 至 `saveme-14`，共 19,487 字节，4,282 条展开指令。第 37,852 帧变量 200022 由 0 变为 1。第 41,860 帧变量 200027 为 1。第 67,881 帧变量 200042 为 1，在地图 41 事件 1 选择数码相机，随后检查 CDB 1/31/1 为 1。地图 4 事件 27 后，第 70,453 帧进入地图 42 事件 2。第 77,683 帧收到返回标题信号，第 77,773 帧通过 `returned 3 0`，共 3,398 次输入，与桌面一致。
+
+## 2026-12-27 《偏执狂》双结局、《不停止的雨》与《幻梦女王》真结局
+
+沿用上节同一 MuMu Android 15 x86_64（`127.0.0.1:16384`）与隔离 debug 0.1.0 包 `com.tyranor.runtime.wolf.erase2033`（APK SHA-256 `92B68ACABEFA29C68DEE5FD4AEB1A38FC6693CA06A84FBCC3A33136510AE5990`），均为 `LaunchActivity` 直启静音 TAS 回放，零 `allow` / 未启用 `persist`：
+
+- **《偏执狂》丝绮拉汉化版 131117**（`Data.wolf` SHA-256 `C0ACFCB6ECF1AF46AAC9AB2AC36FD4C34BDC3E5EF898A8081643772A9349DA1C`，零 `MISSING_TILES`）：
+  - GOOD 结局（`paranoia-01` ～ `07` + `paranoia-08-good-ending`）：`EVENT frame=102245 map=1 event=36`、`RETURN_TITLE frame=106355`、`TITLE frame=106445 options=3 selection=0`，**`PASS frame=106445 inputs=3428`**（墙钟 152.65 秒）。
+  - BAD 结局（`paranoia-01` ～ `07` + `paranoia-08-bad-ending`）：`VAR frame=91405 [203]=1`、`EVENT frame=91915 map=17 event=2`、`RETURN_TITLE frame=96025`、`TITLE frame=96115 options=3 selection=0`，**`PASS frame=96115 inputs=3327`**（墙钟 144.33 秒）。
+- **《不停止的雨》丝绮拉汉化版 150902**（`Data.wolf` SHA-256 `BC890DA4DA005FEEF07FA4DFF72068FAD79C598A5E28600B97082E1C7C102604`）：
+  - 串联 `endlessrain-01-to-bridge` ～ `endlessrain-06-two-person-ending`（共 6 段，13,561 字节 / 4,218 指令）：`EVENT frame=96648 map=3 event=2`、`VAR frame=96648 [26]=2 [27]=4 [38]=0`、`RETURN_TITLE frame=97818`、`CHECK frame=99148 [0, -1, -1, menu]`、`VAR frame=99148 [0]=1 [12]=1`，**`PASS frame=99148 inputs=3971`**（墙钟 183.76 秒）。
+  - 图块越界核查：回放中仅在 `Map 3（MapData\通学路.mps）` 第 1,570 / 2,170 / 95,718 帧报告 `MISSING_TILES ids=[2372,2373,2380,2381,2388,2389,2396,2397,2404,2405]`。核查原包确认：`tileset=2` 的 `TileSetData` 虽记录了 `flags=4416`（`slots=16`），但随包基础图集 `MapChip/和風外装カスタマイズ.png` 实际尺寸为 `256×4736`（`32×32` 仅 `1184` 格、`row 0..147`），`通学路.mps` 的 L2 有 34 个装饰格（`x=7..8` 与 `x=52..53`，`y=0..4`）引用 `row 296..300`。属原包地图与图集尺寸不一致的历史遗留，`MapScene::chip` 按预期安全跳过绘制，不影响碰撞或剧情。
+- **《幻梦女王》丝绮拉汉化版 150528**（`Data.wolf` SHA-256 `D66FC7386321142CEF7708F5C0E0A37C5CB9F361C5DF2F88C9BF1E90C326CE4B`，零 `MISSING_TILES`）：
+  - 串联 `dreamqueen-01-prologue-to-jusuma-rescue` ～ `dreamqueen-09-true-ending`（共 9 段，35,580 字节）：`EVENT frame=124940 map=55 event=6`、`EVENT frame=134864 map=4 event=15`、`VAR frame=134864 [800021]=3 [300001]=1`、`RETURN_TITLE frame=134984`、`CHECK frame=135584 [0, -1, -1, menu]`、`VAR frame=135584 [0]=1`，**`PASS frame=135584 inputs=7410`**（墙钟 427.19 秒）。
+
+未覆盖 TYN 游戏库端到端启动、实体 ARM64、音频及原版逐帧画面对照。

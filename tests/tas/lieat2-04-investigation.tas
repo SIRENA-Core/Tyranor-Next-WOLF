@@ -1,0 +1,198 @@
+# Rest and confront the first lie
+keys 12 LDDDDRRDD
+wait 60
+keys 12 D
+wait 150
+keys 12 DDLLLLLLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UURRUURR
+wait 60
+keys 12 U
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 12 LLDDLLD
+wait 60
+keys 12 LDD
+wait 150
+keys 12 DDDRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UULLUUUUR
+wait 60
+keys 12 LD
+wait 60
+keys 12 L
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 80
+keys 20 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+var 6 2
+check 15 8 8 walk
+
+# Return after resting and defeat the second lie
+keys 12 DDDRRDDD
+wait 150
+keys 12 DDLLLLLLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UURRUURR
+wait 60
+keys 12 U
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 12 LLDDLLD
+wait 60
+keys 12 LDD
+wait 150
+keys 12 DDDRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UURR
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 80
+keys 20 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+var 5 8
+var 6 3
+var 7 3
+check 15 12 11 walk
+
+# Question Sofia and Olivia, investigate the casino, then return to the inn
+keys 12 UUUUL
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 RDDDDLLDD
+wait 60
+keys 12 D
+wait 150
+keys 12 DDLLLLL
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UULLUUUUR
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 LDDDDRRDD
+wait 60
+keys 12 D
+wait 150
+keys 12 DDLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UURRUURR
+wait 60
+keys 12 U
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 12 LLDDLLD
+wait 60
+keys 12 LDD
+wait 150
+keys 12 DDDRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRRRR
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UULLU
+wait 60
+keys 12 L
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 80
+keys 20 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+keys 12 UUUR
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 DDD
+wait 210
+auto 12000
+wait 60
+keys 12 DDLLLLLLLLLLLLLL
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLLL
+wait 60
+keys 12 RRDDRDDDDDDDLL
+wait 60
+keys 12 L
+wait 60
+keys 120 Z
+keys 12 L
+wait 90
+auto 12000
+wait 60
+keys 12 RRRRRRRURRRRURR
+wait 150
+keys 12 RURUUUUUUULLLLLLLL
+wait 60
+keys 12 U
+wait 90
+keys 12 L
+wait 150
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 30
+keys 12 UU
+wait 60
+keys 120 Z
+wait 60
+auto 12000
+wait 60
+var 5 15
+var 8 1
+check 7 10 11 walk

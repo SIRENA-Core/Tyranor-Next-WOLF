@@ -1,0 +1,183 @@
+# Poker, search the bin and speak with Ivy
+keys 12 DLDD
+wait 150
+keys 12 DDDRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRDDRDDDDDDDLL
+wait 60
+keys 12 L
+wait 60
+keys 120 Z
+keys 12 L
+wait 90
+auto 12000
+wait 60
+keys 12 DDRRRRRRRRU
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 LLLUUUURURRU
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+keys 12 DRRRRR
+wait 60
+keys 12 U
+wait 60
+keys 60 Z
+auto 12000
+wait 60
+var 8 8
+check 16 14 7 walk
+
+# First wave
+keys 12 DLLLLLLDLLDDD
+wait 60
+keys 12 D
+wait 60
+keys 12 L
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 60
+keys 12 D
+wait 60
+keys 60 Z
+keys 12 D
+wait 60
+keys 12 R
+wait 60
+keys 60 Z
+keys 60 Z
+keys 12 D
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+keys 12 DRRRRD
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+keys 12 UURRRRRU
+wait 60
+keys 12 R
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+auto 12000
+wait 60
+var 8 10
+check 16 15 12 walk
+
+# Second wave, right
+keys 12 UULLU
+wait 60
+keys 12 L
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 60
+keys 60 Z
+wait 0 R
+wait 30
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZZ
+keys 60 Z
+keys 60 Z
+wait 0 U
+wait 30
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZ
+keys 60 Z
+wait 0 D
+wait 30
+wait 0 D
+wait 30
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+var 14 1
+check 16 13 9 walk
+
+# Second wave, left
+keys 12 ULLLLL
+wait 60
+keys 12 D
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 60
+keys 60 Z
+wait 0 R
+wait 30
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZ
+keys 60 Z
+wait 0 D
+wait 30
+wait 0 D
+wait 30
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 20
+keys 20 ZZZZZZZZZZZZZZZZZZZZZZZZ
+keys 60 Z
+auto 12000
+wait 60
+var 8 13
+var 13 2
+var 14 2
+check 16 8 8 walk

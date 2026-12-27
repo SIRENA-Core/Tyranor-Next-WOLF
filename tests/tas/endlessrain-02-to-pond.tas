@@ -1,0 +1,14 @@
+# Map032 event 6 references an absent target and continues its cutscene.
+check 32 18 33 walk
+keys 12 UU
+keys 12 LLL
+keys 12 UUUUUUUUUUUUUUUUU
+wait 60
+event 6
+check 32 14 14 busy
+auto 6000
+check 32 14 14 walk
+keys 12 UU
+keys 12 LLLLLLLLLLLLLL
+wait 60
+check 16 48 10 walk

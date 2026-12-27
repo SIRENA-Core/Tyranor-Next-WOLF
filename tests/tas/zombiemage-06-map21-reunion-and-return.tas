@@ -1,0 +1,110 @@
+# TAS 06：Map7 → Map19 → Map17 → Map20 → Map21 与穆里艾尔会合（G200005=2 清除守卫）→ 返回 Map13
+# 接续 05；先绕回 Map21 事件15 完成会合拿到 G200005=2，解除 Map7/17/20 管家守卫，再经 Map20/17/7 回 Map13。
+keys 12 U
+keys 12 LLLLLLLLLLL
+auto 6000
+wait 0 L
+wait 6
+auto 6000
+check 19 17 11 walk
+
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+check 17 12 10 walk
+
+# map17 to map20 via event7 (9,0)
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 6000
+check 20 9 18 walk
+
+# map20 to map21 via event0 at (13,7)
+keys 12 UUUUUUUUUUU
+keys 12 RRR
+wait 0 R
+wait 6
+auto 6000
+check 21 4 7 walk
+
+# reunite with Muriel on map21 event15 at (12,7), sets G200005=2 to clear butler guards
+keys 12 R
+keys 12 UU
+keys 12 RRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+event 15
+auto 6000
+check 21 12 6 walk
+var 200005 2
+# return to map20 via map21 event0 at (3,7)
+keys 12 LLLLL
+keys 12 D
+keys 12 LLL
+wait 0 L
+wait 6
+auto 6000
+check 20 12 7 walk
+# map20: descend to event2 (9,19) -> map17 (9,1)
+keys 12 L
+keys 12 DDDDDDDDDDD
+keys 12 LL
+wait 0 D
+wait 6
+auto 6000
+check 17 9 1 walk
+# map17: go to event0 (19,16) -> map7 (1,11)
+keys 12 DDDDDDDDDDDDDDD
+keys 12 RRRRRRRRRR
+auto 6000
+check 7 1 11 walk
+
+# v31 corridor after dining-room guard dialogue
+keys 12 U
+auto 3000
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+auto 3000
+check 13 3 6 walk

@@ -1,0 +1,64 @@
+# 接第四段「躲避」。再次进药品管理室，取月之药、玻璃棒与玻璃瓶。
+keys 12 UUUUU
+auto 6000
+check 7 10 23 walk
+keys 12 UUUUUUU
+keys 12 RR
+keys 12 R
+keys 12 Z
+auto 6000
+keys 12 R
+keys 12 UU
+keys 12 RRRRRRRRRRR
+keys 12 U
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+cdb 7 21 0 1
+keys 12 LLLLLLLLL
+keys 12 U
+keys 12 Z
+auto 6000
+cdb 7 23 0 1
+keys 12 LL
+keys 12 U
+keys 12 Z
+auto 6000
+cdb 7 22 0 1
+# 按红药、绿药、月之药的顺序调配三日月药。
+keys 12 DDD
+keys 12 RRRRRRRR
+keys 12 U
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 D
+keys 12 Z
+auto 6000
+keys 12 D
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+cdb 7 24 0 1
+cdb 7 21 0 0
+cdb 7 22 0 0
+cdb 7 23 0 0
+# 回大厅给卡缪服药，跟随剧情至罗赛塔的房间。
+keys 12 LLLLLLL
+keys 12 U
+keys 12 LLL
+auto 6000
+keys 12 DDDDDDDD
+keys 12 LL
+auto 6000
+keys 12 DDDD
+keys 12 R
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 18000
+check 17 6 10 walk
+var 0 5

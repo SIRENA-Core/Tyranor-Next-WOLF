@@ -1,0 +1,191 @@
+# TAS 07：厨房供水/排水小游戏 → 取得物置部屋のカギ item0 → 返回 Map13 进入 Map16
+# 接续 06；Map13→7→19→17→9→10，取得空桶、安装阀门、开给排水、装水排水取钥匙，再用钥匙进 Map16。
+# map13 -> map7 (16,5)
+wait 0 L
+wait 6
+auto 6000
+check 7 16 5 walk
+# map7 -> map19 via left event0
+keys 12 D
+keys 12 LL
+keys 12 U
+keys 12 LLLLLLLLLL
+wait 0 L
+wait 6
+auto 6000
+check 19 17 11 walk
+# map19 -> map17
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+check 17 12 10 walk
+# map17 -> map9 via event2 at (13,4)
+keys 12 L
+keys 12 UUUUUU
+keys 12 R
+wait 0 R
+wait 6
+auto 6000
+check 9 4 9 walk
+
+# map9 get empty bucket event8 at (15,11)
+keys 12 RRR
+keys 12 DD
+keys 12 RRRRRRR
+wait 0 R
+wait 0 Z
+wait 6
+event 8
+auto 6000
+check 9 14 11 walk
+cdb 7 14 0 1
+# map9 -> map10 via event2 at (6,3)
+keys 12 U
+keys 12 LLLL
+keys 12 U
+keys 12 LL
+keys 12 UUUUU
+keys 12 LL
+wait 0 U
+wait 6
+auto 6000
+check 10 11 10 walk
+
+# Map10 给水阀：站在(8,6)面向上去使用道具“バルブ”(item16)，选择“转”（默认选项下移一格）
+keys 12 UUUU
+keys 12 LLL
+wait 0 U
+wait 0 X
+wait 40
+wait 0 Z
+wait 60
+keys 12 DDDD
+wait 0 Z
+wait 40
+auto 6000
+var 100005 1
+cdb 7 16 0 0
+wait 0 Z
+auto 3000
+check 10 8 6 menu
+
+# choose 转 for supply valve
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+var 100002 1
+# go to drain valve at (6,5)
+keys 12 LL
+wait 0 U
+wait 0 Z
+auto 3000
+check 10 6 6 menu
+
+# choose 转 for drain valve
+wait 0 D
+wait 12
+wait 0 Z
+wait 30
+var 100003 1
+# get peach book item9 from cleaning shelf at (13,5), face up from (13,6)
+keys 12 RRRRRRR
+wait 0 U
+wait 0 Z
+wait 6
+event 4
+auto 6000
+check 10 13 6 walk
+cdb 7 9 0 1
+# exit map10 -> map9 (6,4)
+keys 12 DDD
+keys 12 LL
+keys 12 D
+wait 0 D
+wait 6
+auto 6000
+check 9 6 4 walk
+
+# fill bucket at map9 water supply (9,3), face up from (9,4)
+keys 12 RRR
+wait 0 U
+wait 0 Z
+wait 6
+event 7
+auto 6000
+check 9 9 4 walk
+cdb 7 14 0 0
+cdb 7 15 0 1
+# position at (7,7) facing up for bucket use
+keys 12 D
+keys 12 L
+keys 12 DDD
+keys 12 L
+wait 0 U
+wait 20
+check 9 7 7 walk
+
+# use full bucket at (7,7) facing up: item list first entry
+wait 0 X
+wait 40
+wait 0 Z
+wait 60
+wait 0 Z
+wait 40
+auto 6000
+check 9 7 7 walk
+cdb 7 0 0 1
+cdb 7 15 0 0
+var 300001 1
+var 100004 1
+# map9 -> map17 via left exit event3 at (3,9)
+keys 12 DD
+keys 12 LLL
+wait 0 L
+wait 6
+auto 6000
+check 17 12 4 walk
+
+# map17 -> map19 via event1 at (13,10)
+keys 12 L
+keys 12 DDDDDD
+keys 12 R
+wait 0 R
+wait 6
+auto 6000
+check 19 3 11 walk
+# map19 -> map7 via event0 at (18,11): stand (17,11), step R
+keys 12 RRRRRRRRRRRRRR
+wait 0 R
+wait 6
+auto 6000
+check 7 4 5 walk
+# map7 -> map13 via event3 at (17,5)
+keys 12 R
+keys 12 D
+keys 12 RRRRRRRRRRR
+keys 12 U
+wait 0 R
+wait 6
+auto 6000
+check 13 3 6 walk
+# map13 -> map16 via locked stair event4 at (12,5), consumes item0
+keys 12 RRRRRRRRR
+wait 0 U
+wait 6
+auto 6000
+check 16 10 11 walk
+cdb 7 0 0 0

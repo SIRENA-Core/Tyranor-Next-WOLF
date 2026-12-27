@@ -1,0 +1,29 @@
+# v31: strict collision and diagonal replay verified
+# True ending: event 27, epilogue, credits and custom title Map 34
+keys 8 DDDDDDDDDDD
+wait 0 Z
+wait 6
+check 51 5 3 walk
+keys 8 RRRRRRRRRR
+keys 8 DD
+check 51 15 5 walk
+wait 0 L
+wait 8
+event 27
+check 51 14 5 message
+var 200035 7
+var 200038 0
+var 900009 4
+auto 30000 56
+check 56 16 7 busy
+event 6
+auto 30000 57
+check 57 8 3 busy
+event 10
+auto 30000 58
+check 58 10 6 busy
+event 1
+var 900009 4
+auto 30000 34
+check 34 -1 -1 key 3 6 7
+var 900009 0

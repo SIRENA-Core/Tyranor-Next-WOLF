@@ -1,0 +1,157 @@
+# LiEat (140702) - Day 1, arrival and investigations
+title 0
+auto 6000
+check 5 9 14 walk
+keys 12 UUUUUUUUUUUUUU
+auto 3000
+check 6 14 28 walk
+keys 12 UUUUUUUUUUUUUUULLLLLLLLLLU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UULLUUURDR
+wait 12 Z
+auto 4000
+keys 12 LDDDDRRDDDD
+wait 36
+keys 12 URRRUUUUUURRRRRRRRRRRRRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDDDDDDLLLLLLLLLLLLU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UULLUUURDR
+wait 12 Z
+auto 2000
+check 10 9 7 key 10000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 4000
+keys 12 DLDDDDRDRD
+wait 36
+auto 3000
+keys 12 DLDDDDDDRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UURRUUUULR
+wait 0 Z
+wait 6
+auto 600
+keys 12 Z
+auto 6000
+keys 12 DDDDDLDLD
+auto 600
+keys 12 DDDLLDDDDDDRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UURRUUURL
+wait 0 Z
+wait 6
+auto 2000
+check 12 12 8 walk
+var 0 9
+keys 12 DDDDLDLD
+auto 600
+keys 12 DRRRRURRUUUUUUUURRRUUUUURRRRRRRRRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UUULLLU
+wait 0 Z
+wait 6
+auto 6000
+var 0 10
+keys 12 DDDRRDRD
+auto 600
+keys 12 DLLLLLLLLLLLLLLLLLLLLU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UULLUUURDR
+wait 12 Z
+auto 6000
+keys 12 Z
+auto 2000
+keys 12 UZ
+auto 4000
+keys 12 LDDDDRDRD
+auto 600
+keys 12 RRRUUUUUURRRRRRRRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UURRUUUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LUU
+wait 0 Z
+wait 6
+auto 600
+keys 12 Z
+auto 2000
+check 13 13 5 key 10000
+keys 30 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+auto 4000
+var 0 12
+keys 12 DDRUZ
+auto 6000
+keys 12 LULLLLLLLLULU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UULLUUUURRUZ
+auto 6000
+keys 12 Z
+auto 6000
+wait 12 X
+wait 60
+keys 24 DZ
+wait 60
+keys 24 ZZDZ
+wait 60
+keys 24 XXX
+wait 60
+keys 12 DDRRRRU
+wait 0 Z
+wait 6
+auto 600
+keys 12 Z
+auto 2000
+check 16 14 7 key 10000
+keys 30 ZZZZZZZZZZZZZZZZZZZZ
+auto 6000
+keys 12 DLLDDDDLDL
+auto 4000
+keys 12 DDDDRRRDDDDRRRRDRD
+auto 4000
+keys 12 DDDDDDDDLDDDDDDLLLLLLLLLLU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 ULLU
+wait 0 Z
+wait 6
+auto 12000
+# Evening and night
+keys 12 DDLDLD
+auto 600
+keys 12 LLUUUUURU
+wait 0 Z
+wait 6
+auto 600
+keys 12 UULLUUURDR
+wait 12 Z
+auto 6000
+var 1 3
+keys 12 LDDDDRDRD
+auto 600
+var 1 4
+check 22 4 12 walk

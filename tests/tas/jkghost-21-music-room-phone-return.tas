@@ -1,0 +1,29 @@
+# 《女子高中生和若隐若现的幽灵》TAS 21：音乐室手机事件 -> 离开音乐室主线推进
+# 拿到音乐室钥匙后返回音乐室，调查 (11,3) 山羊事件 5：手机响起并传送到 (12,4)，
+# v10 16->17；随后自动事件 10（取回手机对话）使 v10 17->18。
+# 走到 (5,14) 门口触发事件 1（v10==18 分支）与自动事件 12：v10 18->19->20。
+check 1 6 13 walk
+var 10 16
+var 100003 1
+keys 12 UU
+keys 12 RR
+keys 12 UUUUUU
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+check 1 12 4 walk
+var 10 18
+var 100003 1
+keys 12 DDDDDDDDDD
+keys 12 LLLLLLL
+keys 12 D
+auto 6000
+keys 12 DDD
+keys 12 LLLLLLLLL
+keys 12 D
+auto 6000
+check 1 5 14 walk
+var 10 20
+var 100003 1

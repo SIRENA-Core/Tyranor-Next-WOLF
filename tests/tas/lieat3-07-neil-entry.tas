@@ -1,0 +1,21 @@
+# Switch to Neil
+keys 12 LLLLLLLLLL
+wait 12 U
+wait 6 Z
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 Z
+auto 6000
+auto 6000
+var 8 1
+var 12 1
+var 14 1
+check 15 12 5 walk
+
+# Enter the box room
+keys 12 RRRRRRRR
+wait 12 U
+wait 6 Z
+auto 6000
+check 17 27 28 walk

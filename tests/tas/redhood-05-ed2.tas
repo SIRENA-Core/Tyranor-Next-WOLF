@@ -1,0 +1,16 @@
+# 接第四段「躲避」。从大门选择「回家」，确认 ED2「悲哀之狼」插画后返回标题。
+keys 12 DDDDDDDDD
+auto 6000
+check 4 9 23 menu
+keys 12 D
+keys 12 Z
+auto 18000
+check 4 9 23 key 1
+event 0
+keys 12 Z
+wait 0 confirm
+wait 30
+wait 0 confirm
+var 300002 1
+auto 6000
+returned 3 0

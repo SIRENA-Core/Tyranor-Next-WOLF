@@ -1,0 +1,69 @@
+# Rest, then confront the Liar in town
+keys 12 URU
+wait 60
+keys 12 U
+wait 150
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUU
+wait 60
+keys 120 Z
+keys 12 ULLLLLLDL
+wait 60
+keys 12 D
+wait 150
+keys 12 DDLLLLLLLLLLLLL
+wait 150
+keys 12 DLLLLLLLLULLLLLLLLLL
+wait 60
+keys 12 UU
+wait 60
+keys 120 Z
+keys 12 UURRUUR
+wait 60
+keys 12 U
+wait 60
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 200
+keys 12 LDDLLDDD
+wait 150
+keys 12 DDDRRRRRRRRRRRRRRRRRRR
+wait 150
+keys 12 RRRRRRRRRRR
+wait 150
+keys 12 DDDDDDD
+wait 60
+keys 200 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+keys 60 Z
+wait 60
+event 6
+check 18 13 14 key 10000
+# Triple stab, attack and defense buffs, then fire
+keys 30 ZZZZDZZ
+keys 20 ZZZZZZZZZZZZZZZZ
+wait 90
+auto 12000
+keys 30 ZZZZRZZ
+auto 12000
+keys 30 ZZZZULZZ
+auto 12000
+keys 30 ZZZZZZ
+auto 12000
+# Recover party SP, finish the boss and split targets on the last turn
+keys 30 ZLRZZZZZ
+auto 12000
+keys 30 ZLDDZZZRZZ
+auto 12000
+keys 30 ZZZUZRZ
+auto 12000
+check 18 13 14 key 16001
+keys 30 Z
+auto 12000
+check 18 13 14 key 16021
+keys 30 Z
+auto 12000
+var 8 15
+check 18 13 14 walk

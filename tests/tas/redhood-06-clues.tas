@@ -1,0 +1,154 @@
+# 接三日月药。罗赛塔房间的小说、女佣日记与多重人格书页。
+keys 12 RURRRRRURRRRU
+wait 0 Z
+wait 6
+keys 12 RZ
+auto 6000
+keys 12 URRDRRR
+auto 6000
+keys 12 UUUUUUUUUURRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 RRRRDRRDR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LULUULLLU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 12000
+var 3 2
+# 从客房取餐厅钥匙，到关闭的房间阅读书页。
+keys 12 D
+auto 6000
+keys 12 DDDLLL
+auto 6000
+keys 12 DDDDDDDDDDDDDDDDDD
+auto 6000
+keys 12 DDDDDDDRRRRRU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUUULLLLLUUU
+wait 0 Z
+wait 6
+auto 6000
+cdb 7 25 0 1
+keys 12 DDDDDDRRRRDD
+auto 6000
+keys 12 DLLLLLLLLLLLU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 U
+auto 3000
+keys 12 LLLUUUULUL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDZ
+auto 6000
+var 3 3
+# 先看餐厅缺失的肖像画，再回玛丽房间调查画后的血迹。
+keys 12 DDDDRRDRRDD
+auto 6000
+keys 12 RRRRUUUUUUU
+auto 6000
+keys 12 UUUUUURR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 R
+auto 6000
+keys 12 UURURRRRRRR
+auto 6000
+var 7 1
+keys 12 DDRRRRRDDDDRL
+wait 0 Z
+wait 6
+auto 6000
+cdb 7 26 0 1
+keys 12 LLLLLLLLLLUULLLLL
+auto 6000
+keys 12 UUUUUUUUUUULLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LULLLU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+var 7 2
+var 3 4
+# 读井底的提示，进浴室查看水桶，收齐五条线索。
+keys 12 DDRDRRRR
+auto 6000
+keys 12 RRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 RRRRDRRDR
+wait 0 Z
+wait 6
+keys 12 DZ
+auto 6000
+var 6 1
+keys 12 LULULLLDLLL
+auto 6000
+keys 12 DDDDDDDDDDDDDDDDDD
+auto 6000
+keys 12 DDDDDDDLLLLLLLDLDDDDRRURRRRRUU
+auto 6000
+keys 12 UUUUUULLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 L
+auto 6000
+keys 12 ULLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 ULLLD
+wait 0 Z
+wait 6
+auto 6000
+var 3 5
+# 取得仓库钥匙，发现仓库需要照明，到后院水井发现绳子损坏。
+keys 12 RR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 DDRRRRRRR
+auto 6000
+keys 12 UUUUUUUUUUUU
+wait 0 Z
+wait 6
+auto 6000
+cdb 7 29 0 1
+keys 12 DL
+wait 0 Z
+wait 6
+auto 6000
+var 3 6
+keys 12 RURU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUURRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+var 6 2
+check 8 15 9 walk

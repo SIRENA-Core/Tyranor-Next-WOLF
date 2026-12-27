@@ -1,0 +1,61 @@
+# Entity (160208_Entity) - partial v23 progress (true ending NOT reached; see blocker_report_entity_v23.txt).
+# Segment 01: title -> custom live title name input -> opening -> Map002 locker 651 puzzle -> Chapter 2 (Map028).
+# Key assertions: Map002 map item picked (var100001/2100001=1), chapter index 2000005=2, arrival Map028 (7,16).
+title 0
+wait 60
+text Entity
+allow 17 42 150
+allow 76 5 124
+allow 76 6 124
+allow 95 0 123
+auto 4000
+keys 12 Z
+auto 4000
+keys 12 Z
+auto 20000
+keys 12 Z
+auto 60000
+check 2 29 6 walk
+keys 12 UU
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+var 100001 1
+keys 12 DDDD
+keys 12 L
+keys 12 DD
+keys 12 RRRR
+keys 12 U
+keys 12 R
+keys 12 UUU
+keys 12 RRRRRRRRRRRR
+keys 12 U
+keys 12 RR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+wait 0 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+wait 0 R
+keys 12 U
+wait 0 Z
+wait 120
+auto 3000
+wait 0 Z
+wait 6
+auto 60000
+check 28 7 16 walk
+var 5 2

@@ -1,0 +1,239 @@
+# 接五条线索。取烛台、绳子、井底菜刀与火柴，进仓库调查木箱并摸黑四次方向键脱出。
+# 1F -> Medicine room -> Matches -> Entrance -> 2F -> Maid room (Lantern) -> Mary room (Rope) -> 1F -> Backyard (Well -> Knife)
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+auto 6000
+keys 12 DDDDDDDDDDDDD
+keys 12 RR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 R
+keys 12 U
+keys 12 R
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+keys 12 U
+auto 6000
+# Maid room (event 4) -> Lantern (event 2)
+keys 12 UUUUUUUUUUUUUUUUU
+keys 12 RR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 R
+keys 12 UU
+keys 12 RRRRRRRRRRR
+keys 12 D
+wait 0 Z
+wait 6
+auto 6000
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+# Mary room (event 3) -> Wardrobe (event 1)
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 R
+auto 6000
+# Back to 1F -> Backyard -> Well
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+auto 6000
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 L
+keys 12 D
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 R
+keys 12 U
+keys 12 U
+auto 6000
+keys 12 UUUUUUUUUUUUUUUUUUUU
+wait 0 Z
+wait 6
+auto 6000
+keys 12 UUU
+keys 12 RRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 6000
+keys 12 L
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 D
+keys 12 L
+keys 12 L
+auto 6000
+keys 12 DD
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 6000
+# Go to Medicine room (event 5) -> Matches (event 4) -> back to 1F -> Warehouse (event 3)
+keys 12 D
+keys 12 R
+keys 12 DDDDDDDDDD
+keys 12 RRRR
+wait 0 Z
+wait 6
+auto 6000
+keys 12 R
+keys 12 U
+keys 12 R
+wait 0 Z
+wait 6
+auto 6000
+keys 12 D
+keys 12 L
+keys 12 L
+keys 12 L
+auto 6000
+keys 12 UUUUUUUUUU
+keys 12 LLLL
+wait 0 Z
+wait 6
+auto 6000
+keys 12 LL
+keys 12 U
+keys 12 LL
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 LL
+keys 12 D
+keys 12 L
+keys 12 DDDDD
+wait 0 Z
+wait 6
+auto 6000
+keys 12 Z
+auto 36000
+keys 6 U
+auto 6000
+keys 6 U
+auto 6000
+keys 6 U
+auto 6000
+keys 6 U
+auto 12000
+var 0 5
+var 3 7

@@ -1,0 +1,12 @@
+# 接第三段，选「逃跑」，确认 ED1「森林之狼」插画后返回标题。
+keys 12 Z
+auto 18000
+check 3 10 9 key 1
+event 4
+keys 12 Z
+wait 0 confirm
+wait 30
+wait 0 confirm
+var 300001 1
+auto 6000
+returned 3 0

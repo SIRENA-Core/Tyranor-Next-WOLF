@@ -1,0 +1,371 @@
+# Continue from 08 (Map029 true-ending trigger) through the card room,
+# Map036/038/040/042 star cycles, ending scenes, and the Map049 finale gate.
+# Collects all 12 hidden "something" items needed for the true ending.
+keys 9 RRRRRRRDD
+auto 6000
+keys 9 ULLLLLLLUUU
+keys 9 U
+keys 9 L
+auto 4000
+keys 13 DDD
+keys 13 D
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDDDD
+# Collectible detour: hidden "something" collectible.
+keys 13 UUUUUU
+keys 13 R
+wait 0 Z
+wait 6
+auto 4000
+keys 13 DDDDDD
+keys 13 L
+keys 13 RR
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDD
+keys 13 RR
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDD
+keys 13 RR
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDDDD
+keys 13 LL
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DD
+keys 13 LL
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDDDD
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DD
+keys 13 RR
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DD
+keys 13 LL
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDDDD
+keys 13 LL
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DD
+keys 13 RR
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDD
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DD
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DD
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDDDD
+keys 13 RR
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDDDD
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDD
+keys 13 LL
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 DDDD
+keys 13 LL
+wait 0 Z
+wait 6
+wait 30 Z
+wait 40
+wait 0 Z
+wait 30
+auto 2000
+keys 13 U
+auto 1000
+keys 13 U
+keys 13 D
+auto 1000
+keys 13 L
+auto 6000
+keys 13 UUUU
+keys 13 LLLLLLLL
+keys 13 L
+keys 13 UU
+# Collectible detour: hidden "something" collectible.
+keys 13 LLLLLLLLLLLL
+keys 13 D
+keys 13 U
+wait 0 Z
+wait 6
+auto 4000
+keys 13 RR
+keys 13 D
+keys 13 R
+keys 13 D
+keys 13 RRRRRRRRR
+keys 13 UU
+keys 13 LLLLLLL
+keys 13 U
+keys 13 LL
+wait 0 Z
+wait 6
+auto 1000
+keys 13 RR
+keys 13 U
+keys 9 RDDDDDRRRR
+keys 9 RRRRRRRRRR
+keys 9 RRULLLLLLL
+keys 9 LUUULUUUUU
+keys 9 URRRRRDDRD
+keys 9 DDRRRRRUUU
+keys 9 UURRRRDDDD
+keys 9 DDDDDDDDDD
+keys 9 LLLLLLLLLL
+keys 9 LLLLLLLLLL
+keys 9 LUUUUUUURU
+keys 13 DDDRRRRRRRR
+keys 13 RRRRRRRRRRRRRRR
+keys 13 RRRRRRRRRR
+# Collectible detour: hidden "something" collectible.
+keys 13 LLLLLLLLL
+keys 13 U
+wait 0 Z
+wait 6
+auto 4000
+keys 13 D
+keys 13 RRRRRRRRR
+keys 13 U
+keys 13 R
+wait 0 Z
+wait 6
+auto 1000
+keys 13 ULLLLU
+keys 9 RDDDDDRRRR
+keys 9 RRRRRRRRRR
+keys 9 RRULLLLLLL
+keys 9 LUUULUUUUU
+keys 9 URRRRRDDRD
+keys 9 DDRRRRRUUU
+keys 9 UURRRRDDDD
+keys 9 DDDDDDDDDD
+keys 9 LLLLLLLLLL
+keys 9 LLLLLLLLLL
+keys 9 LUUUUUUURU
+keys 13 DDLLLLLL
+keys 13 LLULLLLLLLLLUU
+keys 13 UUUU
+# Collectible detour: hidden "something" collectible.
+keys 13 RRRR
+keys 13 UUU
+keys 13 RRRRR
+keys 13 U
+wait 0 Z
+wait 6
+auto 4000
+keys 13 DDDD
+keys 13 LLLLLLLLL
+keys 13 RRRR
+keys 13 UUU
+keys 13 RRRRR
+wait 0 Z
+wait 6
+auto 1000
+keys 13 U
+keys 13 LLLLLL
+keys 13 U
+
+keys 9 RDDDDLLDDD
+keys 9 DRRRRRRRRR
+keys 9 RRRRRRRRRR
+keys 9 RRRUULLLLL
+keys 9 URRRRUUUUU
+keys 9 UUUULLLDLD
+keys 9 DDDDLLLUUU
+keys 9 UUULRRLLLL
+keys 9 LLUUULRRRU
+keys 9 RLDRURLLLL
+keys 9 LLDDDDDLDL
+keys 9 ULDDDDRRRR
+keys 9 UDRLLLDLLL
+keys 9 LUUUUL
+keys 9 U
+keys 13 DD
+keys 13 LLLL
+keys 13 DDDDD
+keys 13 R
+keys 13 D
+keys 13 RRRRRRR
+keys 13 U
+
+keys 13 UUUUUU
+keys 13 LLLLLLLLLLL
+keys 13 U
+keys 13 L
+keys 13 Z
+auto 2000
+keys 13 D
+keys 13 RR
+# Collectible detour: hidden "something" collectible.
+keys 13 RRRRRRRRR
+keys 13 DDD
+keys 13 L
+wait 0 Z
+wait 6
+auto 4000
+keys 13 UUU
+keys 13 LLLLLLLLL
+keys 13 UUU
+keys 13 RRRRRRRRRRRR
+keys 13 U
+keys 9 RDDDDLLDDD
+keys 9 DRRRRRRRRR
+keys 9 RRRRRRRRRR
+keys 9 RRRUULLLLL
+keys 9 URRRRUUUUU
+keys 9 UUUULLLDLD
+keys 9 DDDDLLLUUU
+keys 9 UUULRRLLLL
+keys 9 LLUUULRRRU
+keys 9 RLDRLDUULL
+keys 9 LLDDDDDLDL
+keys 9 DDRRDRDRRL
+keys 9 LLLULLDLLU
+keys 9 UUUL
+keys 9 U
+keys 13 DDD
+keys 13 L
+keys 13 DD
+keys 13 LL
+keys 13 DDDD
+# Collectible detour: hidden "something" collectible.
+keys 13 DDD
+keys 13 LLLLLLLLL
+keys 13 D
+wait 0 Z
+wait 6
+auto 4000
+keys 13 UU
+keys 13 R
+keys 13 UU
+keys 13 RRRRRRRR
+keys 13 LLL
+keys 13 U
+# Collectible detour: hidden "something" collectible.
+keys 13 U
+keys 13 LL
+wait 0 Z
+wait 6
+auto 4000
+keys 13 UU
+keys 13 L
+keys 13 R
+wait 0 Z
+wait 6
+auto 6000
+keys 13 DD
+keys 13 RR
+keys 9 D
+keys 13 DDDDD
+keys 13 L
+keys 9 D
+auto 6000 35
+auto 10000 46
+auto 30000
+# Checkpoint at the Map049 locked-door area after the 12-item collection.
+check 49 10 9 walk
+var 0 10
+var 1 4
+var 4 1
+var 200002 12

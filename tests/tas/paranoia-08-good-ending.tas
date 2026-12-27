@@ -1,0 +1,56 @@
+# Paranoiac (131117_偏执狂) - 08: 选择第一项，接听电话后在书斋遭遇怪物。
+check 1 11 17 menu
+keys 12 Z
+auto 12000
+var 201 1
+var 202 0
+check 1 11 17 walk
+keys 8 UUUUUUURRRRRRRRRRR
+auto 12000
+keys 8 RRRRRRRRRRUU
+keys 12 Z
+auto 12000
+check 7 10 11 walk
+keys 8 LLLLLUUUUUU
+keys 12 Z
+auto 12000
+var 203 1
+check 12 5 6 walk
+keys 8 RRRRDDDDDD
+keys 12 Z
+auto 12000
+keys 8 RRRRRRRRRRRRRRRRU
+keys 12 Z
+auto 12000
+var 204 1
+var 15 9
+check 17 6 11 walk
+
+# 最后一次追逐，逃回地下室玩偶房。
+keys 8 LLD
+keys 12 Z
+auto 12000
+check 11 19 9 walk
+keys 8 LLLLLLLLDDDD
+auto 12000
+check 1 10 2 walk
+keys 8 DDDRRRUU
+keys 12 Z
+auto 12000
+var 205 1
+check 30 9 4 walk
+keys 8 DD
+auto 12000
+keys 8 DDDDRRR
+keys 12 Z
+auto 9000 32
+event 24
+auto 9000 31
+var 211 1
+auto 9000 1
+var 212 1
+wait 300
+var 213 1
+event 36
+auto 35000
+returned 3 0

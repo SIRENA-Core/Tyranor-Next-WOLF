@@ -1,0 +1,124 @@
+# Mermaid Island (151124) - 03 day 2: rope/wood, cook 2 挂霜土豆, eat both,
+# gather potato/egg/onion/mushroom-white/milk, sunset -> day 3 cave start.
+# Continues from mermaidisland-02-day1-to-day2.tas.
+# Start (after 02): day2, (5,8), 体力42 体调75 气力67, 好感度1.
+check 0 5 8 walk
+var 9 2
+var 7 1
+var 2 42
+var 3 75
+var 4 67
+cdb 7 92 0 0
+keys 12 D
+keys 12 L
+wait 0 Z
+wait 30
+auto 800
+keys 12 D
+keys 12 L
+keys 12 L
+wait 0 Z
+wait 30
+auto 800
+keys 12 UUUUU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 DDDDDDDDDDDDDDDDD
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 X
+wait 30
+keys 12 X
+wait 30
+keys 12 X
+wait 30
+keys 12 DDD
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 X
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 D
+keys 12 RRR
+keys 12 U
+keys 12 RR
+keys 12 R
+wait 0 Z
+wait 30
+auto 800
+keys 12 U
+keys 12 L
+keys 12 UU
+keys 12 U
+wait 0 Z
+wait 30
+auto 800
+keys 12 RR
+keys 12 D
+keys 12 RRR
+keys 12 D
+keys 12 L
+wait 0 Z
+wait 30
+auto 800
+keys 12 D
+wait 0 Z
+wait 30
+auto 800
+keys 12 UU
+keys 12 RRRRRRRRR
+keys 12 U
+wait 0 Z
+wait 30
+keys 12 Z
+wait 30
+auto 800
+keys 12 L
+wait 30
+keys 12 R
+wait 30
+auto 12000
+keys 12 L
+wait 30
+auto 12000
+# End: day3 morning at cave (3,4); rope/wood/potato/egg/onion/mushroom/milk stocked.
+check 0 3 4 walk
+var 9 3
+var 7 1
+var 2 28
+var 3 69
+var 4 42
+cdb 7 92 0 1
+cdb 7 1 0 1
+cdb 7 2 0 1
+cdb 7 6 0 1
+cdb 7 18 0 1
+cdb 7 19 0 2
+cdb 7 20 0 3
+cdb 7 21 0 1
+cdb 7 82 0 1

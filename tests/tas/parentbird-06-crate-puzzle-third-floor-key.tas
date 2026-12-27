@@ -1,0 +1,488 @@
+# Crate puzzle, legal perimeter dodge, key and elevator
+# Solve all eight numbered crates while evading pursuer; obtain third-floor key and iron plate
+keys 12 LLLLLLL
+keys 12 D
+wait 0 R
+wait 12
+wait 0 Z
+wait 30
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+keys 12 RR
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+keys 12 L
+keys 12 DDDD
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+keys 12 LL
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 UUU
+keys 12 RRRRRR
+keys 12 LLLL
+keys 12 U
+keys 12 LLLLLLL
+wait 350
+keys 12 DDDDD
+wait 400
+keys 12 UUUUUUUU
+keys 12 D
+keys 12 RRRRRRRRRRRRR
+keys 12 U
+keys 12 RR
+keys 12 D
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+keys 12 LL
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+keys 12 R
+keys 12 D
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+check 32 12 11 walk
+keys 12 UU
+keys 12 R
+keys 12 UU
+keys 12 RRRR
+keys 12 U
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+keys 12 LL
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 RRRRRR
+wait 350
+keys 12 UUUU
+keys 12 D
+keys 12 LLLLLL
+keys 12 U
+keys 12 LLLLLLLLLL
+keys 12 DDDD
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+check 32 9 6 walk
+keys 12 UU
+keys 12 RR
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+keys 12 L
+keys 12 D
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+keys 12 RR
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+check 32 13 9 walk
+keys 12 D
+keys 12 RRRR
+keys 12 U
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+keys 12 LL
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+check 32 7 10 walk
+keys 8 RRRRRRRRRRR
+keys 8 UUUUU
+wait 48
+keys 8 DDDDDDD
+keys 8 LLLLLL
+keys 8 UUU
+check 32 12 9 walk
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+keys 12 R
+keys 12 U
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 L
+wait 0 L
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+keys 12 LL
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+check 32 7 7 walk
+keys 12 L
+keys 12 D
+keys 12 LLL
+keys 12 D
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 D
+keys 12 RR
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+wait 0 U
+wait 12
+wait 0 Z
+wait 12
+check 32 11 6 walk
+keys 12 LL
+keys 12 UU
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 R
+wait 0 R
+wait 12
+wait 0 Z
+wait 12
+keys 12 U
+keys 12 RR
+wait 0 D
+wait 12
+wait 0 Z
+wait 12
+wait 100
+var 200040 10
+keys 8 LLLL
+keys 8 DDDDD
+wait 0 R
+wait 8
+wait 0 Z
+wait 12
+event 9
+auto 300
+keys 8 L
+keys 8 UUUUUU
+keys 8 RRRR
+wait 0 R
+wait 8
+wait 0 Z
+wait 12
+event 11
+auto 300
+keys 8 LLL
+wait 0 U
+wait 8
+wait 0 Z
+wait 12
+check 31 24 10 walk
+keys 12 UU
+keys 12 LLLLLLLLLLLLLL
+keys 12 UUUUU
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+check 33 9 7 walk

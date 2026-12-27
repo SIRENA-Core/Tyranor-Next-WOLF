@@ -1,0 +1,100 @@
+# Open the note with the crowbar; twice 329=658, solve the switches; find injured Yahito
+keys 12 DDD
+keys 12 LLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+wait 30
+check 29 48 15 walk
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLL
+keys 12 DDDDDDDDDDDDDDDDD
+keys 12 LLLLLLLLLLLLLLLL
+keys 12 U
+keys 12 LLLLLLLLLLL
+keys 12 L
+wait 30
+check 22 38 11 walk
+keys 12 D
+keys 12 LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+keys 12 L
+wait 30
+check 32 18 33 walk
+keys 12 UU
+keys 12 LLL
+keys 12 UUUUUUUUUUUUUUUUUUUUU
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 U
+keys 12 L
+keys 12 UUUUUU
+keys 12 LLLL
+keys 12 U
+wait 30
+check 14 9 48 walk
+keys 12 UUUUUUUUUUU
+keys 12 RRR
+wait 0 Z
+wait 6
+auto 3000
+check 33 9 11 walk
+keys 12 LLL
+wait 0 Z
+wait 6
+auto 4000
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+auto 2000
+keys 12 UU
+keys 12 RRRRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+event 9
+wait 0 Z
+wait 60
+auto 2000
+keys 12 D
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+event 11
+wait 0 Z
+wait 60
+auto 2000
+keys 12 D
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+auto 2000
+event 6
+wait 0 Z
+wait 60
+auto 3000
+check 34 13 8 walk
+keys 12 UU
+wait 60
+check 35 13 17 walk
+keys 12 UUUUUUUUUUU
+keys 12 LLLLLLLLLLL
+keys 12 L
+wait 60
+check 14 17 9 walk
+keys 12 UUU
+keys 12 LLLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+check 18 9 26 walk
+keys 12 UUUUUUU
+wait 60
+event 2
+auto 10000
+var 17 2
+check 18 9 12 walk

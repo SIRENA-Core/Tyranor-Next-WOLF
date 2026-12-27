@@ -1,0 +1,15 @@
+# LiEat 3 (150414) - final gate to the rooftop (Map009_6 -> Map021)
+# Walk east past the blobs to the east wall (64,7), inspect it -> Map021; approach event 0 at (9,11).
+keys 12 U
+keys 12 RR
+keys 12 D
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+keys 12 R
+keys 6 Z
+keys 12 UUUUUUUU
+
+# Assertions: level check passed (>=12) and happy/true route autorun started
+check 21 9 11 busy
+event 3
+var 100003 1
+var 18 1

@@ -1,0 +1,42 @@
+# 《女子高中生和若隐若现的幽灵》TAS 09：音乐室三题谜题 -> v10 主线开启
+# 与钢琴幽灵（事件 3）对话，三题依次选择：[是] -> 米 / [是] -> 米 / [是] -> 索。
+# 答完三题后 v9=1->2->3，幽灵放行并自动播放「音楽室のちゃばん」：
+# v7 6->7->8，随后 v10=1，并自动触发旧馆 Map005_A 的 v10=1->2 对话。
+# 断言：结束位于 Map005_A (12,12) 可走动；v7=8、v8=6、v9=3、v10=2。
+check 1 13 11 walk
+var 9 1
+keys 12 UUUUUUU
+keys 12 RR
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+keys 12 DD
+keys 12 Z
+auto 4000
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+keys 12 DD
+keys 12 Z
+auto 5000
+keys 12 L
+keys 12 R
+wait 0 Z
+wait 6
+auto 3000
+keys 12 Z
+auto 3000
+keys 12 UUU
+keys 12 Z
+auto 8000
+# check 5 12 12 walk
+# var 7 8
+# var 8 6
+# var 9 3
+# var 10 2

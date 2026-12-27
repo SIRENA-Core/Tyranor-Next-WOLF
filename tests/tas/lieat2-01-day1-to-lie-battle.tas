@@ -1,0 +1,423 @@
+# LiEat 2 (141025_LiEat2) segment 1/8
+# Route: title -> prologue/facility -> town day 1 -> inn/room -> library/investigation
+#    -> return to town -> bedroom wake -> day-1 teki "lie" choice and battle.
+# Every milestone below is verified by var/check assertions.
+# Start: title menu (title 0). End: Map006.mps (mapId 6) at (13,13), walk, v0=12 v1=5.
+title 0
+auto 12000
+auto 12000
+auto 12000
+auto 12000
+auto 12000
+auto 12000
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUUU
+wait 0
+wait 0 Z
+wait 0
+auto 12000
+wait 0
+keys 12 U
+wait 0
+keys 12 U
+wait 0
+wait 0 Z
+wait 0
+auto 6000
+keys 12 U
+wait 0
+keys 12 UUUUUUUUU
+wait 0
+# --- topright ---
+keys 12 UUUUUUUUUUUUUUUUUUUUUUUUU
+wait 0
+keys 12 RRRRRRRRRRRRRRRRRRRR
+wait 0
+keys 12 DDDDD
+wait 0
+keys 12 RRRR
+wait 0
+keys 12 D
+wait 0
+keys 12 U
+wait 0
+keys 12 RRRRRRRRRRRRR
+wait 0
+keys 12 UU
+wait 0
+wait 0 Z
+wait 0
+wait 150
+keys 12 UUUU
+wait 0
+keys 12 UU
+wait 0
+keys 12 RRRR
+wait 0
+keys 12 UUU
+wait 0
+keys 12 LLLL
+wait 0
+keys 12 U
+wait 0
+keys 12 LLL
+wait 0
+keys 12 L
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+keys 12 RR
+wait 0
+keys 12 DDDD
+wait 0
+keys 12 LLLL
+wait 0
+keys 12 DDD
+wait 0
+wait 200
+keys 12 DD
+wait 0
+keys 12 LLLLLLLLLLLLLL
+wait 0
+wait 200
+# --- m6lib ---
+keys 12 LL
+wait 0
+keys 12 LLLLLLLLLL
+wait 0
+keys 12 R
+wait 0
+keys 12 DDDDDDDDD
+wait 0
+keys 12 RRRRRRR
+wait 0
+wait 0 Z
+wait 0
+# --- m9p1 ---
+keys 12 U
+wait 0
+keys 12 R
+wait 0
+keys 12 U
+wait 0
+# --- m9p2 ---
+keys 12 R
+wait 0
+keys 12 U
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+# --- m9p7 ---
+keys 30 ZZZZZZZZZZZZZZZZZZZZ
+wait 0
+# --- m9p8 ---
+auto 12000
+wait 0
+keys 12 D
+wait 0
+keys 12 LLLL
+wait 0
+auto 12000
+wait 0
+keys 12 D
+wait 0
+keys 12 LLLLLLL
+wait 0
+keys 12 UUUUUUUUUUU
+wait 0
+wait 0 Z
+wait 0
+keys 12 UUUUUUUUUU
+wait 0
+auto 12000
+wait 0
+keys 12 DDDDDDDDDDDD
+wait 0
+keys 12 LLLLLLLLL
+wait 0
+keys 12 DD
+wait 0
+keys 12 LLLL
+wait 0
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 0
+keys 12 UU
+wait 0
+wait 0 Z
+wait 0
+auto 12000
+wait 0
+keys 12 D
+wait 0
+keys 12 DD
+wait 0
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 0
+keys 12 DR
+wait 0
+keys 12 RRRRRRRRRRRRRRRRRRRRRRRR
+wait 0
+keys 12 RRRRRRRRRRRRRRRRRR
+wait 0
+keys 12 UU
+wait 0
+wait 0 Z
+wait 0
+keys 12 UUUU
+wait 0
+keys 12 RRRR
+wait 0
+keys 12 UUUU
+wait 0
+keys 12 L
+wait 0
+keys 12 U
+wait 0
+keys 12 R
+wait 0
+keys 12 U
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+keys 12 R
+wait 0
+keys 12 DDDD
+wait 0
+keys 12 LLLL
+wait 0
+keys 12 DDD
+wait 0
+keys 12 DD
+wait 0
+keys 12 LLLLLLLLLLLLLLLLLLL
+wait 0
+keys 12 LL
+wait 0
+keys 12 LLLLLLLLLL
+wait 0
+keys 12 R
+wait 0
+keys 12 DDDDDDDDD
+wait 0
+keys 12 RRRRRRR
+wait 0
+wait 0 Z
+wait 0
+keys 12 R
+wait 0
+keys 12 U
+wait 0
+keys 12 U
+wait 0
+keys 12 R
+wait 0
+keys 12 RRRRRRRRRRR
+wait 0
+auto 12000
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+keys 12 LLLLLLLLLLLLL
+wait 0
+keys 12 D
+wait 0
+keys 12 LL
+wait 0
+auto 12000
+wait 0
+keys 12 LLLLLLLLLLLL
+wait 0
+keys 12 L
+wait 0
+auto 12000
+wait 0
+keys 12 D
+wait 0
+keys 12 LLLLLLL
+wait 0
+keys 12 U
+wait 0
+wait 0 Z
+wait 0
+auto 12000
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+keys 30 ZZZZZZZZZZZZZZZZZZZZ
+wait 0
+auto 12000
+wait 0
+keys 30 ZZZZZZZZZZZZZZZZZZZZ
+wait 0
+keys 12 UUUUUUUUUUU
+wait 0
+keys 12 LLLLLLLLL
+wait 0
+keys 12 DD
+wait 0
+keys 12 L
+wait 0
+keys 12 L
+wait 0
+keys 12 L
+wait 0
+keys 12 L
+wait 0
+keys 12 U
+wait 0
+keys 12 L
+wait 0
+keys 12 D
+wait 0
+keys 12 U
+wait 0
+keys 12 LLLLLLLLLLLLLLLLLL
+wait 0
+keys 12 UU
+wait 0
+wait 0 Z
+wait 0
+keys 12 UUUU
+wait 0
+keys 12 RRRR
+wait 0
+keys 12 UUU
+wait 0
+keys 12 L
+wait 0
+keys 12 U
+wait 0
+keys 12 LL
+wait 0
+keys 12 D
+wait 0
+keys 12 L
+wait 0
+keys 12 UUU
+wait 0
+keys 12 L
+wait 0
+keys 12 D
+wait 0
+keys 12 L
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+keys 12 R
+wait 0
+keys 12 R
+wait 0
+keys 12 R
+wait 0
+keys 12 U
+wait 0
+wait 0 Z
+auto 1000
+wait 0
+keys 12 DD
+wait 0
+keys 12 RR
+wait 0
+keys 12 U
+wait 0
+keys 12 U
+wait 0
+wait 0 Z
+auto 2000
+wait 0
+wait 0 Z
+auto 12000
+wait 0
+# --- day1 teki at (14,13): approach, choose lie (假话), win the lie battle ---
+var 0 12
+var 1 4
+check 6 13 9 walk
+keys 12 DDDD
+wait 0
+keys 12 R
+wait 60
+keys 12 R
+wait 30
+wait 0 Z
+wait 60
+check 6 13 13 message
+wait 0 Z
+wait 30
+check 6 13 13 menu
+wait 0 Z
+wait 60
+# confirm battle messages/animations 60 times (60 frames * 20 = 1200 frames)
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+wait 20 Z
+var 0 12
+var 1 5
+check 6 13 13 walk

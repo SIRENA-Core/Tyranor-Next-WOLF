@@ -1,0 +1,83 @@
+# Mermaid Island (151124) - 08 day 7: eat 爆炒海味, collect BOTH driftwood events (10 + 11),
+# scallop/salt/onion/potato, sunset -> day8 snake event restores 100/100/100 and
+# advances to day9 cave start (verified by globals v9=9).
+# Start: day7 (3,4), 体力52 体调76 气力62, 好感度8.
+check 0 3 4 walk
+var 9 7
+var 7 8
+var 2 52
+var 3 76
+var 4 62
+cdb 7 92 0 4
+keys 12 X
+wait 30
+keys 12 R
+wait 30
+keys 12 Z
+wait 30
+keys 12 Z
+wait 30
+keys 12 D
+keys 12 RR
+keys 12 D
+keys 12 RR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 DDD
+keys 12 LLL
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 U
+keys 12 R
+keys 12 L
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 U
+keys 12 RRRRR
+keys 12 D
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 DD
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 UUU
+keys 12 R
+keys 12 UU
+keys 12 RRR
+keys 12 U
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 U
+keys 12 RRR
+wait 0 Z
+wait 6
+wait 30
+auto 800
+keys 12 LR
+wait 30
+auto 12000
+# End: day9 morning at cave (3,4), full stats 100/100/100, wood 6, scallops 4, onion 1.
+check 0 3 4 walk
+var 9 9
+var 7 8
+var 2 100
+var 3 100
+var 4 100
+cdb 7 1 0 1
+cdb 7 2 0 2
+cdb 7 13 0 4
+cdb 7 20 0 7
+cdb 7 92 0 6

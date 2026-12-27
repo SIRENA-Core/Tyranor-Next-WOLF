@@ -1,0 +1,77 @@
+keys 12 LLLLLLLLLL
+keys 12 D
+wait 0 Z
+wait 6
+keys 12 D
+keys 12 LLLLLLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 1500
+keys 12 RRRRRRR
+keys 8 U
+wait 0 Z
+wait 6
+auto 3000
+keys 12 R
+keys 12 UU
+keys 12 RRRRR
+keys 12 UUU
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+auto 3000
+wait 0 X
+wait 30
+keys 12 DDDD
+keys 12 LLLLLLLLL
+keys 12 UUU
+keys 12 LLL
+keys 12 U
+wait 0 Z
+wait 6
+auto 1000
+keys 12 D
+keys 12 R
+keys 12 DDD
+keys 12 RRRRR
+keys 12 UUU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 1000
+keys 12 D
+keys 12 R
+keys 12 DDD
+keys 12 RRRRR
+keys 12 UUU
+keys 12 L
+keys 12 U
+wait 0 Z
+wait 6
+auto 1000
+keys 12 D
+keys 12 R
+keys 12 DDD
+keys 12 LLLLLLLLLLLLL
+keys 12 UUU
+keys 12 LL
+keys 12 U
+wait 0 Z
+wait 6
+auto 1000
+keys 12 D
+keys 12 R
+keys 12 U
+wait 0 Z
+wait 6
+auto 1000
+keys 12 DDDDD
+keys 12 R
+keys 12 D
+wait 0 Z
+wait 6
+keys 8 LLLL
+check 22 20 3 walk
