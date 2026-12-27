@@ -1,0 +1,97 @@
+name: Sync wolf-core
+
+on:
+  repository_dispatch:
+    types: [wolf-core-updated]
+  workflow_dispatch:
+
+concurrency:
+  group: sync-wolf-core
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - name: Check for wolf-core updates
+        id: check
+        run: |
+          set -euo pipefail
+          git submodule update --remote wolf-core
+          if git diff --quiet wolf-core; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "wolf-core is already up to date."
+          else
+            NEW_SHA="$(git -C wolf-core rev-parse --short HEAD)"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "new_sha=$NEW_SHA" >> "$GITHUB_OUTPUT"
+            echo "wolf-core updated to $NEW_SHA; running full Android verification..."
+          fi
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.changed == 'true'
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install Android build tools
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "ndk;28.0.13004108" "cmake;3.22.1"
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+
+      - name: Build Debug, Release, Standalone, and StandaloneDebug APKs
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          ./gradlew --no-daemon assembleDebug lintDebug assembleRelease lintRelease assembleStandalone lintStandalone assembleStandaloneDebug
+
+      - name: Verify Release and Standalone APKs
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          python3 tools/check_release.py android/build/outputs/apk/release/Tyranor-Next-WOLF-release-unsigned.apk --variant release
+          python3 tools/check_release.py android/build/outputs/apk/standalone/Tyranor-Next-WOLF-standalone.apk --variant standalone
+
+      - name: Upload Standalone Test APK Artifact
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tyranor-Next-WOLF-standalone-apk
+          path: android/build/outputs/apk/standalone/Tyranor-Next-WOLF-standalone.apk
+          retention-days: 14
+
+      - name: Upload Debug APK Artifact
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tyranor-Next-WOLF-debug-apk
+          path: android/build/outputs/apk/debug/Tyranor-Next-WOLF-debug.apk
+          retention-days: 14
+
+      - name: Upload StandaloneDebug APK Artifact
+        if: steps.check.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tyranor-Next-WOLF-standalone-debug-apk
+          path: android/build/outputs/apk/standaloneDebug/Tyranor-Next-WOLF-standaloneDebug.apk
+          retention-days: 14
+
+      - name: Commit and push verified submodule update
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wolf-core
+          git commit -m "chore: 自动同步 wolf-core 到 ${{ steps.check.outputs.new_sha }}"
+          git pull --rebase origin main
+          git push origin main
