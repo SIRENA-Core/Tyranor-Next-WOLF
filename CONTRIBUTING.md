@@ -18,6 +18,6 @@
 
 ## 提交与仓库边界
 
-- `wolf-core`（Apache-2.0）保持平台无关，不引入 Android、Compose 或 TYN 依赖；核心改动请先在 `wolf-core` 仓库提交，再在 `Tyranor-Next-WOLF` 中更新子模块指针。
-- `Tyranor-Next-WOLF`（GPL-3.0-or-later）仅负责 Android Activity、JNI、输入、渲染、音频、权限与 TYN 协议接入。
+- `wolf-core`（AGPL-3.0）保持平台无关，不引入 Android、Compose 或 TYN 依赖；核心改动请先在 `wolf-core` 仓库提交，再在 `Tyranor-Next-WOLF` 中更新子模块指针。
+- `Tyranor-Next-WOLF`（AGPL-3.0）仅负责 Android Activity、JNI、输入、渲染、音频、权限与 TYN 协议接入。
 - Commit 标题使用小写英文类型前缀（如 `feat:`、`fix:`、`docs:`、`build:`、`refactor:`），描述简洁清晰。

@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/actions/workflows/ci.yml/badge.svg)](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SIRENA-Core/Tyranor-Next-WOLF)](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/releases)
-[![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-11%2B%20(API%2030)-3DDC84.svg)](android/build.gradle.kts)
 [![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20x86__64-informational.svg)](android/build.gradle.kts)
 
@@ -24,7 +24,7 @@
 | 動作環境 | Android 11（API 30）以上、`arm64-v8a` または `x86_64` |
 | ランチャー | ランタイムモジュールプロトコル v1 対応の Tyranor Next（1.78 で起動確認済み） |
 | ゲームデータ | 正当に所持するゲームディレクトリを別途用意（展開データおよび対応済み `Data.wolf`） |
-| ライセンス | [ホスト GPL-3.0-or-later](LICENSE) · [コア Apache-2.0](https://github.com/SIRENA-Core/wolf-core) · [サードパーティ表記](NOTICE.md) |
+| ライセンス | [ホスト AGPL-3.0](LICENSE) · [コア AGPL-3.0](https://github.com/SIRENA-Core/wolf-core) · [サードパーティ表記](NOTICE.md) |
 
 ## アーキテクチャ概要
 

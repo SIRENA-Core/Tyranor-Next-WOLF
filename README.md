@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/actions/workflows/ci.yml/badge.svg)](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SIRENA-Core/Tyranor-Next-WOLF)](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/releases)
-[![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-11%2B%20(API%2030)-3DDC84.svg)](android/build.gradle.kts)
 [![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20x86__64-informational.svg)](android/build.gradle.kts)
 
@@ -24,7 +24,7 @@
 | 系统要求 | Android 11（API 30）及以上，`arm64-v8a` 或 `x86_64` |
 | 宿主协议 | 支持运行时模块协议 v1 的 Tyranor Next（已在 1.78 验证启动） |
 | 游戏数据 | 需自备合法持有的完整游戏目录，支持散装数据及部分 `Data.wolf` 封包 |
-| 开源许可 | [宿主 GPL-3.0-or-later](LICENSE) · [核心 Apache-2.0](https://github.com/SIRENA-Core/wolf-core) · [第三方声明](NOTICE.md) |
+| 开源许可 | [宿主 AGPL-3.0](LICENSE) · [核心 AGPL-3.0](https://github.com/SIRENA-Core/wolf-core) · [第三方声明](NOTICE.md) |
 
 ## 架构概览
 

@@ -2,11 +2,11 @@
 
 Copyright 2026 Tyranor-Next-WOLF contributors
 
-本仓库原创宿主代码及随附工具采用 [GNU GPL 第 3 版或更新版本](LICENSE)（SPDX `GPL-3.0-or-later`）。独立依赖沿用各自许可。分发 APK 时请向接收者提供对应版本的完整源码，包含构建脚本和所固定的核心源码。
+本仓库原创宿主代码及随附工具采用 [GNU Affero General Public License 第 3 版（AGPL-3.0）](LICENSE)。独立依赖沿用各自许可。分发 APK 时请向接收者提供对应版本的完整源码，包含构建脚本和所固定的核心源码。
 
 | 组件 | 用途与许可 |
 | --- | --- |
-| [wolf-core](wolf-core) | 独立 C++20 核心，Apache-2.0。具体提交由 Git 子模块记录 |
+| [wolf-core](wolf-core) | 独立 C++20 核心，AGPL-3.0。具体提交由 Git 子模块记录 |
 | [LZ4 1.10.0](wolf-core/licenses/lz4.txt) | 核心压缩与解压，BSD-2-Clause |
 | [nlohmann/json 3.12.0](wolf-core/licenses/nlohmann-json.txt) | JNI 状态序列化，MIT |
 | Kotlin 标准库 | Android 宿主，Apache-2.0 |

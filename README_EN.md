@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/actions/workflows/ci.yml/badge.svg)](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SIRENA-Core/Tyranor-Next-WOLF)](https://github.com/SIRENA-Core/Tyranor-Next-WOLF/releases)
-[![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Android](https://img.shields.io/badge/Android-11%2B%20(API%2030)-3DDC84.svg)](android/build.gradle.kts)
 [![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20x86__64-informational.svg)](android/build.gradle.kts)
 
@@ -24,7 +24,7 @@
 | Requirements | Android 11 (API 30)+, `arm64-v8a` or `x86_64` |
 | Launcher | Tyranor Next with Runtime Module Protocol v1 (verified on 1.78) |
 | Game Data | Bring your own legally obtained game directory (loose files & supported `Data.wolf` archives) |
-| Licenses | [Host GPL-3.0-or-later](LICENSE) · [Core Apache-2.0](https://github.com/SIRENA-Core/wolf-core) · [Notices](NOTICE.md) |
+| Licenses | [Host AGPL-3.0](LICENSE) · [Core AGPL-3.0](https://github.com/SIRENA-Core/wolf-core) · [Notices](NOTICE.md) |
 
 ## Architecture
 
