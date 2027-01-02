@@ -84,9 +84,35 @@ Games/
 - **注意**：ゲームフォルダの移動・改名を行うとパスハッシュが変わり既存セーブが表示されなくなります（元のパスに戻すと再認識されます）。アンインストールやアプリデータ消去でセーブは失われます。
 - **上書き更新**：同一署名鍵の APK で上書きしてください。セーブがある端末で Debug 版と Release 版を混在させないでください。
 
-## 互換性状況
+## スクリーンショット
 
-自動回帰および実機・エミュレータ検証では、**WOLF RPG エディター公式 3.739 サンプル（`WolfSample`）** をはじめ、20 作品以上の多様な WOLF 2.x / 3.x タイトル（DX v3–v5 アーカイブ、3.x 展開/アーカイブ、探索・パズル・追跡・マルチエンディング・ターン制戦闘など）を確認しています。演出・音声・バージョン差異への対応は継続中です。詳細は [Android 検証記録](docs/android-validation.md) をご覧ください。
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/wolfsample.png" alt="WOLF RPG Editor Official Sample" width="100%"/><br/><sub>WOLF RPG エディター公式サンプル (3.739)</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/madfather.png" alt="Mad Father" width="100%"/><br/><sub>マッドファーザー (Mad Father)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/mermaid.png" alt="Mermaid Swamp" width="100%"/><br/><sub>人魚沼 (Mermaid Swamp)</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/lieat.png" alt="LiEat" width="100%"/><br/><sub>LiEat</sub></td>
+  </tr>
+</table>
+
+## 互換性状況・動作確認済みタイトル
+
+自動回帰および実機・エミュレータ検証では、**WOLF RPG エディター公式 3.739 サンプル（`WolfSample`）** をはじめ、**50 作品以上**の WOLF 2.x / 3.x タイトル（DX v3–v5 / v8 アーカイブ、展開データ、探索・パズル・追跡・マルチエンディング・ターン制戦闘など）を確認しています。演出・音声・バージョン差異への対応は継続中です。詳細は [Android 検証記録](docs/android-validation.md) をご覧ください。
+
+<details>
+<summary><b>動作確認済みタイトル一覧を開く（原作タイトル表記）</b></summary>
+
+| カテゴリ | 動作確認済み原作タイトル |
+| --- | --- |
+| **公式サンプル** | `WOLF RPG Editor Official Sample (3.739)` |
+| **うり (Uri) 作品** | `人魚沼 (Mermaid Swamp)` · `Paranoiac` · `The Crooked Man` · `The Sand Man` · `The Boogie Man` · `The Hanged Man` |
+| **△○□× (みわしいば)** | `LiEat` · `LiEat II` · `LiEat III` · `Alice Mare` · `1bitHeart` |
+| **主要ホラー・探索作品** | `マッドファーザー (Mad Father)` · `MISAO`（旧版 / リメイク）· `明美譚 (Akemi-tan)` · `親鳥の子` · `人体ソザイ` · `真夜中の人形使い` · `赤ずきんの狼` · `かみさまの心臓` · `死ンデル嬢と魔法使い` · `孤島の人魚` · `桜色ものがたり` · `女子高生と時々幽霊ちゃん` · `幻夢の女王` · `止まない雨は` · `少女と魔女` |
+| **その他の確認済み作品** | `イキシテル` · `あだしのやしき` · `リフジン` · `追憶病院` · `ドブネズミアクターズ` · `しあわせな黒猫` · `幽霊と青年` · `じゃみじゃみ` · `かんがえるのやめよ` · `覚醒少年` · `罰` · `秘密` · `『』` · `Hash Beat Step` · `AMANI` · `Entity` · `SecreTalk` · `Natural+Complex` · `ChocolatE` |
+
+</details>
 
 > 本リポジトリには**著作権で保護されたゲームデータ・フォント・商用素材は一切含まれていません**。必ずご自身で正当に入手したデータをご利用ください。
 

@@ -84,9 +84,35 @@ Games/
 - **Note**: Moving or renaming a game folder changes its path hash and hides existing saves until restored. Uninstalling the module or clearing app data deletes private saves.
 - **Upgrading**: Always install updates signed with the same key. Avoid mixing Debug and Release builds on devices holding saves.
 
-## Compatibility Status
+## Screenshots
 
-Automated regression and device/emulator checks cover the **official WOLF RPG Editor 3.739 sample (`WolfSample`)** alongside 20+ diverse WOLF 2.x / 3.x projects (DX v3–v5 archives, 3.x loose/packed projects, exploration, puzzles, chase sequences, multi-ending routes, and turn-based combat). Visual, audio, and edge-case script fidelity continue to evolve; see [Android Validation Notes](docs/android-validation.md).
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/wolfsample.png" alt="WOLF RPG Editor Official Sample" width="100%"/><br/><sub>WOLF RPG Editor Official Sample (3.739)</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/madfather.png" alt="Mad Father" width="100%"/><br/><sub>マッドファーザー (Mad Father)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/mermaid.png" alt="Mermaid Swamp" width="100%"/><br/><sub>人魚沼 (Mermaid Swamp)</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/lieat.png" alt="LiEat" width="100%"/><br/><sub>LiEat</sub></td>
+  </tr>
+</table>
+
+## Compatibility & Verified Titles
+
+Automated regression and Android device/emulator checks cover the **official WOLF RPG Editor 3.739 sample (`WolfSample`)** alongside **50+ diverse WOLF 2.x / 3.x titles** (DX v3–v5 / v8 archives, loose directories, exploration, puzzles, chase sequences, multi-ending routes, and turn-based combat). Visual, audio, and edge-case script fidelity continue to evolve; see [Android Validation Notes](docs/android-validation.md).
+
+<details>
+<summary><b>Click to expand verified titles (original names only)</b></summary>
+
+| Group | Verified Original Titles |
+| --- | --- |
+| **Official Sample** | `WOLF RPG Editor Official Sample (3.739)` |
+| **Uri Series** | `人魚沼 (Mermaid Swamp)` · `Paranoiac` · `The Crooked Man` · `The Sand Man` · `The Boogie Man` · `The Hanged Man` |
+| **△○□× (Miwashiba)** | `LiEat` · `LiEat II` · `LiEat III` · `Alice Mare` · `1bitHeart` |
+| **Classic Adventure / Horror** | `マッドファーザー (Mad Father)` · `MISAO` (Original / Remake) · `明美譚 (Akemi-tan)` · `親鳥の子` · `人体ソザイ` · `真夜中の人形使い` · `赤ずきんの狼` · `かみさまの心臓` · `死ンデル嬢と魔法使い` · `孤島の人魚` · `桜色ものがたり` · `女子高生と時々幽霊ちゃん` · `幻夢の女王` · `止まない雨は` · `少女と魔女` |
+| **Additional Verified Titles** | `イキシテル` · `あだしのやしき` · `リフジン` · `追憶病院` · `ドブネズミアクターズ` · `しあわせな黒猫` · `幽霊と青年` · `じゃみじゃみ` · `かんがえるのやめよ` · `覚醒少年` · `罰` · `秘密` · `『』` · `Hash Beat Step` · `AMANI` · `Entity` · `SecreTalk` · `Natural+Complex` · `ChocolatE` |
+
+</details>
 
 > This repository contains **zero copyrighted game data, fonts, or commercial assets**. Always use your own legally obtained game directories.
 

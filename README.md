@@ -84,9 +84,35 @@ Games/
 - **注意**：移动或重命名游戏文件夹可能导致旧存档无法匹配，恢复原路径即可重新识别。卸载模块或清除应用数据会丢失私有存档。
 - **覆盖升级**：请始终使用同一签名的 APK 覆盖安装，避免在留有存档的设备上混装 Debug 与 Release 包。
 
-## 兼容现状
+## 实机截图
 
-自动化回归与真机/模拟器测试已覆盖 **WOLF RPG Editor 官方 3.739 散装样例**，以及 20 余款不同年代与结构的 WOLF 2.x / 3.x 作品（涵盖 DX v3–v5 封包、3.x 散装与封包、探索解谜、追逐躲避、多结局分支与回合战斗等典型流程）。不同版本的数据格式、特殊脚本演出与音频还原仍在持续完善中，详见 [设备验证记录](docs/android-validation.md)。
+<table>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/wolfsample.png" alt="WOLF RPG Editor Official Sample" width="100%"/><br/><sub>WOLF RPG Editor Official Sample (3.739)</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/madfather.png" alt="Mad Father" width="100%"/><br/><sub>マッドファーザー (Mad Father)</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/screenshots/mermaid.png" alt="Mermaid Swamp" width="100%"/><br/><sub>人魚沼 (Mermaid Swamp)</sub></td>
+    <td align="center"><img src="docs/assets/screenshots/lieat.png" alt="LiEat" width="100%"/><br/><sub>LiEat</sub></td>
+  </tr>
+</table>
+
+## 兼容现状与已验证作品
+
+自动化回归与实机/模拟器测试已累计覆盖 **WOLF RPG Editor 官方 3.739 样例** 及 **50+ 款** WOLF 2.x / 3.x 作品（涵盖 DX v3–v5 / v8 封包、散装数据、探索解谜、追逐躲避、多结局分支与回合战斗等典型流程）。不同版本的细节演出与音频还原仍在持续完善中，详见 [设备验证记录](docs/android-validation.md)。
+
+<details>
+<summary><b>展开查看已验证作品列表（仅列原版名称）</b></summary>
+
+| 分类 | 已验证原版作品名称 |
+| --- | --- |
+| **官方样例** | `WOLF RPG Editor Official Sample (3.739)` |
+| **Uri 系列** | `人魚沼 (Mermaid Swamp)` · `Paranoiac` · `The Crooked Man` · `The Sand Man` · `The Boogie Man` · `The Hanged Man` |
+| **△○□× (Miwashiba)** | `LiEat` · `LiEat II` · `LiEat III` · `Alice Mare` · `1bitHeart` |
+| **经典探索 / 恐怖** | `マッドファーザー (Mad Father)` · `MISAO`（旧版 / 新版）· `明美譚 (Akemi-tan)` · `親鳥の子` · `人体ソザイ` · `真夜中の人形使い` · `赤ずきんの狼` · `かみさまの心臓` · `死ンデル嬢と魔法使い` · `孤島の人魚` · `桜色ものがたり` · `女子高生と時々幽霊ちゃん` · `幻夢の女王` · `止まない雨は` · `少女と魔女` |
+| **更多已验证作品** | `イキシテル` · `あだしのやしき` · `リフジン` · `追憶病院` · `ドブネズミアクターズ` · `しあわせな黒猫` · `幽霊と青年` · `じゃみじゃみ` · `かんがえるのやめよ` · `覚醒少年` · `罰` · `秘密` · `『』` · `Hash Beat Step` · `AMANI` · `Entity` · `SecreTalk` · `Natural+Complex` · `ChocolatE` |
+
+</details>
 
 > 本仓库**不包含任何受版权保护的游戏数据、字体或商业素材**，请使用您合法持有的游戏目录进行游玩与测试。
 
