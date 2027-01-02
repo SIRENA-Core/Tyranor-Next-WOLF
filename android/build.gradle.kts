@@ -8,7 +8,7 @@ check(wolfCoreSourceDir.resolve("CMakeLists.txt").isFile) {
     "Missing wolf-core. Run git submodule update --init --recursive or specify -PwolfCoreSourceDir=<absolute path>."
 }
 
-val previewNumber = 11
+val previewNumber = 12
 
 android {
     buildFeatures { buildConfig = true }
@@ -51,8 +51,8 @@ android {
         applicationId = "com.tyranor.runtime.wolf"
         minSdk = 30
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.4.1"
+        versionCode = 6
+        versionName = "0.4.2"
         ndk { abiFilters += listOf("x86_64", "arm64-v8a") }
         externalNativeBuild {
             cmake {
