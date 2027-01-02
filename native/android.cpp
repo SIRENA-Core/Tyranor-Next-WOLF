@@ -216,14 +216,17 @@ void overlay_game_dat(const fs::path& root, const fs::path& data) {
 
 fs::path prepare_data(const fs::path& root, const fs::path& cache) {
     const auto loose = root / "Data";
-    if (fs::is_regular_file(loose / "BasicData/Game.dat") && fs::is_directory(loose / "MapData")) {
+    const bool subpacks = fs::is_directory(loose) && has_wolf_subpacks(loose);
+    if (!subpacks && fs::is_regular_file(loose / "BasicData/Game.dat") &&
+        fs::is_directory(loose / "MapData")) {
         overlay_game_dat(root, loose);
         return loose;
     }
     const auto archive_path = root / "Data.wolf";
-    if (!fs::is_regular_file(archive_path))
+    if (!subpacks && !fs::is_regular_file(archive_path))
         throw std::runtime_error("未找到 Data 或 Data.wolf");
     std::string key = utf8(root);
+    if (subpacks) key += "#subpacks";
     std::uint64_t hash = 1469598103934665603ull;
     for (const auto byte : key) {
         hash ^= static_cast<unsigned char>(byte);
@@ -241,7 +244,11 @@ fs::path prepare_data(const fs::path& root, const fs::path& cache) {
     }
     if (fs::exists(cache_root)) fs::remove_all(cache_root);
     fs::create_directories(cache_root);
-    WolfArchive::open(archive_path).extract_to(data);
+    if (subpacks) {
+        extract_wolf_data_dir(loose, data);
+    } else {
+        WolfArchive::open(archive_path).extract_to(data);
+    }
     overlay_game_dat(root, data);
     std::ofstream complete(marker, std::ios::binary);
     complete << "wolf-runtime-cache-v1\n";

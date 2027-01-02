@@ -3,7 +3,7 @@
   "label": "WOLF RPG",
   "scan": {
     "match": "any",
-    "markers": ["Data/BasicData", "Data/MapData", "Data.wolf"]
+    "markers": ["Data/BasicData", "Data/MapData", "Data/BasicData.wolf", "Data/MapData.wolf", "Data.wolf"]
   },
   "settings": {
     "version": 1,
