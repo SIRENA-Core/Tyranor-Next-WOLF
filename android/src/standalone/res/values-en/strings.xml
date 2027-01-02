@@ -24,4 +24,14 @@
     <string name="import_saves_unsafe">Backup archive contains unsafe paths and was rejected.</string>
     <string name="import_saves_failed">Failed to import saves: %1$s</string>
     <string name="saf_unavailable">System file picker is unavailable.</string>
+    <string name="export_pc_sav">Export PC .sav</string>
+    <string name="import_pc_sav">Import PC .sav</string>
+    <string name="export_pc_sav_empty">No saves found for this game.</string>
+    <string name="export_pc_sav_pick_slot">Choose a save slot to export</string>
+    <string name="import_pc_sav_pick_slot">Choose a save slot to import into</string>
+    <string name="pc_sav_slot_occupied">%1$s (occupied)</string>
+    <string name="export_pc_sav_success">Exported PC save %1$s.</string>
+    <string name="export_pc_sav_failed">Failed to export PC save: %1$s</string>
+    <string name="import_pc_sav_success">Imported PC save into %1$s.</string>
+    <string name="import_pc_sav_failed">Failed to import PC save: %1$s</string>
 </resources>

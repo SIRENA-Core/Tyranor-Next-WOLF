@@ -1,6 +1,7 @@
 package com.tyranor.runtime.wolf
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -40,6 +41,11 @@ class BrowserActivity : Activity() {
     private lateinit var recentRow: LinearLayout
     private lateinit var exportSavesButton: Button
     private lateinit var importSavesButton: Button
+    private lateinit var pcSavControls: LinearLayout
+    private lateinit var exportSavButton: Button
+    private lateinit var importSavButton: Button
+    private var pendingSavGameDir: File? = null
+    private var pendingExportSlot: GameSaveSlot? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -131,6 +137,26 @@ class BrowserActivity : Activity() {
             backgroundTintList = ColorStateList.valueOf(Color.rgb(98, 229, 201))
             controls.addView(this, LinearLayout.LayoutParams(0, -2, 1f))
         }
+        pcSavControls = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            visibility = View.GONE
+            setPadding(0, gap, 0, gap)
+        }
+        page.addView(pcSavControls)
+        exportSavButton = secondaryButton(R.string.export_pc_sav) { beginExportNativeSav() }
+        importSavButton = secondaryButton(R.string.import_pc_sav) { beginImportNativeSav() }
+        pcSavControls.addView(
+            exportSavButton,
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = gap / 2
+            }
+        )
+        pcSavControls.addView(
+            importSavButton,
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = gap / 2
+            }
+        )
         list = ListView(this)
         page.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(page)
@@ -145,6 +171,7 @@ class BrowserActivity : Activity() {
         val id = ++turn
         up.visibility = View.GONE
         action.visibility = View.GONE
+        pcSavControls.visibility = View.GONE
         list.adapter = null
         if (!Environment.isExternalStorageManager()) {
             recentSection.visibility = View.GONE
@@ -194,6 +221,7 @@ class BrowserActivity : Activity() {
                         show(dir)
                     }
                 }
+                pcSavControls.visibility = if (playable) View.VISIBLE else View.GONE
                 list.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, children.map { it.name })
                 list.setOnItemClickListener { _, _, index, _ -> children.getOrNull(index)?.let { show(it) } }
             }
@@ -297,6 +325,8 @@ class BrowserActivity : Activity() {
         backupBusy = busy
         exportSavesButton.isEnabled = !busy
         importSavesButton.isEnabled = !busy
+        exportSavButton.isEnabled = !busy
+        importSavButton.isEnabled = !busy
     }
 
     private fun beginExportSaves() {
@@ -353,6 +383,143 @@ class BrowserActivity : Activity() {
         when (requestCode) {
             REQUEST_EXPORT_SAVES -> performExportSaves(uri)
             REQUEST_IMPORT_SAVES -> performImportSaves(uri)
+            REQUEST_EXPORT_SAV -> performExportNativeSav(uri)
+            REQUEST_IMPORT_SAV -> promptImportNativeSavSlot(uri)
+        }
+    }
+
+    private fun beginExportNativeSav() {
+        if (backupBusy) return
+        val gameDir = folder
+        setBackupBusy(true)
+        worker.execute {
+            val slots = SaveBackupManager.listGameSaveSlots(this, gameDir)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                if (slots.isEmpty()) {
+                    Toast.makeText(this, getString(R.string.export_pc_sav_empty), Toast.LENGTH_SHORT).show()
+                    return@runOnUiThread
+                }
+                val labels = slots.map { it.displayName }.toTypedArray()
+                AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle(R.string.export_pc_sav_pick_slot)
+                    .setItems(labels) { _, which ->
+                        val chosen = slots.getOrNull(which) ?: return@setItems
+                        pendingSavGameDir = gameDir
+                        pendingExportSlot = chosen
+                        val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "application/octet-stream"
+                            putExtra(Intent.EXTRA_TITLE, chosen.displayName)
+                        }
+                        try {
+                            @Suppress("DEPRECATION")
+                            startActivityForResult(intent, REQUEST_EXPORT_SAV)
+                        } catch (_: ActivityNotFoundException) {
+                            pendingSavGameDir = null
+                            pendingExportSlot = null
+                            Toast.makeText(this, getString(R.string.saf_unavailable), Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
+    }
+
+    private fun beginImportNativeSav() {
+        if (backupBusy) return
+        pendingSavGameDir = folder
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+        }
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQUEST_IMPORT_SAV)
+        } catch (_: ActivityNotFoundException) {
+            pendingSavGameDir = null
+            Toast.makeText(this, getString(R.string.saf_unavailable), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun performExportNativeSav(uri: Uri) {
+        val gameDir = pendingSavGameDir ?: folder
+        val slot = pendingExportSlot ?: return
+        pendingSavGameDir = null
+        pendingExportSlot = null
+        if (backupBusy) return
+        setBackupBusy(true)
+        worker.execute {
+            val result = SaveBackupManager.exportNativeSav(this, gameDir, slot, uri)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                val message = when (result) {
+                    is NativeSavExportResult.Success -> getString(R.string.export_pc_sav_success, result.displayName)
+                    is NativeSavExportResult.Error -> getString(R.string.export_pc_sav_failed, result.detail)
+                }
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun promptImportNativeSavSlot(uri: Uri) {
+        val gameDir = pendingSavGameDir ?: folder
+        pendingSavGameDir = null
+        if (backupBusy) return
+        setBackupBusy(true)
+        worker.execute {
+            val existingKeys = SaveBackupManager.listGameSaveSlots(this, gameDir).map { it.key }.toSet()
+            val docName = SaveBackupManager.resolveDocumentName(this, uri)
+            val suggested = SaveBackupManager.suggestSlotIndexFromName(docName)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                val indices = ArrayList<Int>()
+                if (suggested != null) indices.add(suggested)
+                for (i in 1..20) {
+                    if (i != suggested) indices.add(i)
+                }
+                if (suggested != 0) indices.add(0)
+
+                val keys = indices.map { NativeSaveBridge.slotKeyForIndex(it) }
+                val labels = keys.map { key ->
+                    val name = key.substringAfterLast('/')
+                    if (key in existingKeys) {
+                        getString(R.string.pc_sav_slot_occupied, name)
+                    } else {
+                        name
+                    }
+                }.toTypedArray()
+
+                AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle(R.string.import_pc_sav_pick_slot)
+                    .setItems(labels) { _, which ->
+                        val chosenKey = keys.getOrNull(which) ?: return@setItems
+                        performImportNativeSav(gameDir, uri, chosenKey)
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            }
+        }
+    }
+
+    private fun performImportNativeSav(gameDir: File, uri: Uri, slotKey: String) {
+        if (backupBusy) return
+        setBackupBusy(true)
+        worker.execute {
+            val result = SaveBackupManager.importNativeSav(this, gameDir, uri, slotKey)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                val message = when (result) {
+                    is NativeSavImportResult.Success -> getString(R.string.import_pc_sav_success, result.displayName)
+                    is NativeSavImportResult.Error -> getString(R.string.import_pc_sav_failed, result.detail)
+                }
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            }
         }
     }
 
@@ -407,5 +574,7 @@ class BrowserActivity : Activity() {
     companion object {
         private const val REQUEST_EXPORT_SAVES = 1001
         private const val REQUEST_IMPORT_SAVES = 1002
+        private const val REQUEST_EXPORT_SAV = 1003
+        private const val REQUEST_IMPORT_SAV = 1004
     }
 }

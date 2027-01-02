@@ -24,5 +24,15 @@
     <string name="import_saves_unsafe">备份文件包含非法路径，已拒绝导入。</string>
     <string name="import_saves_failed">导入存档失败：%1$s</string>
     <string name="saf_unavailable">未找到系统文件选择器，无法完成存档备份操作。</string>
+    <string name="export_pc_sav">导出 PC .sav</string>
+    <string name="import_pc_sav">导入 PC .sav</string>
+    <string name="export_pc_sav_empty">当前游戏暂无可导出的存档。</string>
+    <string name="export_pc_sav_pick_slot">选择要导出的存档槽位</string>
+    <string name="import_pc_sav_pick_slot">选择要导入到的存档槽位</string>
+    <string name="pc_sav_slot_occupied">%1$s（已有存档）</string>
+    <string name="export_pc_sav_success">已导出 PC 存档 %1$s。</string>
+    <string name="export_pc_sav_failed">导出 PC 存档失败：%1$s</string>
+    <string name="import_pc_sav_success">已导入 PC 存档到 %1$s。</string>
+    <string name="import_pc_sav_failed">导入 PC 存档失败：%1$s</string>
     <string name="build_caption" translatable="false">WOLF RPG　/　%1$s</string>
 </resources>

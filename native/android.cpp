@@ -6,11 +6,13 @@
 #include <nlohmann/json.hpp>
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <chrono>
 #include <cmath>
 #include <numbers>
 #include <fstream>
 #include <memory>
+#include <random>
 #include <sstream>
 #include <string_view>
 #include <unordered_map>
@@ -1355,6 +1357,266 @@ struct Session {
 void fail(JNIEnv* env, const std::exception& e) {
     if (!env->ExceptionCheck()) env->ThrowNew(env->FindClass("java/lang/IllegalStateException"), e.what());
 }
+
+constexpr size_t wcs_max_bytes = 16u * 1024u * 1024u;
+constexpr uint32_t wcs_format = 0x01534357u;
+
+uint64_t wcs_hash_bytes(std::string_view data) {
+    uint64_t hash = 14695981039346656037ull;
+    for (unsigned char byte : data) hash = (hash ^ byte) * 1099511628211ull;
+    return hash;
+}
+
+uint32_t wcs_checksum(std::span<const uint8_t> data) {
+    return uint32_t(wcs_hash_bytes({reinterpret_cast<const char*>(data.data()), data.size()}));
+}
+
+fs::path wcs_slot_file(const fs::path& directory, const std::string& key) {
+    return directory / (std::to_string(wcs_hash_bytes(key)) + ".wcs");
+}
+
+bool is_valid_slot_key(std::string_view key) {
+    return !key.empty() && key.size() <= 1024 && key.front() != '/' &&
+           key.find("..") == std::string_view::npos &&
+           key.find(':') == std::string_view::npos &&
+           key.find('\\') == std::string_view::npos &&
+           key.find('\0') == std::string_view::npos;
+}
+
+std::string read_jbyte_string(JNIEnv* env, jbyteArray array, const char* label) {
+    if (!array) throw std::runtime_error(std::string("Missing ") + label);
+    const jsize len = env->GetArrayLength(array);
+    if (len <= 0) throw std::runtime_error(std::string("Empty ") + label);
+    std::string out(static_cast<size_t>(len), '\0');
+    env->GetByteArrayRegion(array, 0, len, reinterpret_cast<jbyte*>(out.data()));
+    if (env->ExceptionCheck()) throw std::runtime_error(std::string("Failed to read ") + label);
+    return out;
+}
+
+std::vector<uint8_t> read_bounded_file(const fs::path& path, size_t min_size, size_t max_size) {
+    if (!fs::exists(path) || fs::is_symlink(path) || !fs::is_regular_file(path))
+        throw std::runtime_error("Save file is missing or not a regular file");
+    const auto sz = fs::file_size(path);
+    if (sz < min_size || sz > max_size)
+        throw std::runtime_error("Save file size is outside supported bounds");
+    std::vector<uint8_t> bytes(static_cast<size_t>(sz));
+    std::ifstream in(path, std::ios::binary);
+    if (!in.read(reinterpret_cast<char*>(bytes.data()), std::streamsize(sz)))
+        throw std::runtime_error("Failed to read save file");
+    return bytes;
+}
+
+void write_file_atomic(const fs::path& target, std::span<const uint8_t> bytes) {
+    if (target.empty() || fs::is_symlink(target))
+        throw std::runtime_error("Invalid output save path");
+    const auto parent = target.parent_path();
+    if (!parent.empty()) {
+        fs::create_directories(parent);
+        if (fs::is_symlink(parent))
+            throw std::runtime_error("Output save directory is a symlink");
+    }
+    const auto tmp = parent / (".sav_" + std::to_string(std::random_device{}()) + ".tmp");
+    if (fs::exists(tmp) || fs::is_symlink(tmp))
+        throw std::runtime_error("Temporary save path collision");
+    std::ofstream out(tmp, std::ios::binary);
+    if (!out) throw std::runtime_error("Cannot open output save file");
+    out.write(reinterpret_cast<const char*>(bytes.data()), std::streamsize(bytes.size()));
+    out.close();
+    std::error_code ec;
+    if (out) fs::rename(tmp, target, ec);
+    if (!out || ec) {
+        fs::remove(tmp, ec);
+        throw std::runtime_error("Failed to write output save file");
+    }
+}
+
+struct WcsWriter {
+    std::vector<uint8_t> bytes;
+    void word(uint32_t v) {
+        if (bytes.size() > wcs_max_bytes - 4) throw std::length_error("WCS save too large");
+        for (int i = 0; i < 4; ++i) bytes.push_back(uint8_t((v >> (8 * i)) & 0xffu));
+    }
+    void size(size_t count) {
+        if (count > wcs_max_bytes) throw std::length_error("WCS field too large");
+        word(uint32_t(count));
+    }
+    void text(const std::string& v) {
+        size(v.size());
+        if (v.size() > wcs_max_bytes - bytes.size()) throw std::length_error("WCS save too large");
+        bytes.insert(bytes.end(), v.begin(), v.end());
+    }
+};
+
+struct WcsReader {
+    std::span<const uint8_t> bytes;
+    uint32_t word() {
+        if (bytes.size() < 4) throw std::runtime_error("Truncated WCS save");
+        uint32_t v = 0;
+        for (int i = 0; i < 4; ++i) v |= uint32_t(bytes[i]) << (8 * i);
+        bytes = bytes.subspan(4);
+        return v;
+    }
+    int number() { return std::bit_cast<int32_t>(word()); }
+    uint32_t count(size_t limit) {
+        const auto n = word();
+        if (n > limit) throw std::runtime_error("Invalid WCS field count");
+        return n;
+    }
+    std::string text() {
+        const auto sz = count(1u << 20);
+        if (sz > bytes.size()) throw std::runtime_error("Truncated WCS string");
+        std::string v(reinterpret_cast<const char*>(bytes.data()), sz);
+        bytes = bytes.subspan(sz);
+        return v;
+    }
+};
+
+std::string read_wcs_key_from_bytes(std::span<const uint8_t> bytes) {
+    WcsReader r{bytes};
+    if (r.word() != wcs_format) throw std::runtime_error("Not a valid WCS save file");
+    const uint32_t expected = r.word();
+    if (expected != wcs_checksum(r.bytes)) throw std::runtime_error("WCS checksum mismatch");
+    auto key = r.text();
+    if (!is_valid_slot_key(key)) throw std::runtime_error("Invalid WCS slot key");
+    return key;
+}
+
+NativeSaveSnapshot parse_wcs_to_snapshot(std::span<const uint8_t> bytes) {
+    WcsReader r{bytes};
+    if (r.word() != wcs_format) throw std::runtime_error("Not a valid WCS save file");
+    const uint32_t expected = r.word();
+    if (expected != wcs_checksum(r.bytes)) throw std::runtime_error("WCS checksum mismatch");
+    const auto key = r.text();
+    if (!is_valid_slot_key(key)) throw std::runtime_error("Invalid WCS slot key");
+
+    NativeSaveSnapshot snap;
+    for (auto i = r.count(200000); i; --i) {
+        const int address = r.number();
+        const int val = r.number();
+        if (address >= 2000000 && address < 3000000) {
+            snap.globals[address] = val;
+        } else if (address >= 9000000 && address < 9001000) {
+            const int id = address - 9000000;
+            snap.system_vars[id] = val;
+            if (id == 29) snap.playtime_seconds = std::max(0, val);
+            else if (id == 30) snap.playtime_millis = std::clamp(val, 0, 999);
+        } else if (!(address >= 15000000 && address < 16000000 && (address % 100 < 5 || address % 100 > 9)) &&
+                   !(address >= 1100000000 && address < 1200000000)) {
+            throw std::runtime_error("Invalid WCS numeric variable address");
+        }
+    }
+    for (auto i = r.count(100000); i; --i) {
+        const int address = r.number();
+        auto val = r.text();
+        if (address >= 3000000 && address < 3100000) {
+            snap.strings[address] = std::move(val);
+        } else if (!(address >= 9900000 && address < 9901000) &&
+                   !(address >= 15000000 && address < 16000000 && address % 100 >= 5 && address % 100 <= 9) &&
+                   !(address >= 1100000000 && address < 1200000000)) {
+            throw std::runtime_error("Invalid WCS string variable address");
+        }
+    }
+    if (r.bytes.empty()) throw std::runtime_error("WCS save contains no world state");
+
+    r.word(); // config.version
+    snap.map_id = r.number();
+    snap.hero_half_x = int(r.count(20000));
+    snap.hero_half_y = int(r.count(20000));
+    snap.facing = r.number();
+    if (snap.facing != 2 && snap.facing != 4 && snap.facing != 6 && snap.facing != 8)
+        throw std::runtime_error("Invalid WCS facing direction");
+    snap.hero_graphic = r.text();
+    const auto follower_count = r.count(16);
+    snap.followers.reserve(follower_count);
+    for (uint32_t i = 0; i < follower_count; ++i) snap.followers.push_back(r.text());
+    snap.party_hidden = r.count(1) != 0;
+    snap.motion_opacity = int(r.count(255));
+    snap.motion_speed = int(r.count(6));
+    r.count(2);  // motion.width
+    r.count(4);  // motion.pattern
+    r.count(31); // animation
+    snap.motion_through = r.count(1) != 0;
+    snap.motion_fixed = r.count(1) != 0;
+    snap.motion_above = r.count(1) != 0;
+    for (auto& ch : snap.screen_tone) ch = int(r.count(200));
+    for (auto i = r.count(1000); i; --i) {
+        const int id = int(r.count(999));
+        snap.system_strings[id] = r.text();
+    }
+    return snap;
+}
+
+std::vector<uint8_t> serialize_world_to_wcs(const World& world,
+                                            const NativeSaveSnapshot& snapshot,
+                                            const std::string& key) {
+    WcsWriter out;
+    out.word(wcs_format);
+    out.word(0); // checksum placeholder
+    out.text(key);
+
+    std::map<int, int> numbers = snapshot.globals;
+    for (const auto& [id, val] : snapshot.system_vars) numbers[9000000 + id] = val;
+    numbers[9000029] = snapshot.playtime_seconds;
+    numbers[9000030] = snapshot.playtime_millis;
+    if (!numbers.contains(9000119)) numbers[9000119] = world.config.base_scale();
+
+    out.size(numbers.size());
+    for (const auto& [addr, val] : numbers) {
+        out.word(std::bit_cast<uint32_t>(addr));
+        out.word(std::bit_cast<uint32_t>(val));
+    }
+    out.size(snapshot.strings.size());
+    for (const auto& [addr, text] : snapshot.strings) {
+        out.word(std::bit_cast<uint32_t>(addr));
+        out.text(text);
+    }
+
+    // Slot world state (matches wolf-core World::game_save layout)
+    out.word(world.config.version);
+    out.word(std::bit_cast<uint32_t>(world.place.map_id));
+    const auto half = world.player_half();
+    out.word(std::bit_cast<uint32_t>(half.x));
+    out.word(std::bit_cast<uint32_t>(half.y));
+    out.word(std::bit_cast<uint32_t>(int(world.facing)));
+    out.text(world.hero);
+    out.size(world.followers.size());
+    for (const auto& f : world.followers) out.text(f);
+    out.word(world.party_hidden ? 1u : 0u);
+    out.word(uint32_t(snapshot.motion_opacity));
+    out.word(uint32_t(snapshot.motion_speed));
+    out.word(0u); // motion.width
+    out.word(1u); // motion.pattern
+    out.word(1u | ((3u + 1u) << 2)); // animate=true, idle=false, animation_speed=3
+    out.word(snapshot.motion_through ? 1u : 0u);
+    out.word(snapshot.motion_fixed ? 1u : 0u);
+    out.word(snapshot.motion_above ? 1u : 0u);
+    for (int ch : snapshot.screen_tone) out.word(uint32_t(ch));
+    out.size(snapshot.system_strings.size());
+    for (const auto& [id, text] : snapshot.system_strings) {
+        out.word(uint32_t(id));
+        out.text(text);
+    }
+    out.size(0); // locals
+    out.size(world.db.state.size());
+    for (const auto& table : world.db.state) {
+        out.size(table.numbers.size());
+        for (const auto& row : table.numbers) {
+            out.size(row.size());
+            for (int v : row) out.word(std::bit_cast<uint32_t>(v));
+        }
+        out.size(table.strings.size());
+        for (const auto& row : table.strings) {
+            out.size(row.size());
+            for (const auto& v : row) out.text(v);
+        }
+    }
+    out.size(0); // common_values
+    out.size(0); // common_strings
+
+    const uint32_t sum = wcs_checksum(std::span<const uint8_t>(out.bytes).subspan(8));
+    for (int i = 0; i < 4; ++i) out.bytes[4 + size_t(i)] = uint8_t((sum >> (8 * i)) & 0xffu);
+    return out.bytes;
+}
 } // namespace
 
 extern "C" JNIEXPORT jlong JNICALL
@@ -1506,4 +1768,127 @@ Java_com_tyranor_runtime_wolf_GameView_setHeldKeys(JNIEnv*, jobject, jlong handl
 extern "C" JNIEXPORT void JNICALL
 Java_com_tyranor_runtime_wolf_GameView_close(JNIEnv*, jobject, jlong handle) {
     delete reinterpret_cast<Session*>(handle);
+}
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_tyranor_runtime_wolf_NativeSaveBridge_nativeGameSaveDir(JNIEnv* env, jclass,
+                                                                 jbyteArray saves_base,
+                                                                 jbyteArray game_dir) {
+    try {
+        const auto base = read_jbyte_string(env, saves_base, "savesBase");
+        const auto game = read_jbyte_string(env, game_dir, "gameDir");
+        const auto resolved = utf8(game_save_dir(fs::path(base), fs::path(game)));
+        return env->NewStringUTF(resolved.c_str());
+    } catch (const std::exception& e) {
+        fail(env, e);
+        return nullptr;
+    } catch (...) {
+        fail(env, std::runtime_error("Unknown native error"));
+        return nullptr;
+    }
+}
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_tyranor_runtime_wolf_NativeSaveBridge_nativeSlotFilePath(JNIEnv* env, jclass,
+                                                                  jbyteArray saves_base,
+                                                                  jbyteArray game_dir,
+                                                                  jbyteArray slot_key) {
+    try {
+        const auto base = read_jbyte_string(env, saves_base, "savesBase");
+        const auto game = read_jbyte_string(env, game_dir, "gameDir");
+        const auto key = read_jbyte_string(env, slot_key, "slotKey");
+        if (!is_valid_slot_key(key)) throw std::runtime_error("Invalid save slot key");
+        const auto dir = game_save_dir(fs::path(base), fs::path(game));
+        const auto resolved = utf8(wcs_slot_file(dir, key));
+        return env->NewStringUTF(resolved.c_str());
+    } catch (const std::exception& e) {
+        fail(env, e);
+        return nullptr;
+    } catch (...) {
+        fail(env, std::runtime_error("Unknown native error"));
+        return nullptr;
+    }
+}
+
+extern "C" JNIEXPORT jstring JNICALL
+Java_com_tyranor_runtime_wolf_NativeSaveBridge_nativeReadWcsKey(JNIEnv* env, jclass,
+                                                                jbyteArray wcs_path) {
+    try {
+        const auto path = read_jbyte_string(env, wcs_path, "wcsPath");
+        const auto bytes = read_bounded_file(fs::path(path), 16, wcs_max_bytes);
+        const auto key = read_wcs_key_from_bytes(bytes);
+        return env->NewStringUTF(key.c_str());
+    } catch (...) {
+        return nullptr;
+    }
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_tyranor_runtime_wolf_NativeSaveBridge_nativeExportSav(JNIEnv* env, jclass,
+                                                               jbyteArray game_dir,
+                                                               jbyteArray cache_dir,
+                                                               jbyteArray wcs_path,
+                                                               jbyteArray sav_out_path) {
+    try {
+        install_codecs(env);
+        const auto game = read_jbyte_string(env, game_dir, "gameDir");
+        const auto cache = read_jbyte_string(env, cache_dir, "cacheDir");
+        const auto wcs = read_jbyte_string(env, wcs_path, "wcsPath");
+        const auto sav_out = read_jbyte_string(env, sav_out_path, "savOutPath");
+
+        const auto wcs_bytes = read_bounded_file(fs::path(wcs), 16, wcs_max_bytes);
+        const auto snapshot = parse_wcs_to_snapshot(wcs_bytes);
+        const auto data = prepare_data(fs::path(game), fs::path(cache));
+
+        World world(data, transfer(data, {-1, snapshot.hero_half_x / 2,
+                                          snapshot.hero_half_y / 2, snapshot.map_id}));
+        if (!world.import_native_save_snapshot(snapshot))
+            throw std::runtime_error("Failed to load WCS snapshot into game world");
+        const auto sav_bytes = world.export_native_save();
+        write_file_atomic(fs::path(sav_out), sav_bytes);
+        return JNI_TRUE;
+    } catch (const std::exception& e) {
+        fail(env, e);
+        return JNI_FALSE;
+    } catch (...) {
+        fail(env, std::runtime_error("Unknown native error"));
+        return JNI_FALSE;
+    }
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_tyranor_runtime_wolf_NativeSaveBridge_nativeImportSav(JNIEnv* env, jclass,
+                                                               jbyteArray game_dir,
+                                                               jbyteArray cache_dir,
+                                                               jbyteArray sav_path,
+                                                               jbyteArray wcs_out_path,
+                                                               jbyteArray slot_key) {
+    try {
+        install_codecs(env);
+        const auto game = read_jbyte_string(env, game_dir, "gameDir");
+        const auto cache = read_jbyte_string(env, cache_dir, "cacheDir");
+        const auto sav = read_jbyte_string(env, sav_path, "savPath");
+        const auto wcs_out = read_jbyte_string(env, wcs_out_path, "wcsOutPath");
+        const auto key = read_jbyte_string(env, slot_key, "slotKey");
+        if (!is_valid_slot_key(key)) throw std::runtime_error("Invalid save slot key");
+
+        const auto sav_bytes = read_bounded_file(fs::path(sav), 139, wcs_max_bytes);
+        const auto envelope = decode_native_save(sav_bytes);
+        const auto snapshot = decode_native_save_snapshot(envelope.snapshot);
+        const auto data = prepare_data(fs::path(game), fs::path(cache));
+
+        World world(data, transfer(data, {-1, snapshot.hero_half_x / 2,
+                                          snapshot.hero_half_y / 2, snapshot.map_id}));
+        if (!world.import_native_save(sav_bytes))
+            throw std::runtime_error("Failed to import native .sav into game world");
+        const auto wcs_bytes = serialize_world_to_wcs(world, snapshot, key);
+        write_file_atomic(fs::path(wcs_out), wcs_bytes);
+        return JNI_TRUE;
+    } catch (const std::exception& e) {
+        fail(env, e);
+        return JNI_FALSE;
+    } catch (...) {
+        fail(env, std::runtime_error("Unknown native error"));
+        return JNI_FALSE;
+    }
 }

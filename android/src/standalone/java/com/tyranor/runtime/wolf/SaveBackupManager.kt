@@ -2,6 +2,7 @@ package com.tyranor.runtime.wolf
 
 import android.content.Context
 import android.net.Uri
+import android.provider.OpenableColumns
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
 import java.io.File
@@ -27,6 +28,22 @@ internal sealed class SaveImportResult {
     data object Empty : SaveImportResult()
     data object UnsafeArchive : SaveImportResult()
     data class Error(val detail: String) : SaveImportResult()
+}
+
+internal data class GameSaveSlot(
+    val key: String,
+    val displayName: String,
+    val wcsFile: File,
+)
+
+internal sealed class NativeSavExportResult {
+    data class Success(val displayName: String) : NativeSavExportResult()
+    data class Error(val detail: String) : NativeSavExportResult()
+}
+
+internal sealed class NativeSavImportResult {
+    data class Success(val displayName: String) : NativeSavImportResult()
+    data class Error(val detail: String) : NativeSavImportResult()
 }
 
 internal object SaveBackupManager {
@@ -241,5 +258,140 @@ internal object SaveBackupManager {
     private fun isAllowedSaveExtension(path: String): Boolean {
         val lower = path.lowercase(Locale.US)
         return lower.endsWith(".wcs") || lower.endsWith(".sav")
+    }
+
+    fun listGameSaveSlots(context: Context, gameDir: File): List<GameSaveSlot> {
+        val saveDir = runCatching {
+            NativeSaveBridge.gameSaveDir(savesRoot(context), gameDir)
+        }.getOrNull() ?: return emptyList()
+        if (!saveDir.isDirectory) return emptyList()
+        val children = saveDir.listFiles() ?: return emptyList()
+        val slots = ArrayList<GameSaveSlot>()
+        for (child in children) {
+            if (!child.isFile || Files.isSymbolicLink(child.toPath())) continue
+            if (!child.name.lowercase(Locale.US).endsWith(".wcs")) continue
+            val key = NativeSaveBridge.readWcsKey(child) ?: continue
+            val displayName = key.substringAfterLast('/')
+            if (displayName.isNotEmpty()) {
+                slots.add(GameSaveSlot(key = key, displayName = displayName, wcsFile = child))
+            }
+        }
+        slots.sortBy { it.key.lowercase(Locale.US) }
+        return slots
+    }
+
+    fun resolveDocumentName(context: Context, uri: Uri): String? {
+        return runCatching {
+            context.contentResolver.query(
+                uri,
+                arrayOf(OpenableColumns.DISPLAY_NAME),
+                null,
+                null,
+                null,
+            )?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (idx >= 0) cursor.getString(idx) else null
+                } else {
+                    null
+                }
+            }
+        }.getOrNull()
+    }
+
+    fun suggestSlotIndexFromName(fileName: String?): Int? {
+        if (fileName.isNullOrBlank()) return null
+        val match = Regex("(?i)SaveData(\\d{1,2})\\.sav$").find(fileName.trim()) ?: return null
+        return match.groupValues[1].toIntOrNull()?.takeIf { it in 0..99 }
+    }
+
+    fun exportNativeSav(
+        context: Context,
+        gameDir: File,
+        slot: GameSaveSlot,
+        destination: Uri,
+    ): NativeSavExportResult {
+        var tempSav: File? = null
+        return try {
+            val tmp = File.createTempFile("wolf-export-", ".sav", context.cacheDir)
+            tempSav = tmp
+            val ok = NativeSaveBridge.exportSav(gameDir, context.cacheDir, slot.wcsFile, tmp)
+            if (!ok || !tmp.isFile) {
+                return NativeSavExportResult.Error("Native .sav export returned false")
+            }
+            val out = context.contentResolver.openOutputStream(destination)
+                ?: return NativeSavExportResult.Error("Cannot open output stream")
+            BufferedOutputStream(out).use { dest ->
+                FileInputStream(tmp).use { src ->
+                    val buffer = ByteArray(BUFFER_SIZE)
+                    while (true) {
+                        val read = src.read(buffer)
+                        if (read < 0) break
+                        dest.write(buffer, 0, read)
+                    }
+                }
+            }
+            NativeSavExportResult.Success(slot.displayName)
+        } catch (e: IllegalStateException) {
+            NativeSavExportResult.Error(e.message ?: e.javaClass.simpleName)
+        } catch (e: IOException) {
+            NativeSavExportResult.Error(e.message ?: e.javaClass.simpleName)
+        } catch (e: SecurityException) {
+            NativeSavExportResult.Error(e.message ?: e.javaClass.simpleName)
+        } catch (e: UnsatisfiedLinkError) {
+            NativeSavExportResult.Error(e.message ?: e.javaClass.simpleName)
+        } finally {
+            tempSav?.delete()
+        }
+    }
+
+    fun importNativeSav(
+        context: Context,
+        gameDir: File,
+        source: Uri,
+        slotKey: String,
+    ): NativeSavImportResult {
+        var tempSav: File? = null
+        return try {
+            val root = savesRoot(context)
+            if (!root.exists() && !root.mkdirs()) {
+                return NativeSavImportResult.Error("Cannot create saves directory")
+            }
+            val input = context.contentResolver.openInputStream(source)
+                ?: return NativeSavImportResult.Error("Cannot open input stream")
+            val tmp = File.createTempFile("wolf-import-", ".sav", context.cacheDir)
+            tempSav = tmp
+            var totalBytes = 0L
+            BufferedInputStream(input).use { src ->
+                FileOutputStream(tmp).use { out ->
+                    val buffer = ByteArray(BUFFER_SIZE)
+                    while (true) {
+                        val read = src.read(buffer)
+                        if (read < 0) break
+                        totalBytes += read
+                        if (totalBytes > MAX_FILE_BYTES) {
+                            throw IOException("Save file exceeds size limit")
+                        }
+                        out.write(buffer, 0, read)
+                    }
+                }
+            }
+            val wcsOut = NativeSaveBridge.slotFilePath(root, gameDir, slotKey)
+            val ok = NativeSaveBridge.importSav(gameDir, context.cacheDir, tmp, wcsOut, slotKey)
+            if (!ok || !wcsOut.isFile) {
+                return NativeSavImportResult.Error("Native .sav import returned false")
+            }
+            NativeSavImportResult.Success(slotKey.substringAfterLast('/'))
+        } catch (e: IllegalStateException) {
+            NativeSavImportResult.Error(e.message ?: e.javaClass.simpleName)
+        } catch (e: IOException) {
+            NativeSavImportResult.Error(e.message ?: e.javaClass.simpleName)
+        } catch (e: SecurityException) {
+            NativeSavImportResult.Error(e.message ?: e.javaClass.simpleName)
+        } catch (e: UnsatisfiedLinkError) {
+            NativeSavImportResult.Error(e.message ?: e.javaClass.simpleName)
+        } finally {
+            tempSav?.delete()
+        }
     }
 }

@@ -24,4 +24,14 @@
     <string name="import_saves_unsafe">不正なパスが含まれているため、読み込みを中止しました。</string>
     <string name="import_saves_failed">セーブの読み込みに失敗しました：%1$s</string>
     <string name="saf_unavailable">システムのファイル選択画面を開けませんでした。</string>
+    <string name="export_pc_sav">PC .sav を書き出す</string>
+    <string name="import_pc_sav">PC .sav を読み込む</string>
+    <string name="export_pc_sav_empty">このゲームのセーブが見つかりません。</string>
+    <string name="export_pc_sav_pick_slot">書き出すセーブスロットを選択</string>
+    <string name="import_pc_sav_pick_slot">読み込み先のセーブスロットを選択</string>
+    <string name="pc_sav_slot_occupied">%1$s（保存済み）</string>
+    <string name="export_pc_sav_success">PC セーブ %1$s を書き出しました。</string>
+    <string name="export_pc_sav_failed">PC セーブの書き出しに失敗しました：%1$s</string>
+    <string name="import_pc_sav_success">PC セーブを %1$s に読み込みました。</string>
+    <string name="import_pc_sav_failed">PC セーブの読み込みに失敗しました：%1$s</string>
 </resources>
