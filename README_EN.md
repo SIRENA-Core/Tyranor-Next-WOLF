@@ -75,12 +75,12 @@ Games/
 | Cancel / Menu | `X` | `X` / `Esc` |
 | Special Action | `Shift` | `Shift` |
 
-- Landscape layout supports simultaneous directional + action multi-touch. Tapping the game viewport sends scaled left-click coordinates (without double-firing confirm when a script is polling mouse clicks or picture hits).
-- **Virtual Pad Settings**: Tap the top-right sliders icon to pause and adjust pad scale (75%–115%), vertical offset, and haptic feedback. Preferences persist automatically.
+- Landscape layout supports simultaneous directional + action multi-touch as well as Bluetooth / USB gamepads (virtual controls auto-hide on gamepad or keyboard input and fade back on screen tap). Tapping the game viewport sends scaled left-click coordinates (without double-firing confirm when a script is polling mouse clicks or picture hits).
+- **In-Game Settings & Virtual Pad**: Tap the top-right sliders icon to pause, toggle **2× Fast-Forward**, and adjust pad opacity (30%–100%), scale (75%–115%), vertical offset, and haptic feedback. Preferences persist automatically.
 
 ## Saves & Upgrading
 
-- Save using each game's in-game save menu. `com.tyranor.runtime.wolf` stores experimental `.wcs` saves in its private directory `files/wolf-saves/<folder-hash>/`, isolated from game files. Full interoperability with original `.sav` files is still in progress.
+- Save using each game's in-game save menu. `com.tyranor.runtime.wolf` stores experimental `.wcs` saves in its private directory `files/wolf-saves/<folder-hash>/`, isolated from game files. The standalone preview also provides SAF-based `.wcs` ZIP backup/restore and native PC `.sav` slot import/export.
 - **Note**: Moving or renaming a game folder changes its path hash and hides existing saves until restored. Uninstalling the module or clearing app data deletes private saves.
 - **Upgrading**: Always install updates signed with the same key. Avoid mixing Debug and Release builds on devices holding saves.
 
@@ -110,7 +110,7 @@ Automated regression and Android device/emulator checks cover the **official WOL
 | **Uri Series** | `人魚沼 (Mermaid Swamp)` · `Paranoiac` · `The Crooked Man` · `The Sand Man` · `The Boogie Man` · `The Hanged Man` |
 | **△○□× (Miwashiba)** | `LiEat` · `LiEat II` · `LiEat III` · `Alice Mare` · `1bitHeart` |
 | **Classic Adventure / Horror** | `マッドファーザー (Mad Father)` · `MISAO` (Original / Remake) · `明美譚 (Akemi-tan)` · `親鳥の子` · `人体ソザイ` · `真夜中の人形使い` · `赤ずきんの狼` · `かみさまの心臓` · `死ンデル嬢と魔法使い` · `孤島の人魚` · `桜色ものがたり` · `女子高生と時々幽霊ちゃん` · `幻夢の女王` · `止まない雨は` · `少女と魔女` |
-| **Additional Verified Titles** | `イキシテル` · `あだしのやしき` · `リフジン` · `追憶病院` · `ドブネズミアクターズ` · `しあわせな黒猫` · `幽霊と青年` · `じゃみじゃみ` · `かんがえるのやめよ` · `覚醒少年` · `罰` · `秘密` · `『』` · `Hash Beat Step` · `AMANI` · `Entity` · `SecreTalk` · `Natural+Complex` · `ChocolatE` |
+| **Additional Verified Titles** | `片道勇者 (One Way Heroics)` · `イキシテル` · `あだしのやしき` · `リフジン` · `追憶病院` · `ドブネズミアクターズ` · `しあわせな黒猫` · `幽霊と青年` · `じゃみじゃみ` · `かんがえるのやめよ` · `覚醒少年` · `罰` · `秘密` · `『』` · `Hash Beat Step` · `AMANI` · `Entity` · `SecreTalk` · `Natural+Complex` · `ChocolatE` |
 
 </details>
 
