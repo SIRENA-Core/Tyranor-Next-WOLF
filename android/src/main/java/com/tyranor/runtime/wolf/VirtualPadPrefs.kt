@@ -17,6 +17,10 @@ internal class VirtualPadPrefs(private val context: Context) {
         private const val KEY_SIZE = "size"
         private const val KEY_POSITION = "position"
         private const val KEY_VIBRATION = "vibration"
+        private const val KEY_PIXEL_SHARP = "pixelSharp"
+        private const val KEY_FILL_SCREEN = "fillScreen"
+        private const val KEY_SHOW_FPS = "showFps"
+        private const val KEY_SWAP_GAMEPAD_AB = "swapGamepadAB"
 
         const val MIN_OPACITY = 30
         const val MAX_OPACITY = 100
@@ -31,6 +35,10 @@ internal class VirtualPadPrefs(private val context: Context) {
         const val DEFAULT_POSITION = 60
 
         const val DEFAULT_VIBRATION = true
+        const val DEFAULT_PIXEL_SHARP = true
+        const val DEFAULT_FILL_SCREEN = false
+        const val DEFAULT_SHOW_FPS = false
+        const val DEFAULT_SWAP_GAMEPAD_AB = false
 
         private const val DIALOG_BG = 0xff192c39.toInt()
         private const val LABEL_INK = 0xffeaf3f9.toInt()
@@ -51,6 +59,18 @@ internal class VirtualPadPrefs(private val context: Context) {
     var vibration: Boolean = prefs.getBoolean(KEY_VIBRATION, DEFAULT_VIBRATION)
         private set
 
+    var pixelSharp: Boolean = prefs.getBoolean(KEY_PIXEL_SHARP, DEFAULT_PIXEL_SHARP)
+        private set
+
+    var fillScreen: Boolean = prefs.getBoolean(KEY_FILL_SCREEN, DEFAULT_FILL_SCREEN)
+        private set
+
+    var showFps: Boolean = prefs.getBoolean(KEY_SHOW_FPS, DEFAULT_SHOW_FPS)
+        private set
+
+    var swapGamepadAB: Boolean = prefs.getBoolean(KEY_SWAP_GAMEPAD_AB, DEFAULT_SWAP_GAMEPAD_AB)
+        private set
+
     val opacityAlpha: Float
         get() = opacity.coerceIn(MIN_OPACITY, MAX_OPACITY) / 100f
 
@@ -64,21 +84,42 @@ internal class VirtualPadPrefs(private val context: Context) {
         val margin = (20f * context.resources.displayMetrics.density).toInt()
         val content = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(margin, margin / 2, margin, 0)
+            setPadding(margin, margin / 2, margin, margin / 2)
         }
 
-        val fastForwardCheck = CheckBox(context).apply {
-            text = "快进 2×"
+        fun toggle(
+            label: String,
+            checked: Boolean,
+            enabled: Boolean = true,
+            onToggle: (Boolean) -> Unit
+        ): CheckBox = CheckBox(context).apply {
+            text = label
             textSize = 15f
-            setTextColor(if (fastForwardAvailable) LABEL_INK else MUTED_INK)
-            isEnabled = fastForwardAvailable
-            isChecked = fastForwardAvailable && fastForwardEnabled
-            setPadding(0, margin / 4, 0, margin / 4)
-            setOnCheckedChangeListener { _, enabled ->
-                onFastForwardToggle(enabled)
+            setTextColor(if (enabled) LABEL_INK else MUTED_INK)
+            isEnabled = enabled
+            isChecked = enabled && checked
+            setPadding(0, margin / 5, 0, margin / 5)
+            setOnCheckedChangeListener { _, isOn ->
+                onToggle(isOn)
                 onChange()
             }
             content.addView(this)
+        }
+
+        val fastForwardCheck = toggle("快进 2×", fastForwardEnabled, fastForwardAvailable) { enabled ->
+            onFastForwardToggle(enabled)
+        }
+        val pixelSharpCheck = toggle("像素锐化（临近采样）", pixelSharp) { enabled ->
+            pixelSharp = enabled
+        }
+        val fillScreenCheck = toggle("铺满画面（忽略原比例）", fillScreen) { enabled ->
+            fillScreen = enabled
+        }
+        val showFpsCheck = toggle("显示 FPS", showFps) { enabled ->
+            showFps = enabled
+        }
+        val swapGamepadABCheck = toggle("手柄交换 A / B", swapGamepadAB) { enabled ->
+            swapGamepadAB = enabled
         }
 
         fun slider(
@@ -152,6 +193,10 @@ internal class VirtualPadPrefs(private val context: Context) {
             })
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
                 if (fastForwardAvailable) fastForwardCheck.isChecked = false
+                pixelSharpCheck.isChecked = DEFAULT_PIXEL_SHARP
+                fillScreenCheck.isChecked = DEFAULT_FILL_SCREEN
+                showFpsCheck.isChecked = DEFAULT_SHOW_FPS
+                swapGamepadABCheck.isChecked = DEFAULT_SWAP_GAMEPAD_AB
                 alphaBar.progress = DEFAULT_OPACITY
                 zoomBar.progress = DEFAULT_SIZE
                 verticalBar.progress = DEFAULT_POSITION
@@ -167,6 +212,10 @@ internal class VirtualPadPrefs(private val context: Context) {
             .putInt(KEY_SIZE, size)
             .putInt(KEY_POSITION, position)
             .putBoolean(KEY_VIBRATION, vibration)
+            .putBoolean(KEY_PIXEL_SHARP, pixelSharp)
+            .putBoolean(KEY_FILL_SCREEN, fillScreen)
+            .putBoolean(KEY_SHOW_FPS, showFps)
+            .putBoolean(KEY_SWAP_GAMEPAD_AB, swapGamepadAB)
             .apply()
     }
 }
