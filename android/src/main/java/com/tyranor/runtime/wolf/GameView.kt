@@ -72,7 +72,10 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         Bitmap.createBitmap(size ushr 16, size and 0xffff, Bitmap.Config.ARGB_8888)
     }
     private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG)
-    private val pixels = Paint().apply { isFilterBitmap = false }
+    private val pixels = Paint().apply {
+        isFilterBitmap = false
+        isDither = false
+    }
     private val aspect = frame.width.toFloat() / frame.height
     // The game's logical height stays 480. The frame, text and pointer share its transform.
     private val screen = RectF(0f, 0f, 480f * aspect, 480f)
@@ -99,9 +102,14 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var gameTime = 0L
     private var speed = 1
     private var fastForward = false
-    private var scale = 1f
+    private var fastForwardHold = false
+    private var scaleX = 1f
+    private var scaleY = 1f
     private var dx = 0f
     private var dy = 0f
+    private var fpsWindowStartMs = 0L
+    private var fpsFrameCount = 0
+    private var displayedFps = 0
     private var lastMap = ""
     private var wasOpening = false
     private var lastOpening = ""
@@ -166,7 +174,18 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         isFocusableInTouchMode = true
         requestFocus()
         keepScreenOn = true
+        applyDisplayPrefs()
         loadFonts()
+    }
+
+    private fun applyDisplayPrefs() {
+        pixels.isFilterBitmap = !preferences.pixelSharp
+        pixels.isDither = false
+        if (!preferences.showFps) {
+            fpsWindowStartMs = 0L
+            fpsFrameCount = 0
+            displayedFps = 0
+        }
     }
 
     private fun loadFonts() {
@@ -189,6 +208,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     fun resumeGame() {
         lastTick = SystemClock.uptimeMillis()
+        fpsWindowStartMs = 0L
+        fpsFrameCount = 0
         running = true
         if (padDialog != null) return
         sound?.resume()
@@ -197,6 +218,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     fun pauseGame() {
         running = false
+        fpsWindowStartMs = 0L
+        fpsFrameCount = 0
         clearHeldKeys()
         frameScheduled = false
         removeCallbacks(next)
@@ -218,6 +241,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         replayPointer = PointerSample.Outside
         speed = 1
         fastForward = false
+        fastForwardHold = false
         if (handle != 0L) setHeldKeys(handle, 0)
         lastTick = SystemClock.uptimeMillis()
     }
@@ -259,6 +283,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 
     private fun clearHeldKeys() {
+        fastForwardHold = false
         clearLatch()
         cancelAxisRepeat()
         heldKeys.clear()
@@ -301,12 +326,12 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         (currentControlsVisibility() * preferences.opacityAlpha).coerceIn(0f, 1f)
 
     private fun isFastForwardActive(): Boolean =
-        replay == null && !quest && (speed > 1 || fastForward)
+        replay == null && !quest && (speed > 1 || fastForward || fastForwardHold)
 
     private fun displaySpeedMultiplier(): Int = when {
         replay != null || quest -> 1
         speed > 1 -> speed
-        fastForward -> 2
+        fastForward || fastForwardHold -> 2
         else -> 1
     }
 
@@ -373,7 +398,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 val elapsed = (now - lastTick).coerceAtLeast(0L)
                 if (speed > 1) {
                     gameTime += minOf(500L, elapsed * speed)
-                } else if (fastForward && !quest) {
+                } else if ((fastForward || fastForwardHold) && !quest) {
                     val stepElapsed = elapsed.coerceAtMost(100L)
                     gameTime += stepElapsed
                     extraFastForwardStep = stepElapsed
@@ -646,12 +671,22 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 
     private fun arrange() {
+        applyDisplayPrefs()
         if (width == 0 || height == 0) return
         play = PlayLayout(width, height, aspect, preferences.size, preferences.position,
             cutout.left, cutout.top, cutout.right, cutout.bottom)
-        scale = play.gameHeight / screen.height()
-        dx = play.gameX
-        dy = play.gameY
+        if (preferences.fillScreen) {
+            dx = cutout.left.toFloat()
+            dy = cutout.top.toFloat()
+            scaleX = play.w / screen.width()
+            scaleY = play.h / screen.height()
+        } else {
+            dx = play.gameX
+            dy = play.gameY
+            val fitScale = play.gameHeight / screen.height()
+            scaleX = fitScale
+            scaleY = fitScale
+        }
         targets.clear()
         invalidate()
     }
@@ -711,12 +746,66 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         invalidate()
     }
 
+    private fun recordFpsFrame() {
+        if (!preferences.showFps || !running || padDialog != null) return
+        val now = SystemClock.uptimeMillis()
+        if (fpsWindowStartMs == 0L) {
+            fpsWindowStartMs = now
+            fpsFrameCount = 0
+            return
+        }
+        fpsFrameCount++
+        val elapsed = now - fpsWindowStartMs
+        if (elapsed >= 500L) {
+            val instant = (fpsFrameCount * 1000f) / elapsed
+            displayedFps = if (displayedFps == 0) {
+                (instant + 0.5f).toInt()
+            } else {
+                (displayedFps * 0.4f + instant * 0.6f + 0.5f).toInt()
+            }.coerceIn(0, 999)
+            fpsWindowStartMs = now
+            fpsFrameCount = 0
+        }
+    }
+
+    private fun drawFpsBadge(canvas: Canvas) {
+        if (!preferences.showFps) return
+        val r = play.settings.r
+        if (r <= 0f) return
+        val halfH = r * 0.66f
+        val cy = if (isFastForwardActive()) {
+            play.settings.y + r * 0.72f + halfH + (r * 0.34f)
+        } else {
+            play.settings.y
+        }
+        val text = if (displayedFps > 0) "$displayedFps FPS" else "-- FPS"
+        val previousTypeface = paint.typeface
+        paint.typeface = Typeface.MONOSPACE
+        paint.isFakeBoldText = true
+        paint.textSize = r * 0.62f
+        val textWidth = paint.measureText(text)
+        val halfW = (textWidth * 0.5f + halfH * 0.72f).coerceAtLeast(halfH * 1.65f)
+        val left = (play.padX - halfW).coerceAtLeast(cutout.left + 4f)
+        val cx = left + halfW
+        val rect = RectF(left, cy - halfH, left + halfW * 2f, cy + halfH)
+        canvas.box(rect, 0xd9192d3b.toInt(), halfH)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = (r * 0.08f).coerceAtLeast(1.5f)
+        paint.color = MUTED
+        canvas.drawRoundRect(rect, halfH, halfH, paint)
+        paint.style = Paint.Style.FILL
+        canvas.label(text, cx, cy, r * 0.62f, INK, true)
+        paint.isFakeBoldText = false
+        paint.typeface = previousTypeface
+    }
+
     override fun onDraw(canvas: Canvas) {
+        recordFpsFrame()
         canvas.drawColor(DARK)
         targets.clear()
         canvas.save()
-        canvas.translate(dx,dy)
-        canvas.scale(scale,scale)
+        canvas.translate(dx, dy)
+        canvas.scale(scaleX, scaleY)
         canvas.save()
         canvas.clipRect(screen)
         canvas.drawBitmap(frame, null, screen, pixels)
@@ -748,13 +837,14 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         canvas.restore()
         pad.draw(canvas, play, touches.values, currentControlsAlpha())
         drawFastForwardBadge(canvas)
+        drawFpsBadge(canvas)
         if (controlsAnimFrom != controlsAnimTo) postInvalidateOnAnimation()
     }
 
     private fun point(event: MotionEvent, index: Int, buttons: Int): PointerSample =
         PointerSample.fromViewport(
-            ((event.getX(index) - dx) / scale - screen.left) / screen.width(),
-            ((event.getY(index) - dy) / scale - screen.top) / screen.height(),
+            ((event.getX(index) - dx) / scaleX - screen.left) / screen.width(),
+            ((event.getY(index) - dy) / scaleY - screen.top) / screen.height(),
             frame.width, frame.height, buttons
         )
 
@@ -830,7 +920,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     if (button != null) return true
                 }
                 val key = button ?: targets.firstOrNull {
-                    it.first.contains((x - dx) / scale, (y - dy) / scale)
+                    it.first.contains((x - dx) / scaleX, (y - dy) / scaleY)
                 }?.second
                 if (key != null) {
                     clearLatch()
@@ -911,6 +1001,15 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         return true
     }
 
+    private fun remapGamepadCode(code: Int): Int {
+        if (!preferences.swapGamepadAB) return code
+        return when (code) {
+            KeyEvent.KEYCODE_BUTTON_A -> KeyEvent.KEYCODE_BUTTON_B
+            KeyEvent.KEYCODE_BUTTON_B -> KeyEvent.KEYCODE_BUTTON_A
+            else -> code
+        }
+    }
+
     override fun onKeyDown(code: Int, event: KeyEvent): Boolean {
         if (BuildConfig.DEBUG && code == KeyEvent.KEYCODE_F8) {
             if (event.repeatCount == 0) toggleWindows()
@@ -933,8 +1032,29 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             update(-1)
             return true
         }
+        if (code == KeyEvent.KEYCODE_BUTTON_R1) {
+            if (event.repeatCount != 0 || !running || handle == 0L || padDialog != null ||
+                replay != null || quest) return true
+            setVirtualControlsHidden(true)
+            fastForward = !fastForward
+            if (fastForward) sound?.stopEffects()
+            update(-1)
+            return true
+        }
+        if (code == KeyEvent.KEYCODE_BUTTON_L1) {
+            if (event.repeatCount != 0 || !running || handle == 0L || padDialog != null ||
+                replay != null || quest) return true
+            setVirtualControlsHidden(true)
+            if (!fastForwardHold) {
+                fastForwardHold = true
+                sound?.stopEffects()
+                update(-1)
+            }
+            return true
+        }
+        val mappedCode = remapGamepadCode(code)
         val previousDir = heldKeys.direction
-        val key = heldKeys.press(code, event.repeatCount != 0, state.optJSONArray("options") != null)
+        val key = heldKeys.press(mappedCode, event.repeatCount != 0, state.optJSONArray("options") != null)
             ?: return super.onKeyDown(code, event)
         setVirtualControlsHidden(true)
         if (key >= 0) {
@@ -948,7 +1068,18 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 
     override fun onKeyUp(code: Int, event: KeyEvent): Boolean {
-        if (!heldKeys.release(code)) return super.onKeyUp(code, event)
+        if (code == KeyEvent.KEYCODE_BUTTON_R1) return true
+        if (code == KeyEvent.KEYCODE_BUTTON_L1) {
+            if (fastForwardHold) {
+                fastForwardHold = false
+                invalidate()
+            }
+            return true
+        }
+        val mappedCode = remapGamepadCode(code)
+        val released = heldKeys.release(mappedCode) ||
+            (mappedCode != code && heldKeys.release(code))
+        if (!released) return super.onKeyUp(code, event)
         syncHeldKeys()
         return true
     }
