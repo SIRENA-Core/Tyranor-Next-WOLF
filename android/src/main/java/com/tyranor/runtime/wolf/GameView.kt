@@ -5,6 +5,7 @@ import android.widget.EditText
 import android.text.InputFilter
 
 import android.app.AlertDialog
+import android.content.Context
 
 import android.graphics.Insets
 import android.graphics.Bitmap
@@ -89,7 +90,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private val windowImages = mutableMapOf<String, Bitmap?>()
     private val targets = mutableListOf<Pair<RectF, Int>>()
     // TAS can rewind the VM clock. MediaPlayer state is external to the VM.
-    private val sound = if (audio && replay == null) EffectsAudio() else null
+    private val sound = if (audio && replay == null) EffectsAudio(host, root) else null
     private var state = JSONObject()
     private val heldKeys = HeldKeys()
     private val pointer = GamePointer()
@@ -705,6 +706,18 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     if (enabled) sound?.stopEffects()
                 }
             },
+            quickSaveAvailable = replay == null && !quest && handle != 0L,
+            hasQuickSave = handle != 0L && QuickSaveBridge.hasQuickSave(handle),
+            onQuickSave = { handle != 0L && QuickSaveBridge.quickSave(handle) },
+            onQuickLoad = {
+                val ok = handle != 0L && QuickSaveBridge.quickLoad(handle)
+                if (ok) {
+                    sound?.stopAll()
+                    lastMap = ""
+                    lastOpening = ""
+                }
+                ok
+            },
             onChange = ::arrange
         )
         padDialog = dialog
@@ -1095,10 +1108,10 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     }
 }
 
-private class EffectsAudio {
+private class EffectsAudio(private val context: Context, private val gameDir: File) {
     private val pool = SoundPool.Builder().setMaxStreams(12).setAudioAttributes(
         AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).build()).build()
-    private val tracks = Array(2) { BackgroundTrack() }
+    private val tracks = Array(2) { BackgroundTrack(context, gameDir) }
     private val streams = mutableListOf<BackgroundTrack>()
     private val loaded = mutableMapOf<String, Int>()
     private val pending = mutableMapOf<Int, MutableList<JSONArray>>()
@@ -1129,7 +1142,7 @@ private class EffectsAudio {
         // Event audio can include a full song on the SE channel.
         if (effect.optBoolean(6) || effect.optLong(5) > 0 || effect.optLong(7) > 0) {
             if (streams.size >= 12) streams.removeAt(0).release()
-            val stream = BackgroundTrack(loop = false)
+            val stream = BackgroundTrack(context, gameDir, loop = false)
             streams.add(stream)
             stream.play(effect, time)
             return
@@ -1189,13 +1202,17 @@ private class EffectsAudio {
 }
 
 // BGM and BGS stream independently. SoundPool truncates long clips.
-private class BackgroundTrack(private val loop: Boolean = true) {
+private class BackgroundTrack(
+    private val context: Context,
+    private val gameDir: File,
+    private val loop: Boolean = true
+) {
     companion object {
         private const val TICK_INTERVAL_MS = 16L
         private const val SWITCH_FADE_OUT_MS = 180L
     }
 
-    val finished get() = player == null && outgoingPlayer == null
+    val finished get() = player == null && outgoingPlayer == null && (midiTrack == null || midiTrack!!.finished)
     private val handler = Handler(Looper.getMainLooper())
     private var tickerScheduled = false
     private var fadingOut = false
@@ -1206,6 +1223,7 @@ private class BackgroundTrack(private val loop: Boolean = true) {
     private var volume = 1f
     private var pan = 0f
     private var player: MediaPlayer? = null
+    private var midiTrack: MidiSynthTrack? = null
     private var path = ""
     private var ready = false
     private var paused = false
@@ -1336,6 +1354,11 @@ private class BackgroundTrack(private val loop: Boolean = true) {
         val file = cue.getString(0)
         if (file.isEmpty()) {
             val duration = cue.optLong(5) * 1000 / 60
+            val activeMidi = midiTrack
+            if (activeMidi != null) {
+                if (duration <= 0L) release() else activeMidi.fadeOutAndStop(duration)
+                return
+            }
             if (duration <= 0L || player == null) return release()
             fadeStartMs = now
             fadeDurationMs = duration
@@ -1346,6 +1369,12 @@ private class BackgroundTrack(private val loop: Boolean = true) {
             return
         }
         val duration = cue.optLong(5) * 1000 / 60
+        val activeMidi = midiTrack
+        if (path == file && activeMidi != null && !activeMidi.finished) {
+            gain = cue.getInt(1) / 100f
+            activeMidi.setVolume(gain, duration)
+            return
+        }
         if (path == file && player != null) {
             fadingOut = false
             pan = cue.getInt(3) / 255f
@@ -1369,6 +1398,19 @@ private class BackgroundTrack(private val loop: Boolean = true) {
         pan = cue.getInt(3) / 255f
         gain = cue.getInt(1) / 100f
         rate = cue.getInt(2) / 100f
+        val mediaFile = File(file)
+        if (MidiSynthTrack.isMidiFile(mediaFile)) {
+            val synth = MidiSynthTrack()
+            if (synth.start(context, mediaFile, gameDir, loop = loop, volume = gain, fadeInMs = duration)) {
+                midiTrack = synth
+                path = file
+                volume = gain
+                ready = true
+                if (paused) synth.pause()
+                if (BuildConfig.DEBUG) Log.i("WolfRuntime", "MIDI synth playing file=${mediaFile.name} volume=$gain fade=$duration")
+                return
+            }
+        }
         if (duration > 0L) {
             fadeStartMs = now
             fadeDurationMs = duration
@@ -1444,6 +1486,12 @@ private class BackgroundTrack(private val loop: Boolean = true) {
     }
 
     private fun handoffOrReleaseCurrent(now: Long) {
+        midiTrack?.let {
+            it.release()
+            midiTrack = null
+            path = ""
+            ready = false
+        }
         val current = player ?: return
         if (loop && ready && !paused && volume > 0.01f) {
             releaseOutgoing()
@@ -1495,12 +1543,14 @@ private class BackgroundTrack(private val loop: Boolean = true) {
         seekingLoop = false
         cancelTicker()
         releaseOutgoing()
+        midiTrack?.pause()
         if (ready) runCatching { player?.pause() }
     }
 
     fun resume() {
         if (!paused) return
         paused = false
+        midiTrack?.resume()
         if (fadeDurationMs > 0L) fadeStartMs = SystemClock.uptimeMillis()
         applyPlayback()
         scheduleTicker()
@@ -1519,6 +1569,9 @@ private class BackgroundTrack(private val loop: Boolean = true) {
         fadingOut = false
         loopPoints = null
         seekingLoop = false
+        val previousMidi = midiTrack
+        midiTrack = null
+        previousMidi?.release()
         val previous = player
         player = null
         path = ""

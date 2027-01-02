@@ -4,11 +4,13 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
+import android.widget.Button
 import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
+import android.widget.Toast
 
 internal class VirtualPadPrefs(private val context: Context) {
     companion object {
@@ -79,12 +81,66 @@ internal class VirtualPadPrefs(private val context: Context) {
         fastForwardEnabled: Boolean,
         fastForwardAvailable: Boolean,
         onFastForwardToggle: (Boolean) -> Unit,
+        quickSaveAvailable: Boolean = false,
+        hasQuickSave: Boolean = false,
+        onQuickSave: () -> Boolean = { false },
+        onQuickLoad: () -> Boolean = { false },
         onChange: () -> Unit
     ): AlertDialog {
         val margin = (20f * context.resources.displayMetrics.density).toInt()
         val content = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(margin, margin / 2, margin, margin / 2)
+        }
+
+        var dialogRef: AlertDialog? = null
+        if (quickSaveAvailable) {
+            val row = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, 0, 0, margin / 2)
+            }
+            val gap = (8f * context.resources.displayMetrics.density).toInt()
+            fun actionButton(label: String, enabled: Boolean): Button = Button(context).apply {
+                text = label
+                textSize = 14f
+                isAllCaps = false
+                isEnabled = enabled
+                setTextColor(if (enabled) LABEL_INK else MUTED_INK)
+                background = GradientDrawable().apply {
+                    setColor(0xff243b4d.toInt())
+                    cornerRadius = (8f * context.resources.displayMetrics.density)
+                }
+            }
+            val saveBtn = actionButton("即时存档", true)
+            val loadBtn = actionButton("即时读档", hasQuickSave)
+            saveBtn.setOnClickListener {
+                val ok = onQuickSave()
+                if (ok) {
+                    loadBtn.isEnabled = true
+                    loadBtn.setTextColor(LABEL_INK)
+                }
+                Toast.makeText(
+                    context,
+                    if (ok) "已保存即时存档" else "即时存档失败",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            loadBtn.setOnClickListener {
+                val ok = onQuickLoad()
+                Toast.makeText(
+                    context,
+                    if (ok) "已读取即时存档" else "读取即时存档失败",
+                    Toast.LENGTH_SHORT
+                ).show()
+                if (ok) dialogRef?.dismiss()
+            }
+            row.addView(saveBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = gap / 2
+            })
+            row.addView(loadBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = gap / 2
+            })
+            content.addView(row)
         }
 
         fun toggle(
@@ -186,6 +242,7 @@ internal class VirtualPadPrefs(private val context: Context) {
             .setNeutralButton(R.string.pad_reset, null)
             .setPositiveButton(android.R.string.ok, null)
             .create()
+        dialogRef = dialog
         dialog.setOnShowListener {
             dialog.window?.setBackgroundDrawable(GradientDrawable().apply {
                 setColor(DIALOG_BG)
