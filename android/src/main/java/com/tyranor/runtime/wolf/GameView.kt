@@ -19,6 +19,8 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import android.media.MediaPlayer
 import android.media.PlaybackParams
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.text.Layout
 import android.text.StaticLayout
@@ -985,10 +987,19 @@ private class EffectsAudio {
 
 // BGM and BGS stream independently. SoundPool truncates long clips.
 private class BackgroundTrack(private val loop: Boolean = true) {
-    val finished get() = player == null
+    companion object {
+        private const val TICK_INTERVAL_MS = 16L
+        private const val SWITCH_FADE_OUT_MS = 180L
+    }
+
+    val finished get() = player == null && outgoingPlayer == null
+    private val handler = Handler(Looper.getMainLooper())
+    private var tickerScheduled = false
     private var fadingOut = false
-    private var fadeStart = 0L
-    private var fadeDuration = 0L
+    private var fadeStartMs = 0L
+    private var fadeDurationMs = 0L
+    private var fadeFromVolume = 1f
+    private var fadeTargetVolume = 1f
     private var volume = 1f
     private var pan = 0f
     private var player: MediaPlayer? = null
@@ -997,59 +1008,218 @@ private class BackgroundTrack(private val loop: Boolean = true) {
     private var paused = false
     private var gain = 1f
     private var rate = 1f
+    private var loopPoints: OggLoopPoints? = null
+    private var seekingLoop = false
+    private var outgoingPlayer: MediaPlayer? = null
+    private var outgoingStartMs = 0L
+    private var outgoingDurationMs = 0L
+    private var outgoingFromVolume = 0f
+    private var outgoingPan = 0f
 
-    fun update(time: Long) {
-        if (fadeDuration <= 0 || paused) return
-        val left = fadeDuration - (time - fadeStart)
-        if (left <= 0 && fadingOut) return release()
-        val remaining = (left.toFloat() / fadeDuration).coerceIn(0f, 1f)
-        volume = gain * (if (fadingOut) remaining else 1f - remaining)
-        if (left <= 0) fadeDuration = 0
+    private val ticker: Runnable = object : Runnable {
+        override fun run() {
+            tickerScheduled = false
+            if (paused) return
+            val now = SystemClock.uptimeMillis()
+            stepOutgoingFade(now)
+            stepFade(now)
+            pollLoopPoint()
+            if (needsTicker()) scheduleTicker()
+        }
+    }
+
+    fun update(@Suppress("UNUSED_PARAMETER") time: Long) {
+        if (paused) return
+        val now = SystemClock.uptimeMillis()
+        stepOutgoingFade(now)
+        stepFade(now)
+        pollLoopPoint()
+        if (needsTicker()) scheduleTicker()
+    }
+
+    private fun needsTicker(): Boolean {
+        if (paused) return false
+        return outgoingPlayer != null ||
+            (player != null && fadeDurationMs > 0L) ||
+            (player != null && ready && loopPoints?.loopEndMs != null)
+    }
+
+    private fun scheduleTicker() {
+        if (!tickerScheduled && needsTicker()) {
+            tickerScheduled = true
+            handler.postDelayed(ticker, TICK_INTERVAL_MS)
+        }
+    }
+
+    private fun cancelTicker() {
+        tickerScheduled = false
+        handler.removeCallbacks(ticker)
+    }
+
+    private fun smoothStep(t: Float): Float {
+        val c = t.coerceIn(0f, 1f)
+        return c * c * (3f - 2f * c)
+    }
+
+    private fun stepFade(now: Long) {
+        if (player == null || fadeDurationMs <= 0L || paused) return
+        val elapsed = (now - fadeStartMs).coerceAtLeast(0L)
+        if (elapsed >= fadeDurationMs) {
+            if (fadingOut) {
+                releaseCurrent()
+                return
+            }
+            volume = fadeTargetVolume
+            fadeDurationMs = 0L
+            if (ready) setVolume()
+            return
+        }
+        val progress = smoothStep(elapsed.toFloat() / fadeDurationMs)
+        volume = (fadeFromVolume + (fadeTargetVolume - fadeFromVolume) * progress).coerceIn(0f, 1f)
         if (ready) setVolume()
     }
 
-    private fun setVolume() {
-        player?.setVolume(volume*min(1f,1-pan), volume*min(1f,1+pan))
-    }
-
-    fun play(cue: JSONArray, time: Long) {
-        val file = cue.getString(0)
-        if (file.isEmpty()) {
-            fadeDuration = cue.optLong(5) * 1000 / 60
-            if (fadeDuration <= 0 || player == null) return release()
-            fadeStart = time
-            fadingOut = true
-            gain = volume
+    private fun stepOutgoingFade(now: Long) {
+        val outgoing = outgoingPlayer ?: return
+        val elapsed = (now - outgoingStartMs).coerceAtLeast(0L)
+        if (outgoingDurationMs <= 0L || elapsed >= outgoingDurationMs) {
+            releaseOutgoing()
             return
         }
-        if (path != file) release()
+        val remaining = 1f - smoothStep(elapsed.toFloat() / outgoingDurationMs)
+        val outVol = (outgoingFromVolume * remaining).coerceIn(0f, 1f)
+        runCatching {
+            outgoing.setVolume(outVol * min(1f, 1 - outgoingPan), outVol * min(1f, 1 + outgoingPan))
+        }
+    }
+
+    private fun pollLoopPoint() {
+        val current = player ?: return
+        if (!ready || paused || seekingLoop) return
+        val points = loopPoints ?: return
+        val endMs = points.loopEndMs ?: return
+        val position = runCatching {
+            if (current.isPlaying) current.currentPosition.toLong() else -1L
+        }.getOrDefault(-1L)
+        if (position >= endMs) seekToLoopStart(current, points.loopStartMs)
+    }
+
+    private fun seekToLoopStart(current: MediaPlayer, loopStartMs: Long) {
+        if (player !== current || !ready || paused || seekingLoop) return
+        seekingLoop = true
+        try {
+            current.setOnSeekCompleteListener { source ->
+                if (player !== source) return@setOnSeekCompleteListener
+                seekingLoop = false
+                if (ready && !paused) {
+                    runCatching {
+                        if (!source.isPlaying) source.start()
+                    }
+                }
+            }
+            current.seekTo(loopStartMs, MediaPlayer.SEEK_CLOSEST)
+        } catch (failure: RuntimeException) {
+            seekingLoop = false
+            Log.w("WolfRuntime", "Failed to seek OGG loop point", failure)
+        }
+    }
+
+    private fun setVolume() {
+        player?.setVolume(volume * min(1f, 1 - pan), volume * min(1f, 1 + pan))
+    }
+
+    fun play(cue: JSONArray, @Suppress("UNUSED_PARAMETER") time: Long) {
+        val now = SystemClock.uptimeMillis()
+        val file = cue.getString(0)
+        if (file.isEmpty()) {
+            val duration = cue.optLong(5) * 1000 / 60
+            if (duration <= 0L || player == null) return release()
+            fadeStartMs = now
+            fadeDurationMs = duration
+            fadeFromVolume = volume
+            fadeTargetVolume = 0f
+            fadingOut = true
+            scheduleTicker()
+            return
+        }
+        val duration = cue.optLong(5) * 1000 / 60
+        if (path == file && player != null) {
+            fadingOut = false
+            pan = cue.getInt(3) / 255f
+            gain = cue.getInt(1) / 100f
+            rate = cue.getInt(2) / 100f
+            if (duration > 0L) {
+                fadeStartMs = now
+                fadeDurationMs = duration
+                fadeFromVolume = volume
+                fadeTargetVolume = gain
+                scheduleTicker()
+            } else {
+                fadeDurationMs = 0L
+                volume = gain
+            }
+            applyPlayback()
+            return
+        }
+        handoffOrReleaseCurrent(now)
         fadingOut = false
-        fadeStart = time
-        fadeDuration = cue.optLong(5) * 1000 / 60
-        pan = cue.getInt(3)/255f
+        pan = cue.getInt(3) / 255f
         gain = cue.getInt(1) / 100f
-        volume = if (fadeDuration > 0) 0f else gain
         rate = cue.getInt(2) / 100f
-        if (path == file) return applyPlayback()
+        if (duration > 0L) {
+            fadeStartMs = now
+            fadeDurationMs = duration
+            fadeFromVolume = 0f
+            fadeTargetVolume = gain
+            volume = 0f
+        } else {
+            fadeDurationMs = 0L
+            volume = gain
+        }
+        val parsedLoop = if (loop && file.endsWith(".ogg", ignoreCase = true)) {
+            OggLoopParser.parse(File(file))?.takeIf { it.loopStartMs > 0L || it.loopEndMs != null }
+        } else null
+        loopPoints = parsedLoop
+        seekingLoop = false
+
         val next = MediaPlayer()
         player = next
         path = file
         try {
             next.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).build())
             next.setDataSource(file)
-            next.isLooping = loop
-            if (!loop) next.setOnCompletionListener { if (it === player) release() }
+            next.isLooping = loop && parsedLoop == null
+            next.setOnCompletionListener { source ->
+                if (source !== player) return@setOnCompletionListener
+                val points = loopPoints
+                if (loop && points != null) {
+                    if (ready && !paused) seekToLoopStart(source, points.loopStartMs)
+                } else if (!loop) {
+                    releaseCurrent()
+                }
+            }
             val seekMs = cue.optLong(7)
             fun startPrepared(source: MediaPlayer) {
                 if (player === source) {
                     ready = true
+                    if (fadeDurationMs > 0L) fadeStartMs = SystemClock.uptimeMillis()
                     applyPlayback()
+                    scheduleTicker()
                 }
             }
             next.setOnPreparedListener { source ->
                 if (player !== source) return@setOnPreparedListener
+                val trackDuration = source.duration.toLong()
+                val points = loopPoints
+                if (points != null && trackDuration > 0L && points.loopStartMs >= trackDuration) {
+                    loopPoints = null
+                    source.isLooping = loop
+                }
                 if (seekMs > 0) {
-                    source.setOnSeekCompleteListener { startPrepared(it) }
+                    source.setOnSeekCompleteListener {
+                        it.setOnSeekCompleteListener(null)
+                        startPrepared(it)
+                    }
                     source.seekTo(seekMs, MediaPlayer.SEEK_CLOSEST)
                 } else {
                     startPrepared(source)
@@ -1058,14 +1228,40 @@ private class BackgroundTrack(private val loop: Boolean = true) {
             next.setOnErrorListener { source, what, extra ->
                 if (source === player) {
                     Log.e("WolfRuntime", "Background playback failed ($what, $extra)")
-                    release()
+                    releaseCurrent()
                 }
                 true
             }
             next.prepareAsync()
+            scheduleTicker()
         } catch (failure: Exception) {
-            release()
+            releaseCurrent()
             throw failure
+        }
+    }
+
+    private fun handoffOrReleaseCurrent(now: Long) {
+        val current = player ?: return
+        if (loop && ready && !paused && volume > 0.01f) {
+            releaseOutgoing()
+            current.setOnPreparedListener(null)
+            current.setOnCompletionListener(null)
+            current.setOnSeekCompleteListener(null)
+            current.setOnErrorListener(null)
+            outgoingPlayer = current
+            outgoingStartMs = now
+            outgoingDurationMs = SWITCH_FADE_OUT_MS
+            outgoingFromVolume = volume
+            outgoingPan = pan
+            player = null
+            path = ""
+            ready = false
+            loopPoints = null
+            seekingLoop = false
+            fadeDurationMs = 0L
+            fadingOut = false
+        } else {
+            releaseCurrent()
         }
     }
 
@@ -1075,30 +1271,66 @@ private class BackgroundTrack(private val loop: Boolean = true) {
         try {
             setVolume()
             current.playbackParams = PlaybackParams().setSpeed(rate).setPitch(rate)
-            current.start()
-            if (BuildConfig.DEBUG) Log.i("WolfRuntime", "Background playing rate=$rate volume=$gain duration=${current.duration}")
+            if (!current.isPlaying) current.start()
+            if (BuildConfig.DEBUG) Log.i("WolfRuntime", "Background playing rate=$rate volume=$gain duration=${current.duration} loop=$loopPoints")
         } catch (failure: RuntimeException) {
             Log.e("WolfRuntime", "Cannot start background track", failure)
-            release()
+            releaseCurrent()
         }
     }
 
     fun pause() {
+        if (!paused && fadeDurationMs > 0L) {
+            val now = SystemClock.uptimeMillis()
+            stepFade(now)
+            if (fadeDurationMs > 0L) {
+                fadeDurationMs = (fadeDurationMs - (now - fadeStartMs)).coerceAtLeast(0L)
+                fadeFromVolume = volume
+            }
+        }
         paused = true
-        if (ready) player?.pause()
+        seekingLoop = false
+        cancelTicker()
+        releaseOutgoing()
+        if (ready) runCatching { player?.pause() }
     }
 
     fun resume() {
+        if (!paused) return
         paused = false
+        if (fadeDurationMs > 0L) fadeStartMs = SystemClock.uptimeMillis()
         applyPlayback()
+        scheduleTicker()
     }
 
-    fun release() {
-        fadeDuration = 0
+    private fun releaseOutgoing() {
+        val outgoing = outgoingPlayer ?: return
+        outgoingPlayer = null
+        outgoingDurationMs = 0L
+        runCatching { outgoing.release() }
+        if (!needsTicker()) cancelTicker()
+    }
+
+    private fun releaseCurrent() {
+        fadeDurationMs = 0L
+        fadingOut = false
+        loopPoints = null
+        seekingLoop = false
         val previous = player
         player = null
         path = ""
         ready = false
-        previous?.release()
+        previous?.setOnPreparedListener(null)
+        previous?.setOnCompletionListener(null)
+        previous?.setOnSeekCompleteListener(null)
+        previous?.setOnErrorListener(null)
+        runCatching { previous?.release() }
+        if (!needsTicker()) cancelTicker()
+    }
+
+    fun release() {
+        cancelTicker()
+        releaseOutgoing()
+        releaseCurrent()
     }
 }
