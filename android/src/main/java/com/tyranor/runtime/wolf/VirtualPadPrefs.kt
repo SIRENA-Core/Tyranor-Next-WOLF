@@ -28,6 +28,13 @@ internal class VirtualPadPrefs(private val context: Context) {
         private const val KEY_FILL_SCREEN = "fillScreen"
         private const val KEY_SHOW_FPS = "showFps"
         private const val KEY_SWAP_GAMEPAD_AB = "swapGamepadAB"
+        private const val KEY_FAST_FORWARD_RATE = "fastForwardRate"
+
+        val SPEED_OPTIONS = floatArrayOf(1f, 1.5f, 2f, 3f, 4f)
+        const val DEFAULT_FAST_FORWARD_RATE = 2f
+
+        fun formatSpeed(rate: Float): String =
+            if (rate == rate.toInt().toFloat()) "${rate.toInt()}×" else "${rate}×"
 
         const val MIN_OPACITY = 30
         const val MAX_OPACITY = 100
@@ -85,14 +92,21 @@ internal class VirtualPadPrefs(private val context: Context) {
     var swapGamepadAB: Boolean = prefs.getBoolean(KEY_SWAP_GAMEPAD_AB, DEFAULT_SWAP_GAMEPAD_AB)
         private set
 
+    var fastForwardRate: Float = prefs.getFloat(KEY_FAST_FORWARD_RATE, DEFAULT_FAST_FORWARD_RATE)
+        .let { saved ->
+            SPEED_OPTIONS.firstOrNull { opt -> opt > 1f && kotlin.math.abs(opt - saved) < 0.01f }
+                ?: DEFAULT_FAST_FORWARD_RATE
+        }
+        private set
+
     val opacityAlpha: Float
         get() = opacity.coerceIn(MIN_OPACITY, MAX_OPACITY) / 100f
 
     @SuppressLint("SetTextI18n", "UseSwitchCompatOrMaterialCode")
     fun dialog(
-        fastForwardEnabled: Boolean,
+        activeSpeed: Float,
         fastForwardAvailable: Boolean,
-        onFastForwardToggle: (Boolean) -> Unit,
+        onSpeedSelect: (Float) -> Unit,
         quickSaveAvailable: Boolean = false,
         hasQuickSave: Boolean = false,
         onQuickSave: () -> Boolean = { false },
@@ -228,9 +242,70 @@ internal class VirtualPadPrefs(private val context: Context) {
             return sw
         }
 
-        val fastForwardCheck = toggleRow("快进 2×", fastForwardEnabled, fastForwardAvailable) { enabled ->
-            onFastForwardToggle(enabled)
+        var selectedSpeed = if (fastForwardAvailable) activeSpeed else 1f
+        val speedButtons = mutableListOf<Pair<Float, Button>>()
+        fun refreshSpeedButtons() {
+            for ((rate, btn) in speedButtons) {
+                val active = fastForwardAvailable && kotlin.math.abs(selectedSpeed - rate) < 0.01f
+                btn.isEnabled = fastForwardAvailable
+                btn.setTextColor(
+                    when {
+                        !fastForwardAvailable -> DISABLED_INK
+                        active -> ACCENT_DARK
+                        else -> INK
+                    }
+                )
+                btn.background = flatBg(
+                    when {
+                        !fastForwardAvailable -> BUTTON_DISABLED
+                        active -> ACCENT
+                        else -> BUTTON_FILL
+                    },
+                    6
+                )
+            }
         }
+        TextView(context).apply {
+            text = "游戏倍速"
+            textSize = 13f
+            setTextColor(if (fastForwardAvailable) INK else DISABLED_INK)
+            setPadding(0, dp(2), 0, dp(6))
+            content.addView(this)
+        }
+        val speedRow = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, 0, 0, dp(6))
+        }
+        for ((index, rate) in SPEED_OPTIONS.withIndex()) {
+            val btn = Button(context).apply {
+                text = formatSpeed(rate)
+                textSize = 12f
+                typeface = Typeface.MONOSPACE
+                isAllCaps = false
+                minHeight = dp(34)
+                minimumHeight = dp(34)
+                minWidth = 0
+                minimumWidth = 0
+                setPadding(dp(4), dp(2), dp(4), dp(2))
+                setOnClickListener {
+                    selectedSpeed = rate
+                    if (rate > 1f) fastForwardRate = rate
+                    refreshSpeedButtons()
+                    onSpeedSelect(rate)
+                    onChange()
+                }
+            }
+            speedButtons.add(rate to btn)
+            speedRow.addView(
+                btn,
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    if (index < SPEED_OPTIONS.lastIndex) marginEnd = dp(5)
+                }
+            )
+        }
+        refreshSpeedButtons()
+        content.addView(speedRow)
+
         val pixelSharpCheck = toggleRow("像素锐化（临近采样）", pixelSharp) { enabled ->
             pixelSharp = enabled
         }
@@ -323,7 +398,12 @@ internal class VirtualPadPrefs(private val context: Context) {
             setTextColor(MUTED)
             background = flatBg(Color.TRANSPARENT)
             setOnClickListener {
-                if (fastForwardAvailable) fastForwardCheck.isChecked = false
+                if (fastForwardAvailable) {
+                    selectedSpeed = 1f
+                    fastForwardRate = DEFAULT_FAST_FORWARD_RATE
+                    refreshSpeedButtons()
+                    onSpeedSelect(1f)
+                }
                 pixelSharpCheck.isChecked = DEFAULT_PIXEL_SHARP
                 fillScreenCheck.isChecked = DEFAULT_FILL_SCREEN
                 showFpsCheck.isChecked = DEFAULT_SHOW_FPS
@@ -377,6 +457,7 @@ internal class VirtualPadPrefs(private val context: Context) {
             .putBoolean(KEY_FILL_SCREEN, fillScreen)
             .putBoolean(KEY_SHOW_FPS, showFps)
             .putBoolean(KEY_SWAP_GAMEPAD_AB, swapGamepadAB)
+            .putFloat(KEY_FAST_FORWARD_RATE, fastForwardRate)
             .apply()
     }
 }

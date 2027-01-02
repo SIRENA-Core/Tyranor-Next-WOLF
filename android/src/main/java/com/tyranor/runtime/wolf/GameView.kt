@@ -104,6 +104,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var speed = 1
     private var fastForward = false
     private var fastForwardHold = false
+    private var fastForwardCarry = 0f
     private var scaleX = 1f
     private var scaleY = 1f
     private var dx = 0f
@@ -243,6 +244,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         speed = 1
         fastForward = false
         fastForwardHold = false
+        fastForwardCarry = 0f
         if (handle != 0L) setHeldKeys(handle, 0)
         lastTick = SystemClock.uptimeMillis()
     }
@@ -285,6 +287,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     private fun clearHeldKeys() {
         fastForwardHold = false
+        fastForwardCarry = 0f
         clearLatch()
         cancelAxisRepeat()
         heldKeys.clear()
@@ -329,11 +332,11 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private fun isFastForwardActive(): Boolean =
         replay == null && !quest && (speed > 1 || fastForward || fastForwardHold)
 
-    private fun displaySpeedMultiplier(): Int = when {
-        replay != null || quest -> 1
-        speed > 1 -> speed
-        fastForward || fastForwardHold -> 2
-        else -> 1
+    private fun displaySpeedLabel(): String = when {
+        replay != null || quest -> "1×"
+        speed > 1 -> "${speed}×"
+        fastForward || fastForwardHold -> VirtualPadPrefs.formatSpeed(preferences.fastForwardRate)
+        else -> "1×"
     }
 
     private fun processFrameResult(time: Long): Int {
@@ -370,6 +373,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             val now = SystemClock.uptimeMillis()
             var input = key
             var extraFastForwardStep = 0L
+            var extraFastForwardCount = 0
             val script = if (BuildConfig.DEBUG) replay else null
             if (script != null && key >= 0) {
                 Log.i("WolfTAS","CANCEL ${script.position}")
@@ -401,9 +405,14 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     gameTime += minOf(500L, elapsed * speed)
                 } else if ((fastForward || fastForwardHold) && !quest) {
                     val stepElapsed = elapsed.coerceAtMost(100L)
+                    fastForwardCarry += preferences.fastForwardRate.coerceIn(1.5f, 4f)
+                    val totalSteps = fastForwardCarry.toInt().coerceIn(1, 4)
+                    fastForwardCarry -= totalSteps
                     gameTime += stepElapsed
                     extraFastForwardStep = stepElapsed
+                    extraFastForwardCount = totalSteps - 1
                 } else {
+                    fastForwardCarry = 0f
                     gameTime += elapsed
                 }
                 syncHeldKeys()
@@ -414,13 +423,18 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 point.x, point.y, point.buttons).decodeToString())
             val firstOutcome = processFrameResult(gameTime)
             if (firstOutcome < 0) return
-            if (firstOutcome > 0 && extraFastForwardStep > 0L && running && handle != 0L && padDialog == null && !textDialogShowing) {
-                gameTime += extraFastForwardStep
-                syncHeldKeys()
-                val secondPoint = pointer.read(gameTime)
-                state = JSONObject(render(handle, frame, gameTime, -1,
-                    secondPoint.x, secondPoint.y, secondPoint.buttons).decodeToString())
-                if (processFrameResult(gameTime) < 0) return
+            if (firstOutcome > 0 && extraFastForwardStep > 0L && extraFastForwardCount > 0) {
+                for (stepIndex in 0 until extraFastForwardCount) {
+                    if (!running || handle == 0L || padDialog != null || textDialogShowing) break
+                    gameTime += extraFastForwardStep
+                    syncHeldKeys()
+                    val extraPoint = pointer.read(gameTime)
+                    state = JSONObject(render(handle, frame, gameTime, -1,
+                        extraPoint.x, extraPoint.y, extraPoint.buttons).decodeToString())
+                    val outcome = processFrameResult(gameTime)
+                    if (outcome < 0) return
+                    if (outcome == 0) break
+                }
             }
             invalidate()
             if (replay != null || state.optBoolean("active") || heldKeys.direction >= 0 || latchedKey >= 0) scheduleFrame()
@@ -698,12 +712,13 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         removeCallbacks(next)
         sound?.pause()
         val dialog = preferences.dialog(
-            fastForwardEnabled = fastForward,
+            activeSpeed = if (fastForward) preferences.fastForwardRate else 1f,
             fastForwardAvailable = replay == null && !quest,
-            onFastForwardToggle = { enabled ->
+            onSpeedSelect = { rate ->
                 if (replay == null && !quest) {
-                    fastForward = enabled
-                    if (enabled) sound?.stopEffects()
+                    fastForward = rate > 1f
+                    fastForwardCarry = 0f
+                    if (fastForward) sound?.stopEffects()
                 }
             },
             quickSaveAvailable = replay == null && !quest && handle != 0L,
@@ -745,7 +760,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         canvas.drawRoundRect(rect, halfH, halfH, paint)
         paint.style = Paint.Style.FILL
         paint.isFakeBoldText = true
-        canvas.label("${displaySpeedMultiplier()}×", cx, cy, r * 0.70f, MINT, true)
+        canvas.label(displaySpeedLabel(), cx, cy, r * 0.70f, MINT, true)
         paint.isFakeBoldText = false
     }
 
