@@ -34,5 +34,11 @@
     <string name="export_pc_sav_failed">导出 PC 存档失败：%1$s</string>
     <string name="import_pc_sav_success">已导入 PC 存档到 %1$s。</string>
     <string name="import_pc_sav_failed">导入 PC 存档失败：%1$s</string>
+    <string name="clear_cache_with_size">清理缓存 (%1$s)</string>
+    <string name="clear_cache_confirm_title">清理运行缓存</string>
+    <string name="clear_cache_confirm_message">将清理 %1$s 的已解压游戏数据缓存，下次启动加密游戏时会重新解压，不会影响任何存档。</string>
+    <string name="clear_cache_confirm_action">清理</string>
+    <string name="clear_cache_empty">暂无可清理的缓存。</string>
+    <string name="clear_cache_success">已清理 %1$s 缓存。</string>
     <string name="build_caption" translatable="false">WOLF RPG　/　%1$s</string>
 </resources>

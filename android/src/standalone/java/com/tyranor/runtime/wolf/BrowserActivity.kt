@@ -41,9 +41,11 @@ class BrowserActivity : Activity() {
     private lateinit var recentRow: LinearLayout
     private lateinit var exportSavesButton: Button
     private lateinit var importSavesButton: Button
+    private lateinit var clearCacheButton: Button
     private lateinit var pcSavControls: LinearLayout
     private lateinit var exportSavButton: Button
     private lateinit var importSavButton: Button
+    private var cachedStats: CacheStats = CacheStats(0L, 0)
     private var pendingSavGameDir: File? = null
     private var pendingExportSlot: GameSaveSlot? = null
 
@@ -99,6 +101,24 @@ class BrowserActivity : Activity() {
             importSavesButton,
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginStart = gap / 2
+            }
+        )
+
+        clearCacheButton = Button(this).apply {
+            text = getString(R.string.clear_cache_with_size, CacheManager.formatBytes(0L))
+            textSize = 13f
+            isAllCaps = false
+            setTextColor(Color.parseColor("#E6F1F8"))
+            backgroundTintList = ColorStateList.valueOf(Color.rgb(27, 49, 74))
+            setOnClickListener { beginClearCache() }
+        }
+        page.addView(
+            clearCacheButton,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                bottomMargin = gap
             }
         )
 
@@ -164,6 +184,7 @@ class BrowserActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        refreshCacheStats()
         show(folder)
     }
 
@@ -325,8 +346,62 @@ class BrowserActivity : Activity() {
         backupBusy = busy
         exportSavesButton.isEnabled = !busy
         importSavesButton.isEnabled = !busy
+        clearCacheButton.isEnabled = !busy
         exportSavButton.isEnabled = !busy
         importSavButton.isEnabled = !busy
+    }
+
+    private fun refreshCacheStats() {
+        worker.execute {
+            val stats = CacheManager.inspect(this)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                cachedStats = stats
+                clearCacheButton.text = getString(
+                    R.string.clear_cache_with_size,
+                    CacheManager.formatBytes(stats.bytes)
+                )
+            }
+        }
+    }
+
+    private fun beginClearCache() {
+        if (backupBusy) return
+        if (cachedStats.bytes <= 0L && cachedStats.entries == 0) {
+            Toast.makeText(this, getString(R.string.clear_cache_empty), Toast.LENGTH_SHORT).show()
+            return
+        }
+        val sizeText = CacheManager.formatBytes(cachedStats.bytes)
+        AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(R.string.clear_cache_confirm_title)
+            .setMessage(getString(R.string.clear_cache_confirm_message, sizeText))
+            .setPositiveButton(R.string.clear_cache_confirm_action) { _, _ -> performClearCache() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun performClearCache() {
+        if (backupBusy) return
+        setBackupBusy(true)
+        worker.execute {
+            val freed = CacheManager.clear(this)
+            val updated = CacheManager.inspect(this)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                cachedStats = updated
+                clearCacheButton.text = getString(
+                    R.string.clear_cache_with_size,
+                    CacheManager.formatBytes(updated.bytes)
+                )
+                val message = if (freed > 0L) {
+                    getString(R.string.clear_cache_success, CacheManager.formatBytes(freed))
+                } else {
+                    getString(R.string.clear_cache_empty)
+                }
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun beginExportSaves() {

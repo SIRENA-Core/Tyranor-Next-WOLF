@@ -34,4 +34,10 @@
     <string name="export_pc_sav_failed">Failed to export PC save: %1$s</string>
     <string name="import_pc_sav_success">Imported PC save into %1$s.</string>
     <string name="import_pc_sav_failed">Failed to import PC save: %1$s</string>
+    <string name="clear_cache_with_size">Clear cache (%1$s)</string>
+    <string name="clear_cache_confirm_title">Clear runtime cache</string>
+    <string name="clear_cache_confirm_message">This will remove %1$s of extracted game data cache. Encrypted games will re-extract on next launch. Your saves will not be affected.</string>
+    <string name="clear_cache_confirm_action">Clear</string>
+    <string name="clear_cache_empty">No cache to clear.</string>
+    <string name="clear_cache_success">Cleared %1$s of cache.</string>
 </resources>
