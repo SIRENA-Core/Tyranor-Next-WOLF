@@ -1,33 +1,53 @@
 package com.tyranor.runtime.wolf
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
 import android.provider.Settings
+import android.text.TextUtils
 import android.view.View
 import android.view.WindowInsets
-import android.widget.*
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.HorizontalScrollView
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.TextView
+import android.widget.Toast
 import java.io.File
 import java.util.concurrent.Executors
 
 class BrowserActivity : Activity() {
     private val root by lazy { Environment.getExternalStorageDirectory().canonicalFile }
     private val worker = Executors.newSingleThreadExecutor()
+    private val recentStore by lazy { RecentGamesStore(this) }
     private var turn = 0
+    private var backupBusy = false
     private lateinit var folder: File
     private lateinit var heading: TextView
     private lateinit var info: TextView
     private lateinit var action: Button
     private lateinit var list: ListView
     private lateinit var up: Button
+    private lateinit var recentSection: LinearLayout
+    private lateinit var recentRow: LinearLayout
+    private lateinit var exportSavesButton: Button
+    private lateinit var importSavesButton: Button
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         folder = state?.getString("dir")?.let { File(it) } ?: File(root, "Games/WOLF")
-        val pad = (20 * resources.displayMetrics.density).toInt()
+        val density = resources.displayMetrics.density
+        val pad = (20 * density).toInt()
+        val gap = (8 * density).toInt()
+
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.rgb(14, 27, 43))
@@ -37,13 +57,66 @@ class BrowserActivity : Activity() {
                 insets
             }
         }
-        fun label(size: Float, color: String) = TextView(this).apply {
+        fun label(size: Float, color: String, parent: LinearLayout = page) = TextView(this).apply {
             textSize = size
             setTextColor(Color.parseColor(color))
             setPadding(0, 0, 0, pad / 2)
-            page.addView(this)
+            parent.addView(this)
         }
+
         label(14f, "#62E5C9").text = getString(R.string.build_caption, BuildConfig.VERSION_NAME)
+
+        val saveControls = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, 0, 0, gap)
+        }
+        page.addView(saveControls)
+
+        fun secondaryButton(textRes: Int, onClick: () -> Unit): Button = Button(this).apply {
+            text = getString(textRes)
+            textSize = 13f
+            isAllCaps = false
+            setTextColor(Color.parseColor("#E6F1F8"))
+            backgroundTintList = ColorStateList.valueOf(Color.rgb(27, 49, 74))
+            setOnClickListener { onClick() }
+        }
+
+        exportSavesButton = secondaryButton(R.string.export_saves) { beginExportSaves() }
+        importSavesButton = secondaryButton(R.string.import_saves) { beginImportSaves() }
+        saveControls.addView(
+            exportSavesButton,
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginEnd = gap / 2
+            }
+        )
+        saveControls.addView(
+            importSavesButton,
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = gap / 2
+            }
+        )
+
+        recentSection = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+            setPadding(0, 0, 0, gap)
+        }
+        page.addView(recentSection)
+
+        label(13f, "#62E5C9", recentSection).apply {
+            text = getString(R.string.recent_games)
+            setTypeface(typeface, Typeface.BOLD)
+            setPadding(0, 0, 0, gap / 2)
+        }
+        recentRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+        }
+        val recentScroller = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(recentRow)
+        }
+        recentSection.addView(recentScroller)
+
         heading = label(22f, "#FFFFFF").apply { maxLines = 2 }
         info = label(15f, "#C2D1DF")
         val controls = LinearLayout(this)
@@ -55,7 +128,7 @@ class BrowserActivity : Activity() {
         }
         action = Button(this).apply {
             setTextColor(Color.rgb(14, 27, 43))
-            backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(98, 229, 201))
+            backgroundTintList = ColorStateList.valueOf(Color.rgb(98, 229, 201))
             controls.addView(this, LinearLayout.LayoutParams(0, -2, 1f))
         }
         list = ListView(this)
@@ -74,16 +147,19 @@ class BrowserActivity : Activity() {
         action.visibility = View.GONE
         list.adapter = null
         if (!Environment.isExternalStorageManager()) {
+            recentSection.visibility = View.GONE
             heading.text = getString(R.string.open_local)
             info.text = getString(R.string.grant_rationale)
             action.visibility = View.VISIBLE
             action.text = getString(R.string.grant_access)
             action.setOnClickListener {
-                val settings = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
-                    Uri.parse("package:" + packageName))
+                val settings = Intent(
+                    Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                    Uri.parse("package:" + packageName)
+                )
                 try {
                     startActivity(settings)
-                } catch (_: android.content.ActivityNotFoundException) {
+                } catch (_: ActivityNotFoundException) {
                     info.text = getString(R.string.grant_manually)
                 }
             }
@@ -92,6 +168,7 @@ class BrowserActivity : Activity() {
         heading.text = getString(R.string.reading)
         info.text = ""
         worker.execute {
+            val recent = recentStore.loadExisting()
             val dir = runCatching { target.canonicalFile }.getOrNull()
                 ?.takeIf { it.toPath().startsWith(root.toPath()) && it.isDirectory } ?: root
             val playable = try { hasWolfData(dir) } catch (_: java.io.IOException) { false }
@@ -99,6 +176,7 @@ class BrowserActivity : Activity() {
                 ?.sortedBy { it.name.lowercase() }.orEmpty()
             runOnUiThread {
                 if (turn != id || isFinishing || isDestroyed) return@runOnUiThread
+                renderRecentGames(recent)
                 folder = dir
                 heading.text = if (dir == root) getString(R.string.internal_storage) else dir.relativeTo(root).path
                 up.visibility = if (dir == root) View.GONE else View.VISIBLE
@@ -111,13 +189,206 @@ class BrowserActivity : Activity() {
                 action.text = if (playable) getString(R.string.start_game) else getString(R.string.refresh_folder)
                 action.setOnClickListener {
                     if (playable) {
-                        startActivity(Intent(this, LaunchActivity::class.java)
-                            .putExtra("com.tyranor.runtime.extra.FOLDER_PATH", dir.path)
-                            .putExtra("com.tyranor.runtime.extra.PROTOCOL_VERSION", 1))
-                    } else show(dir)
+                        launchGame(dir)
+                    } else {
+                        show(dir)
+                    }
                 }
                 list.adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, children.map { it.name })
                 list.setOnItemClickListener { _, _, index, _ -> children.getOrNull(index)?.let { show(it) } }
+            }
+        }
+    }
+
+    private fun renderRecentGames(entries: List<RecentGame>) {
+        recentRow.removeAllViews()
+        if (entries.isEmpty()) {
+            recentSection.visibility = View.GONE
+            return
+        }
+        recentSection.visibility = View.VISIBLE
+        val density = resources.displayMetrics.density
+        val padH = (12 * density).toInt()
+        val padV = (8 * density).toInt()
+        val margin = (8 * density).toInt()
+        val minW = (132 * density).toInt()
+        val maxW = (220 * density).toInt()
+        val stroke = (1 * density).toInt().coerceAtLeast(1)
+
+        for ((index, entry) in entries.withIndex()) {
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                minimumWidth = minW
+                setPadding(padH, padV, padH, padV)
+                background = GradientDrawable().apply {
+                    setColor(Color.rgb(27, 49, 74))
+                    setStroke(stroke, Color.rgb(46, 76, 110))
+                    cornerRadius = 10 * density
+                }
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { launchRecentGame(entry) }
+            }
+            val title = TextView(this).apply {
+                text = entry.name
+                textSize = 14f
+                setTypeface(typeface, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.END
+                maxWidth = maxW
+            }
+            val rootPrefix = root.path.trimEnd(File.separatorChar) + File.separatorChar
+            val relPath = when {
+                entry.path == root.path -> getString(R.string.internal_storage)
+                entry.path.startsWith(rootPrefix) -> entry.path.removePrefix(rootPrefix)
+                else -> entry.path
+            }
+            val subtitle = TextView(this).apply {
+                text = relPath
+                textSize = 11f
+                setTextColor(Color.parseColor("#8FA8BF"))
+                maxLines = 1
+                ellipsize = TextUtils.TruncateAt.START
+                maxWidth = maxW
+            }
+            card.addView(title)
+            card.addView(subtitle)
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                if (index < entries.lastIndex) marginEnd = margin
+            }
+            recentRow.addView(card, lp)
+        }
+    }
+
+    private fun launchRecentGame(entry: RecentGame) {
+        val dir = File(entry.path)
+        worker.execute {
+            val playable = try {
+                dir.isDirectory && hasWolfData(dir)
+            } catch (_: java.io.IOException) {
+                false
+            }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (playable) {
+                    launchGame(dir, entry.name)
+                } else {
+                    Toast.makeText(this, getString(R.string.recent_game_missing), Toast.LENGTH_SHORT).show()
+                    show(folder)
+                }
+            }
+        }
+    }
+
+    private fun launchGame(dir: File, displayName: String? = null) {
+        recentStore.record(dir, displayName)
+        startActivity(
+            Intent(this, LaunchActivity::class.java)
+                .putExtra("com.tyranor.runtime.extra.FOLDER_PATH", dir.path)
+                .putExtra("com.tyranor.runtime.extra.PROTOCOL_VERSION", 1)
+        )
+    }
+
+    private fun setBackupBusy(busy: Boolean) {
+        backupBusy = busy
+        exportSavesButton.isEnabled = !busy
+        importSavesButton.isEnabled = !busy
+    }
+
+    private fun beginExportSaves() {
+        if (backupBusy) return
+        setBackupBusy(true)
+        worker.execute {
+            val hasSaves = SaveBackupManager.hasExportableSaves(this)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                if (!hasSaves) {
+                    Toast.makeText(this, getString(R.string.export_saves_empty), Toast.LENGTH_SHORT).show()
+                    return@runOnUiThread
+                }
+                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "application/zip"
+                    putExtra(Intent.EXTRA_TITLE, SaveBackupManager.defaultBackupFileName())
+                }
+                try {
+                    @Suppress("DEPRECATION")
+                    startActivityForResult(intent, REQUEST_EXPORT_SAVES)
+                } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(this, getString(R.string.saf_unavailable), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    private fun beginImportSaves() {
+        if (backupBusy) return
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "application/zip"
+            putExtra(
+                Intent.EXTRA_MIME_TYPES,
+                arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")
+            )
+        }
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, REQUEST_IMPORT_SAVES)
+        } catch (_: ActivityNotFoundException) {
+            Toast.makeText(this, getString(R.string.saf_unavailable), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode != RESULT_OK) return
+        val uri = data?.data ?: return
+        when (requestCode) {
+            REQUEST_EXPORT_SAVES -> performExportSaves(uri)
+            REQUEST_IMPORT_SAVES -> performImportSaves(uri)
+        }
+    }
+
+    private fun performExportSaves(uri: Uri) {
+        if (backupBusy) return
+        setBackupBusy(true)
+        worker.execute {
+            val result = SaveBackupManager.exportSaves(this, uri)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                val message = when (result) {
+                    is SaveExportResult.Success -> getString(R.string.export_saves_success, result.count)
+                    SaveExportResult.Empty -> getString(R.string.export_saves_empty)
+                    is SaveExportResult.Error -> getString(R.string.export_saves_failed, result.detail)
+                }
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun performImportSaves(uri: Uri) {
+        if (backupBusy) return
+        setBackupBusy(true)
+        worker.execute {
+            val result = SaveBackupManager.importSaves(this, uri)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                setBackupBusy(false)
+                val message = when (result) {
+                    is SaveImportResult.Success -> getString(R.string.import_saves_success, result.count)
+                    SaveImportResult.Empty -> getString(R.string.import_saves_empty)
+                    SaveImportResult.UnsafeArchive -> getString(R.string.import_saves_unsafe)
+                    is SaveImportResult.Error -> getString(R.string.import_saves_failed, result.detail)
+                }
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -131,5 +402,10 @@ class BrowserActivity : Activity() {
         turn++
         worker.shutdownNow()
         super.onDestroy()
+    }
+
+    companion object {
+        private const val REQUEST_EXPORT_SAVES = 1001
+        private const val REQUEST_IMPORT_SAVES = 1002
     }
 }
