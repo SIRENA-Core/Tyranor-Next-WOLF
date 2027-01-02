@@ -34,4 +34,10 @@
     <string name="export_pc_sav_failed">PC セーブの書き出しに失敗しました：%1$s</string>
     <string name="import_pc_sav_success">PC セーブを %1$s に読み込みました。</string>
     <string name="import_pc_sav_failed">PC セーブの読み込みに失敗しました：%1$s</string>
+    <string name="clear_cache_with_size">キャッシュを削除 (%1$s)</string>
+    <string name="clear_cache_confirm_title">キャッシュの削除</string>
+    <string name="clear_cache_confirm_message">展開済みゲームデータのキャッシュ（%1$s）を削除します。次回起動時に再展開されます。セーブデータには影響しません。</string>
+    <string name="clear_cache_confirm_action">削除</string>
+    <string name="clear_cache_empty">削除できるキャッシュがありません。</string>
+    <string name="clear_cache_success">%1$s のキャッシュを削除しました。</string>
 </resources>

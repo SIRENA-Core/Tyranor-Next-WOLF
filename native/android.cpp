@@ -550,6 +550,7 @@ struct Session {
 
     fs::path game_root;
     fs::path data;
+    fs::path save_dir;
     Title title;
     std::unique_ptr<World> menu;
     std::optional<Image> fog;
@@ -593,7 +594,8 @@ struct Session {
 #endif
     Session(fs::path path, fs::path cache, bool quest, bool replay, int profile)
         : game_root(path), data(prepare_data(path, cache)),
-          title(read_title(data, save_directory(cache,path,quest,replay,profile))),
+          save_dir(save_directory(cache, path, quest, replay, profile)),
+          title(read_title(data, save_dir)),
           selected(title.selection)
 #ifdef WOLF_DEBUG
           , replay_mode(replay), quest_preview(quest)
@@ -1481,7 +1483,18 @@ std::string read_wcs_key_from_bytes(std::span<const uint8_t> bytes) {
     return key;
 }
 
-NativeSaveSnapshot parse_wcs_to_snapshot(std::span<const uint8_t> bytes) {
+struct QuickSaveDbTable {
+    std::vector<std::vector<int>> numbers;
+    std::vector<std::vector<std::string>> strings;
+};
+
+struct QuickSavePayload {
+    NativeSaveSnapshot snapshot;
+    std::vector<QuickSaveDbTable> db_tables;
+    bool has_db = false;
+};
+
+QuickSavePayload parse_wcs_payload(std::span<const uint8_t> bytes) {
     WcsReader r{bytes};
     if (r.word() != wcs_format) throw std::runtime_error("Not a valid WCS save file");
     const uint32_t expected = r.word();
@@ -1489,7 +1502,8 @@ NativeSaveSnapshot parse_wcs_to_snapshot(std::span<const uint8_t> bytes) {
     const auto key = r.text();
     if (!is_valid_slot_key(key)) throw std::runtime_error("Invalid WCS slot key");
 
-    NativeSaveSnapshot snap;
+    QuickSavePayload payload;
+    auto& snap = payload.snapshot;
     for (auto i = r.count(200000); i; --i) {
         const int address = r.number();
         const int val = r.number();
@@ -1543,8 +1557,69 @@ NativeSaveSnapshot parse_wcs_to_snapshot(std::span<const uint8_t> bytes) {
         const int id = int(r.count(999));
         snap.system_strings[id] = r.text();
     }
-    return snap;
+    if (!r.bytes.empty()) {
+        for (auto i = r.count(100000); i; --i) {
+            r.text();
+            r.word();
+            for (int k = 0; k < 10; ++k) r.number();
+        }
+        if (!r.bytes.empty()) {
+            const size_t table_count = r.count(1000);
+            payload.db_tables.resize(table_count);
+            for (size_t t = 0; t < table_count; ++t) {
+                auto& table = payload.db_tables[t];
+                const size_t n_rows = r.count(100000);
+                table.numbers.resize(n_rows);
+                for (size_t row = 0; row < n_rows; ++row) {
+                    const size_t n_cols = r.count(10000);
+                    table.numbers[row].resize(n_cols);
+                    for (size_t col = 0; col < n_cols; ++col) {
+                        table.numbers[row][col] = r.number();
+                    }
+                }
+                const size_t s_rows = r.count(100000);
+                table.strings.resize(s_rows);
+                for (size_t row = 0; row < s_rows; ++row) {
+                    const size_t s_cols = r.count(10000);
+                    table.strings[row].resize(s_cols);
+                    for (size_t col = 0; col < s_cols; ++col) {
+                        table.strings[row][col] = r.text();
+                    }
+                }
+            }
+            payload.has_db = true;
+        }
+    }
+    return payload;
 }
+
+NativeSaveSnapshot parse_wcs_to_snapshot(std::span<const uint8_t> bytes) {
+    return parse_wcs_payload(bytes).snapshot;
+}
+
+bool apply_quicksave_db(World& world, const std::vector<QuickSaveDbTable>& tables) {
+    if (tables.size() != world.db.state.size()) return false;
+    for (size_t t = 0; t < tables.size(); ++t) {
+        const auto& src = tables[t];
+        const auto& dst = world.db.state[t];
+        if (src.numbers.size() != dst.numbers.size() ||
+            src.strings.size() != dst.strings.size()) return false;
+        for (size_t r = 0; r < src.numbers.size(); ++r) {
+            if (src.numbers[r].size() != dst.numbers[r].size()) return false;
+        }
+        for (size_t r = 0; r < src.strings.size(); ++r) {
+            if (src.strings[r].size() != dst.strings[r].size()) return false;
+        }
+    }
+    for (size_t t = 0; t < tables.size(); ++t) {
+        world.db.state[t].numbers = tables[t].numbers;
+        world.db.state[t].strings = tables[t].strings;
+    }
+    return true;
+}
+
+constexpr const char* quicksave_filename = "quicksave.wcs";
+constexpr const char* quicksave_slot_key = "quicksave";
 
 std::vector<uint8_t> serialize_world_to_wcs(const World& world,
                                             const NativeSaveSnapshot& snapshot,
@@ -1889,6 +1964,86 @@ Java_com_tyranor_runtime_wolf_NativeSaveBridge_nativeImportSav(JNIEnv* env, jcla
         return JNI_FALSE;
     } catch (...) {
         fail(env, std::runtime_error("Unknown native error"));
+        return JNI_FALSE;
+    }
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_tyranor_runtime_wolf_QuickSaveBridge_nativeQuickSave(JNIEnv*, jclass, jlong handle) {
+    if (!handle) return JNI_FALSE;
+    try {
+        const auto& session = *reinterpret_cast<Session*>(handle);
+        if (session.save_dir.empty()) return JNI_FALSE;
+        if (!session.scene || !session.scene->world.on_map() || session.scene->world.place.map_id < 0)
+            return JNI_FALSE;
+        const auto snapshot = session.scene->world.export_native_save_snapshot();
+        const auto wcs_bytes = serialize_world_to_wcs(session.scene->world, snapshot, quicksave_slot_key);
+        write_file_atomic(session.save_dir / quicksave_filename, wcs_bytes);
+        return JNI_TRUE;
+    } catch (const std::exception& e) {
+        __android_log_print(ANDROID_LOG_WARN, "WolfRuntime", "QuickSave failed: %s", e.what());
+        return JNI_FALSE;
+    } catch (...) {
+        __android_log_print(ANDROID_LOG_WARN, "WolfRuntime", "QuickSave failed: unknown error");
+        return JNI_FALSE;
+    }
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_tyranor_runtime_wolf_QuickSaveBridge_nativeQuickLoad(JNIEnv*, jclass, jlong handle) {
+    if (!handle) return JNI_FALSE;
+    try {
+        auto& session = *reinterpret_cast<Session*>(handle);
+        if (session.save_dir.empty()) return JNI_FALSE;
+        const World* source_world = session.scene ? &session.scene->world
+                                  : session.opening ? &*session.opening
+                                  : nullptr;
+        if (!source_world) return JNI_FALSE;
+        const auto wcs_bytes = read_bounded_file(session.save_dir / quicksave_filename, 16, wcs_max_bytes);
+        const auto payload = parse_wcs_payload(wcs_bytes);
+
+        World restored = *source_world;
+        if (!restored.import_native_save_snapshot(payload.snapshot)) return JNI_FALSE;
+        if (payload.has_db && !apply_quicksave_db(restored, payload.db_tables)) return JNI_FALSE;
+        restored.save_dir = session.save_dir;
+
+        session.scene = std::make_unique<AndroidScene>(std::move(restored));
+        session.opening.reset();
+        session.menu.reset();
+        if (!session.branch) session.branch.emplace();
+        session.branch->messages.clear();
+        session.intro = 0;
+        session.pending_text_ready = false;
+        session.pending_text.clear();
+#ifdef WOLF_DEBUG
+        session.checkpoint.reset();
+#endif
+        return JNI_TRUE;
+    } catch (const std::exception& e) {
+        __android_log_print(ANDROID_LOG_WARN, "WolfRuntime", "QuickLoad failed: %s", e.what());
+        return JNI_FALSE;
+    } catch (...) {
+        __android_log_print(ANDROID_LOG_WARN, "WolfRuntime", "QuickLoad failed: unknown error");
+        return JNI_FALSE;
+    }
+}
+
+extern "C" JNIEXPORT jboolean JNICALL
+Java_com_tyranor_runtime_wolf_QuickSaveBridge_nativeHasQuickSave(JNIEnv*, jclass, jlong handle) {
+    if (!handle) return JNI_FALSE;
+    try {
+        const auto& session = *reinterpret_cast<Session*>(handle);
+        if (session.save_dir.empty()) return JNI_FALSE;
+        const auto path = session.save_dir / quicksave_filename;
+        std::error_code ec;
+        if (!fs::exists(path, ec) || ec) return JNI_FALSE;
+        if (fs::is_symlink(path, ec) || ec) return JNI_FALSE;
+        if (!fs::is_regular_file(path, ec) || ec) return JNI_FALSE;
+        const auto sz = fs::file_size(path, ec);
+        if (ec || sz < 16 || sz > wcs_max_bytes) return JNI_FALSE;
+        std::ifstream in(path, std::ios::binary);
+        return in.good() ? JNI_TRUE : JNI_FALSE;
+    } catch (...) {
         return JNI_FALSE;
     }
 }
