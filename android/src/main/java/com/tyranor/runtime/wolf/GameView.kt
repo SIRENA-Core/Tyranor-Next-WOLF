@@ -43,11 +43,11 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                audio: Boolean, private var replay: DebugReplay? = null) : View(host) {
     companion object {
         init { System.loadLibrary("wolf_android") }
-        private const val MINT = 0xff7ce4c2.toInt()
-        private const val DARK = 0xff0d171f.toInt()
-        private const val PANEL = 0xf21a2b39.toInt()
-        private const val INK = 0xffeaf3f9.toInt()
-        private const val MUTED = 0xff9db4c7.toInt()
+        private const val MINT = 0xffe8e4dc.toInt()
+        private const val DARK = 0xff0f1013.toInt()
+        private const val PANEL = 0xf2181a1e.toInt()
+        private const val INK = 0xffeeece8.toInt()
+        private const val MUTED = 0xff8b8f97.toInt()
         private const val PAD_FADE_OUT_MS = 220L
         private const val PAD_FADE_IN_MS = 160L
         private const val AXIS_REPEAT_INITIAL_MS = 350L
@@ -735,17 +735,17 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         if (r <= 0f) return
         val cx = play.padX
         val cy = play.settings.y
-        val halfH = r * 0.72f
-        val halfW = min(play.debugWidth * 0.5f, r * 1.45f).coerceAtLeast(halfH * 1.45f)
+        val halfH = r * 0.62f
+        val halfW = min(play.debugWidth * 0.5f, r * 1.32f).coerceAtLeast(halfH * 1.45f)
         val rect = RectF(cx - halfW, cy - halfH, cx + halfW, cy + halfH)
-        canvas.box(rect, 0xd9192d3b.toInt(), halfH)
+        canvas.box(rect, 0xd91c1e23.toInt(), halfH)
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = (r * 0.08f).coerceAtLeast(1.5f)
+        paint.strokeWidth = (r * 0.045f).coerceAtLeast(1f)
         paint.color = MINT
         canvas.drawRoundRect(rect, halfH, halfH, paint)
         paint.style = Paint.Style.FILL
         paint.isFakeBoldText = true
-        canvas.label("${displaySpeedMultiplier()}×", cx, cy, r * 0.78f, MINT, true)
+        canvas.label("${displaySpeedMultiplier()}×", cx, cy, r * 0.70f, MINT, true)
         paint.isFakeBoldText = false
     }
 
@@ -785,29 +785,29 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         if (!preferences.showFps) return
         val r = play.settings.r
         if (r <= 0f) return
-        val halfH = r * 0.66f
+        val halfH = r * 0.56f
         val cy = if (isFastForwardActive()) {
-            play.settings.y + r * 0.72f + halfH + (r * 0.34f)
+            play.settings.y + r * 0.62f + halfH + (r * 0.28f)
         } else {
             play.settings.y
         }
         val text = if (displayedFps > 0) "$displayedFps FPS" else "-- FPS"
         val previousTypeface = paint.typeface
         paint.typeface = Typeface.MONOSPACE
-        paint.isFakeBoldText = true
-        paint.textSize = r * 0.62f
+        paint.isFakeBoldText = false
+        paint.textSize = r * 0.56f
         val textWidth = paint.measureText(text)
         val halfW = (textWidth * 0.5f + halfH * 0.72f).coerceAtLeast(halfH * 1.65f)
         val left = (play.padX - halfW).coerceAtLeast(cutout.left + 4f)
         val cx = left + halfW
         val rect = RectF(left, cy - halfH, left + halfW * 2f, cy + halfH)
-        canvas.box(rect, 0xd9192d3b.toInt(), halfH)
+        canvas.box(rect, 0xcc181a1e.toInt(), halfH)
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = (r * 0.08f).coerceAtLeast(1.5f)
-        paint.color = MUTED
+        paint.strokeWidth = (r * 0.04f).coerceAtLeast(1f)
+        paint.color = 0xff343740.toInt()
         canvas.drawRoundRect(rect, halfH, halfH, paint)
         paint.style = Paint.Style.FILL
-        canvas.label(text, cx, cy, r * 0.62f, INK, true)
+        canvas.label(text, cx, cy, r * 0.56f, 0xffc8c6c0.toInt(), true)
         paint.isFakeBoldText = false
         paint.typeface = previousTypeface
     }

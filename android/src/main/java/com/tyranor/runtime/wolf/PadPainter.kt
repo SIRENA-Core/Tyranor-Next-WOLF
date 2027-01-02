@@ -14,11 +14,15 @@ internal class PadPainter {
         strokeJoin = Paint.Join.ROUND
     }
     private val arrow = Path()
-    private val ink = 0xffe4f0f8.toInt()
-    private val mint = 0xff79e5c3.toInt()
-    private val dark = 0xff102630.toInt()
-    private val face = 0xff213746.toInt()
-    private val rim = 0xff385465.toInt()
+    private val ink = 0xffe4e2dc.toInt()
+    private val mutedInk = 0xffc8c6c0.toInt()
+    private val ivory = 0xffe8e4dc.toInt()
+    private val dark = 0xff141518.toInt()
+    private val well = 0xff17181c.toInt()
+    private val face = 0xff22242a.toInt()
+    private val primaryFace = 0xff292c33.toInt()
+    private val rim = 0xff363942.toInt()
+    private val primaryRim = 0xffb8b4aa.toInt()
 
     fun draw(canvas: Canvas, layout: PlayLayout, pressed: Collection<Int>, controlsAlpha: Float = 1f) = with(canvas) {
         val alpha = controlsAlpha.coerceIn(0f, 1f)
@@ -29,24 +33,29 @@ internal class PadPainter {
             val r = layout.radius
             save()
             translate(layout.padX, layout.padY)
-            paint.color = 0xff142531.toInt()
+            paint.color = well
             drawCircle(0f, 0f, r * 1.04f, paint)
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = (r * .014f).coerceAtLeast(1f)
+            paint.color = 0xff262930.toInt()
+            drawCircle(0f, 0f, r * 1.04f, paint)
+            paint.style = Paint.Style.FILL
             paint.color = rim
-            drawCircle(0f, 0f, r * .085f, paint)
+            drawCircle(0f, 0f, r * .075f, paint)
             // Draw one upward chevron and rotate the entire key for the other directions.
             arrow.rewind()
-            arrow.moveTo(-.126f * r, -.58f * r)
-            arrow.lineTo(0f, -.706f * r)
-            arrow.lineTo(.126f * r, -.58f * r)
+            arrow.moveTo(-.122f * r, -.582f * r)
+            arrow.lineTo(0f, -.704f * r)
+            arrow.lineTo(.122f * r, -.582f * r)
             for (code in directions) {
                 val active = code in pressed
-                paint.color = if (active) mint else face
-                drawRoundRect(-r * .375f, -r, r * .375f, -r * .29f, r * .25f, r * .25f, paint)
+                paint.color = if (active) ivory else face
+                drawRoundRect(-r * .365f, -r, r * .365f, -r * .29f, r * .22f, r * .22f, paint)
                 paint.style = Paint.Style.STROKE
-                paint.strokeWidth = r * .012f
-                paint.color = if (active) mint else rim
-                drawRoundRect(-r * .375f, -r, r * .375f, -r * .29f, r * .25f, r * .25f, paint)
-                paint.strokeWidth = r * .068f
+                paint.strokeWidth = (r * .012f).coerceAtLeast(1f)
+                paint.color = if (active) ivory else rim
+                drawRoundRect(-r * .365f, -r, r * .365f, -r * .29f, r * .22f, r * .22f, paint)
+                paint.strokeWidth = r * .064f
                 paint.color = if (active) dark else ink
                 drawPath(arrow, paint)
                 paint.style = Paint.Style.FILL
@@ -62,14 +71,19 @@ internal class PadPainter {
         save()
         translate(settings.x, settings.y)
         val s = settings.r
-        paint.color = 0xff192d3b.toInt()
+        paint.color = 0xff1c1e23.toInt()
         drawCircle(0f, 0f, s, paint)
-        paint.color = 0xffbbcfdd.toInt()
-        paint.strokeWidth = .084f * s
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = (s * .035f).coerceAtLeast(1f)
+        paint.color = 0xff2f323b.toInt()
+        drawCircle(0f, 0f, s, paint)
+        paint.style = Paint.Style.FILL
+        paint.color = mutedInk
+        paint.strokeWidth = .076f * s
         for (i in -1..1) {
-            val y = i * .347f * s
-            drawLine(-s * .456f, y, s * .456f, y, paint)
-            drawCircle(if (i == 0) -.18f * s else .18f * s, y, .128f * s, paint)
+            val y = i * .335f * s
+            drawLine(-s * .42f, y, s * .42f, y, paint)
+            drawCircle(if (i == 0) -.16f * s else .16f * s, y, .118f * s, paint)
         }
         restore()
     }
@@ -84,18 +98,26 @@ internal class PadPainter {
         save()
         translate(k.x, k.y)
         paint.color = when {
-            active -> mint
-            primary -> 0xff183e3e.toInt()
+            active -> ivory
+            primary -> primaryFace
             else -> face
         }
         drawRoundRect(-w, -r, w, r, r, r, paint)
-        paint.color = if (primary || active) mint else rim
+        paint.color = when {
+            active -> ivory
+            primary -> primaryRim
+            else -> rim
+        }
         paint.style = Paint.Style.STROKE
-        paint.strokeWidth = r * .032f
+        paint.strokeWidth = (r * .026f).coerceAtLeast(1f)
         drawRoundRect(-w, -r, w, r, r, r, paint)
         paint.style = Paint.Style.FILL
-        paint.color = if (active) dark else if (primary) mint else ink
-        paint.textSize = if (k.code == 12) r * .82f else r * .84f
+        paint.color = when {
+            active -> dark
+            primary -> ivory
+            else -> mutedInk
+        }
+        paint.textSize = if (k.code == 12) r * .78f else r * .82f
         drawText(label, 0f, -(paint.ascent() + paint.descent()) * .5f, paint)
         restore()
     }
