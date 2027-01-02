@@ -12,12 +12,32 @@ import android.view.WindowInsetsController
 import android.widget.TextView
 import org.json.JSONObject
 import java.io.File
+import java.nio.file.Files
+
+private fun hasWolfSubpacks(dir: File): Boolean {
+    val stack = ArrayDeque<File>()
+    stack.add(dir)
+    while (stack.isNotEmpty()) {
+        val current = stack.removeLast()
+        val children = current.listFiles() ?: continue
+        for (child in children) {
+            if (Files.isSymbolicLink(child.toPath())) continue
+            if (child.isDirectory) {
+                stack.add(child)
+            } else if (child.isFile && child.name.endsWith(".wolf", ignoreCase = true)) {
+                return true
+            }
+        }
+    }
+    return false
+}
 
 internal fun hasWolfData(root: File): Boolean {
     val data = File(root, "Data")
-    return File(root, "Data.wolf").isFile ||
-        (data.isDirectory && data.canonicalFile == data &&
-            File(data, "BasicData/Game.dat").isFile && File(data, "MapData").isDirectory)
+    if (File(root, "Data.wolf").isFile) return true
+    if (!data.isDirectory || data.canonicalFile != data) return false
+    return (File(data, "BasicData/Game.dat").isFile && File(data, "MapData").isDirectory) ||
+        hasWolfSubpacks(data)
 }
 
 class LaunchActivity : Activity() {
