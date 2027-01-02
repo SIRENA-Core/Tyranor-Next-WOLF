@@ -77,7 +77,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     // The game's logical height stays 480. The frame, text and pointer share its transform.
     private val screen = RectF(0f, 0f, 480f * aspect, 480f)
     private val pad = PadPainter()
-    private val preferences = PadSettings(host)
+    private val preferences = VirtualPadPrefs(host)
     private var padDialog: AlertDialog? = null
     private var cutout = Insets.NONE
     private var play = PlayLayout(1, 1, aspect)
@@ -98,6 +98,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var lastTick = 0L
     private var gameTime = 0L
     private var speed = 1
+    private var fastForward = false
     private var scale = 1f
     private var dx = 0f
     private var dy = 0f
@@ -216,6 +217,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         replay = null
         replayPointer = PointerSample.Outside
         speed = 1
+        fastForward = false
         if (handle != 0L) setHeldKeys(handle, 0)
         lastTick = SystemClock.uptimeMillis()
     }
@@ -276,13 +278,13 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private fun setVirtualControlsHidden(hidden: Boolean) {
         if (controlsHidden == hidden) return
         controlsHidden = hidden
-        controlsAnimFrom = currentControlsAlpha()
+        controlsAnimFrom = currentControlsVisibility()
         controlsAnimTo = if (hidden) 0f else 1f
         controlsAnimStart = SystemClock.uptimeMillis()
         postInvalidateOnAnimation()
     }
 
-    private fun currentControlsAlpha(): Float {
+    private fun currentControlsVisibility(): Float {
         if (controlsAnimFrom == controlsAnimTo) return controlsAnimTo
         val duration = if (controlsAnimTo < controlsAnimFrom) PAD_FADE_OUT_MS else PAD_FADE_IN_MS
         val elapsed = (SystemClock.uptimeMillis() - controlsAnimStart).coerceAtLeast(0L)
@@ -295,6 +297,45 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         return controlsAnimFrom + (controlsAnimTo - controlsAnimFrom) * eased
     }
 
+    private fun currentControlsAlpha(): Float =
+        (currentControlsVisibility() * preferences.opacityAlpha).coerceIn(0f, 1f)
+
+    private fun isFastForwardActive(): Boolean =
+        replay == null && !quest && (speed > 1 || fastForward)
+
+    private fun displaySpeedMultiplier(): Int = when {
+        replay != null || quest -> 1
+        speed > 1 -> speed
+        fastForward -> 2
+        else -> 1
+    }
+
+    private fun processFrameResult(time: Long): Int {
+        if (state.optBoolean("quit")) {
+            if (BuildConfig.DEBUG && replay != null) Log.e("WolfTAS","FAIL ${replay?.position} unexpected exit")
+            host.finish()
+            return -1
+        }
+        if (state.optBoolean("returnedToTitle")) sound?.stopAll()
+        sound?.update(time)
+        val opening = state.has("openingFrame")
+        if (wasOpening && !opening) sound?.stopEffects()
+        wasOpening = opening
+        if (BuildConfig.DEBUG) logFrame(opening)
+        val allowEffects = replay == null && !isFastForwardActive()
+        state.optJSONArray("sounds")?.let { list ->
+            for (i in 0 until list.length()) {
+                val cue = list.getJSONArray(i)
+                if (cue.optInt(4) != 2 || allowEffects) sound?.play(cue, time)
+            }
+        }
+        if (replay == null && state.has("textInput")) {
+            showTextInput(state.optInt("textInput", 32))
+            return 0
+        }
+        return 1
+    }
+
     private fun update(key: Int) {
         if (!running || handle == 0L || padDialog != null) return
         frameScheduled = false
@@ -302,6 +343,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         try {
             val now = SystemClock.uptimeMillis()
             var input = key
+            var extraFastForwardStep = 0L
             val script = if (BuildConfig.DEBUG) replay else null
             if (script != null && key >= 0) {
                 Log.i("WolfTAS","CANCEL ${script.position}")
@@ -328,36 +370,35 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                     input = step.key
                 }
             } else if (script == null) {
-                val elapsed = (now-lastTick).coerceAtLeast(0)
-                gameTime += if (speed == 1) elapsed else minOf(500L,elapsed*speed)
+                val elapsed = (now - lastTick).coerceAtLeast(0L)
+                if (speed > 1) {
+                    gameTime += minOf(500L, elapsed * speed)
+                } else if (fastForward && !quest) {
+                    val stepElapsed = elapsed.coerceAtMost(100L)
+                    gameTime += stepElapsed
+                    extraFastForwardStep = stepElapsed
+                } else {
+                    gameTime += elapsed
+                }
                 syncHeldKeys()
             }
             lastTick = now
             val point = if (replay != null) replayPointer else pointer.read(gameTime)
             state = JSONObject(render(handle, frame, gameTime, input,
                 point.x, point.y, point.buttons).decodeToString())
-            if (state.optBoolean("quit")) {
-                if (BuildConfig.DEBUG && replay != null) Log.e("WolfTAS","FAIL ${replay?.position} unexpected exit")
-                host.finish()
-                return
+            val firstOutcome = processFrameResult(gameTime)
+            if (firstOutcome < 0) return
+            if (firstOutcome > 0 && extraFastForwardStep > 0L && running && handle != 0L && padDialog == null && !textDialogShowing) {
+                gameTime += extraFastForwardStep
+                syncHeldKeys()
+                val secondPoint = pointer.read(gameTime)
+                state = JSONObject(render(handle, frame, gameTime, -1,
+                    secondPoint.x, secondPoint.y, secondPoint.buttons).decodeToString())
+                if (processFrameResult(gameTime) < 0) return
             }
-            val time = gameTime
-            if (state.optBoolean("returnedToTitle")) sound?.stopAll()
-            sound?.update(time)
-            val opening = state.has("openingFrame")
-            if (wasOpening && !opening) sound?.stopEffects()
-            wasOpening = opening
-            if (BuildConfig.DEBUG) logFrame(opening)
-            state.optJSONArray("sounds")?.let { list ->
-                for (i in 0 until list.length()) {
-                    val cue = list.getJSONArray(i)
-                    if (cue.optInt(4) != 2 || replay == null && speed == 1) sound?.play(cue, time)
-                }
-            }
-            if (replay == null && state.has("textInput")) showTextInput(state.optInt("textInput", 32))
             invalidate()
             if (replay != null || state.optBoolean("active") || heldKeys.direction >= 0 || latchedKey >= 0) scheduleFrame()
-            else if (state.has("map")) postDelayed(next, 180)
+            else if (state.has("map")) postDelayed(next, if (isFastForwardActive()) 90L else 180L)
         } catch (e: Exception) {
             if (BuildConfig.DEBUG && replay != null) Log.e("WolfTAS","FAIL ${replay?.position} ${e.message}")
             host.showError(e)
@@ -620,7 +661,17 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         clearHeldKeys()
         removeCallbacks(next)
         sound?.pause()
-        val dialog = preferences.dialog(::arrange)
+        val dialog = preferences.dialog(
+            fastForwardEnabled = fastForward,
+            fastForwardAvailable = replay == null && !quest,
+            onFastForwardToggle = { enabled ->
+                if (replay == null && !quest) {
+                    fastForward = enabled
+                    if (enabled) sound?.stopEffects()
+                }
+            },
+            onChange = ::arrange
+        )
         padDialog = dialog
         dialog.setOnDismissListener {
             preferences.save()
@@ -628,6 +679,26 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             if (running && handle != 0L) resumeGame()
         }
         dialog.show()
+    }
+
+    private fun drawFastForwardBadge(canvas: Canvas) {
+        if (!isFastForwardActive()) return
+        val r = play.settings.r
+        if (r <= 0f) return
+        val cx = play.padX
+        val cy = play.settings.y
+        val halfH = r * 0.72f
+        val halfW = min(play.debugWidth * 0.5f, r * 1.45f).coerceAtLeast(halfH * 1.45f)
+        val rect = RectF(cx - halfW, cy - halfH, cx + halfW, cy + halfH)
+        canvas.box(rect, 0xd9192d3b.toInt(), halfH)
+        paint.style = Paint.Style.STROKE
+        paint.strokeWidth = (r * 0.08f).coerceAtLeast(1.5f)
+        paint.color = MINT
+        canvas.drawRoundRect(rect, halfH, halfH, paint)
+        paint.style = Paint.Style.FILL
+        paint.isFakeBoldText = true
+        canvas.label("${displaySpeedMultiplier()}×", cx, cy, r * 0.78f, MINT, true)
+        paint.isFakeBoldText = false
     }
 
     private fun feedback() {
@@ -676,6 +747,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         canvas.restore()
         canvas.restore()
         pad.draw(canvas, play, touches.values, currentControlsAlpha())
+        drawFastForwardBadge(canvas)
         if (controlsAnimFrom != controlsAnimTo) postInvalidateOnAnimation()
     }
 
