@@ -12,4 +12,16 @@
     <string name="select_dir">Open the game folder that contains Data.wolf or the Data folder.</string>
     <string name="start_game">Start game</string>
     <string name="refresh_folder">Refresh</string>
+    <string name="recent_games">Recent games</string>
+    <string name="recent_game_missing">Game folder is missing or no longer contains WOLF game data.</string>
+    <string name="export_saves">Export saves</string>
+    <string name="import_saves">Import saves</string>
+    <string name="export_saves_empty">No save files found to export.</string>
+    <string name="export_saves_success">Exported %1$d save files.</string>
+    <string name="export_saves_failed">Failed to export saves: %1$s</string>
+    <string name="import_saves_empty">No valid .wcs save files found in the backup.</string>
+    <string name="import_saves_success">Imported %1$d save files.</string>
+    <string name="import_saves_unsafe">Backup archive contains unsafe paths and was rejected.</string>
+    <string name="import_saves_failed">Failed to import saves: %1$s</string>
+    <string name="saf_unavailable">System file picker is unavailable.</string>
 </resources>

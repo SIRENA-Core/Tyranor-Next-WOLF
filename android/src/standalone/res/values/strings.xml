@@ -12,5 +12,17 @@
     <string name="select_dir">请选择包含 Data.wolf 或 Data 文件夹的游戏根目录。</string>
     <string name="start_game">启动游戏</string>
     <string name="refresh_folder">刷新目录</string>
+    <string name="recent_games">最近游玩</string>
+    <string name="recent_game_missing">该游戏目录已不存在或缺少 WOLF 游戏数据。</string>
+    <string name="export_saves">导出存档</string>
+    <string name="import_saves">导入存档</string>
+    <string name="export_saves_empty">暂无可导出的存档文件。</string>
+    <string name="export_saves_success">已导出 %1$d 个存档文件。</string>
+    <string name="export_saves_failed">导出存档失败：%1$s</string>
+    <string name="import_saves_empty">备份文件中未找到有效的 .wcs 存档。</string>
+    <string name="import_saves_success">已导入 %1$d 个存档文件。</string>
+    <string name="import_saves_unsafe">备份文件包含非法路径，已拒绝导入。</string>
+    <string name="import_saves_failed">导入存档失败：%1$s</string>
+    <string name="saf_unavailable">未找到系统文件选择器，无法完成存档备份操作。</string>
     <string name="build_caption" translatable="false">WOLF RPG　/　%1$s</string>
 </resources>
