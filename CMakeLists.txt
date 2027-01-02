@@ -36,7 +36,7 @@ wolf_source(json "https://codeload.github.com/nlohmann/json/zip/refs/tags/v3.12.
     34660B5E9A407195D55E8DA705ED26CC6D175CE5A6B1FB957E701FB4D5B04022)
 
 option(WOLF_PERF_LOG "Emit periodic native frame-stage timings to Android logcat" OFF)
-add_library(wolf_android SHARED native/android.cpp)
+add_library(wolf_android SHARED native/android.cpp native/midi_jni.cpp)
 target_compile_definitions(wolf_android PRIVATE "$<$<CONFIG:Debug>:WOLF_DEBUG>")
 if(WOLF_PERF_LOG)
     target_compile_definitions(wolf_android PRIVATE WOLF_PERF_LOG)
