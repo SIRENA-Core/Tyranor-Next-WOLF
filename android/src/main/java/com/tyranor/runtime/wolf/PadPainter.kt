@@ -20,37 +20,44 @@ internal class PadPainter {
     private val face = 0xff213746.toInt()
     private val rim = 0xff385465.toInt()
 
-    fun draw(canvas: Canvas, layout: PlayLayout, pressed: Collection<Int>) = with(canvas) {
-        val r = layout.radius
-        save()
-        translate(layout.padX, layout.padY)
-        paint.color = 0xff142531.toInt()
-        drawCircle(0f, 0f, r * 1.04f, paint)
-        paint.color = rim
-        drawCircle(0f, 0f, r * .085f, paint)
-        // Draw one upward chevron and rotate the entire key for the other directions.
-        arrow.rewind()
-        arrow.moveTo(-.126f * r, -.58f * r)
-        arrow.lineTo(0f, -.706f * r)
-        arrow.lineTo(.126f * r, -.58f * r)
-        for (code in directions) {
-            val active = code in pressed
-            paint.color = if (active) mint else face
-            drawRoundRect(-r * .375f, -r, r * .375f, -r * .29f, r * .25f, r * .25f, paint)
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = r * .012f
-            paint.color = if (active) mint else rim
-            drawRoundRect(-r * .375f, -r, r * .375f, -r * .29f, r * .25f, r * .25f, paint)
-            paint.strokeWidth = r * .068f
-            paint.color = if (active) dark else ink
-            drawPath(arrow, paint)
-            paint.style = Paint.Style.FILL
-            rotate(90f)
+    fun draw(canvas: Canvas, layout: PlayLayout, pressed: Collection<Int>, controlsAlpha: Float = 1f) = with(canvas) {
+        val alpha = controlsAlpha.coerceIn(0f, 1f)
+        if (alpha > 0.005f) {
+            val layer = if (alpha < 0.995f) {
+                saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), (alpha * 255f).toInt())
+            } else -1
+            val r = layout.radius
+            save()
+            translate(layout.padX, layout.padY)
+            paint.color = 0xff142531.toInt()
+            drawCircle(0f, 0f, r * 1.04f, paint)
+            paint.color = rim
+            drawCircle(0f, 0f, r * .085f, paint)
+            // Draw one upward chevron and rotate the entire key for the other directions.
+            arrow.rewind()
+            arrow.moveTo(-.126f * r, -.58f * r)
+            arrow.lineTo(0f, -.706f * r)
+            arrow.lineTo(.126f * r, -.58f * r)
+            for (code in directions) {
+                val active = code in pressed
+                paint.color = if (active) mint else face
+                drawRoundRect(-r * .375f, -r, r * .375f, -r * .29f, r * .25f, r * .25f, paint)
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = r * .012f
+                paint.color = if (active) mint else rim
+                drawRoundRect(-r * .375f, -r, r * .375f, -r * .29f, r * .25f, r * .25f, paint)
+                paint.strokeWidth = r * .068f
+                paint.color = if (active) dark else ink
+                drawPath(arrow, paint)
+                paint.style = Paint.Style.FILL
+                rotate(90f)
+            }
+            restore()
+            key(layout.confirm, "Z", pressed)
+            key(layout.cancel, "X", pressed)
+            key(layout.shift, "Shift", pressed)
+            if (layer >= 0) restoreToCount(layer)
         }
-        restore()
-        key(layout.confirm, "Z", pressed)
-        key(layout.cancel, "X", pressed)
-        key(layout.shift, "Shift", pressed)
         val settings = layout.settings
         save()
         translate(settings.x, settings.y)

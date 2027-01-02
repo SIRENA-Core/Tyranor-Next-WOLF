@@ -25,6 +25,7 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import android.util.Log
 import android.view.HapticFeedbackConstants
+import android.view.InputDevice
 import android.view.WindowInsets
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -44,6 +45,10 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         private const val PANEL = 0xf21a2b39.toInt()
         private const val INK = 0xffeaf3f9.toInt()
         private const val MUTED = 0xff9db4c7.toInt()
+        private const val PAD_FADE_OUT_MS = 220L
+        private const val PAD_FADE_IN_MS = 160L
+        private const val AXIS_REPEAT_INITIAL_MS = 350L
+        private const val AXIS_REPEAT_INTERVAL_MS = 120L
     }
 
     private external fun open(folder: ByteArray, cacheFolder: ByteArray, quest: Boolean, replay: Boolean,
@@ -100,7 +105,20 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
     private var textDialogShowing = false
     private var latchedKey = -1
     private var latchedUntil = 0L
+    private var controlsHidden = false
+    private var controlsAnimStart = 0L
+    private var controlsAnimFrom = 1f
+    private var controlsAnimTo = 1f
     private var frameScheduled = false
+    private val axisRepeat: Runnable = object : Runnable {
+        override fun run() {
+            if (!running || handle == 0L || padDialog != null || replay != null) return
+            val dir = heldKeys.axisDirection
+            if (dir < 0 || state.optJSONArray("options") == null) return
+            update(dir)
+            postDelayed(this, AXIS_REPEAT_INTERVAL_MS)
+        }
+    }
     private val next: Runnable = Runnable {
         frameScheduled = false
         val now = SystemClock.uptimeMillis()
@@ -238,9 +256,41 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     private fun clearHeldKeys() {
         clearLatch()
+        cancelAxisRepeat()
         heldKeys.clear()
         pointer.clear()
         syncHeldKeys()
+    }
+
+    private fun scheduleAxisRepeat() {
+        removeCallbacks(axisRepeat)
+        if (heldKeys.axisDirection >= 0) postDelayed(axisRepeat, AXIS_REPEAT_INITIAL_MS)
+    }
+
+    private fun cancelAxisRepeat() {
+        removeCallbacks(axisRepeat)
+    }
+
+    private fun setVirtualControlsHidden(hidden: Boolean) {
+        if (controlsHidden == hidden) return
+        controlsHidden = hidden
+        controlsAnimFrom = currentControlsAlpha()
+        controlsAnimTo = if (hidden) 0f else 1f
+        controlsAnimStart = SystemClock.uptimeMillis()
+        postInvalidateOnAnimation()
+    }
+
+    private fun currentControlsAlpha(): Float {
+        if (controlsAnimFrom == controlsAnimTo) return controlsAnimTo
+        val duration = if (controlsAnimTo < controlsAnimFrom) PAD_FADE_OUT_MS else PAD_FADE_IN_MS
+        val elapsed = (SystemClock.uptimeMillis() - controlsAnimStart).coerceAtLeast(0L)
+        if (elapsed >= duration) {
+            controlsAnimFrom = controlsAnimTo
+            return controlsAnimTo
+        }
+        val t = elapsed.toFloat() / duration
+        val eased = 1f - (1f - t) * (1f - t)
+        return controlsAnimFrom + (controlsAnimTo - controlsAnimFrom) * eased
     }
 
     private fun update(key: Int) {
@@ -623,7 +673,8 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         }
         canvas.restore()
         canvas.restore()
-        pad.draw(canvas, play, touches.values)
+        pad.draw(canvas, play, touches.values, currentControlsAlpha())
+        if (controlsAnimFrom != controlsAnimTo) postInvalidateOnAnimation()
     }
 
     private fun point(event: MotionEvent, index: Int, buttons: Int): PointerSample =
@@ -637,6 +688,7 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
         if (event.getToolType(index) == MotionEvent.TOOL_TYPE_MOUSE) event.buttonState and 7 else 1
 
     override fun onGenericMotionEvent(event: MotionEvent): Boolean {
+        if (padDialog != null) return true
         if (replay == null && event.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE) {
             val sample = when (event.actionMasked) {
                 MotionEvent.ACTION_HOVER_EXIT -> PointerSample.Outside
@@ -646,6 +698,40 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 else -> return super.onGenericMotionEvent(event)
             }
             if (pointer.hover(sample)) update(-1)
+            return true
+        }
+        if (event.actionMasked == MotionEvent.ACTION_MOVE &&
+            (event.source and InputDevice.SOURCE_CLASS_JOYSTICK) != 0) {
+            val previousDir = heldKeys.direction
+            val hatChanged = heldKeys.updateAxis(
+                HeldKeys.AXIS_HAT,
+                event.getAxisValue(MotionEvent.AXIS_HAT_X),
+                event.getAxisValue(MotionEvent.AXIS_HAT_Y)
+            )
+            val stickChanged = heldKeys.updateAxis(
+                HeldKeys.AXIS_STICK,
+                event.getAxisValue(MotionEvent.AXIS_X),
+                event.getAxisValue(MotionEvent.AXIS_Y)
+            )
+            if (hatChanged || stickChanged) {
+                val currentDir = heldKeys.direction
+                if (heldKeys.axisDirection >= 0) {
+                    setVirtualControlsHidden(true)
+                    syncHeldKeys()
+                    if (currentDir != previousDir) {
+                        if (frameScheduled && state.optBoolean("canWalk")) invalidate()
+                        else update(currentDir)
+                    }
+                    scheduleAxisRepeat()
+                } else {
+                    cancelAxisRepeat()
+                    syncHeldKeys()
+                    if (currentDir != previousDir) {
+                        if (frameScheduled && state.optBoolean("canWalk")) invalidate()
+                        else update(currentDir)
+                    }
+                }
+            }
             return true
         }
         return super.onGenericMotionEvent(event)
@@ -661,8 +747,13 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
                 val id = event.getPointerId(index)
                 val button = play.hit(x, y)
                 if (button == PlayLayout.SETTINGS) {
+                    setVirtualControlsHidden(false)
                     configurePad()
                     return true
+                }
+                if (controlsHidden && event.getToolType(index) != MotionEvent.TOOL_TYPE_MOUSE) {
+                    setVirtualControlsHidden(false)
+                    if (button != null) return true
                 }
                 val key = button ?: targets.firstOrNull {
                     it.first.contains((x - dx) / scale, (y - dy) / scale)
@@ -768,9 +859,17 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
             update(-1)
             return true
         }
+        val previousDir = heldKeys.direction
         val key = heldKeys.press(code, event.repeatCount != 0, state.optJSONArray("options") != null)
             ?: return super.onKeyDown(code, event)
-        if (key >= 0) update(key)
+        setVirtualControlsHidden(true)
+        if (key >= 0) {
+            if (event.repeatCount == 0 && key in directionKeys && previousDir == key) {
+                syncHeldKeys()
+            } else {
+                update(key)
+            }
+        }
         return true
     }
 
@@ -782,7 +881,9 @@ class GameView(private val host: LaunchActivity, root: File, private val quest: 
 
     override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
         super.onWindowFocusChanged(hasWindowFocus)
-        if (!hasWindowFocus) {
+        if (hasWindowFocus) {
+            requestFocus()
+        } else {
             clearHeldKeys()
             invalidate()
         }
