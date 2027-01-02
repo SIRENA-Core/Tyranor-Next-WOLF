@@ -8,6 +8,7 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
+import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -46,15 +47,16 @@ internal class VirtualPadPrefs(private val context: Context) {
         const val DEFAULT_SHOW_FPS = false
         const val DEFAULT_SWAP_GAMEPAD_AB = false
 
-        private const val DIALOG_BG_TOP = 0xf4101e2b.toInt()
-        private const val DIALOG_BG_BOTTOM = 0xf40b1621.toInt()
-        private const val DIALOG_BORDER = 0xff2f6573.toInt()
-        private const val CARD_BG = 0xff162939.toInt()
-        private const val CARD_BORDER = 0xff26445a.toInt()
-        private const val MINT = 0xff5ef2c8.toInt()
-        private const val MINT_DARK = 0xff0a1822.toInt()
-        private const val LABEL_INK = 0xffeaf4fa.toInt()
-        private const val MUTED_INK = 0xff86a5bc.toInt()
+        private const val SURFACE = 0xf5181a1e.toInt()
+        private const val SURFACE_BORDER = 0xff2b2e35.toInt()
+        private const val BUTTON_FILL = 0xff23262c.toInt()
+        private const val BUTTON_DISABLED = 0xff1c1e23.toInt()
+        private const val DIVIDER = 0xff262930.toInt()
+        private const val ACCENT = 0xffe8e4dc.toInt()
+        private const val ACCENT_DARK = 0xff141518.toInt()
+        private const val INK = 0xffeeece8.toInt()
+        private const val MUTED = 0xff8b8f97.toInt()
+        private const val DISABLED_INK = 0xff545861.toInt()
     }
 
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -101,109 +103,63 @@ internal class VirtualPadPrefs(private val context: Context) {
         fun dp(v: Int): Int = (v * d).toInt()
         val stroke = dp(1).coerceAtLeast(1)
 
-        fun cardBg(fill: Int = CARD_BG, border: Int = CARD_BORDER, radiusDp: Int = 12): GradientDrawable =
-            GradientDrawable().apply {
-                setColor(fill)
-                setStroke(stroke, border)
-                cornerRadius = radiusDp * d
-            }
+        fun flatBg(fill: Int, radiusDp: Int = 8): GradientDrawable = GradientDrawable().apply {
+            setColor(fill)
+            cornerRadius = radiusDp * d
+        }
 
         val root = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(16), dp(18), dp(14))
+            setPadding(dp(20), dp(18), dp(20), dp(14))
         }
 
-        // Custom Styled Header
-        val header = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(2), 0, dp(2), dp(12))
-        }
-        val titleView = TextView(context).apply {
+        TextView(context).apply {
             text = context.getString(R.string.pad_settings)
-            textSize = 18f
+            textSize = 17f
             setTypeface(typeface, Typeface.BOLD)
-            setTextColor(Color.WHITE)
+            setTextColor(INK)
+            setPadding(0, 0, 0, dp(12))
+            root.addView(this)
         }
-        val tagView = TextView(context).apply {
-            text = "WOLF"
-            textSize = 10f
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-            setTextColor(MINT_DARK)
-            setPadding(dp(8), dp(3), dp(8), dp(3))
-            background = GradientDrawable().apply {
-                setColor(MINT)
-                cornerRadius = 99 * d
-            }
-        }
-        header.addView(titleView, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        header.addView(tagView)
-        root.addView(header)
 
         val content = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
         }
 
-        fun sectionCard(sectionTitle: String): LinearLayout {
-            TextView(context).apply {
-                text = sectionTitle
-                textSize = 11f
-                setTypeface(typeface, Typeface.BOLD)
-                letterSpacing = 0.06f
-                setTextColor(MINT)
-                setPadding(dp(4), dp(2), 0, dp(6))
-                content.addView(this)
-            }
-            return LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(12), dp(10), dp(12), dp(10))
-                background = cardBg()
+        fun addDivider() {
+            View(context).apply {
+                setBackgroundColor(DIVIDER)
                 content.addView(
                     this,
-                    LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { bottomMargin = dp(10) }
+                    LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, stroke).apply {
+                        topMargin = dp(8)
+                        bottomMargin = dp(8)
+                    }
                 )
             }
         }
 
         var dialogRef: AlertDialog? = null
         if (quickSaveAvailable) {
-            val saveCard = sectionCard("✦ 即时存读档")
             val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-            fun actionButton(label: String, enabled: Boolean, primary: Boolean): Button = Button(context).apply {
+            fun stateButton(label: String, enabled: Boolean): Button = Button(context).apply {
                 text = label
                 textSize = 13f
-                setTypeface(typeface, Typeface.BOLD)
                 isAllCaps = false
                 isEnabled = enabled
                 minHeight = dp(38)
                 minimumHeight = dp(38)
-                setTextColor(
-                    when {
-                        !enabled -> MUTED_INK
-                        primary -> MINT_DARK
-                        else -> LABEL_INK
-                    }
-                )
-                background = when {
-                    primary -> GradientDrawable(
-                        GradientDrawable.Orientation.TL_BR,
-                        intArrayOf(0xff5ef2c8.toInt(), 0xff42ccb0.toInt())
-                    ).apply { cornerRadius = 10 * d }
-                    enabled -> cardBg(0xff203b4f.toInt(), 0xff3b7884.toInt(), 10)
-                    else -> cardBg(0xff132330.toInt(), 0xff22384a.toInt(), 10)
-                }
+                setTextColor(if (enabled) INK else DISABLED_INK)
+                background = flatBg(if (enabled) BUTTON_FILL else BUTTON_DISABLED)
             }
-            val saveBtn = actionButton("● 即时存档", enabled = true, primary = true)
-            val loadBtn = actionButton("↺ 即时读档", enabled = hasQuickSave, primary = false)
+            val saveBtn = stateButton("即时存档", enabled = true)
+            val loadBtn = stateButton("即时读档", enabled = hasQuickSave)
             saveBtn.setOnClickListener {
                 val ok = onQuickSave()
                 if (ok) {
                     loadBtn.isEnabled = true
-                    loadBtn.setTextColor(LABEL_INK)
-                    loadBtn.background = cardBg(0xff203b4f.toInt(), 0xff3b7884.toInt(), 10)
+                    loadBtn.setTextColor(INK)
+                    loadBtn.background = flatBg(BUTTON_FILL)
                 }
                 Toast.makeText(
                     context,
@@ -221,26 +177,25 @@ internal class VirtualPadPrefs(private val context: Context) {
                 if (ok) dialogRef?.dismiss()
             }
             row.addView(saveBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
-                marginEnd = dp(5)
+                marginEnd = dp(4)
             })
             row.addView(loadBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
-                marginStart = dp(5)
+                marginStart = dp(4)
             })
-            saveCard.addView(row)
+            content.addView(row)
+            addDivider()
         }
 
-        val displayCard = sectionCard("✦ 画面与控制")
         val thumbTint = ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-            intArrayOf(MINT, 0xff8ea7bc.toInt())
+            intArrayOf(ACCENT, 0xff7c8088.toInt())
         )
         val trackTint = ColorStateList(
             arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-            intArrayOf(0xff266c63.toInt(), 0xff253b4d.toInt())
+            intArrayOf(0xff5a5d64.toInt(), 0xff2b2e35.toInt())
         )
 
         fun toggleRow(
-            parent: LinearLayout,
             label: String,
             checked: Boolean,
             enabled: Boolean = true,
@@ -249,12 +204,12 @@ internal class VirtualPadPrefs(private val context: Context) {
             val row = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(0, dp(4), 0, dp(4))
+                setPadding(0, dp(5), 0, dp(5))
             }
             val tv = TextView(context).apply {
                 text = label
                 textSize = 14f
-                setTextColor(if (enabled) LABEL_INK else MUTED_INK)
+                setTextColor(if (enabled) INK else DISABLED_INK)
             }
             val sw = Switch(context).apply {
                 isEnabled = enabled
@@ -269,31 +224,32 @@ internal class VirtualPadPrefs(private val context: Context) {
             row.addView(tv, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             row.addView(sw)
             row.setOnClickListener { if (enabled) sw.toggle() }
-            parent.addView(row)
+            content.addView(row)
             return sw
         }
 
-        val fastForwardCheck = toggleRow(displayCard, "快进 2×", fastForwardEnabled, fastForwardAvailable) { enabled ->
+        val fastForwardCheck = toggleRow("快进 2×", fastForwardEnabled, fastForwardAvailable) { enabled ->
             onFastForwardToggle(enabled)
         }
-        val pixelSharpCheck = toggleRow(displayCard, "像素锐化（临近采样）", pixelSharp) { enabled ->
+        val pixelSharpCheck = toggleRow("像素锐化（临近采样）", pixelSharp) { enabled ->
             pixelSharp = enabled
         }
-        val fillScreenCheck = toggleRow(displayCard, "铺满画面（忽略原比例）", fillScreen) { enabled ->
+        val fillScreenCheck = toggleRow("铺满画面（忽略原比例）", fillScreen) { enabled ->
             fillScreen = enabled
         }
-        val showFpsCheck = toggleRow(displayCard, "显示 FPS", showFps) { enabled ->
+        val showFpsCheck = toggleRow("显示 FPS", showFps) { enabled ->
             showFps = enabled
         }
-        val swapGamepadABCheck = toggleRow(displayCard, "手柄交换 A / B", swapGamepadAB) { enabled ->
+        val swapGamepadABCheck = toggleRow("手柄交换 A / B", swapGamepadAB) { enabled ->
             swapGamepadAB = enabled
         }
-        val hapticsCheck = toggleRow(displayCard, context.getString(R.string.pad_vibration), vibration) { enabled ->
+        val hapticsCheck = toggleRow(context.getString(R.string.pad_vibration), vibration) { enabled ->
             vibration = enabled
         }
 
-        val padCard = sectionCard("✦ 虚拟按键布局")
-        val mintTint = ColorStateList.valueOf(MINT)
+        addDivider()
+
+        val sliderTint = ColorStateList.valueOf(ACCENT)
         fun slider(
             labelTitle: String,
             low: Int,
@@ -309,39 +265,37 @@ internal class VirtualPadPrefs(private val context: Context) {
             val title = TextView(context).apply {
                 text = labelTitle
                 textSize = 13f
-                setTextColor(LABEL_INK)
+                setTextColor(INK)
             }
-            val pill = TextView(context).apply {
-                textSize = 11f
-                typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-                setTextColor(MINT)
-                setPadding(dp(8), dp(2), dp(8), dp(2))
-                background = cardBg(0xff102230.toInt(), 0xff2b5968.toInt(), 99)
+            val valueView = TextView(context).apply {
+                textSize = 12f
+                typeface = Typeface.MONOSPACE
+                setTextColor(MUTED)
             }
             row.addView(title, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-            row.addView(pill)
-            padCard.addView(row)
+            row.addView(valueView)
+            content.addView(row)
             return SeekBar(context).apply {
                 min = low
                 max = high
-                minimumHeight = dp(38)
-                progressTintList = mintTint
-                thumbTintList = mintTint
+                minimumHeight = dp(36)
+                progressTintList = sliderTint
+                thumbTintList = sliderTint
                 progress = value.coerceIn(low, high)
-                pill.text = "$progress%"
+                valueView.text = "$progress%"
                 contentDescription = "$labelTitle $progress%"
                 setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                     override fun onStartTrackingTouch(bar: SeekBar) = Unit
                     override fun onStopTrackingTouch(bar: SeekBar) = Unit
                     override fun onProgressChanged(bar: SeekBar, current: Int, user: Boolean) {
                         val clamped = current.coerceIn(low, high)
-                        pill.text = "$clamped%"
+                        valueView.text = "$clamped%"
                         bar.contentDescription = "$labelTitle $clamped%"
                         change(clamped)
                         onChange()
                     }
                 })
-                padCard.addView(this)
+                content.addView(this)
             }
         }
 
@@ -354,21 +308,20 @@ internal class VirtualPadPrefs(private val context: Context) {
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
         )
 
-        // Custom Bottom Action Row
         val footer = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.END
+            gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(10), 0, 0)
         }
         val resetBtn = Button(context).apply {
             text = context.getString(R.string.pad_reset)
             textSize = 13f
             isAllCaps = false
-            minHeight = dp(38)
-            minimumHeight = dp(38)
-            setPadding(dp(16), dp(6), dp(16), dp(6))
-            setTextColor(MUTED_INK)
-            background = cardBg(0xff142534.toInt(), 0xff29445a.toInt(), 10)
+            minHeight = dp(36)
+            minimumHeight = dp(36)
+            setPadding(dp(12), dp(4), dp(12), dp(4))
+            setTextColor(MUTED)
+            background = flatBg(Color.TRANSPARENT)
             setOnClickListener {
                 if (fastForwardAvailable) fastForwardCheck.isChecked = false
                 pixelSharpCheck.isChecked = DEFAULT_PIXEL_SHARP
@@ -386,19 +339,15 @@ internal class VirtualPadPrefs(private val context: Context) {
             textSize = 13f
             setTypeface(typeface, Typeface.BOLD)
             isAllCaps = false
-            minHeight = dp(38)
-            minimumHeight = dp(38)
-            setPadding(dp(22), dp(6), dp(22), dp(6))
-            setTextColor(MINT_DARK)
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                intArrayOf(0xff5ef2c8.toInt(), 0xff42ccb0.toInt())
-            ).apply { cornerRadius = 10 * d }
+            minHeight = dp(36)
+            minimumHeight = dp(36)
+            setPadding(dp(20), dp(4), dp(20), dp(4))
+            setTextColor(ACCENT_DARK)
+            background = flatBg(ACCENT)
             setOnClickListener { dialogRef?.dismiss() }
         }
-        footer.addView(resetBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-            marginEnd = dp(10)
-        })
+        footer.addView(resetBtn)
+        footer.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
         footer.addView(okBtn)
         root.addView(footer)
 
@@ -408,12 +357,10 @@ internal class VirtualPadPrefs(private val context: Context) {
         dialogRef = dialog
         dialog.setOnShowListener {
             dialog.window?.setBackgroundDrawable(
-                GradientDrawable(
-                    GradientDrawable.Orientation.TOP_BOTTOM,
-                    intArrayOf(DIALOG_BG_TOP, DIALOG_BG_BOTTOM)
-                ).apply {
-                    cornerRadius = 18 * d
-                    setStroke(stroke, DIALOG_BORDER)
+                GradientDrawable().apply {
+                    setColor(SURFACE)
+                    cornerRadius = 12 * d
+                    setStroke(stroke, SURFACE_BORDER)
                 }
             )
         }

@@ -56,89 +56,70 @@ class BrowserActivity : Activity() {
         folder = state?.getString("dir")?.let { File(it) } ?: File(root, "Games/WOLF")
         val density = resources.displayMetrics.density
         fun dp(v: Int): Int = (v * density).toInt()
-        val pad = dp(18)
-        val gap = dp(10)
+        val pad = dp(20)
         val stroke = dp(1).coerceAtLeast(1)
 
-        fun roundedBg(fill: Int, border: Int, radiusDp: Int, fillEnd: Int? = null): GradientDrawable =
-            GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                if (fillEnd != null) intArrayOf(fill, fillEnd) else intArrayOf(fill, fill)
-            ).apply {
+        val bgCanvas = Color.rgb(18, 19, 22)
+        val surface = Color.rgb(28, 30, 35)
+        val hairline = Color.rgb(42, 45, 52)
+        val ink = Color.rgb(238, 236, 232)
+        val muted = Color.rgb(142, 146, 154)
+        val ivory = Color.rgb(232, 228, 220)
+
+        fun flatBg(fill: Int, radiusDp: Int = 6, border: Int = Color.TRANSPARENT): GradientDrawable =
+            GradientDrawable().apply {
+                setColor(fill)
                 cornerRadius = radiusDp * density
                 if (border != Color.TRANSPARENT) setStroke(stroke, border)
             }
 
         val page = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.rgb(9, 19, 28), Color.rgb(15, 31, 45), Color.rgb(11, 22, 34))
-            )
+            setBackgroundColor(bgCanvas)
             setOnApplyWindowInsetsListener { view, insets ->
                 val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-                view.setPadding(pad + bars.left, pad + bars.top, pad + bars.right, bars.bottom + dp(8))
+                view.setPadding(pad + bars.left, dp(14) + bars.top, pad + bars.right, bars.bottom)
                 insets
             }
         }
 
-        // Top Brand + Quick Tools Header Card
-        val heroCard = LinearLayout(this).apply {
+        // Minimal Top Bar (no heavy box, clean typography + utility actions)
+        val topBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(12), dp(14), dp(12))
-            background = roundedBg(Color.rgb(18, 37, 54), Color.rgb(42, 86, 108), 16, Color.rgb(14, 29, 44))
+            setPadding(0, 0, 0, dp(12))
         }
-        page.addView(
-            heroCard,
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = gap
-            }
-        )
-
-        val crest = TextView(this).apply {
-            text = "W"
-            textSize = 20f
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-            gravity = Gravity.CENTER
-            setTextColor(Color.rgb(9, 19, 28))
-            background = roundedBg(Color.rgb(94, 242, 200), Color.rgb(164, 255, 228), 12, Color.rgb(66, 206, 178))
+        val titleRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.BOTTOM
         }
-        heroCard.addView(crest, LinearLayout.LayoutParams(dp(40), dp(40)).apply { marginEnd = dp(12) })
-
-        val brandCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val brandTitle = TextView(this).apply {
+        TextView(this).apply {
             text = "WOLF RPG"
-            textSize = 17f
+            textSize = 18f
             setTypeface(typeface, Typeface.BOLD)
-            setTextColor(Color.WHITE)
-            letterSpacing = 0.06f
+            setTextColor(ink)
+            titleRow.addView(this)
         }
-        val brandVersion = TextView(this).apply {
-            text = "RUNTIME · ${BuildConfig.VERSION_NAME}"
-            textSize = 11f
+        TextView(this).apply {
+            text = "  ${BuildConfig.VERSION_NAME}"
+            textSize = 12f
             typeface = Typeface.MONOSPACE
-            setTextColor(Color.parseColor("#6EEBC9"))
+            setTextColor(muted)
+            titleRow.addView(this)
         }
-        brandCol.addView(brandTitle)
-        brandCol.addView(brandVersion)
-        heroCard.addView(brandCol, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        topBar.addView(titleRow, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
-        fun toolChip(textRes: Int, accentBorder: Boolean = false, onClick: () -> Unit): Button = Button(this).apply {
+        fun subtleAction(textRes: Int, onClick: () -> Unit): Button = Button(this).apply {
             text = getString(textRes)
             textSize = 12f
             isAllCaps = false
-            minHeight = dp(34)
-            minimumHeight = dp(34)
+            minHeight = dp(32)
+            minimumHeight = dp(32)
             minWidth = 0
             minimumWidth = 0
-            setPadding(dp(12), dp(6), dp(12), dp(6))
-            setTextColor(Color.parseColor("#E6F4FA"))
-            background = roundedBg(
-                Color.rgb(24, 48, 70),
-                if (accentBorder) Color.rgb(84, 170, 152) else Color.rgb(46, 78, 106),
-                20
-            )
+            setPadding(dp(11), dp(4), dp(11), dp(4))
+            setTextColor(ink)
+            background = flatBg(surface, 6, hairline)
             setOnClickListener { onClick() }
         }
 
@@ -146,45 +127,51 @@ class BrowserActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        exportSavesButton = toolChip(R.string.export_saves) { beginExportSaves() }
-        importSavesButton = toolChip(R.string.import_saves) { beginImportSaves() }
+        exportSavesButton = subtleAction(R.string.export_saves) { beginExportSaves() }
+        importSavesButton = subtleAction(R.string.import_saves) { beginImportSaves() }
         clearCacheButton = Button(this).apply {
             text = getString(R.string.clear_cache_with_size, CacheManager.formatBytes(0L))
             textSize = 12f
             isAllCaps = false
-            minHeight = dp(34)
-            minimumHeight = dp(34)
+            minHeight = dp(32)
+            minimumHeight = dp(32)
             minWidth = 0
             minimumWidth = 0
-            setPadding(dp(12), dp(6), dp(12), dp(6))
-            setTextColor(Color.parseColor("#F5D393"))
-            background = roundedBg(Color.rgb(42, 36, 26), Color.rgb(122, 96, 52), 20)
+            setPadding(dp(11), dp(4), dp(11), dp(4))
+            setTextColor(muted)
+            background = flatBg(surface, 6, hairline)
             setOnClickListener { beginClearCache() }
         }
         toolsRow.addView(exportSavesButton, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
         toolsRow.addView(importSavesButton, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
-        toolsRow.addView(clearCacheButton, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-        val toolsScroller = HorizontalScrollView(this).apply {
-            isHorizontalScrollBarEnabled = false
-            addView(toolsRow)
-        }
-        heroCard.addView(toolsScroller)
+        toolsRow.addView(clearCacheButton)
+        topBar.addView(
+            HorizontalScrollView(this).apply {
+                isHorizontalScrollBarEnabled = false
+                addView(toolsRow)
+            }
+        )
+        page.addView(topBar)
 
-        // Recent Games Shelf
+        // Hairline separator
+        page.addView(
+            View(this).apply { setBackgroundColor(hairline) },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, stroke).apply { bottomMargin = dp(12) }
+        )
+
+        // Recent Games Strip
         recentSection = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
-            setPadding(0, 0, 0, gap)
+            setPadding(0, 0, 0, dp(14))
         }
         page.addView(recentSection)
 
         TextView(this).apply {
-            text = "✦  ${getString(R.string.recent_games)}"
+            text = getString(R.string.recent_games)
             textSize = 12f
-            setTypeface(typeface, Typeface.BOLD)
-            letterSpacing = 0.05f
-            setTextColor(Color.parseColor("#6EEBC9"))
-            setPadding(dp(2), 0, 0, dp(6))
+            setTextColor(muted)
+            setPadding(0, 0, 0, dp(6))
             recentSection.addView(this)
         }
         recentRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -195,34 +182,23 @@ class BrowserActivity : Activity() {
             }
         )
 
-        // Current Directory / Game Ready Card
-        val dirCard = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(14), dp(12), dp(14), dp(12))
-            background = roundedBg(Color.rgb(16, 33, 49), Color.rgb(36, 68, 92), 14)
-        }
-        page.addView(
-            dirCard,
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = gap
-            }
-        )
-
+        // Path & Primary Action Row (flat, no extra box)
         val dirTop = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 0, 0, dp(8))
         }
         val dirMeta = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         heading = TextView(this).apply {
-            textSize = 18f
+            textSize = 17f
             setTypeface(typeface, Typeface.BOLD)
-            setTextColor(Color.WHITE)
+            setTextColor(ink)
             maxLines = 1
             ellipsize = TextUtils.TruncateAt.START
         }
         info = TextView(this).apply {
             textSize = 12f
-            setTextColor(Color.parseColor("#9CB8CE"))
+            setTextColor(muted)
             setPadding(0, dp(2), 0, 0)
         }
         dirMeta.addView(heading)
@@ -230,52 +206,57 @@ class BrowserActivity : Activity() {
         dirTop.addView(dirMeta, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(10) })
 
         up = Button(this).apply {
-            text = "↑ ${getString(R.string.parent_folder)}"
+            text = getString(R.string.parent_folder)
             textSize = 13f
             isAllCaps = false
-            minHeight = dp(38)
-            minimumHeight = dp(38)
-            setPadding(dp(14), dp(6), dp(14), dp(6))
-            setTextColor(Color.parseColor("#DCEBF6"))
-            background = roundedBg(Color.rgb(28, 52, 74), Color.rgb(52, 86, 114), 10)
+            minHeight = dp(36)
+            minimumHeight = dp(36)
+            setPadding(dp(14), dp(4), dp(14), dp(4))
+            setTextColor(ink)
+            background = flatBg(surface, 6, hairline)
             setOnClickListener { show(folder.parentFile ?: root) }
             dirTop.addView(this, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
                 marginEnd = dp(8)
             })
         }
         action = Button(this).apply {
-            textSize = 14f
+            textSize = 13f
             setTypeface(typeface, Typeface.BOLD)
             isAllCaps = false
-            minHeight = dp(38)
-            minimumHeight = dp(38)
-            setPadding(dp(18), dp(6), dp(18), dp(6))
-            setTextColor(Color.rgb(9, 22, 32))
-            background = roundedBg(Color.rgb(94, 242, 200), Color.rgb(162, 255, 226), 10, Color.rgb(68, 212, 182))
+            minHeight = dp(36)
+            minimumHeight = dp(36)
+            setPadding(dp(18), dp(4), dp(18), dp(4))
+            setTextColor(bgCanvas)
+            background = flatBg(ivory, 6)
             dirTop.addView(this)
         }
-        dirCard.addView(dirTop)
+        page.addView(dirTop)
 
         pcSavControls = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             visibility = View.GONE
-            setPadding(0, dp(10), 0, 0)
+            setPadding(0, 0, 0, dp(10))
         }
-        dirCard.addView(pcSavControls)
-        exportSavButton = toolChip(R.string.export_pc_sav, accentBorder = true) { beginExportNativeSav() }
-        importSavButton = toolChip(R.string.import_pc_sav, accentBorder = true) { beginImportNativeSav() }
+        page.addView(pcSavControls)
+        exportSavButton = subtleAction(R.string.export_pc_sav) { beginExportNativeSav() }
+        importSavButton = subtleAction(R.string.import_pc_sav) { beginImportNativeSav() }
         pcSavControls.addView(
             exportSavButton,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(6) }
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(4) }
         )
         pcSavControls.addView(
             importSavButton,
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(6) }
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(4) }
+        )
+
+        page.addView(
+            View(this).apply { setBackgroundColor(hairline) },
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, stroke)
         )
 
         list = ListView(this).apply {
-            divider = null
-            dividerHeight = dp(6)
+            divider = GradientDrawable().apply { setColor(hairline) }
+            dividerHeight = stroke
             clipToPadding = false
             setPadding(0, 0, 0, dp(8))
         }
@@ -338,7 +319,7 @@ class BrowserActivity : Activity() {
                     else -> getString(R.string.select_dir)
                 }
                 action.visibility = View.VISIBLE
-                action.text = if (playable) "▶  ${getString(R.string.start_game)}" else getString(R.string.refresh_folder)
+                action.text = if (playable) getString(R.string.start_game) else getString(R.string.refresh_folder)
                 action.setOnClickListener {
                     if (playable) {
                         launchGame(dir)
@@ -357,39 +338,24 @@ class BrowserActivity : Activity() {
                         val row = LinearLayout(this@BrowserActivity).apply {
                             orientation = LinearLayout.HORIZONTAL
                             gravity = Gravity.CENTER_VERTICAL
-                            setPadding((14 * d).toInt(), (11 * d).toInt(), (14 * d).toInt(), (11 * d).toInt())
-                            background = GradientDrawable().apply {
-                                setColor(if (isGame) Color.rgb(20, 44, 58) else Color.rgb(16, 30, 44))
-                                setStroke(
-                                    (1 * d).toInt().coerceAtLeast(1),
-                                    if (isGame) Color.rgb(58, 148, 132) else Color.rgb(32, 54, 74)
-                                )
-                                cornerRadius = 11 * d
-                            }
+                            setPadding((4 * d).toInt(), (12 * d).toInt(), (4 * d).toInt(), (12 * d).toInt())
                         }
                         val nameView = TextView(this@BrowserActivity).apply {
                             text = children[position].name
                             textSize = 15f
                             setTypeface(typeface, if (isGame) Typeface.BOLD else Typeface.NORMAL)
-                            setTextColor(if (isGame) Color.WHITE else Color.parseColor("#D4E4F0"))
+                            setTextColor(if (isGame) Color.rgb(242, 239, 233) else Color.rgb(198, 200, 206))
                             maxLines = 1
                             ellipsize = TextUtils.TruncateAt.END
                         }
                         row.addView(nameView, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-                        val badge = TextView(this@BrowserActivity).apply {
-                            text = if (isGame) "▶ WOLF" else "›"
-                            textSize = if (isGame) 11f else 18f
-                            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-                            setTextColor(if (isGame) Color.rgb(9, 22, 32) else Color.parseColor("#6D8AA4"))
-                            if (isGame) {
-                                setPadding((8 * d).toInt(), (3 * d).toInt(), (8 * d).toInt(), (3 * d).toInt())
-                                background = GradientDrawable().apply {
-                                    setColor(Color.rgb(94, 242, 200))
-                                    cornerRadius = 99 * d
-                                }
-                            }
+                        val tail = TextView(this@BrowserActivity).apply {
+                            text = if (isGame) "WOLF" else "›"
+                            textSize = if (isGame) 11f else 17f
+                            typeface = if (isGame) Typeface.MONOSPACE else Typeface.DEFAULT
+                            setTextColor(if (isGame) Color.rgb(218, 176, 114) else Color.rgb(98, 102, 110))
                         }
-                        row.addView(badge)
+                        row.addView(tail)
                         return row
                     }
                 }
@@ -415,27 +381,23 @@ class BrowserActivity : Activity() {
 
         for ((index, entry) in entries.withIndex()) {
             val card = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
+                orientation = LinearLayout.VERTICAL
                 minimumWidth = minW
                 setPadding(padH, padV, padH, padV)
-                background = GradientDrawable(
-                    GradientDrawable.Orientation.TL_BR,
-                    intArrayOf(Color.rgb(22, 46, 66), Color.rgb(16, 33, 50))
-                ).apply {
-                    setStroke(stroke, Color.rgb(58, 134, 128))
-                    cornerRadius = 12 * density
+                background = GradientDrawable().apply {
+                    setColor(Color.rgb(28, 30, 35))
+                    setStroke(stroke, Color.rgb(44, 47, 54))
+                    cornerRadius = 8 * density
                 }
                 isClickable = true
                 isFocusable = true
                 setOnClickListener { launchRecentGame(entry) }
             }
-            val textCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
             val title = TextView(this).apply {
                 text = entry.name
                 textSize = 14f
                 setTypeface(typeface, Typeface.BOLD)
-                setTextColor(Color.WHITE)
+                setTextColor(Color.rgb(238, 236, 232))
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.END
                 maxWidth = maxW
@@ -449,28 +411,13 @@ class BrowserActivity : Activity() {
             val subtitle = TextView(this).apply {
                 text = relPath
                 textSize = 11f
-                setTextColor(Color.parseColor("#8FB4CE"))
+                setTextColor(Color.rgb(138, 142, 150))
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.START
                 maxWidth = maxW
             }
-            textCol.addView(title)
-            textCol.addView(subtitle)
-            card.addView(textCol, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                marginEnd = (10 * density).toInt()
-            })
-            val playDot = TextView(this).apply {
-                text = "▶"
-                textSize = 11f
-                gravity = Gravity.CENTER
-                setTextColor(Color.rgb(9, 22, 32))
-                background = GradientDrawable().apply {
-                    setColor(Color.rgb(94, 242, 200))
-                    cornerRadius = 99 * density
-                }
-            }
-            val dotSize = (24 * density).toInt()
-            card.addView(playDot, LinearLayout.LayoutParams(dotSize, dotSize))
+            card.addView(title)
+            card.addView(subtitle)
             val lp = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
